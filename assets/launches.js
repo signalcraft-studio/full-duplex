@@ -34,6 +34,7 @@
       card.querySelector('.nl-cd').setAttribute('data-countdown',q.n);
       var tg=card.querySelector('.nl-tag .ltag'); if(tg){tg.textContent=q.t; tg.className='ltag l-'+q.c;}
       var cal=card.querySelector('.nl-links a[download]'); if(cal)cal.remove();
+      if(q.pay) fillPay(card,q.pay);
     }
   }
   var cds=[].slice.call(document.querySelectorAll('[data-countdown]')), main=card&&card.querySelector('.nl-cd'), prevMs=null;
@@ -47,9 +48,60 @@
     cds.forEach(function(el){
       var ms=new Date(el.getAttribute('data-countdown')).getTime()-now;
       el.textContent= ms>0 ? left(ms) : (ms>-3*3600e3 ? 'Launch window open: check the status' : 'Launched or moved: data refreshes several times a day');
+      el.classList.toggle('nl-cd-copy', ms<=0);
     });
   }
   if(cds.length){tick(); setInterval(tick,1000);}
+
+  function fillPay(card,pay){
+    var pan=card.querySelector('#nl-panel-payload'); if(!pan||!pay) return;
+    var h=pan.querySelector('.pb-h'), d=pan.querySelector('.pb-d'), fact=pan.querySelector('.pb-fact'), meta=pan.querySelector('.pb-meta');
+    if(h) h.textContent=pay.h||'';
+    if(d){ if(pay.d){ d.textContent=pay.d; d.hidden=false; } else { d.textContent=''; d.hidden=true; } }
+    if(fact){
+      if(pay.ft){ fact.hidden=false; fact.textContent=''; fact.appendChild(document.createTextNode(pay.ft+(pay.fl?' ':'')));
+        if(pay.fu&&pay.fl){var a=document.createElement('a'); a.href=pay.fu; a.textContent=pay.fl; fact.appendChild(a);} }
+      else { fact.textContent=''; fact.hidden=true; }
+    }
+    if(meta){ var src=pay.u?null:'Launch Library 2'; meta.textContent='';
+      if(pay.o) meta.appendChild(document.createTextNode('Heading to '+pay.o+' · '));
+      meta.appendChild(document.createTextNode('Source: '));
+      if(pay.u){var a=document.createElement('a'); a.href=pay.u; a.textContent='Launch Library 2'; meta.appendChild(a);}
+      else meta.appendChild(document.createTextNode('Launch Library 2')); }
+  }
+  function bindTabs(root){
+    var tabs=[].slice.call(root.querySelectorAll('[role=tab]')); if(!tabs.length) return;
+    root.classList.add('js-nl');
+    function select(btn){
+      tabs.forEach(function(t){
+        var on=t===btn; t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1;
+        var pan=document.getElementById(t.getAttribute('aria-controls')); if(pan) pan.hidden=!on;
+      });
+    }
+    tabs.forEach(function(t){ t.addEventListener('click',function(){ select(t); }); });
+    var list=root.querySelector('[role=tablist]');
+    if(list) list.addEventListener('keydown',function(e){
+      var i=tabs.findIndex(function(t){return t.getAttribute('aria-selected')==='true';}), n=i;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home') n=0;
+      else if(e.key==='End') n=tabs.length-1;
+      else return;
+      e.preventDefault(); select(tabs[n]); tabs[n].focus();
+    });
+  }
+  if(card) bindTabs(card);
+  function cueBoard(){
+    document.querySelectorAll('.d-board .tablewrap').forEach(function(w){
+      var need=w.scrollWidth>w.clientWidth+2;
+      w.classList.toggle('is-scroll',need);
+      var hint=w.parentNode&&w.parentNode.querySelector('.d-scrollhint');
+      if(need&&!hint){ hint=document.createElement('p'); hint.className='d-scrollhint'; hint.textContent='Swipe sideways for the rest of the table'; w.parentNode.insertBefore(hint,w); }
+      else if(!need&&hint) hint.remove();
+    });
+  }
+  if(document.querySelector('.d-board .tablewrap')){ cueBoard(); addEventListener('resize',function(){ cueBoard(); }); }
+
   // "What's on board": flip a launch card to its payload side (button, keyboard and screen-reader friendly).
   var flips=[].slice.call(document.querySelectorAll('.flip'));
   if(flips.length){

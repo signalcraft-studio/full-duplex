@@ -1045,15 +1045,24 @@ def payload(l):
     s = first_sentence(desc)
     if not s: return 'Payload not disclosed', '', None
     return (f'{mt} mission' if mt and mt != 'Unknown' else 'Mission'), s, None
+ORBIT_WORDS = {'LEO': 'low Earth orbit', 'PO': 'polar orbit', 'SSO': 'sun-synchronous orbit', 'GTO': 'geostationary transfer orbit', 'Direct-GEO': 'geostationary orbit', 'LO': 'lunar orbit'}
+def payload_snip(l):
+    """Plain fields for the next-launch Payload tab and the data-queue. Never invents a number."""
+    h, d, fact = payload(l)
+    snip = {'h': h, 'd': d, 'o': ORBIT_WORDS.get(l.get('orbit') or '', ''), 'u': l.get('ll2_url') or ''}
+    if fact:
+        snip['ft'] = fact['text']; snip['fl'] = fact['src'][0]; snip['fu'] = fact['src'][1]
+    return snip
+def payload_panel_html(s):
+    fx = (f'<p class=pb-fact>{esc(s["ft"])} <a href="{esc(s["fu"])}">{esc(s["fl"])}</a></p>') if s.get('ft') and s.get('fu') else (f'<p class=pb-fact>{esc(s["ft"])}</p>' if s.get('ft') else '')
+    src = f'<a href="{esc(s["u"])}">Launch Library 2</a>' if s.get('u') else 'Launch Library 2'
+    return ((f'<p class=pb-h>{esc(s["h"])}</p>' if s.get('h') else '') + (f'<p class=pb-d>{esc(s["d"])}</p>' if s.get('d') else '') + fx +
+            f'<p class=pb-meta>{("Heading to " + esc(s["o"]) + " · ") if s.get("o") else ""}Source: {src}</p>')
 def payload_html(l):
     h, d, fact = payload(l)
-    fx = (f'<p class=pb-fact>{esc(fact["text"])} <a href="{esc(fact["src"][1])}">{esc(fact["src"][0])}</a></p>') if fact else ''
-    src = f'<a href="{esc(l["ll2_url"])}">Launch Library 2</a>' if l.get('ll2_url') else 'Launch Library 2'
-    orbit = {'LEO': 'low Earth orbit', 'PO': 'polar orbit', 'SSO': 'sun-synchronous orbit', 'GTO': 'geostationary transfer orbit', 'Direct-GEO': 'geostationary orbit', 'LO': 'lunar orbit'}.get(l.get('orbit') or '', '')
     k = satviz.kind_of(l['tag'], ltext(l), l.get('who', []))
     sat = sat_box(k) if k else ''
-    return (f'<p class=kicker>What’s on board</p><p class=pb-h>{esc(h)}</p>' + (f'<p class=pb-d>{esc(d)}</p>' if d else '') + fx + sat +
-            f'<p class=pb-meta>{("Heading to " + orbit + " · ") if orbit else ""}Source: {src}</p>')
+    return (f'<p class=kicker>What’s on board</p>' + payload_panel_html(payload_snip(l)) + sat)
 def sat_box(k):
     """Static picture of the satellite type + basic stats (src/satellites.json 'card'), linking to /satellites/. No motion here."""
     f = next(x for x in SATS['families'] if x['anim'] == k)
@@ -1186,15 +1195,23 @@ def next_card(root=''):
     q = next_launches()
     if not q: return ''
     l = q[0]
-    queue = json.dumps([{'n': x['net'], 'm': x.get('mission') or x['name'], 'r': x.get('rocket'), 'p': x.get('location'), 'tl': time_lines(x), 't': TAG[x['tag']][0], 'c': TAG[x['tag']][1]} for x in q], ensure_ascii=False, separators=(',', ':'))
+    queue = json.dumps([{'n': x['net'], 'm': x.get('mission') or x['name'], 'r': x.get('rocket'), 'p': x.get('location'), 'tl': time_lines(x), 't': TAG[x['tag']][0], 'c': TAG[x['tag']][1], 'pay': payload_snip(x)} for x in q], ensure_ascii=False, separators=(',', ':'))
     ph = next((x for x in UPCOMING if x['tag'] in ('starlink-dtc', 'ast', 'd2d-other')), None)
     phone = (f'<p class=nl-phone>Next phone-satellite launch: <strong>{esc(ph.get("mission") or ph["name"])}</strong> · {esc(when_text(ph))}</p>') if ph else ''
+    pay = payload_snip(l)
     return (f'<section class=nextlaunch aria-labelledby=nl-h data-queue="{esc(queue)}"><div class=nl-main><p class=kicker>Next launch <span class=nl-tag>{tag_pill(l["tag"])}</span></p>'
             f'<h2 id=nl-h class=nl-title>{esc(l.get("mission") or l["name"])}</h2>'
-            f'<p class=nl-meta><span class=nl-rocket>{esc(l.get("rocket") or "")}</span> · <span class=nl-pad>{esc(l.get("location") or "")}</span></p>'
-            f'<p class=nl-when>{local_time(l)}</p></div>'
+            f'<p class=nl-meta><span class=nl-rocket>{esc(l.get("rocket") or "")}</span> · <span class=nl-pad>{esc(l.get("location") or "")}</span></p></div>'
             f'<div class=nl-side><p class=nl-cd data-countdown="{l["net"]}" role=timer aria-live=off>T− <span>--d --h --m --s</span></p>'
-            f'<p class=nl-links><a class=btn href="{root}launches/">All launches</a><a class="btn ghost" href="{flight_url(l, root)}">Flight view</a>{cal_btn(l, root)}</p></div>{phone}</section>')
+            f'<div class=nl-tabs role=tablist aria-label="Launch details">'
+            f'<button type=button class=nl-tab role=tab id=nl-tab-overview aria-controls=nl-panel-overview aria-selected=true tabindex=0>Overview</button>'
+            f'<button type=button class=nl-tab role=tab id=nl-tab-payload aria-controls=nl-panel-payload aria-selected=false tabindex=-1>Payload</button>'
+            f'</div>'
+            f'<div id=nl-panel-overview class=nl-panel role=tabpanel aria-labelledby=nl-tab-overview>'
+            f'<p class=nl-when>{local_time(l)}</p>'
+            f'<p class=nl-links><a class=btn href="{root}launches/">All launches</a><a class="btn ghost" href="{flight_url(l, root)}">Flight view</a>{cal_btn(l, root)}</p></div>'
+            f'<div id=nl-panel-payload class=nl-panel role=tabpanel aria-labelledby=nl-tab-payload hidden>{payload_panel_html(pay)}</div>'
+            f'</div>{phone}</section>')
 def count_rows(items, root):
     top = max([i['count'] for i in items if i['count']] or [1])
     out = []
