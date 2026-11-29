@@ -50,16 +50,16 @@
    "tag": "starlink"
   },
   {
-   "slug": "l-falcon-9-block-5-bluebird-14-16-block-2-9-11",
-   "key": "d3ff24ec42",
+   "slug": "l-falcon-9-block-5-amazon-leo-lf-05",
+   "key": "f9f8535d7b",
    "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-bluebird-14-16-block-2-9-11&nowelcome",
+   "page": "launches/flight/?l=falcon-9-block-5-amazon-leo-lf-05&nowelcome",
    "sel": "#fl-hud",
    "layout": "wide",
-   "kicker": "Launch · Q4 2026",
-   "title": "BlueBird 14-16 (Block 2 #9-11)",
-   "sub": "Falcon 9 · 3 BlueBird Block 2 satellites",
-   "tag": "ast"
+   "kicker": "Launch · January 2027",
+   "title": "Amazon Leo (LF-05)",
+   "sub": "Falcon 9",
+   "tag": "amazon-leo"
   },
   {
    "slug": "l-falcon-9-block-5-5x-astranis-microgeo",
@@ -72,6 +72,18 @@
    "title": "5x Astranis MicroGEO",
    "sub": "Falcon 9",
    "tag": "other"
+  },
+  {
+   "slug": "l-falcon-9-block-5-bluebird-14-16-block-2-9-11",
+   "key": "099c3616d9",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-bluebird-14-16-block-2-9-11&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Q1 2027",
+   "title": "BlueBird 14-16 (Block 2 #9-11)",
+   "sub": "Falcon 9 · 3 BlueBird Block 2 satellites",
+   "tag": "ast"
   },
   {
    "slug": "l-falcon-9-block-5-telesat-lightspeed-1",
@@ -154,18 +166,6 @@
    "layout": "wide",
    "kicker": "Launch · 2027",
    "title": "Inmarsat-7 F1 (GX-7)",
-   "sub": "Falcon 9",
-   "tag": "other"
-  },
-  {
-   "slug": "l-falcon-9-block-5-jsat-32",
-   "key": "8ca215b6d0",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-jsat-32&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · 2027",
-   "title": "JSAT-32",
    "sub": "Falcon 9",
    "tag": "other"
   },

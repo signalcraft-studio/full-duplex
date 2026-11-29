@@ -1,45 +1,16 @@
 {
- "fetched_at": "2026-11-29T09:28:49Z",
- "full_fetched_at": "2026-11-29T09:28:49Z",
+ "fetched_at": "2026-11-29T18:12:31Z",
+ "full_fetched_at": "2026-11-29T18:12:31Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
-  {
-   "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
-   "slug": "falcon-9-block-5-cygnus-crs-2-ng-25",
-   "name": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25",
-   "net": "2026-11-29T15:47:23Z",
-   "window_start": "2026-11-29T15:47:23Z",
-   "window_end": "2026-11-29T15:47:23Z",
-   "precision": "Second",
-   "status": "Go for Launch",
-   "status_abbrev": "Go",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "Cygnus CRS-2 NG-25",
-   "mission_type": "Resupply",
-   "mission_description": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
-   "orbit": "LEO",
-   "mission_agencies": [],
-   "pad": "Space Launch Complex 40",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.56194122,
-   "pad_lon": -80.57735736,
-   "webcast_live": false,
-   "last_updated": "2026-11-29T02:38:09Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d74afbc7-0de5-491c-be05-4e9c31f736ac/",
-   "queries": [
-    "spacex"
-   ]
-  },
   {
    "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
    "slug": "falcon-9-block-5-ussf-380",
    "name": "Falcon 9 Block 5 | USSF-380",
-   "net": "2026-11-30T02:26:00Z",
+   "net": "2026-11-30T04:22:05Z",
    "window_start": "2026-11-30T02:26:00Z",
    "window_end": "2026-11-30T06:26:00Z",
-   "precision": "Minute",
+   "precision": "Second",
    "status": "Go for Launch",
    "status_abbrev": "Go",
    "provider": "SpaceX",
@@ -57,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-11-29T04:43:32Z",
+   "last_updated": "2026-11-29T17:24:31Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/b0d27def-0a88-44c3-a947-1fd5b8503e2c/",
    "queries": [
     "spacex"
@@ -88,7 +59,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-11-23T16:43:43Z",
+   "last_updated": "2026-11-29T11:29:44Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
    "queries": [
     "spacex"
@@ -243,7 +214,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-11-20T18:32:42Z",
+   "last_updated": "2026-11-29T11:29:47Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
    "queries": [
     "spacex"
@@ -340,36 +311,6 @@
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
    "queries": [
     "spacex"
-   ]
-  },
-  {
-   "id": "11b218b1-5e40-4b9d-854e-50320299239d",
-   "slug": "falcon-9-block-5-bluebird-14-16-block-2-9-11",
-   "name": "Falcon 9 Block 5 | BlueBird 14-16 (Block 2 #9-11)",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Quarter 4",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "BlueBird 14-16 (Block 2 #9-11)",
-   "mission_type": "Communications",
-   "mission_description": "AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications. The Block 2 BlueBirds, featuring as large as 2400 square foot communications arrays, will be the largest satellites ever commercially deployed in Low Earth orbit once launched.\r\n\r\nThis launch will feature 3 satellites.",
-   "orbit": "LEO",
-   "mission_agencies": [],
-   "pad": "Space Launch Complex 40",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.56194122,
-   "pad_lon": -80.57735736,
-   "webcast_live": false,
-   "last_updated": "2026-10-15T12:12:53Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/11b218b1-5e40-4b9d-854e-50320299239d/",
-   "queries": [
-    "spacex",
-    "ast"
    ]
   },
   {
@@ -743,6 +684,38 @@
    ]
   },
   {
+   "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+   "slug": "falcon-9-block-5-amazon-leo-lf-05",
+   "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+   "net": "2027-01-31T00:00:00Z",
+   "window_start": "2027-01-31T00:00:00Z",
+   "window_end": "2027-01-31T00:00:00Z",
+   "precision": "Month",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "Amazon Leo (LF-05)",
+   "mission_type": "Communications",
+   "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+   "orbit": "LEO",
+   "mission_agencies": [
+    "Amazon Leo"
+   ],
+   "pad": "Unknown Pad",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.458,
+   "pad_lon": -80.528,
+   "webcast_live": false,
+   "last_updated": "2026-11-29T17:22:58Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
+   "queries": [
+    "spacex",
+    "amazon-leo"
+   ]
+  },
+  {
    "id": "de3d5d91-f115-4a86-b923-203a91a08735",
    "slug": "falcon-9-block-5-axiom-space-mission-5",
    "name": "Falcon 9 Block 5 | Axiom Space Mission 5",
@@ -1015,6 +988,36 @@
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bfa0324-db74-444f-8dc3-1c7d373ca659/",
    "queries": [
     "spacex"
+   ]
+  },
+  {
+   "id": "11b218b1-5e40-4b9d-854e-50320299239d",
+   "slug": "falcon-9-block-5-bluebird-14-16-block-2-9-11",
+   "name": "Falcon 9 Block 5 | BlueBird 14-16 (Block 2 #9-11)",
+   "net": "2027-03-31T00:00:00Z",
+   "window_start": "2027-03-31T00:00:00Z",
+   "window_end": "2027-03-31T00:00:00Z",
+   "precision": "Quarter 1",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "BlueBird 14-16 (Block 2 #9-11)",
+   "mission_type": "Communications",
+   "mission_description": "AST SpaceMobile’s Block 2 BlueBird satellites are designed to deliver up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites, required to achieve 24/7 continuous cellular broadband service coverage in the United States, with beams designed to support a capacity of up to 40 MHz, enabling peak data transmission speeds up to 120 Mbps, supporting voice, full data and video applications. The Block 2 BlueBirds, featuring as large as 2400 square foot communications arrays, will be the largest satellites ever commercially deployed in Low Earth orbit once launched.\r\n\r\nThis launch will feature 3 satellites.",
+   "orbit": "LEO",
+   "mission_agencies": [],
+   "pad": "Space Launch Complex 40",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.56194122,
+   "pad_lon": -80.57735736,
+   "webcast_live": false,
+   "last_updated": "2026-11-29T17:21:43Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/11b218b1-5e40-4b9d-854e-50320299239d/",
+   "queries": [
+    "spacex",
+    "ast"
    ]
   },
   {
