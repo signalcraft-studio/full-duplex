@@ -1289,7 +1289,19 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
   .story.js .st-wrap.is-stuck .st-step[data-s=race].on .st-card{bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px) + .55rem)}
   .story.st-2 .st-rw{bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px) + 14.2rem);top:auto}
   .st-step[data-s=race]{padding-top:calc(100svh - var(--topbar) - var(--tab) - env(safe-area-inset-bottom,0px) - 13.8rem)}
+  /* Every story beat card sits fully above the tab bar, using the same bottom
+     offset as the race step. Taller beats (today, satellite) may use more than
+     the race card's 12.6rem band, but they stay below the header. */
+  .st-step:not([data-s=race]):not(.st-hero){padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px) + .55rem)}
+  .story.js .st-wrap.is-stuck .st-step.on .st-card{
+    position:fixed;left:5vw;right:5vw;top:auto;z-index:3;margin:0;
+    bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px) + .55rem);
+    max-height:calc(100svh - var(--topbar) - var(--tab) - env(safe-area-inset-bottom,0px) - 5rem);
+    overflow:auto;
+  }
+  .story.js .st-wrap.is-stuck .st-step[data-s=race].on .st-card{max-height:12.6rem}
 }
+
 /* More sheet */
 .nav-more{position:fixed;inset:0;z-index:55;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,6,13,.62);padding:0}
 .nav-more[hidden]{display:none}

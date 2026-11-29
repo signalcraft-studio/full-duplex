@@ -177,8 +177,9 @@
       if(k!==cur.k){prev={k:cur.k,p:cur.k==='race'?1:cur.p}; fadeT=t; override=null; if(rw) rw.hidden=(k!=='race');
         steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===k);});}
       if(override!=null&&Math.abs(p-lastP)>.04) override=null; lastP=p; cur={k:k,p:p};
-      var ft=fig.getBoundingClientRect().top, stick=parseFloat(getComputedStyle(fig).top)||0;
-      wrap.classList.toggle('is-stuck', ft<=stick+1);}
+      var fr=fig.getBoundingClientRect(), wr=wrap.getBoundingClientRect(), stick=parseFloat(getComputedStyle(fig).top)||0;
+      // Stuck only while this story is actually on screen, so a fixed beat card cannot linger over later sections.
+      wrap.classList.toggle('is-stuck', fr.top<=stick+1 && wr.bottom>stick+8);}
     function draw(){ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); var fa=STILL?1:cl((t-fadeT)/350);
       if(prev&&fa<1&&prev.k!=='race') S[prev.k](prev.p,1-fa); S[cur.k](cur.p,fa); ctx.globalAlpha=1;}
     function frame(ts){if(!running) return; var dt=last?Math.min(50,ts-last):16; last=ts; t+=dt; measure(); draw(); requestAnimationFrame(frame);}
@@ -196,8 +197,9 @@
     if(bootNow) start();
     else if('IntersectionObserver' in window){var boot=new IntersectionObserver(function(es){if(es[0].isIntersecting){boot.disconnect(); start(); if(!STILL&&vis&&!document.hidden) play();}},{rootMargin:'200% 0px'}); boot.observe(wrap);}
     else start();
-    if(STILL){var pend=false; addEventListener('scroll',function(){if(pend) return; pend=true; requestAnimationFrame(function(){pend=false; var r=wrap.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; if(!started) start(); measure(); draw();});},{passive:true}); return api;}
-    if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&!document.hidden){if(!started) start(); play();} else running=false;}).observe(wrap); else {if(!started) start(); play();}
+    function release(){wrap.classList.remove('is-stuck');}
+    if(STILL){var pend=false; addEventListener('scroll',function(){if(pend) return; pend=true; requestAnimationFrame(function(){pend=false; var r=wrap.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight){release(); return;} if(!started) start(); measure(); draw();});},{passive:true}); return api;}
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&!document.hidden){if(!started) start(); play();} else {running=false; release();}}).observe(wrap); else {if(!started) start(); play();}
     document.addEventListener('visibilitychange',function(){if(document.hidden) running=false; else if(vis){if(!started) start(); play();}});
     return api;
   }
