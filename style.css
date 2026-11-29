@@ -1130,16 +1130,28 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
 .fy-share{font-size:.82rem}
 .orb-note{margin:0;font-size:.76rem;color:var(--dim)}
 .orb .hsign{margin-top:.2rem}
+.orb-motion{appearance:none;font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#e8eef7;background:rgba(10,16,32,.72);border:1px solid var(--gline);border-radius:999px;padding:.55rem 1rem;min-height:44px;cursor:pointer}
+.orb-motion:hover,.orb-motion:focus-visible{border-color:var(--cyan);color:var(--cyan)}
 @media (min-width:900px){
-  .orb{min-height:min(92vh,880px);grid-template-columns:minmax(0,26rem) 1fr minmax(0,19rem);grid-template-rows:1fr auto auto;align-items:center;padding:2rem max(5vw,calc(50vw - 600px)) 1.2rem}
-  .orb-cv{position:absolute;inset:0;height:100%;aspect-ratio:auto;z-index:-1}
-  .orb-copy{grid-column:1;grid-row:1}
-  .orb-find{grid-column:3;grid-row:1}
+  /* Canvas lives only in the middle column so the heading and Find-your-phone
+     panel no longer sit on the globe. Side tracks are a little narrower so the
+     centre stays usable at 1280px. The section background is the starfield. */
+  .orb{min-height:min(92vh,880px);grid-template-columns:minmax(14rem,20rem) minmax(22rem,1fr) minmax(15.5rem,17.5rem);grid-template-rows:1fr auto auto;align-items:center;column-gap:1.25rem;row-gap:.8rem;padding:2rem max(1.25rem,min(3vw,2.5rem)) 1.2rem}
+  .orb-cv{position:relative;inset:auto;grid-column:2;grid-row:1;z-index:0;width:min(100%,70vh,36rem);height:auto;aspect-ratio:1;max-height:min(70vh,36rem);align-self:center;justify-self:center}
+  .orb-copy{grid-column:1;grid-row:1;z-index:1}
+  .orb-find{grid-column:3;grid-row:1;z-index:1;align-self:center}
+  .orb-motion{grid-column:2;grid-row:1;align-self:end;justify-self:center;z-index:2;margin-bottom:.35rem}
   .orb-legend{grid-column:1/-1;grid-row:2;justify-content:center}
   .orb-note{grid-column:1/-1;grid-row:3;text-align:center}
   .orb-copy{text-shadow:0 2px 18px #03060d}
 }
-@media (max-width:899px){.orb-copy{order:1}.orb-cv{order:2}.orb-legend{order:3}.orb-find{order:4}.orb-note{order:5}}
+@media (max-width:899px){
+  .orb-copy{order:1}.orb-cv{order:2}.orb-motion{order:3;justify-self:center}.orb-legend{order:4}.orb-find{order:5}.orb-note{order:6}
+  /* Landscape phones: keep the globe on screen instead of a square taller than the viewport. */
+  @media (max-height:500px){
+    .orb-cv{width:auto;max-width:100%;max-height:calc(100svh - var(--topbar) - var(--tab) - env(safe-area-inset-bottom,0px) - 4.25rem);aspect-ratio:1;justify-self:center;height:auto}
+  }
+}
 
 /* ===== THE MIX: story hero step, part 2, dashboard without the duplicate checker ===== */
 .st-hero{align-items:center}

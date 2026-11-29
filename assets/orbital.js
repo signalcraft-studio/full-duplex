@@ -21,12 +21,15 @@
     for(var k=0;k<sh.n;k++){var p=k%pl, j=Math.floor(k/pl); sats.push({id:sh.id,c:sh.c,a:a,inc:sh.inc*R,raan:2*Math.PI*p/pl+(sh.alt%7),u0:2*Math.PI*j/per_pl+p*0.37,w:0.00016/per});}});
   function sprite(c){if(glow[c]) return glow[c]; var s=document.createElement('canvas'), n=32; s.width=s.height=n; var g=s.getContext('2d'), gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);
     gr.addColorStop(0,'#fff'); gr.addColorStop(.18,c); gr.addColorStop(.45,c+'55'); gr.addColorStop(1,c+'00'); g.fillStyle=gr; g.fillRect(0,0,n,n); return glow[c]=s;}
-  function size(){var r=cv.getBoundingClientRect(); W=r.width; H=r.height; if(!W||!H) return; DPR=Math.min(2,window.devicePixelRatio||1);
-    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
-    var wide=W>=900||clip; cx=W*(clip?.5:wide?.55:.5); cy=H*(wide?.47:.5); rad=Math.min(W*(wide?(clip?.3:.2):.36),H*(clip?.36:wide?.33:.4));
-    stars=document.createElement('canvas'); stars.width=cv.width; stars.height=cv.height; var g=stars.getContext('2d'), seed=7;
+  function makeStars(){stars=document.createElement('canvas'); stars.width=cv.width; stars.height=cv.height; var g=stars.getContext('2d'), seed=7;
     function rnd(){seed=(seed*16807)%2147483647; return seed/2147483647;}
     for(var i=0;i<Math.round(W*H/2600);i++){var x=rnd()*stars.width, y=rnd()*stars.height, b=rnd(); g.fillStyle='rgba(220,232,255,'+(.15+b*.6).toFixed(2)+')'; g.fillRect(x,y,b>.92?2*DPR:1*DPR,b>.92?2*DPR:1*DPR);}}
+  function size(){var r=cv.getBoundingClientRect(), nW=r.width, nH=r.height; if(!nW||!nH) return;
+    var nDPR=Math.min(2,window.devicePixelRatio||1), bw=Math.round(nW*nDPR), bh=Math.round(nH*nDPR);
+    var geom=nW!==W||nH!==H||nDPR!==DPR||cv.width!==bw||cv.height!==bh;
+    W=nW; H=nH; DPR=nDPR;
+    var wide=W>=900||clip; cx=W*(clip?.5:wide?.55:.5); cy=H*(wide?.47:.5); rad=Math.min(W*(wide?(clip?.3:.2):.36),H*(clip?.36:wide?.33:.4));
+    if(geom){ if(cv.width!==bw) cv.width=bw; if(cv.height!==bh) cv.height=bh; makeStars(); }}
   // world: y = north; camera turns by lam (longitude) and tilts by phi
   function world(lat,lon,r){var cl=Math.cos(lat); return [r*cl*Math.sin(lon), r*Math.sin(lat), r*cl*Math.cos(lon)];}
   function cam(v){var cl=Math.cos(lam), sl=Math.sin(lam), x=v[0]*cl-v[2]*sl, z=v[0]*sl+v[2]*cl, cp=Math.cos(phi), sp=Math.sin(phi), y=v[1]*cp-z*sp; z=v[1]*sp+z*cp;
@@ -67,20 +70,48 @@
       ctx.globalAlpha=1; ctx.drawImage(sprite('#ffffff'),a.x-9,a.y-9,18,18);}
     ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
   }
+  var userHold=false, pausedByUser=false, motionBtn=null;
+  function syncBtn(){if(!motionBtn) return; var spinning=running&&((!POSTER&&!pausedByUser)||userHold);
+    motionBtn.textContent=spinning?'Pause motion':'Spin the globe'; motionBtn.setAttribute('aria-pressed',spinning?'true':'false');}
   function frame(ts){if(!running) return; var dt=last?Math.min(50,ts-last):16; last=ts; tick(dt); draw();
-    if(POSTER&&ts>until){running=false; return;} requestAnimationFrame(frame);}
-  function tick(dt){t+=dt; if(!drag&&!beam&&!POSTER) tl+=dt*0.00004; lam+=(tl-lam)*.06; phi+=(tp-phi)*.06; zoom+=(tz-zoom)*.06;}
-  function play(ms){if(ms) until=performance.now()+ms; if(running) return; running=true; last=0; requestAnimationFrame(frame);}
-  function stop(){running=false;}
+    var timed=until&&ts<=until, continuous=(!POSTER||userHold)&&!pausedByUser;
+    if(!timed&&!continuous){running=false; syncBtn(); return;} requestAnimationFrame(frame);}
+  function tick(dt){t+=dt; if(!drag&&!beam&&(!POSTER||userHold)&&!pausedByUser) tl+=dt*0.00004; lam+=(tl-lam)*.06; phi+=(tp-phi)*.06; zoom+=(tz-zoom)*.06;}
+  function play(ms){if(ms) until=performance.now()+ms; else until=0;
+    if(pausedByUser&&!ms&&!userHold) return;
+    if(running) return; running=true; last=0; requestAnimationFrame(frame); syncBtn();}
+  function stop(){running=false; syncBtn();}
+  function updateMode(){var nRM=matchMedia('(prefers-reduced-motion: reduce)').matches&&!clip, nSMALL=matchMedia('(max-width: 699px)').matches&&!clip;
+    RM=nRM; SMALL=nSMALL; var next=RM||SMALL; if(next===POSTER) return; POSTER=next;
+    if(POSTER){ if(!userHold) stop(); } else if(visible&&!document.hidden&&!pausedByUser) play();
+    syncBtn();}
   size(); draw();
-  var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){size(); draw();},150);});
+  var rz; function onResize(){clearTimeout(rz); rz=setTimeout(function(){updateMode(); size(); draw();},150);}
+  addEventListener('resize',onResize); addEventListener('orientationchange',onResize);
+  try{matchMedia('(max-width: 699px)').addEventListener('change',onResize);
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',onResize);}catch(e){}
   // land dots load after first paint (52 KB); the globe draws a graticule until then
   function loadLand(){fetch(sec.getAttribute('data-dots')).then(function(r){return r.json();}).then(function(j){land=j.p; draw();}).catch(function(){});}
   if('requestIdleCallback' in window) requestIdleCallback(loadLand,{timeout:1500}); else setTimeout(loadLand,300);
-  // drag to spin
-  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,l:tl,p:tp}; cv.setPointerCapture(e.pointerId);});
-  cv.addEventListener('pointermove',function(e){if(!drag) return; tl=drag.l-(e.clientX-drag.x)*.006; tp=Math.max(-1.2,Math.min(1.2,drag.p+(e.clientY-drag.y)*.006)); play(1200);});
-  cv.addEventListener('pointerup',function(){drag=null;});
+  // drag to spin: only a horizontal-dominant gesture past a slop starts the spin, so a vertical swipe can scroll the page
+  var SLOP=8;
+  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,l:tl,p:tp,armed:false,id:e.pointerId};
+    if(e.pointerType!=='touch') try{cv.setPointerCapture(e.pointerId);}catch(err){}});
+  cv.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id) return;
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.armed){ if(dx*dx+dy*dy<SLOP*SLOP) return; if(Math.abs(dx)<=Math.abs(dy)){drag=null; return;}
+      drag.armed=true; try{cv.setPointerCapture(e.pointerId);}catch(err){} }
+    tl=drag.l-dx*.006; tp=Math.max(-1.2,Math.min(1.2,drag.p+dy*.006)); play(1200);});
+  function endDrag(e){if(!drag||(e&&e.pointerId!=null&&e.pointerId!==drag.id)) return; drag=null;}
+  cv.addEventListener('pointerup',endDrag);
+  cv.addEventListener('pointercancel',endDrag);
+  cv.addEventListener('lostpointercapture',endDrag);
+  motionBtn=document.createElement('button'); motionBtn.type='button'; motionBtn.className='orb-motion';
+  motionBtn.addEventListener('click',function(){
+    if(running&&((!POSTER&&!pausedByUser)||userHold)){userHold=false; pausedByUser=true; stop();}
+    else{pausedByUser=false; userHold=true; play();}
+    syncBtn();});
+  cv.insertAdjacentElement('afterend',motionBtn); syncBtn();
   // find your phone
   var f=document.getElementById('fy'), out=f&&f.querySelector('.fy-out');
   var LBL={live:'Live',trial:'On trial',announced:'Announced',none:'Not yet'};
@@ -107,12 +138,28 @@
   }
   function go(c,o,p){var b=find(c,o,p); if(!b) return false; b.t0=t; beam=b; tl=b.lon*R; tp=Math.max(-1,Math.min(1,b.lat*R*.9)); tz=1.12;
     while(tl-lam>Math.PI) tl-=2*Math.PI; while(lam-tl>Math.PI) tl+=2*Math.PI;
-    if(out) out.innerHTML=result(b,p,c,o); play(POSTER?2600:0); return true;}
+    if(out) out.innerHTML=result(b,p,c,o); pausedByUser=false;
+    revealThen(function(){ play(POSTER?2600:0); syncBtn(); }); return true;}
+  function revealThen(fn){
+    var hdr=document.querySelector('header.site'), tab=document.querySelector('.tabbar');
+    var top=(hdr?hdr.getBoundingClientRect().height:0)+8;
+    var bot=(tab&&getComputedStyle(tab).display!=='none'?tab.getBoundingClientRect().height:0)+8;
+    var r=cv.getBoundingClientRect();
+    // Count only the unobscured viewport (below the sticky header, above the tab bar)
+    var vis=Math.max(0,Math.min(r.bottom,innerHeight-bot)-Math.max(r.top,top));
+    if(vis>=r.height*0.7){ fn(); return; }
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cv.style.scrollMarginTop=top+'px'; cv.style.scrollMarginBottom=bot+'px';
+    var done=false, goFn=function(){ if(done) return; done=true; fn(); };
+    cv.scrollIntoView({behavior:reduce?'auto':'smooth', block:'center'});
+    if(reduce){ goFn(); return; }
+    addEventListener('scrollend',goFn,{once:true}); setTimeout(goFn,800);}
   if(f) f.addEventListener('submit',function(e){var c=f.c.value, o=f.o.value, p=f.p.value; if(!c||c==='other') return; e.preventDefault(); go(c,o,p);});
-  // run: animate when on screen (desktop); poster frame otherwise
+  // run: animate when on screen (desktop); poster frame otherwise, unless the user asked to spin
   if(step){window.__orb={go:go,step:function(dt){tick(dt); draw();},land:function(){return !!land;},spin:function(v){tl+=v;}}; return;}
-  if(POSTER) return;
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting; if(visible&&!document.hidden) play(); else stop();}).observe(sec); else play();
-  document.addEventListener('visibilitychange',function(){if(document.hidden) stop(); else if(visible) play();});
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting;
+    if(visible&&!document.hidden&&!pausedByUser&&(!POSTER||userHold)) play(); else stop();}).observe(sec);
+  else if(!POSTER) play();
+  document.addEventListener('visibilitychange',function(){if(document.hidden) stop(); else if(visible&&!pausedByUser&&(!POSTER||userHold)) play();});
   }
 })();
