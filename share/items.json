@@ -2,6 +2,18 @@
  "_readme": "What scripts/render_share.py renders into share/<slug>/card.jpg. Written by build.py.",
  "items": [
   {
+   "slug": "l-falcon-9-block-5-oneweb-21",
+   "key": "e0af7e82a4",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-oneweb-21&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Sun 6 Dec",
+   "title": "OneWeb 21",
+   "sub": "Falcon 9 · 32 OneWeb broadband satellites",
+   "tag": "other"
+  },
+  {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-04",
    "key": "28be661bf6",
    "kind": "flight",
@@ -24,18 +36,6 @@
    "title": "Globalstar 2-R Mission 2 (x 9)",
    "sub": "Falcon 9 · 9 Globalstar replacement satellites",
    "tag": "d2d-other"
-  },
-  {
-   "slug": "l-falcon-9-block-5-oneweb-21",
-   "key": "de011e8b2c",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-oneweb-21&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · December 2026",
-   "title": "OneWeb 21",
-   "sub": "Falcon 9 · 32 OneWeb broadband satellites",
-   "tag": "other"
   },
   {
    "slug": "l-falcon-9-block-5-starlink-group-15-21",

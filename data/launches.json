@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-11-30T08:53:00Z",
- "full_fetched_at": "2026-11-30T08:53:00Z",
+ "fetched_at": "2026-11-30T22:03:50Z",
+ "full_fetched_at": "2026-11-30T22:03:50Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -9,10 +9,10 @@
    "name": "Falcon 9 Block 5 | NROL-132",
    "net": "2026-12-02T20:30:00Z",
    "window_start": "2026-12-02T20:30:00Z",
-   "window_end": "2026-12-03T00:30:00Z",
+   "window_end": "2026-12-02T23:30:00Z",
    "precision": "Minute",
-   "status": "To Be Confirmed",
-   "status_abbrev": "TBC",
+   "status": "Go for Launch",
+   "status_abbrev": "Go",
    "provider": "SpaceX",
    "rocket": "Falcon 9 Block 5",
    "mission": "NROL-132",
@@ -28,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-11-29T11:29:44Z",
+   "last_updated": "2026-11-30T19:43:07Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
    "queries": [
     "spacex"
@@ -59,6 +59,37 @@
    "webcast_live": false,
    "last_updated": "2026-11-25T18:22:04Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
+   "slug": "falcon-9-block-5-oneweb-21",
+   "name": "Falcon 9 Block 5 | OneWeb 21",
+   "net": "2026-12-06T15:44:00Z",
+   "window_start": "2026-12-06T15:44:00Z",
+   "window_end": "2026-12-06T16:48:00Z",
+   "precision": "Minute",
+   "status": "To Be Confirmed",
+   "status_abbrev": "TBC",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "OneWeb 21",
+   "mission_type": "Communications",
+   "mission_description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
+   "orbit": "PO",
+   "mission_agencies": [
+    "Eutelsat OneWeb"
+   ],
+   "pad": "Space Launch Complex 4E",
+   "location": "Vandenberg SFB, CA, USA",
+   "tz": "America/Los_Angeles",
+   "pad_lat": 34.632,
+   "pad_lon": -120.611,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T19:46:24Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
    "queries": [
     "spacex"
    ]
@@ -154,99 +185,6 @@
    "webcast_live": false,
    "last_updated": "2026-11-20T18:32:25Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-   "slug": "falcon-9-block-5-oneweb-21",
-   "name": "Falcon 9 Block 5 | OneWeb 21",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Month",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "OneWeb 21",
-   "mission_type": "Communications",
-   "mission_description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-   "orbit": "PO",
-   "mission_agencies": [
-    "Eutelsat OneWeb"
-   ],
-   "pad": "Space Launch Complex 4E",
-   "location": "Vandenberg SFB, CA, USA",
-   "tz": "America/Los_Angeles",
-   "pad_lat": 34.632,
-   "pad_lon": -120.611,
-   "webcast_live": false,
-   "last_updated": "2026-11-29T11:29:47Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "71df1dd0-d658-4762-b0bc-0fca6886aea7",
-   "slug": "falcon-9-block-5-sda-tranche-2-transport-layer-d",
-   "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer D",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Month",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "SDA Tranche 2 Transport Layer D",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-   "orbit": "PO",
-   "mission_agencies": [
-    "Space Development Agency"
-   ],
-   "pad": "Unknown Pad",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.458,
-   "pad_lon": -80.528,
-   "webcast_live": false,
-   "last_updated": "2026-10-17T08:28:07Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/71df1dd0-d658-4762-b0bc-0fca6886aea7/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "71ed4649-8d71-42e8-8548-d42ffa2c5a6e",
-   "slug": "falcon-9-block-5-sda-tranche-2-transport-layer-e",
-   "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer E",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Month",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "SDA Tranche 2 Transport Layer E",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-   "orbit": "PO",
-   "mission_agencies": [
-    "Space Development Agency"
-   ],
-   "pad": "Space Launch Complex 4E",
-   "location": "Vandenberg SFB, CA, USA",
-   "tz": "America/Los_Angeles",
-   "pad_lat": 34.632,
-   "pad_lon": -120.611,
-   "webcast_live": false,
-   "last_updated": "2026-10-17T08:28:47Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/71ed4649-8d71-42e8-8548-d42ffa2c5a6e/",
    "queries": [
     "spacex"
    ]
@@ -438,99 +376,6 @@
    ]
   },
   {
-   "id": "0a07a23e-606a-4589-bf3e-c3e41bd4de51",
-   "slug": "falcon-9-block-5-sda-tranche-2-tracking-layer-a",
-   "name": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer A",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "SDA Tranche 2 Tracking Layer A",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Tracking Layer.",
-   "orbit": "PO",
-   "mission_agencies": [
-    "Space Development Agency"
-   ],
-   "pad": "Unknown Pad",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.458,
-   "pad_lon": -80.528,
-   "webcast_live": false,
-   "last_updated": "2026-07-17T13:37:48Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0a07a23e-606a-4589-bf3e-c3e41bd4de51/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "cb1762f0-90f4-4902-a5f6-655a7ade25bf",
-   "slug": "falcon-9-block-5-sda-tranche-2-tracking-layer-b",
-   "name": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer B",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "SDA Tranche 2 Tracking Layer B",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Tracking Layer.",
-   "orbit": "PO",
-   "mission_agencies": [
-    "Space Development Agency"
-   ],
-   "pad": "Unknown Pad",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.458,
-   "pad_lon": -80.528,
-   "webcast_live": false,
-   "last_updated": "2026-07-17T13:38:06Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/cb1762f0-90f4-4902-a5f6-655a7ade25bf/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "c703fab3-2ce4-4cf1-861d-754da3f3ad42",
-   "slug": "falcon-9-block-5-sda-tranche-2-transport-layer-a",
-   "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer A",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "SDA Tranche 2 Transport Layer A",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-   "orbit": "PO",
-   "mission_agencies": [
-    "Space Development Agency"
-   ],
-   "pad": "Space Launch Complex 4E",
-   "location": "Vandenberg SFB, CA, USA",
-   "tz": "America/Los_Angeles",
-   "pad_lat": 34.632,
-   "pad_lon": -120.611,
-   "webcast_live": false,
-   "last_updated": "2026-07-17T13:35:07Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c703fab3-2ce4-4cf1-861d-754da3f3ad42/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
    "id": "4c78e865-8f03-4f47-a081-b507da270d19",
    "slug": "falcon-9-block-5-ussf-31",
    "name": "Falcon 9 Block 5 | USSF-31",
@@ -557,66 +402,6 @@
    "webcast_live": false,
    "last_updated": "2025-12-17T00:01:28Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4c78e865-8f03-4f47-a081-b507da270d19/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "fc1bd321-e502-4d0f-81f4-1926dece81c6",
-   "slug": "falcon-9-block-5-victus-surgo",
-   "name": "Falcon 9 Block 5 | VICTUS SURGO",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "VICTUS SURGO",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "A new Tactically Responsive Space (TacRS) mission by the United States Space Force Space Systems Command to deliver responsive space delivery. The mission consists of an Impulse Space Mira orbital transfer vehicle that will operate in Geosynchronous Transfer Orbit (GTO), which would be transferred from Low Earth Orbit (LEO) on an Impulse Space Helios kick stage. A Helios rideshare payload will also be delivered to GEO.",
-   "orbit": "LEO",
-   "mission_agencies": [],
-   "pad": "Unknown Pad",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.458,
-   "pad_lon": -80.528,
-   "webcast_live": false,
-   "last_updated": "2024-10-05T03:22:08Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/fc1bd321-e502-4d0f-81f4-1926dece81c6/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "c1bd775a-2fff-45bb-9726-765b69817c19",
-   "slug": "falcon-heavy-ussf-75",
-   "name": "Falcon Heavy | USSF-75",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon Heavy",
-   "mission": "USSF-75",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "Classified payload for the United States Space Force",
-   "orbit": "Direct-GEO",
-   "mission_agencies": [
-    "United States Space Force"
-   ],
-   "pad": "Launch Complex 39A",
-   "location": "Kennedy Space Center, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.60822681,
-   "pad_lon": -80.60428186,
-   "webcast_live": false,
-   "last_updated": "2023-11-01T20:35:10Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c1bd775a-2fff-45bb-9726-765b69817c19/",
    "queries": [
     "spacex"
    ]
@@ -1413,6 +1198,35 @@
    "webcast_live": false,
    "last_updated": "2026-10-08T17:47:17Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/e30e5e42-5612-4352-a99c-3168b75160e0/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "fc1bd321-e502-4d0f-81f4-1926dece81c6",
+   "slug": "falcon-9-block-5-victus-surgo",
+   "name": "Falcon 9 Block 5 | VICTUS SURGO",
+   "net": "2027-06-30T00:00:00Z",
+   "window_start": "2027-06-30T00:00:00Z",
+   "window_end": "2027-06-30T00:00:00Z",
+   "precision": "Year Half 1",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "VICTUS SURGO",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "A new Tactically Responsive Space (TacRS) mission by the United States Space Force Space Systems Command to deliver responsive space delivery. The mission consists of an Impulse Space Mira orbital transfer vehicle that will operate in Geosynchronous Transfer Orbit (GTO), which would be transferred from Low Earth Orbit (LEO) on an Impulse Space Helios kick stage. A Helios rideshare payload will also be delivered to GEO.",
+   "orbit": "LEO",
+   "mission_agencies": [],
+   "pad": "Unknown Pad",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.458,
+   "pad_lon": -80.528,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T18:45:42Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/fc1bd321-e502-4d0f-81f4-1926dece81c6/",
    "queries": [
     "spacex"
    ]
@@ -2571,6 +2385,161 @@
    ]
   },
   {
+   "id": "0a07a23e-606a-4589-bf3e-c3e41bd4de51",
+   "slug": "falcon-9-block-5-sda-tranche-2-tracking-layer-a",
+   "name": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer A",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "SDA Tranche 2 Tracking Layer A",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Tracking Layer.",
+   "orbit": "PO",
+   "mission_agencies": [
+    "Space Development Agency"
+   ],
+   "pad": "Unknown Pad",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.458,
+   "pad_lon": -80.528,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T18:32:37Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0a07a23e-606a-4589-bf3e-c3e41bd4de51/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "cb1762f0-90f4-4902-a5f6-655a7ade25bf",
+   "slug": "falcon-9-block-5-sda-tranche-2-tracking-layer-b",
+   "name": "Falcon 9 Block 5 | SDA Tranche 2 Tracking Layer B",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "SDA Tranche 2 Tracking Layer B",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Tracking Layer.",
+   "orbit": "PO",
+   "mission_agencies": [
+    "Space Development Agency"
+   ],
+   "pad": "Unknown Pad",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.458,
+   "pad_lon": -80.528,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T18:33:16Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/cb1762f0-90f4-4902-a5f6-655a7ade25bf/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "c703fab3-2ce4-4cf1-861d-754da3f3ad42",
+   "slug": "falcon-9-block-5-sda-tranche-2-transport-layer-a",
+   "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer A",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "SDA Tranche 2 Transport Layer A",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
+   "orbit": "PO",
+   "mission_agencies": [
+    "Space Development Agency"
+   ],
+   "pad": "Space Launch Complex 4E",
+   "location": "Vandenberg SFB, CA, USA",
+   "tz": "America/Los_Angeles",
+   "pad_lat": 34.632,
+   "pad_lon": -120.611,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T18:34:02Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c703fab3-2ce4-4cf1-861d-754da3f3ad42/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "71df1dd0-d658-4762-b0bc-0fca6886aea7",
+   "slug": "falcon-9-block-5-sda-tranche-2-transport-layer-d",
+   "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer D",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "SDA Tranche 2 Transport Layer D",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
+   "orbit": "PO",
+   "mission_agencies": [
+    "Space Development Agency"
+   ],
+   "pad": "Unknown Pad",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.458,
+   "pad_lon": -80.528,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T18:31:27Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/71df1dd0-d658-4762-b0bc-0fca6886aea7/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "71ed4649-8d71-42e8-8548-d42ffa2c5a6e",
+   "slug": "falcon-9-block-5-sda-tranche-2-transport-layer-e",
+   "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer E",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "SDA Tranche 2 Transport Layer E",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
+   "orbit": "PO",
+   "mission_agencies": [
+    "Space Development Agency"
+   ],
+   "pad": "Space Launch Complex 4E",
+   "location": "Vandenberg SFB, CA, USA",
+   "tz": "America/Los_Angeles",
+   "pad_lat": 34.632,
+   "pad_lon": -120.611,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T18:31:58Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/71ed4649-8d71-42e8-8548-d42ffa2c5a6e/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
    "id": "a532fa7d-bf0d-449d-a25b-5e7561e88712",
    "slug": "falcon-9-block-5-skynet-6a",
    "name": "Falcon 9 Block 5 | Skynet 6A",
@@ -3056,6 +3025,37 @@
    "webcast_live": false,
    "last_updated": "2026-04-06T13:01:31Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "c1bd775a-2fff-45bb-9726-765b69817c19",
+   "slug": "falcon-heavy-ussf-75",
+   "name": "Falcon Heavy | USSF-75",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon Heavy",
+   "mission": "USSF-75",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Classified payload for the United States Space Force",
+   "orbit": "Direct-GEO",
+   "mission_agencies": [
+    "United States Space Force"
+   ],
+   "pad": "Launch Complex 39A",
+   "location": "Kennedy Space Center, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.60822681,
+   "pad_lon": -80.60428186,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T18:40:57Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c1bd775a-2fff-45bb-9726-765b69817c19/",
    "queries": [
     "spacex"
    ]
