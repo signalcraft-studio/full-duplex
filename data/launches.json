@@ -1,39 +1,8 @@
 {
- "fetched_at": "2026-12-01T10:56:26Z",
- "full_fetched_at": "2026-12-01T10:56:26Z",
+ "fetched_at": "2026-12-02T08:35:49Z",
+ "full_fetched_at": "2026-12-02T08:35:49Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
-  {
-   "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-   "slug": "falcon-9-block-5-nrol-132",
-   "name": "Falcon 9 Block 5 | NROL-132",
-   "net": "2026-12-03T20:16:00Z",
-   "window_start": "2026-12-03T20:16:00Z",
-   "window_end": "2026-12-03T23:16:00Z",
-   "precision": "Minute",
-   "status": "Go for Launch",
-   "status_abbrev": "Go",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "NROL-132",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "National Reconnaissance Office"
-   ],
-   "pad": "Space Launch Complex 4E",
-   "location": "Vandenberg SFB, CA, USA",
-   "tz": "America/Los_Angeles",
-   "pad_lat": 34.632,
-   "pad_lon": -120.611,
-   "webcast_live": false,
-   "last_updated": "2026-12-01T02:07:15Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
-   "queries": [
-    "spacex"
-   ]
-  },
   {
    "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
    "slug": "falcon-9-block-5-chorus",
@@ -59,6 +28,37 @@
    "webcast_live": false,
    "last_updated": "2026-11-25T18:22:04Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
+   "slug": "falcon-9-block-5-nrol-132",
+   "name": "Falcon 9 Block 5 | NROL-132",
+   "net": "2026-12-04T20:02:00Z",
+   "window_start": "2026-12-04T20:02:00Z",
+   "window_end": "2026-12-04T23:02:00Z",
+   "precision": "Minute",
+   "status": "Go for Launch",
+   "status_abbrev": "Go",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "NROL-132",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+   "orbit": "LEO",
+   "mission_agencies": [
+    "National Reconnaissance Office"
+   ],
+   "pad": "Space Launch Complex 4E",
+   "location": "Vandenberg SFB, CA, USA",
+   "tz": "America/Los_Angeles",
+   "pad_lat": 34.632,
+   "pad_lon": -120.611,
+   "webcast_live": false,
+   "last_updated": "2026-12-02T02:57:26Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
    "queries": [
     "spacex"
    ]
