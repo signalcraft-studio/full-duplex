@@ -172,13 +172,13 @@ NAV = [('index.html', 'Home'), ('tracker.html', 'Tracker'), ('check/index.html',
 LOGO_MARK = ('<svg class=mark viewBox="254 250 516 516" width="44" height="44" aria-hidden="true" focusable="false">'
              '<g fill="none" stroke-width="32" stroke-linecap="round"><path d="M279 505A233 233 0 0 1 644.3 313.2" stroke="#00cfff"/><path d="M744.9 511.9A233 233 0 0 1 383.7 699.5" stroke="#fff"/></g><circle cx="423" cy="432" r="10" fill="#00cfff"/><path transform="translate(426 517.5) rotate(-15)" fill="#00cfff" fill-rule="evenodd" d="M-23.5 -57.5h47a5 5 0 0 1 5 5v105a5 5 0 0 1 -5 5h-47a5 5 0 0 1 -5 -5v-105a5 5 0 0 1 5 -5zM-8.5 -48h17.0a5.5 5.5 0 0 1 5.5 5.5v0.0a5.5 5.5 0 0 1 -5.5 5.5h-17.0a5.5 5.5 0 0 1 -5.5 -5.5v-0.0a5.5 5.5 0 0 1 5.5 -5.5z"/><g fill="#fff"><path d="M583 488h21l33 32-22 22-32-32z"/><path d="M620 492l20-21 15 14-21 22z"/><path d="M567 545l21-21 14 14-20 20z"/><circle cx="635" cy="541" r="8"/></g>' + '</svg>')  # logo A, approved by Sam 9 Nov 2026 (same as assets/logo.svg)
 
-# Full Duplex HQ icon family: 24px grid, 2px round strokes, favicon A arcs (R8.5 about 12,12) and dot as the signature.
+# Full Duplex HQ icon family (v8: Home, Tracker, Launches tidied for the larger 32px desktop size): 24px grid, 2px round strokes, favicon A arcs (R8.5 about 12,12) and dot as the signature.
 # Dots are zero-length round-cap paths (stroke 3). One sprite per page, <use> at each link; standalone copies go to assets/icons/.
 NAV_PATHS = {
-    'home': '<path d="M5.2 15.2 12 11l6.8 4.2"/><path d="M6.8 14.2V20.6h10.4V14.2"/><path d="M10.6 16.4h.01" stroke-width="2"/><path d="M13.4 16.4h.01" stroke-width="2"/><path d="M10.6 18.9h.01" stroke-width="2"/><path d="M13.4 18.9h.01" stroke-width="2"/><path d="M3.69 17.5A9.6 6.2 0 0 1 6.49 9.32"/><path d="M17.51 9.32A9.6 6.2 0 0 1 20.31 17.5"/><path d="M2.44 13.86h.01" stroke-width="3.4"/><path d="M21.27 12.8h.01" stroke-width="3.4"/><path d="M12 4.2h.01" stroke-width="3"/><path d="M8.89 4.77L11.43 7.31"/><path d="M12.57 1.09L15.11 3.63"/>',
-    'tracker': '<circle cx="12" cy="12" r="8"/><path d="M21.9 12C21.9 14.1 17.47 15.8 12 15.8C6.53 15.8 2.1 14.1 2.1 12C2.1 9.9 6.53 8.2 12 8.2C17.47 8.2 21.9 9.9 21.9 12Z"/><path d="M6.3 6.3h.01" stroke-width="3.4"/><path d="M17.7 17.7h.01" stroke-width="3.4"/>',
+    'home': '<path d="M5 14.6 12 9.6l7 5"/><path d="M6.6 13.6V21.2h10.8V13.6"/><path d="M10.2 16.4h.01" stroke-width="1.8"/><path d="M13.8 16.4h.01" stroke-width="1.8"/><path d="M10.2 19.1h.01" stroke-width="1.8"/><path d="M13.8 19.1h.01" stroke-width="1.8"/><path d="M3.51 17.9A9.8 6.6 0 0 1 6.52 9.13"/><path d="M17.48 9.13A9.8 6.6 0 0 1 20.49 17.9"/><path d="M2.35 13.45h.01" stroke-width="3.2"/><path d="M21.7 13.68h.01" stroke-width="3.2"/><path d="M12 4.3h.01" stroke-width="3"/><path d="M8.9 5.3 10.4 6.8"/><path d="M13.6 1.8 15.1 3.3"/>',
+    'tracker': '<circle cx="12" cy="12" r="6.9"/><path d="M21.24 7.69A10.2 3.5 -25 1 1 2.76 16.31A10.2 3.5 -25 1 1 21.24 7.69Z"/><path d="M21.24 7.69h.01" stroke-width="3.2"/><path d="M2.76 16.31h.01" stroke-width="3.2"/>',
     'check': '<rect x="4" y="2.5" width="16" height="19" rx="3.2"/><path d="M10.9 5.3h2.2"/><path d="M10.9 19h2.2"/><path d="M7.2 14.9l2.3 2.3 3.9-4.1"/><path d="M12.8 10.6V9.2M15.2 10.6V7.4M17.6 10.6V5.6" stroke-width="1.6"/>',
-    'launches': '<path d="M18.36 4.44C18.52 6.75 17.34 8.58 15.73 10.19L13.79 12.12L10.68 9.01L12.61 7.07C14.22 5.46 16.05 4.28 18.36 4.44Z"/><path d="M12.29 7.39L10.25 7.72L9.28 8.68L10.68 9.01"/><path d="M15.41 10.51L15.08 12.55L14.12 13.52L13.79 12.12"/><path d="M15.67 7.13h.01" stroke-width="2"/><path d="M10.73 10.78L10.41 12.39L12.02 12.07"/><path d="M5.6 11.2Q4.8 19.2 13.2 19.4" stroke-dasharray="0 3.4"/><path d="M22.06 15.6C22.53 16.41 21.36 17.97 19.45 19.07C17.54 20.18 15.61 20.41 15.14 19.6C14.67 18.79 15.84 17.23 17.75 16.13C19.66 15.02 21.59 14.79 22.06 15.6Z" stroke-width="1.5"/><path d="M18.6 17.6h.01" stroke-width="3.4"/>',
+    'launches': '<path d="M17.12 3.88C17.4 7.42 15.06 10.04 11.46 13.22L7.78 9.54C10.96 5.94 13.58 3.6 17.12 3.88Z"/><path d="M9.9 7.14L5.31 8.76L7.64 9.68"/><path d="M13.86 11.1L12.24 15.69L11.32 13.36"/><path d="M7.92 13.08L6.93 14.07"/><path d="M13.86 7.14h.01" stroke-width="2.3"/><path d="M4.2 15.2Q4.2 21.2 10.4 21.2" stroke-dasharray="0 3.7" stroke-width="1.9"/><path d="M18.6 18h.01" stroke-width="4.8"/>',
     'articles': '<path d="M7 3h7.5L19 7.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14.5 3v4.5H19"/><path d="M8.5 9h4.5"/><path d="M8.5 11.7h2.5"/><path d="M12.8 16.4h.01" stroke-width="3"/><path d="M9.12 16.97L12.23 20.08"/><path d="M13.37 12.72L16.48 15.83"/>',
     'explainers': '<path d="M12 2.8a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1V17h5v-1.2c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 2.8z"/><path d="M9.5 20.5h5"/><path d="M9.7 9.3a2.9 2.9 0 0 1 2-2.6"/>',
     'signal': '<path d="M8.52 12.56A4.25 4.25 0 0 1 15.48 12.56"/><path d="M6.16 10.91A7.125 7.125 0 0 1 17.84 10.91"/><path d="M12 15h.01" stroke-width="4.125"/>',
@@ -241,7 +241,8 @@ def header(root, current):
         lab = label or t
         al = f' aria-label="{esc(t)}"' if label and label != t else ''
         ico = nav_ico_branded(NAV_ICO[h]) if branded else nav_ico(NAV_ICO[h])
-        return f'<a href="{root}{h}"{cur}{al} title="{esc(t)}">{ico}<span>{esc(lab)}</span></a>'
+        ttl = '' if branded else f' title="{esc(t)}"'  # side nav shows its own label or tooltip; a native title would double it
+        return f'<a href="{root}{h}"{cur}{al}{ttl}>{ico}<span>{esc(lab)}</span></a>'
     items = ''.join(f'<li>{link(h, t, branded=True)}</li>' for h, t in NAV)
     tabs = ''.join(f'{link(h, t, NAV_TAB_LABEL.get(h))}' for h, t in NAV if h in NAV_TABS)
     more_pages = [(h, t) for h, t in NAV if h not in NAV_TABS]
@@ -262,7 +263,8 @@ def header(root, current):
         f'<a class=skip href="#main">Skip to content</a>{nav_sprite()}'
         f'<header class=site>'
         f'<a class=logo href="{root}index.html">{LOGO_MARK}<span class=logo-t>Full<span>Duplex</span></span></a>'
-        f'<nav class=side-nav aria-label="Main"><ul>{items}</ul></nav>'
+        f'<button type=button class=nav-tg aria-expanded=true aria-controls=side-nav aria-label="Side menu" data-tip="Collapse menu"><svg viewBox="0 0 24 24" width=16 height=16 aria-hidden=true focusable=false fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M14.5 6 8.5 12l6 6"/></svg></button>'
+        f'<nav class=side-nav id=side-nav aria-label="Main"><ul>{items}</ul></nav>'
         f'<div class=nav-foot><div id=su-side class="nav-su nav-su-pop" hidden role=group aria-label="Get Signal"><p class=nav-su-h>Signal · free, every Friday</p>{signup_form("nav-signal", root, "su-compact", "Subscribe", False)}</div>'
         f'<a class="btn pill nav-signal" href="{signal}" data-su-toggle=su-side aria-controls=su-side>{nav_ico("mail")}<span>Get Signal</span></a></div>'
         f'</header>'
@@ -401,6 +403,7 @@ def page(*, path, title, description, body, root='', current='', og_type='websit
             f'<meta property="og:image:alt" content="{esc(og_title)} (Full Duplex)">'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og_img}"><meta name="twitter:image:alt" content="{esc(og_title)} (Full Duplex)"><meta name="twitter:site" content="@{X}"><meta name="twitter:title" content="{esc(ft)}"><meta name="twitter:description" content="{esc(description)}">'
             f'<link rel="alternate" type="application/rss+xml" title="Full Duplex" href="{BASE}feed.xml">'
+            f'<script>try{{if(localStorage.getItem("fd_nav")==="collapsed")document.documentElement.classList.add("nav-collapsed")}}catch(e){{}}</script>'
             f'<link rel="stylesheet" href="{root}style.css">'
             f'{head_extra}{ld}</head><body{" class=" + cls if cls else ""}>')
     out = (head + header(root, current) + f'<main id=main>{body}</main>' + footer(root, sticky)

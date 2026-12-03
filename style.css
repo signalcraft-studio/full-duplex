@@ -1308,17 +1308,20 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
   /* Branded, 44px+ targets for the desktop side nav only (phone tab bar keeps its own rules). */
   header.site .side-nav a{
     min-height:44px;min-width:44px;box-sizing:border-box;
-    padding:2px 8px;border-radius:var(--r);
+    padding:0 8px;border-radius:var(--r);
     border:1px solid transparent;
     color:#eef3fa;font-size:17px;font-weight:500;gap:.65rem;line-height:1.2;white-space:nowrap;
   }
-  .side-nav .nav-ico,header.site .nav-foot .nav-ico{width:24px;height:24px;flex:none}
+  header.site .nav-foot .nav-ico{width:24px;height:24px;flex:none}
+  /* v8: 32px glyphs in 46px tiles (was 24px in 38px), a touch lighter stroke so detail stays crisp. */
+  .side-nav .nav-ico{width:32px;height:32px;flex:none}
   /* Each side-nav icon sits in a glass tile with a brand gradient stroke. */
   header.site .side-nav .nav-ico{
-    box-sizing:content-box;padding:7px;border-radius:10px;
+    box-sizing:content-box;padding:6px;border-radius:12px;
     border:1px solid var(--gline);
     background:linear-gradient(180deg,rgba(23,32,58,.72),rgba(12,19,36,.72));
-    stroke-width:2;overflow:visible;
+    stroke-width:1.8;overflow:visible;
+    transition:border-color .15s,box-shadow .15s;
   }
   header.site .side-nav a:hover,header.site .side-nav a:focus-visible{
     color:#fff;background:transparent;border-color:transparent;box-shadow:none;
@@ -1364,25 +1367,35 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
   .st-hero{min-height:100vh;min-height:100svh}
   .orb{scroll-margin-top:1rem}
 }
-/* Icons-only rail between 900 and 1200px. Labels become hover/focus tooltips. */
+/* Icons-only rail: forced between 900 and 1200px, and by the collapse toggle (html.nav-collapsed) from 1200px up.
+   Labels become hover and keyboard-focus tooltips. */
 @media (min-width:900px) and (max-width:1199px){
   :root{--gutter:var(--rail)}
   body{padding-left:var(--rail)}
   header.site{width:var(--rail);padding:.8rem .4rem 1rem;align-items:stretch}
   header.site .logo{padding:.1rem 0 .45rem;justify-content:center;align-self:center}
-  .side-nav,.nav-foot,header.site .nav-foot .nav-signal{width:100%}
+  .side-nav,
+  .nav-foot,
+  header.site .nav-foot .nav-signal{width:100%}
   header.site .logo .mark{width:36px;height:36px}
-  header.site .logo-t,.side-nav a span,header.site .nav-signal span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .side-nav a,header.site .nav-signal{justify-content:center;padding:.45rem 0;width:100%}
+  header.site .logo-t,
+  .side-nav a span,
+  header.site .nav-signal span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .side-nav a,
+  header.site .nav-signal{justify-content:center;padding:0;width:100%}
   header.site .side-nav a[aria-current=page]{box-shadow:none;background:transparent}
   header.site .nav-signal{border-radius:var(--r);padding:.55rem 0;min-width:44px}
   /* Reveal clipped labels as branded tooltips; keep overflow visible so they are not clipped. */
   @media (min-height:700px){
     .side-nav{overflow:visible}
   }
-  .side-nav a,.side-nav li,header.site .nav-foot{position:relative}
-  .side-nav a:hover span,.side-nav a:focus-visible span,
-  header.site .nav-signal:hover span,header.site .nav-signal:focus-visible span{
+  .side-nav a,
+  .side-nav li,
+  header.site .nav-foot{position:relative}
+  .side-nav a:hover span,
+  .side-nav a:focus-visible span,
+  header.site .nav-signal:hover span,
+  header.site .nav-signal:focus-visible span{
     position:absolute;left:calc(100% + .65rem);top:50%;transform:translateY(-50%);
     width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;
     padding:.4rem .7rem;border-radius:var(--r);
@@ -1392,7 +1405,71 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
     white-space:nowrap;pointer-events:none;z-index:60;
     box-shadow:0 10px 28px -16px rgba(94,200,255,.7),0 0 0 1px rgba(155,123,255,.12);
   }
+  .nav-su-pop{left:calc(var(--rail) + .6rem)}
 }
+@media (min-width:1200px){
+  html.nav-collapsed{--gutter:var(--rail)}
+  html.nav-collapsed body{padding-left:var(--rail)}
+  html.nav-collapsed header.site{width:var(--rail);padding:.8rem .4rem 1rem;align-items:stretch}
+  html.nav-collapsed header.site .logo{padding:.1rem 0 .45rem;justify-content:center;align-self:center}
+  html.nav-collapsed .side-nav,
+  html.nav-collapsed .nav-foot,
+  html.nav-collapsed header.site .nav-foot .nav-signal{width:100%}
+  html.nav-collapsed header.site .logo .mark{width:36px;height:36px}
+  html.nav-collapsed header.site .logo-t,
+  html.nav-collapsed .side-nav a span,
+  html.nav-collapsed header.site .nav-signal span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html.nav-collapsed .side-nav a,
+  html.nav-collapsed header.site .nav-signal{justify-content:center;padding:0;width:100%}
+  html.nav-collapsed header.site .side-nav a[aria-current=page]{box-shadow:none;background:transparent}
+  html.nav-collapsed header.site .nav-signal{border-radius:var(--r);padding:.55rem 0;min-width:44px}
+  /* Reveal clipped labels as branded tooltips; keep overflow visible so they are not clipped. */
+  @media (min-height:700px){
+    html.nav-collapsed .side-nav{overflow:visible}
+  }
+  html.nav-collapsed .side-nav a,
+  html.nav-collapsed .side-nav li,
+  html.nav-collapsed header.site .nav-foot{position:relative}
+  html.nav-collapsed .side-nav a:hover span,
+  html.nav-collapsed .side-nav a:focus-visible span,
+  html.nav-collapsed header.site .nav-signal:hover span,
+  html.nav-collapsed header.site .nav-signal:focus-visible span{
+    position:absolute;left:calc(100% + .65rem);top:50%;transform:translateY(-50%);
+    width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;
+    padding:.4rem .7rem;border-radius:var(--r);
+    background:var(--surface);
+    border:1px solid var(--gline);
+    color:#fff;font-size:17px;font-weight:500;line-height:1.2;
+    white-space:nowrap;pointer-events:none;z-index:60;
+    box-shadow:0 10px 28px -16px rgba(94,200,255,.7),0 0 0 1px rgba(155,123,255,.12);
+  }
+  html.nav-collapsed .nav-su-pop{left:calc(var(--rail) + .6rem)}
+  /* Collapse toggle: a 30px round button on the sidebar edge with a 44px hit area; hidden on the forced rail. */
+  .nav-tg{
+    position:absolute;z-index:61;top:1.15rem;right:-15px;width:30px;height:30px;padding:0;
+    display:grid;place-items:center;border-radius:50%;cursor:pointer;
+    background:var(--surface);color:var(--muted);border:1px solid var(--gline);
+    box-shadow:0 6px 16px -8px rgba(0,0,0,.8);
+  }
+  .nav-tg::before{content:"";position:absolute;inset:-7px}
+  .nav-tg:hover,.nav-tg:focus-visible{color:#fff;border-color:rgba(155,123,255,.6);box-shadow:0 0 0 1px rgba(155,123,255,.2),0 8px 20px -8px rgba(94,200,255,.7)}
+  .nav-tg:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .nav-tg svg{transition:transform .2s}
+  html.nav-collapsed .nav-tg svg{transform:rotate(180deg)}
+  .nav-tg::after{
+    content:attr(data-tip);position:absolute;left:calc(100% + .55rem);top:50%;transform:translateY(-50%);
+    padding:.4rem .7rem;border-radius:var(--r);background:var(--surface);border:1px solid var(--gline);
+    color:#fff;font-size:17px;font-weight:500;line-height:1.2;white-space:nowrap;pointer-events:none;
+    opacity:0;visibility:hidden;transition:opacity .12s;
+    box-shadow:0 10px 28px -16px rgba(94,200,255,.7),0 0 0 1px rgba(155,123,255,.12);
+  }
+  .nav-tg:hover::after,.nav-tg:focus-visible::after{opacity:1;visibility:visible}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:no-preference){
+  body{transition:padding-left .2s ease}
+  header.site{transition:width .2s ease,padding .2s ease}
+}
+@media (max-width:1199px){.nav-tg{display:none}}
 /* Mobile: slim top logo bar + fixed bottom tab bar. */
 @media (max-width:899px){
   html{scroll-padding-top:calc(var(--topbar) + .6rem);scroll-padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px) + .6rem)}
@@ -1416,13 +1493,13 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
   }
   .tabbar a,.tab-more{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;
-    padding:.35rem .15rem .3rem;border-radius:10px;color:var(--muted);
+    padding:.22rem .15rem .2rem;border-radius:10px;color:var(--muted);
     text-decoration:none;font-size:.62rem;font-weight:600;letter-spacing:.02em;
     background:none;border:0;font-family:inherit;cursor:pointer;min-height:44px;
   }
   .tabbar a:hover,.tab-more:hover{color:#fff}
   .tabbar a[aria-current=page],.tab-more[aria-current=true]{color:var(--cyan);box-shadow:none;background:rgba(94,200,255,.1)}
-  .tabbar .nav-ico{width:22px;height:22px;stroke-width:2.25}
+  .tabbar .nav-ico{width:26px;height:26px;stroke-width:2.1}
   .stickybar{display:none}
   footer.site{padding-bottom:2rem}
   .st-fig{top:var(--topbar);height:calc(100svh - var(--topbar) - var(--tab) - env(safe-area-inset-bottom,0px))}

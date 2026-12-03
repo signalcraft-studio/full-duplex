@@ -1,3 +1,22 @@
+/* Desktop side nav: collapse to an icon-only rail (labels become hover and focus tooltips). Remembered in localStorage; default expanded.
+   The class is also set by a tiny inline script in <head> so the page never flashes the wrong width. */
+(function(){
+  var b=document.querySelector('.nav-tg'); if(!b)return;
+  var root=document.documentElement, KEY='fd_nav';
+  function paint(){
+    var c=root.classList.contains('nav-collapsed');
+    b.setAttribute('aria-expanded',c?'false':'true');
+    b.setAttribute('data-tip',c?'Expand menu':'Collapse menu');
+  }
+  paint();
+  b.addEventListener('click',function(){
+    var c=root.classList.toggle('nav-collapsed');
+    try{localStorage.setItem(KEY,c?'collapsed':'expanded');}catch(e){}
+    paint();
+    /* let canvases and charts re-measure once the width settles */
+    setTimeout(function(){try{dispatchEvent(new Event('resize'));}catch(e){}},230);
+  });
+})();
 /* Full Duplex site script: hide-on-scroll mobile header, sticky subscribe bar, checker forms, glossary, welcome. No third-party trackers; see privacy.html. */
 (function(){
   /* (The lazy beehiiv iframe loader lived here until 14 Nov 2026; every Signal block is now our own button.) */
