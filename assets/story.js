@@ -3,7 +3,9 @@
    network, date counter, then the partner phones from the tracker) driven by scroll and the rewind bar over sourced milestones ->
    leaderboard -> today's totals. Every number comes from #story-data (race.json, milestones.json, constellations.json, tracker). No libraries.
    Phones (<700px) and prefers-reduced-motion get still frames that change with scroll only; desktop animates only while on screen.
-   Play, Pause and Replay sit with the rewind bar under the chart. Pause freezes the race (WCAG 2.2.2) so the text can be read; scroll still drives it when it is not paused. */
+   Play, Pause and Replay sit with the rewind bar under the chart. Pause freezes the race (WCAG 2.2.2).
+   Play and Replay run a time-driven pass of the race in place: they must not change scroll position.
+   Scroll-driven mode comes back only when the reader scrolls. */
 (function(){
   var el=document.getElementById('story-data'); if(!el) return;
   var D; try{D=JSON.parse(el.textContent);}catch(e){return;}
@@ -28,13 +30,13 @@
     sec.classList.add('js');
     var steps=[].slice.call(wrap.querySelectorAll('.st-step')), rw=fig.querySelector('.st-rw'), range=fig.querySelector('input[type=range]'), msEl=fig.querySelector('.st-ms');
     var first=steps[0].getAttribute('data-s');
-    var W=0,H=0,DPR=1,t=0,last=0,running=false,cur={k:first,p:0},prev=null,fadeT=-1e9,override=null,lastP=-1,paused=!!RM,playBtn=null,pauseBtn=null,replayBtn=null;
+    var W=0,H=0,DPR=1,t=0,last=0,running=false,cur={k:first,p:0},prev=null,fadeT=-1e9,override=null,lastP=-1,paused=!!RM,playBtn=null,pauseBtn=null,replayBtn=null,drive=null,driveP=0,playU=0,playFromU=0,playToU=1,playStartT=0,playDur=0;
     var narrow=function(){return W<700;};
     // ---- race layout (A's "race to your phone"), inside a box of the canvas
     var R={s:D.race.s,p:D.race.p,col:{}}, parts=[], emitAt={}, prevN={};
     R.s.forEach(function(s){R.col[s.id]=s.c;});
     function raceLayout(){
-      var nw=narrow(), bx=0, by=H*(nw?.02:.05), bw=W, bh=H*(nw?.64:.8), m=Math.min(bw,bh), wide=bw/bh>1.5;
+      var nw=narrow(), bx=0, by=H*(nw?.03:.05), bw=W, bh=H*(nw?.88:.8), m=Math.min(bw,bh), wide=bw/bh>1.5;
       R.K=wide?1.3:1; R.cx=bx+bw*.5; R.cy=by+bh*.5; R.re=m*(wide?.14:.11);
       var rx1=bw*(wide?.24:.3), ry1=bh*(wide?.3:.29), rx2=bw*(wide?.4:.44), ry2=bh*(wide?.43:.43);
       var ORDER=['starlink-dtc','ast','globalstar','lynk','skylo'], HANG={'starlink-dtc':180,'ast':-40,'globalstar':2,'lynk':34,'skylo':64};
@@ -172,46 +174,84 @@
     };
     var hasRace=!!wrap.querySelector('[data-s=race]'), started=false;
     function size(){var r=cv.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); stars=null; if(hasRace) raceLayout();}
+    function scrollU(p){return uOf(timeOf(cl(p*1.15)));}
+    function nowU(){return override!=null?uOf(override):scrollU(cur.p);}
+    function syncPad(){
+      if(!fig||!hasRace) return;
+      var card=wrap.querySelector('.st-step[data-s=race] .st-card');
+      if(!card||(rw&&rw.hidden)){fig.style.removeProperty('--race-pad'); return;}
+      var h=Math.ceil(card.getBoundingClientRect().height);
+      if(h>0) fig.style.setProperty('--race-pad',h+'px');
+    }
     function measure(){var vh=innerHeight, k=null, p=0;
       steps.forEach(function(s){var r=s.getBoundingClientRect(); if(r.top<vh*.65){k=s.getAttribute('data-s'); p=cl((vh*.65-r.top)/r.height);}});
       if(!k){k=first; p=0;}
       if(k!==cur.k){prev={k:cur.k,p:cur.k==='race'?1:cur.p}; fadeT=t;
-        if(!(paused&&cur.k==='race')) override=null;
+        if(k!=='race'){drive=null; if(!(paused&&cur.k==='race')) override=null;}
         if(rw){var hide=(k!=='race'); if(rw.hidden!==hide){rw.hidden=hide; if(started) size();}}
         steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===k);});}
-      if(paused&&cur.k==='race'&&k==='race'){if(override==null) override=timeOf(cl(cur.p*1.15));}
-      else {if(!paused&&override!=null&&Math.abs(p-lastP)>.04) override=null; lastP=p; cur={k:k,p:p};}
+      if(drive==='time'&&k==='race'){
+        if(Math.abs(p-driveP)>.04){drive=null; override=null; lastP=p; cur={k:k,p:p}; syncCtl();}
+      } else if(paused&&cur.k==='race'&&k==='race'){
+        if(override==null) override=timeOf(cl(cur.p*1.15));
+      } else {
+        if(!paused&&override!=null&&Math.abs(p-lastP)>.04) override=null;
+        lastP=p; cur={k:k,p:p};
+      }
       var fr=fig.getBoundingClientRect(), wr=wrap.getBoundingClientRect(), stick=parseFloat(getComputedStyle(fig).top)||0;
       // Stuck only while this story is actually on screen, so a fixed beat card cannot linger over later sections.
-      wrap.classList.toggle('is-stuck', fr.top<=stick+1 && wr.bottom>stick+8);}
+      wrap.classList.toggle('is-stuck', fr.top<=stick+1 && wr.bottom>stick+8);
+      syncPad();}
     function draw(){ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); var fa=STILL?1:cl((t-fadeT)/350);
       if(prev&&fa<1&&prev.k!=='race') S[prev.k](prev.p,1-fa); S[cur.k](cur.p,fa); ctx.globalAlpha=1;}
-    function frame(ts){if(!running) return; var dt=last?Math.min(50,ts-last):16; last=ts; t+=dt; measure(); draw(); requestAnimationFrame(frame);}
+    function frame(ts){if(!running) return; var dt=last?Math.min(50,ts-last):16; last=ts; t+=dt;
+      if(drive==='time'&&!paused){
+        var u=playDur<=0?playToU:playFromU+Math.min(1,(t-playStartT)/playDur)*(playToU-playFromU);
+        if(u>=playToU-1e-6){u=playToU; drive=null; override=timeOf(u);}
+        else override=timeOf(u);
+        playU=u; if(range) range.value=Math.round(100*u);
+        syncCtl();
+      }
+      measure(); draw(); requestAnimationFrame(frame);}
     function play(){if(paused||running) return; running=true; last=0; requestAnimationFrame(frame);}
     function syncCtl(){
-      if(playBtn) playBtn.setAttribute('aria-pressed', paused?'false':'true');
+      var playing=drive==='time'&&!paused;
+      if(playBtn) playBtn.setAttribute('aria-pressed', playing?'true':'false');
       if(pauseBtn) pauseBtn.setAttribute('aria-pressed', paused?'true':'false');
       if(rw) rw.classList.toggle('is-paused', paused);
+    }
+    // Full T0-to-T1 pass takes 18s; a mid-point Play uses the remaining fraction. Decorative motion speeds are unchanged.
+    var PLAY_MS=18000;
+    function startDrive(fromU,toU){
+      drive='time'; paused=false;
+      playFromU=cl(fromU); playToU=cl(Math.max(fromU+.001,toU)); playU=playFromU;
+      override=timeOf(playU); if(range) range.value=Math.round(100*playU);
+      playStartT=t; playDur=PLAY_MS*(playToU-playFromU);
+      driveP=cur.p; lastP=cur.p;
+      syncCtl(); if(started) draw();
+      if(!document.hidden) play();
     }
     function pauseRace(){
       if(paused){syncCtl(); return;}
       paused=true; running=false;
-      if(override==null&&cur.k==='race') override=timeOf(cl(cur.p*1.15));
+      if(drive==='time') override=timeOf(playU);
+      else if(override==null&&cur.k==='race') override=timeOf(cl(cur.p*1.15));
+      drive=null; driveP=cur.p; lastP=cur.p;
       syncCtl(); if(started) draw();
     }
     function playRace(){
-      paused=false; syncCtl();
-      if(started){measure(); draw();}
-      if(!document.hidden) play();
+      var u=nowU();
+      if(u>=.995){paused=false; drive=null; syncCtl(); if(started) draw(); if(!document.hidden) play(); return;}
+      startDrive(u,1);
     }
     function replayRace(){
-      override=timeOf(0); if(range) range.value=0;
       parts=[]; prevN={}; emitAt={};
-      var race=wrap.querySelector('[data-s=race]');
-      if(race){var rr=race.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY+rr.top-(innerHeight*.65-0.02*rr.height)));}
-      paused=false; lastP=-1; syncCtl();
-      if(started){size(); measure(); draw();}
-      if(!document.hidden) play();
+      if(RM){
+        drive=null; paused=true; override=timeOf(0); playU=0;
+        if(range) range.value=0; driveP=cur.p; lastP=cur.p;
+        syncCtl(); if(started) draw(); return;
+      }
+      startDrive(0,1);
     }
     function bindCtl(){
       if(!rw) return;
@@ -238,7 +278,7 @@
       if(rw) rw.hidden=(cur.k!=='race');
       size(); measure(); steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===cur.k);}); draw();
       var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){if(!started) return; size(); draw();},120);});
-      bindCtl(); if(range) range.addEventListener('input',function(){override=timeOf(range.value/100); if(started) draw();});
+      bindCtl(); if(range) range.addEventListener('input',function(){drive=null; override=timeOf(range.value/100); driveP=cur.p; lastP=cur.p; if(started) draw();});
     }
     var api={render:function(dt){if(!started) start(); t+=dt; measure(); draw();}};
     if(step){ start(); return api; }

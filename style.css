@@ -1120,6 +1120,12 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
 .st-rbtn[aria-pressed=true]{color:#06101c;background:var(--cyan);border-color:var(--cyan)}
 .st-rw label{font:500 .66rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
 .st-rw input{width:100%;accent-color:#2fe0c8;min-height:44px}
+@media (max-width:899px){
+  .st-rw{padding:.35rem .7rem .4rem;gap:.2rem}
+  .st-rctl{gap:.35rem}
+  .st-rw input{min-height:36px}
+  .st-ms{min-height:1.45em;font-size:.8rem}
+}
 .st-ms{margin:0;font-size:.86rem;color:#e8eef7;min-height:2.6em;line-height:1.35}.st-ms time{font-family:var(--f-mono);color:var(--teal);margin-right:.3rem}.st-ms a{font-size:.78rem}
 .st-after{max-width:var(--wide);margin:1rem auto 0;display:grid;gap:1rem}
 .st-mslist{font-size:.88rem;color:var(--muted)}.st-mslist summary{cursor:pointer;color:var(--cyan)}.st-mslist li{margin:.3rem 0}.st-mslist time{font-family:var(--f-mono);font-size:.78rem;color:#cfdbe8;margin-right:.3rem}
@@ -1134,6 +1140,7 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
 .st-rw[hidden]{display:none}
 .st-fig{top:3.6rem;height:calc(100vh - 3.6rem);height:calc(100svh - 3.6rem)}
 @media (max-width:899px){.st-step{padding-bottom:4vh}.st-card{padding:1rem 1.1rem}.st-card h2{font-size:1.6rem}.st-card p{font-size:.95rem}}
+@media (max-width:399px){.st-card{padding:.85rem 1rem}.st-card h2{font-size:1.45rem}.st-card p{font-size:.9rem;line-height:1.45}}
 @media (max-width:899px){.st-ms{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 
 /* ===== THE MIX: B "Orbital" globe as the find-your-phone scene ===== */
@@ -1216,7 +1223,7 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
   /* Race: card in a bottom band tall enough for its last line of text; rewind and play controls sit under the chart, above the card. */
   .st-step[data-s=race]{min-height:185vh;min-height:185svh;display:block;padding:0 0 35vh;padding-top:calc(100svh - 3.6rem - var(--race-card) - 1.2rem)}
   .story.js .st-wrap.is-stuck .st-step[data-s=race].on .st-card{position:fixed;left:5vw;right:5vw;bottom:.6rem;top:auto;z-index:3;margin:0;max-height:var(--race-card);overflow:auto}
-  .story.st-2 .st-fig:has(.st-rw:not([hidden])){padding-bottom:calc(var(--race-card) + .55rem)}
+  .story.st-2 .st-fig:has(.st-rw:not([hidden])){padding-bottom:calc(var(--race-pad, var(--race-card)) + .55rem)}
 }
 .orb::before{content:"";position:absolute;left:0;right:0;top:-5rem;height:5rem;background:linear-gradient(rgba(3,6,13,0),#03060d);pointer-events:none}
 
@@ -1333,6 +1340,25 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
     overflow:auto;
   }
   .story.js .st-wrap.is-stuck .st-step[data-s=race].on .st-card{max-height:var(--race-card)}
+}
+/* Short phone landscape: keep the chart visible. Chart on the left, card and controls on the right. */
+@media (max-width:899px) and (max-height:500px){
+  .story.st-2 .st-fig:has(.st-rw:not([hidden])){
+    grid-template-columns:minmax(0,1.2fr) minmax(14rem,.95fr);
+    grid-template-rows:minmax(0,1fr) auto;
+    padding-bottom:0;
+  }
+  .story.st-2 .st-fig canvas{grid-column:1;grid-row:1 / -1}
+  .story.st-2 .st-rw{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--gline);padding:.3rem .55rem .35rem;background:rgba(7,11,20,.92)}
+  .story.js .st-wrap.is-stuck .st-step[data-s=race].on .st-card{
+    left:auto;right:5vw;width:min(24rem,44vw);
+    bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px) + 10.4rem);
+    max-height:calc(100svh - var(--topbar) - var(--tab) - env(safe-area-inset-bottom,0px) - 11rem);
+    overflow:auto;
+  }
+  .st-card{padding:.7rem .8rem}
+  .st-card h2{font-size:1.25rem}
+  .st-card p{font-size:.84rem;line-height:1.4}
 }
 
 /* More sheet */
