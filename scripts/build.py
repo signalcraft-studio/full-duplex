@@ -175,19 +175,19 @@ LOGO_MARK = ('<svg class=mark viewBox="254 250 516 516" width="44" height="44" a
 # Full Duplex HQ icon family: 24px grid, 2px round strokes, favicon A arcs (R8.5 about 12,12) and dot as the signature.
 # Dots are zero-length round-cap paths (stroke 3). One sprite per page, <use> at each link; standalone copies go to assets/icons/.
 NAV_PATHS = {
-    'home': '<path d="M3.5 11 12 3.5l8.5 7.5"/><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="M12 15.5h.01" stroke-width="3"/>',
-    'tracker': '<path d="M5 19v-4M10 19v-8M15 19V7"/><path d="M20 4.5h.01" stroke-width="3"/>',
-    'check': '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.15 12.45A2.35 2.35 0 0 1 13.85 12.45"/><path d="M8.93 11.5A3.9 3.9 0 0 1 15.07 11.5"/><path d="M12 13.9h.01" stroke-width="3"/>',
-    'launches': '<path d="M12 2.5c2.8 2.2 4.5 5.4 4.5 9.2V16h-9v-4.3c0-3.8 1.7-7 4.5-9.2z"/><path d="M7.5 13 5 16.5V19l3-1.5M16.5 13 19 16.5V19l-3-1.5"/><path d="M12 19.5v2"/><path d="M12 9h.01" stroke-width="3"/>',
-    'articles': '<path d="M7 3h7.5L19 7.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14.5 3v4.5H19"/><path d="M8.5 12.5h7M8.5 16.5h4"/>',
+    'home': '<path d="M3.5 15.4 12 10.3l8.5 5.1"/><path d="M5.5 14.3V19.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V14.3"/><path d="M17.8 3.21C18.23 4.53 15.98 6.44 12.77 7.48C9.57 8.52 6.63 8.3 6.2 6.99C5.77 5.67 8.02 3.76 11.23 2.72C14.43 1.68 17.37 1.9 17.8 3.21Z"/><path d="M16.93 2.39h.01" stroke-width="4.6"/>',
+    'tracker': '<path d="M15.25 4.69A8 8 0 0 1 19.96 12.84"/><path d="M16.7 18.47A8 8 0 0 1 7.3 18.47"/><path d="M4.04 12.84A8 8 0 0 1 8.75 4.69"/><path d="M12 4h.01" stroke-width="4"/><path d="M18.93 16h.01" stroke-width="4"/><path d="M5.07 16h.01" stroke-width="4"/>',
+    'check': '<rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M8.9 8.4l2.4 2.4 4.1-4.5"/><path d="M9 18v-1.6M12 18v-3.4M15 18v-5.2"/>',
+    'launches': '<path d="M14.15 9.25C14.36 12.29 12.81 14.69 10.68 16.82L8.14 19.36L4.04 15.26L6.58 12.72C8.71 10.59 11.11 9.04 14.15 9.25Z"/><path d="M6.16 13.14L3.47 13.56L2.2 14.84L4.04 15.26"/><path d="M10.26 17.24L9.84 19.93L8.56 21.2L8.14 19.36"/><path d="M10.61 12.79h.01" stroke-width="2.2"/><path d="M15.4 10.2h.01" stroke-width="1.8"/><path d="M17.4 7.7h.01" stroke-width="2.2"/><path d="M19.6 4.6h.01" stroke-width="3.8"/>',
+    'articles': '<path d="M7 3h7.5L19 7.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14.5 3v4.5H19"/><path d="M8.5 9h4.5"/><path d="M8.5 11.7h2.5"/><path d="M12.8 16.4h.01" stroke-width="3"/><path d="M9.12 16.97L12.23 20.08"/><path d="M13.37 12.72L16.48 15.83"/>',
     'explainers': '<path d="M12 2.8a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1V17h5v-1.2c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 2.8z"/><path d="M9.5 20.5h5"/><path d="M9.7 9.3a2.9 2.9 0 0 1 2-2.6"/>',
     'signal': '<path d="M8.52 12.56A4.25 4.25 0 0 1 15.48 12.56"/><path d="M6.16 10.91A7.125 7.125 0 0 1 17.84 10.91"/><path d="M12 15h.01" stroke-width="4.125"/>',
-    'satellites': '<g transform="rotate(45 12 12)"><rect x="9.2" y="9.7" width="5.6" height="4.6" rx="1.2"/><rect x="3.6" y="10" width="3.4" height="4" rx="1"/><rect x="17" y="10" width="3.4" height="4" rx="1"/><path d="M7 12h2.2M14.8 12h2.2"/></g><path d="M18.6 16.2a4.6 4.6 0 0 1-2.6 3.6"/>',
+    'satellites': '<path d="M11.5 9.53L14.47 12.5L11.5 15.47L8.53 12.5Z"/><path d="M8.32 3.52L11.85 7.06L6.06 12.85L2.52 9.32Z"/><path d="M10.02 11.02L8.95 9.95"/><path d="M16.94 12.15L20.48 15.68L14.68 21.48L11.15 17.94Z"/><path d="M12.98 13.98L14.05 15.05"/><path d="M14.5 2.7A9.6 9.6 0 0 1 21.3 9.5"/>',
     'resources': '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><circle cx="17" cy="17" r="3.5"/>',
     'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M7.8 10.2a2.9 2.9 0 0 1 2.2-2.4"/>',
     'about': '<circle cx="12" cy="7.8" r="3.8"/><path d="M4.8 20.5c.8-3.9 3.6-6 7.2-6s6.4 2.1 7.2 6"/>',
-    'more-ico': '<circle cx="6" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
-    'mail': '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 8 8 5.5L20 8"/>',
+    'more-ico': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'mail': '<rect x="3.5" y="12.8" width="17" height="8.4" rx="2.2"/><path d="m4.4 14.6 7.6 4.2 7.6-4.2"/><path d="M9.55 6.84A3.2 3.2 0 0 1 14.45 6.84"/><path d="M7.33 4.98A6.1 6.1 0 0 1 16.67 4.98"/><path d="M12 8.9h.01" stroke-width="2.6"/>',
 }
 def write_icon_files():
     """Standalone brand-gradient copies of the nav icons (assets/icons/fd-<name>.svg), generated from NAV_PATHS."""
