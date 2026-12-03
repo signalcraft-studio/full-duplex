@@ -193,9 +193,26 @@ def nav_sprite():
         f'<symbol id=nav-{name} viewBox="0 0 24 24">{inner}</symbol>'
         for name, inner in NAV_PATHS.items()
     )
-    return (f'<svg class=nav-sprite xmlns="http://www.w3.org/2000/svg" width=0 height=0 aria-hidden=true focusable=false fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round>{syms}</svg>')
+    grad = (
+        '<svg class=nav-grad xmlns="http://www.w3.org/2000/svg" width=0 height=0 aria-hidden=true focusable=false>'
+        '<defs><linearGradient id="nav-brand" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#9b7bff"></stop><stop offset="1" stop-color="#5ec8ff"></stop></linearGradient></defs>'
+        '</svg>'
+    )
+    return (f'<svg class=nav-sprite xmlns="http://www.w3.org/2000/svg" width=0 height=0 aria-hidden=true focusable=false fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round>{syms}</svg>{grad}')
 def nav_ico(name, size=20):
     return (f'<svg class=nav-ico width={size} height={size} aria-hidden=true focusable=false><use href="#nav-{name}"/></svg>')
+def nav_ico_branded(name, size=24):
+    """Desktop side-nav only: paths inlined with a local violet-to-cyan stroke so the gradient is reliable."""
+    gid = f'nb-{name}'
+    inner = NAV_PATHS[name]
+    return (
+        f'<svg class=nav-ico width={size} height={size} viewBox="0 0 24 24" aria-hidden=true focusable=false fill=none stroke-width=2 stroke-linecap=round stroke-linejoin=round>'
+        f'<defs><linearGradient id="{gid}" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="#9b7bff"></stop><stop offset="1" stop-color="#5ec8ff"></stop></linearGradient></defs>'
+        f'<g stroke="url(#{gid})">{inner}</g>'
+        f'</svg>'
+    )
 _NAV_MORE = ''
 NAV_ICO = {
     'index.html': 'home', 'tracker.html': 'tracker', 'check/index.html': 'check',
@@ -208,12 +225,13 @@ NAV_ICO = {
 NAV_TABS = ['index.html', 'tracker.html', 'check/index.html', 'launches/index.html']
 NAV_TAB_LABEL = {'check/index.html': 'Check'}
 def header(root, current):
-    def link(h, t, label=None):
+    def link(h, t, label=None, branded=False):
         cur = ' aria-current=page' if h == current else ''
         lab = label or t
         al = f' aria-label="{esc(t)}"' if label and label != t else ''
-        return f'<a href="{root}{h}"{cur}{al} title="{esc(t)}">{nav_ico(NAV_ICO[h])}<span>{esc(lab)}</span></a>'
-    items = ''.join(f'<li>{link(h, t)}</li>' for h, t in NAV)
+        ico = nav_ico_branded(NAV_ICO[h]) if branded else nav_ico(NAV_ICO[h])
+        return f'<a href="{root}{h}"{cur}{al} title="{esc(t)}">{ico}<span>{esc(lab)}</span></a>'
+    items = ''.join(f'<li>{link(h, t, branded=True)}</li>' for h, t in NAV)
     tabs = ''.join(f'{link(h, t, NAV_TAB_LABEL.get(h))}' for h, t in NAV if h in NAV_TABS)
     more_pages = [(h, t) for h, t in NAV if h not in NAV_TABS]
     more_cur = ' aria-current=true' if current in {h for h, _ in more_pages} else ''

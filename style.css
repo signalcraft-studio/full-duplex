@@ -1306,25 +1306,40 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
     border:0;background:none;width:100%;font:inherit;text-align:left;cursor:pointer;
   }
   /* Branded, 44px+ targets for the desktop side nav only (phone tab bar keeps its own rules). */
-  .side-nav a{
+  header.site .side-nav a{
     min-height:44px;min-width:44px;box-sizing:border-box;
-    padding:.55rem .75rem;border-radius:var(--r);
+    padding:2px 8px;border-radius:var(--r);
     border:1px solid transparent;
-    font-size:.95rem;font-weight:500;gap:.75rem;
+    color:#eef3fa;font-size:15px;font-weight:500;gap:.65rem;line-height:1.2;
   }
   .side-nav .nav-ico,header.site .nav-foot .nav-ico{width:24px;height:24px;flex:none}
-  .side-nav a:hover,.side-nav a:focus-visible{
-    color:#fff;
-    background:linear-gradient(90deg,rgba(94,200,255,.10),rgba(155,123,255,.08));
-    border-color:var(--gline);
-    box-shadow:0 0 0 1px rgba(155,123,255,.10),0 8px 22px -14px rgba(94,200,255,.55),0 0 20px -10px rgba(155,123,255,.4);
+  /* Each side-nav icon sits in a glass tile with a brand gradient stroke. */
+  header.site .side-nav .nav-ico{
+    box-sizing:content-box;padding:7px;border-radius:10px;
+    border:1px solid var(--gline);
+    background:linear-gradient(180deg,rgba(23,32,58,.72),rgba(12,19,36,.72));
+    stroke-width:2;overflow:visible;
+  }
+  header.site .side-nav a:hover,header.site .side-nav a:focus-visible{
+    color:#fff;background:transparent;border-color:transparent;box-shadow:none;
+  }
+  header.site .side-nav a:hover .nav-ico,header.site .side-nav a:focus-visible .nav-ico{
+    border-color:rgba(155,123,255,.5);
+    box-shadow:0 0 0 1px rgba(155,123,255,.18),0 8px 20px -8px rgba(94,200,255,.7),0 0 18px -6px rgba(155,123,255,.55);
+    background:linear-gradient(180deg,rgba(28,40,70,.88),rgba(14,22,42,.88));
   }
   .nav-more a:hover{color:#fff;background:rgba(94,200,255,.08)}
-  .side-nav a[aria-current=page]{
-    color:#fff;
-    background:linear-gradient(90deg,rgba(94,200,255,.16),rgba(155,123,255,.10));
-    border-color:var(--gline);
-    box-shadow:inset 3px 0 0 var(--cyan),0 0 0 1px rgba(155,123,255,.10),0 8px 20px -12px rgba(155,123,255,.45);
+  header.site .side-nav a[aria-current=page]{
+    color:#fff;background:transparent;border-color:transparent;box-shadow:none;
+  }
+  header.site .side-nav a[aria-current=page] .nav-ico,
+  header.site .side-nav a[aria-current=page] .nav-ico g{
+    stroke:#06101c;color:#06101c;
+  }
+  header.site .side-nav a[aria-current=page] .nav-ico{
+    border-color:transparent;
+    background:linear-gradient(135deg,var(--violet),var(--cyan));
+    box-shadow:0 8px 22px -8px rgba(155,123,255,.75),0 0 20px -6px rgba(94,200,255,.6);
   }
   .tabbar a[aria-current=page],.tab-more[aria-current=true],.nav-more a[aria-current=page]{
     color:#fff;background:rgba(94,200,255,.14);
@@ -1359,10 +1374,7 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
   header.site .logo .mark{width:36px;height:36px}
   header.site .logo-t,.side-nav a span,header.site .nav-signal span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .side-nav a,header.site .nav-signal{justify-content:center;padding:.45rem 0;width:100%}
-  .side-nav a[aria-current=page]{
-    box-shadow:0 0 0 1px rgba(155,123,255,.12),0 8px 20px -12px rgba(155,123,255,.45);
-    background:linear-gradient(180deg,rgba(94,200,255,.18),rgba(155,123,255,.10));
-  }
+  header.site .side-nav a[aria-current=page]{box-shadow:none;background:transparent}
   header.site .nav-signal{border-radius:var(--r);padding:.55rem 0;min-width:44px}
   /* Reveal clipped labels as branded tooltips; keep overflow visible so they are not clipped. */
   @media (min-height:700px){
