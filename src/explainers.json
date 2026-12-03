@@ -1,12 +1,12 @@
 {
  "_note": "30-second Starship explainer videos for /explainers/ (built by explainers_page() in scripts/build.py). Videos and posters live in assets/explainers/. Illustrative physics; mission times and facts are sourced below.",
- "updated": "2026-11-19",
+ "updated": "2026-11-30",
  "videos": [
   {
    "id": "hot-staging",
    "title": "Hot staging: how Starship splits in two",
    "kicker": "Launch · Flight 15 · 13 Nov 2026",
-   "intro": "About two and a half minutes after liftoff, Super Heavy shuts down most of its engines and the ship lights its own while the two are still joined. Then they part, and the booster flips round to fly home. The chart shows why a rocket keeps speeding up as it burns off weight, using the rocket equation.",
+   "intro": "About two minutes 20 seconds after liftoff, Super Heavy shuts down most of its engines and the ship lights its own while the two are still joined. Then they part, and the booster flips round to fly home. The chart shows why a rocket keeps speeding up as it burns off weight, using the rocket equation.",
    "facts": "Flight 15 timings from SpaceX: max-Q at T+0:58, main engine cut-off at T+2:19, hot staging at T+2:21, boostback burn from T+2:26.",
    "phone": "A booster that flies home can fly again, which is what makes launches cheaper.",
    "share": "Hot staging in 30 seconds: Starship’s upper stage lights its engines while still attached to the booster, then the booster flips and flies home. The maths, simply:",
@@ -34,6 +34,10 @@
   }
  ],
  "sources": [
+  {
+   "label": "SpaceX: Starship Flight 15",
+   "url": "https://www.spacex.com/launches/starship-flight-15"
+  },
   {
    "label": "Wikipedia: Starship flight 15 (SpaceX timeline)",
    "url": "https://en.wikipedia.org/wiki/Starship_flight_15"
@@ -116,7 +120,7 @@
    "kicker": "Satellite · Globalstar",
    "title": "Globalstar: where does your iPhone’s SOS go?",
    "intro": "An iPhone Emergency SOS goes up to a Globalstar satellite, down to a ground station, then on to emergency services or a relay team. Replacement satellites are being added, and a 48-satellite next generation (C-3) is planned, with launches expected in 2027. Amazon has agreed to buy Globalstar; the FCC approved the transfer on 27 Oct 2026, and the deal has not closed (closing is expected in 2027).",
-   "status": "Replacement satellites: 8 of 17 launched on 15 Aug 2026; MDA said on 10 Nov that all 8 passed initial tests and 2 had begun orbit-raising. Checked 19 Nov 2026.",
+   "status": "Replacement satellites: 8 of 17 launched on 15 Aug 2026; MDA said on 10 Nov that all 8 passed initial tests and 2 had begun orbit-raising. The other 9 are due to launch in December 2026 (Globalstar 10-Q). Checked 30 Nov 2026.",
    "alt": "Animated, stylised 3D model of a Globalstar satellite relaying an iPhone SOS to a ground station",
    "sources": [
     [
@@ -134,6 +138,10 @@
     [
      "Globalstar, 19 Oct 2026",
      "https://investors.globalstar.com/news-releases/news-release-details/fcc-authorizes-globalstars-third-generation-c-3-system/"
+    ],
+    [
+     "Globalstar Form 10-Q, 5 Nov 2026 (SEC filing)",
+     "https://www.sec.gov/Archives/edgar/data/1366868/000136686826000046/gsat-20260930.htm"
     ]
    ]
   }

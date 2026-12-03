@@ -1,6 +1,6 @@
 {
  "_readme": "Content for /satellites/ ('Meet the satellites') and the static payload-card pictures + 'card' stats on /launches/ (the 'card' values restate the sourced facts above). Every fact needs a source key from 'sources'. Counts are NOT stored here: they are read from data/constellations.json (count_id) so there is one sourced number per network. Write TBC rather than guess. Illustrations are drawn in code (scripts/satviz.py) from public descriptions: preview only until Sam approves.",
- "checked": "2026-11-13",
+ "checked": "2026-11-30",
  "sources": {
   "starlink-mobile": [
    "Starlink Mobile (SpaceX), accessed 13 Nov 2026",
@@ -133,6 +133,10 @@
   "gs-10q": [
    "Globalstar Form 10-Q, 5 Nov 2026 (SEC filing)",
    "https://www.sec.gov/Archives/edgar/data/1366868/000136686826000046/gsat-20260930.htm"
+  ],
+  "elveo-smart": [
+   "Elveo Mobile, 23 Nov 2026 (Smart / PLDT trial in the Philippines)",
+   "https://www.elveo.com/news/smart-and-elveo-mobile-successfully-test-direct-to-device-satellite-connectivity-on-key-philippine-sea-route"
   ]
  },
  "families": [
@@ -292,7 +296,7 @@
     }
    ],
    "next": {
-    "v": "AST is aiming for about 45 BlueBirds in orbit by mid-2027. AST says that is when service can move beyond patchy coverage.",
+    "v": "AST is aiming for about 45 BlueBirds in orbit by mid-2027, and over 100 launched across 2027 and 2028. BlueBirds 14 to 16 were still waiting for a SpaceX launch date when AST last reported (9 Nov).",
     "s": [
      "ast-q3"
     ]
@@ -431,9 +435,10 @@
     },
     {
      "k": "What you can do today",
-     "v": "Two-way text messages and emergency alerts, with a satellite passing overhead from time to time. MTN tested a voice call in South Africa in March 2025.",
+     "v": "In tests with partner networks: two-way texts, emergency alerts and, in a November 2026 trial with Smart in the Philippines, loading websites. MTN tested a voice call in South Africa in March 2025. Elveo has no commercial service yet.",
      "s": [
-      "lynk-bw",
+      "lr-elveo",
+      "elveo-smart",
       "mtn-lynk"
      ]
     },
@@ -453,7 +458,7 @@
    },
    "glance": {
     "spec": "Partner networks’ frequencies",
-    "today": "Texts and emergency alerts"
+    "today": "Tests only: texts, alerts, light data"
    },
    "card": [
     {

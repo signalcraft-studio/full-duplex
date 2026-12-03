@@ -23,11 +23,14 @@
     var L=P.lists[r.c+'|'+r.o], src=L?(L.url?[L.label,L.url]:[L.label,r.src[0][1]]):[r.o+': '+r.src[0][0],r.src[0][1]];
     if(r.st!=='live')return {k:'unk',t:'This service isn’t open to the public yet, so there’s no official phone list to check against. Check with your network.',s:null};
     if(MB[p]==='Apple'&&P.apple_carrier.no.indexOf(p)>=0)return {k:'no',t:P.apple_carrier.rule,s:[P.apple_carrier.label,P.apple_carrier.url]};
-    if(p==='unsure'||p==='other'){return {k:'unk',t:(L?'Check your exact model on '+L.label+'.':'Check with '+r.o+'. We don’t have an official phone list for it yet.'),s:src};}
     if(L){
       var when=' (checked '+hd(L.checked)+')';
       if(L.yes&&L.yes[p])return {k:'yes',t:'Yes, your phone is on '+L.label+when+(L.yes[p]==='Listed'?'.':': '+L.yes[p]+'.')+(L.extra?' '+L.extra:''),s:src};
       if(L.part&&L.part[p])return {k:'part',t:'Partly: '+L.part[p]+'.'+(L.extra?' '+L.extra:''),s:src};
+    }
+    if(p==='unsure'||p==='other'){return {k:'unk',t:(L?'Check your exact model on '+L.label+'.':'Check with '+r.o+'. We don’t have an official phone list for it yet.'),s:src};}
+    if(L){
+      var when=' (checked '+hd(L.checked)+')';
       if(L.only)return {k:'no',t:L.no_text,s:src};
       return {k:'unk',t:'We couldn’t find your phone on '+L.label+when+'. Check with '+r.o+' before you pay for anything.',s:src};
     }

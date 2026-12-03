@@ -1,5 +1,89 @@
 [
  {
+  "date": "2026-12-03",
+  "commit": "working-tree",
+  "items": [
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Canada",
+    "text": "Updated details for Canada: Rogers + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Canada",
+    "text": "Updated details for Canada: Telus + AST SpaceMobile."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "United Kingdom",
+    "text": "Updated details for United Kingdom: VodafoneThree + AST SpaceMobile (via Satellite Connect Europe)."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Japan",
+    "text": "Updated details for Japan: Rakuten Mobile + AST SpaceMobile."
+   },
+   {
+    "type": "updated",
+    "status": "announced",
+    "country": "Australia",
+    "text": "Updated details for Australia: Optus + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Philippines",
+    "text": "Updated details for Philippines: Globe + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Switzerland",
+    "text": "Updated details for Switzerland: Salt + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Spain",
+    "text": "Updated details for Spain: Orange España (formerly MasOrange) + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Kazakhstan",
+    "text": "Updated details for Kazakhstan: Beeline Kazakhstan (VEON) + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Kenya",
+    "text": "Updated details for Kenya: Airtel Kenya (Airtel Africa) + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "France",
+    "text": "Updated details for France: Orange + Skylo."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Zambia",
+    "text": "Updated details for Zambia: MTN Zambia + Starlink."
+   },
+   {
+    "type": "added",
+    "status": "trial",
+    "country": "Hungary",
+    "text": "Added Hungary: One Magyarország + Starlink (SpaceX) (trial)."
+   }
+  ]
+ },
+ {
   "date": "2026-11-20",
   "commit": "51a3b3d68f2ffda496c1eb924f7c92bdbc5b067f",
   "items": [

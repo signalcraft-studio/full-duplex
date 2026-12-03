@@ -1,6 +1,6 @@
 {
  "_readme": "Glossary for hover/tap tooltips (first use on a page, articles and explainers) and /glossary/. Plain UK English. Each term carries the source used for its definition.",
- "checked": "2026-11-13",
+ "checked": "2026-11-30",
  "terms": [
   {
    "id": "d2d",
@@ -27,8 +27,8 @@
    "def": "Starlink’s name (and the industry’s shorthand, D2C) for satellites that act as a mobile mast in space and connect to normal 4G phones through a partner network.",
    "src": [
     [
-     "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "Starlink Mobile (SpaceX)",
+     "https://starlink.com/mobile"
     ]
    ]
   },
@@ -83,11 +83,15 @@
     "\\bLEO\\b",
     "\\b[Ll]ow Earth orbit\\b"
    ],
-   "def": "Low Earth orbit: roughly 500 to 2,000 km up. Close enough for a phone’s weak signal to reach, but each satellite crosses the sky in minutes, so you need hundreds of them.",
+   "def": "Low Earth orbit: up to about 2,000 km above the Earth (3GPP gives 500 to 2,000 km as typical; Starlink’s phone satellites fly lower, at about 360 km). Close enough for a phone’s weak signal to reach, but each satellite crosses the sky in minutes, so you need hundreds of them.",
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
      "https://www.3gpp.org/technologies/ntn-overview"
+    ],
+    [
+     "KeepTrack: a V2 Mini Direct to Cell satellite, 2 Aug 2026",
+     "https://keeptrack.space/satellite-of-the-day/sotd-2026-08-02"
     ]
    ]
   },
