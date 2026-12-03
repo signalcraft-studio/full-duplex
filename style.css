@@ -1310,7 +1310,7 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
     min-height:44px;min-width:44px;box-sizing:border-box;
     padding:2px 8px;border-radius:var(--r);
     border:1px solid transparent;
-    color:#eef3fa;font-size:15px;font-weight:500;gap:.65rem;line-height:1.2;
+    color:#eef3fa;font-size:17px;font-weight:500;gap:.65rem;line-height:1.2;white-space:nowrap;
   }
   .side-nav .nav-ico,header.site .nav-foot .nav-ico{width:24px;height:24px;flex:none}
   /* Each side-nav icon sits in a glass tile with a brand gradient stroke. */
@@ -1388,7 +1388,7 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
     padding:.4rem .7rem;border-radius:var(--r);
     background:var(--surface);
     border:1px solid var(--gline);
-    color:#fff;font-size:.85rem;font-weight:500;line-height:1.2;
+    color:#fff;font-size:17px;font-weight:500;line-height:1.2;
     white-space:nowrap;pointer-events:none;z-index:60;
     box-shadow:0 10px 28px -16px rgba(94,200,255,.7),0 0 0 1px rgba(155,123,255,.12);
   }
