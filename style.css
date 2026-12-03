@@ -1263,11 +1263,11 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
 .orb::before{content:"";position:absolute;left:0;right:0;top:-5rem;height:5rem;background:linear-gradient(rgba(3,6,13,0),#03060d);pointer-events:none}
 
 /* ===== Site-wide sidebar + mobile tab bar (redesign-mix); HQ icon set v7 lives in scripts/build.py NAV_PATHS ===== */
-.nav-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.nav-sprite,.nav-grad{position:absolute;width:0;height:0;overflow:hidden}
 .nav-ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :root{
   --side:15.75rem;
-  --rail:5.5rem;
+  --rail:4.85rem;
   --topbar:3.35rem;
   --tab:3.7rem;
   --gutter:0px;

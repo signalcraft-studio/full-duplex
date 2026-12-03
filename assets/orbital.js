@@ -141,6 +141,10 @@
     if(out) out.innerHTML=result(b,p,c,o); pausedByUser=false;
     revealThen(function(){ play(POSTER?2600:0); syncBtn(); }); return true;}
   function revealThen(fn){
+    // Desktop and tablet (>=900px): the globe sits beside this form in the same row, so there is nothing to reveal. Never move the page.
+    // (The old check measured header.site as a top bar; since the side nav it is a full-height column, so the globe always looked hidden
+    // and every submit smooth-scrolled the page up by about half a screen.) Phones keep the reveal below, which is unchanged.
+    if(matchMedia('(min-width:900px)').matches){ fn(); return; }
     var hdr=document.querySelector('header.site'), tab=document.querySelector('.tabbar');
     var top=(hdr?hdr.getBoundingClientRect().height:0)+8;
     var bot=(tab&&getComputedStyle(tab).display!=='none'?tab.getBoundingClientRect().height:0)+8;
