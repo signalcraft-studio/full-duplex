@@ -1422,7 +1422,7 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
   }
   .tabbar a:hover,.tab-more:hover{color:#fff}
   .tabbar a[aria-current=page],.tab-more[aria-current=true]{color:var(--cyan);box-shadow:none;background:rgba(94,200,255,.1)}
-  .tabbar .nav-ico{width:22px;height:22px}
+  .tabbar .nav-ico{width:22px;height:22px;stroke-width:2.25}
   .stickybar{display:none}
   footer.site{padding-bottom:2rem}
   .st-fig{top:var(--topbar);height:calc(100svh - var(--topbar) - var(--tab) - env(safe-area-inset-bottom,0px))}
