@@ -2137,7 +2137,7 @@ def story():
              f'<div class=st-steps>{hero}{"".join(story_step(*x) for x in p1)}</div></div></section>')
     part2 = (f'<section class="story st-2" aria-label="The race, who’s ahead and today’s totals">'
              f'<div class=st-wrap><figure class=st-fig><canvas role=img aria-label="{esc(race_alt)}"></canvas>'
-             f'<div class=st-rw hidden><label for=st-range>Rewind</label><input id=st-range type=range min=0 max=100 value=100 aria-describedby=st-ms><p id=st-ms class=st-ms aria-live=polite></p></div></figure>'
+             f'<div class=st-rw hidden><div class=st-rctl role="toolbar" aria-label="Race animation controls"><button type=button class=st-rbtn data-act=play aria-label="Play the race" aria-pressed=false>Play</button><button type=button class=st-rbtn data-act=pause aria-label="Pause the race" aria-pressed=false>Pause</button><button type=button class=st-rbtn data-act=replay aria-label="Replay the race from the start">Replay</button></div><label for=st-range>Rewind</label><input id=st-range type=range min=0 max=100 value=100 aria-describedby=st-ms><p id=st-ms class=st-ms aria-live=polite></p></div></figure>'
              f'<div class=st-steps>{"".join(story_step(k, h, p, cta("story-end") if k == "today" else "") for k, h, p in p2)}</div></div>'
              f'<div class=st-after>{hero_signup("st-sign")}<details class=st-mslist><summary>All {msn} milestones, with sources</summary><ol>{ms_list}</ol></details></div></section>')
     return part1, part2

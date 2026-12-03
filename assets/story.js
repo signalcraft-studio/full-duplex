@@ -2,7 +2,8 @@
    Part 1: hero -> your phone -> out of range -> a satellite catches it. Part 2: A's race (one dot per phone-capable satellite, clusters per
    network, date counter, then the partner phones from the tracker) driven by scroll and the rewind bar over sourced milestones ->
    leaderboard -> today's totals. Every number comes from #story-data (race.json, milestones.json, constellations.json, tracker). No libraries.
-   Phones (<700px) and prefers-reduced-motion get still frames that change with scroll only; desktop animates only while on screen. */
+   Phones (<700px) and prefers-reduced-motion get still frames that change with scroll only; desktop animates only while on screen.
+   Play, Pause and Replay sit with the rewind bar under the chart. Pause freezes the race (WCAG 2.2.2) so the text can be read; scroll still drives it when it is not paused. */
 (function(){
   var el=document.getElementById('story-data'); if(!el) return;
   var D; try{D=JSON.parse(el.textContent);}catch(e){return;}
@@ -27,7 +28,7 @@
     sec.classList.add('js');
     var steps=[].slice.call(wrap.querySelectorAll('.st-step')), rw=fig.querySelector('.st-rw'), range=fig.querySelector('input[type=range]'), msEl=fig.querySelector('.st-ms');
     var first=steps[0].getAttribute('data-s');
-    var W=0,H=0,DPR=1,t=0,last=0,running=false,cur={k:first,p:0},prev=null,fadeT=-1e9,override=null,lastP=-1;
+    var W=0,H=0,DPR=1,t=0,last=0,running=false,cur={k:first,p:0},prev=null,fadeT=-1e9,override=null,lastP=-1,paused=!!RM,playBtn=null,pauseBtn=null,replayBtn=null;
     var narrow=function(){return W<700;};
     // ---- race layout (A's "race to your phone"), inside a box of the canvas
     var R={s:D.race.s,p:D.race.p,col:{}}, parts=[], emitAt={}, prevN={};
@@ -174,33 +175,82 @@
     function measure(){var vh=innerHeight, k=null, p=0;
       steps.forEach(function(s){var r=s.getBoundingClientRect(); if(r.top<vh*.65){k=s.getAttribute('data-s'); p=cl((vh*.65-r.top)/r.height);}});
       if(!k){k=first; p=0;}
-      if(k!==cur.k){prev={k:cur.k,p:cur.k==='race'?1:cur.p}; fadeT=t; override=null; if(rw) rw.hidden=(k!=='race');
+      if(k!==cur.k){prev={k:cur.k,p:cur.k==='race'?1:cur.p}; fadeT=t;
+        if(!(paused&&cur.k==='race')) override=null;
+        if(rw){var hide=(k!=='race'); if(rw.hidden!==hide){rw.hidden=hide; if(started) size();}}
         steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===k);});}
-      if(override!=null&&Math.abs(p-lastP)>.04) override=null; lastP=p; cur={k:k,p:p};
+      if(paused&&cur.k==='race'&&k==='race'){if(override==null) override=timeOf(cl(cur.p*1.15));}
+      else {if(!paused&&override!=null&&Math.abs(p-lastP)>.04) override=null; lastP=p; cur={k:k,p:p};}
       var fr=fig.getBoundingClientRect(), wr=wrap.getBoundingClientRect(), stick=parseFloat(getComputedStyle(fig).top)||0;
       // Stuck only while this story is actually on screen, so a fixed beat card cannot linger over later sections.
       wrap.classList.toggle('is-stuck', fr.top<=stick+1 && wr.bottom>stick+8);}
     function draw(){ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); var fa=STILL?1:cl((t-fadeT)/350);
       if(prev&&fa<1&&prev.k!=='race') S[prev.k](prev.p,1-fa); S[cur.k](cur.p,fa); ctx.globalAlpha=1;}
     function frame(ts){if(!running) return; var dt=last?Math.min(50,ts-last):16; last=ts; t+=dt; measure(); draw(); requestAnimationFrame(frame);}
-    function play(){if(running) return; running=true; last=0; requestAnimationFrame(frame);}
+    function play(){if(paused||running) return; running=true; last=0; requestAnimationFrame(frame);}
+    function syncCtl(){
+      if(playBtn) playBtn.setAttribute('aria-pressed', paused?'false':'true');
+      if(pauseBtn) pauseBtn.setAttribute('aria-pressed', paused?'true':'false');
+      if(rw) rw.classList.toggle('is-paused', paused);
+    }
+    function pauseRace(){
+      if(paused){syncCtl(); return;}
+      paused=true; running=false;
+      if(override==null&&cur.k==='race') override=timeOf(cl(cur.p*1.15));
+      syncCtl(); if(started) draw();
+    }
+    function playRace(){
+      paused=false; syncCtl();
+      if(started){measure(); draw();}
+      if(!document.hidden) play();
+    }
+    function replayRace(){
+      override=timeOf(0); if(range) range.value=0;
+      parts=[]; prevN={}; emitAt={};
+      var race=wrap.querySelector('[data-s=race]');
+      if(race){var rr=race.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY+rr.top-(innerHeight*.65-0.02*rr.height)));}
+      paused=false; lastP=-1; syncCtl();
+      if(started){size(); measure(); draw();}
+      if(!document.hidden) play();
+    }
+    function bindCtl(){
+      if(!rw) return;
+      playBtn=rw.querySelector('[data-act=play]');
+      pauseBtn=rw.querySelector('[data-act=pause]');
+      replayBtn=rw.querySelector('[data-act=replay]');
+      if(playBtn) playBtn.addEventListener('click', playRace);
+      if(pauseBtn) pauseBtn.addEventListener('click', pauseRace);
+      if(replayBtn) replayBtn.addEventListener('click', replayRace);
+      var bar=rw.querySelector('[role=toolbar]');
+      if(bar) bar.addEventListener('keydown', function(e){
+        var btns=[].slice.call(bar.querySelectorAll('button')), i=btns.indexOf(document.activeElement);
+        if(i<0) return;
+        var k=e.key;
+        if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault(); btns[(i+1)%btns.length].focus();}
+        else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault(); btns[(i-1+btns.length)%btns.length].focus();}
+        else if(k==='Home'){e.preventDefault(); btns[0].focus();}
+        else if(k==='End'){e.preventDefault(); btns[btns.length-1].focus();}
+      });
+      syncCtl();
+    }
     function start(){
       if(started) return; started=true;
-      size(); measure(); steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===cur.k);}); if(rw) rw.hidden=(cur.k!=='race'); draw();
+      if(rw) rw.hidden=(cur.k!=='race');
+      size(); measure(); steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===cur.k);}); draw();
       var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){if(!started) return; size(); draw();},120);});
-      if(range) range.addEventListener('input',function(){override=timeOf(range.value/100); if(started&&!running) draw();});
+      bindCtl(); if(range) range.addEventListener('input',function(){override=timeOf(range.value/100); if(started) draw();});
     }
     var api={render:function(dt){if(!started) start(); t+=dt; measure(); draw();}};
     if(step){ start(); return api; }
     var vis=true;
     var bootNow=fig.getBoundingClientRect().top <= innerHeight*1.5;
     if(bootNow) start();
-    else if('IntersectionObserver' in window){var boot=new IntersectionObserver(function(es){if(es[0].isIntersecting){boot.disconnect(); start(); if(!STILL&&vis&&!document.hidden) play();}},{rootMargin:'200% 0px'}); boot.observe(wrap);}
+    else if('IntersectionObserver' in window){var boot=new IntersectionObserver(function(es){if(es[0].isIntersecting){boot.disconnect(); start(); if(!STILL&&!paused&&vis&&!document.hidden) play();}},{rootMargin:'200% 0px'}); boot.observe(wrap);}
     else start();
     function release(){wrap.classList.remove('is-stuck');}
     if(STILL){var pend=false; addEventListener('scroll',function(){if(pend) return; pend=true; requestAnimationFrame(function(){pend=false; var r=wrap.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight){release(); return;} if(!started) start(); measure(); draw();});},{passive:true}); return api;}
-    if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&!document.hidden){if(!started) start(); play();} else {running=false; release();}}).observe(wrap); else {if(!started) start(); play();}
-    document.addEventListener('visibilitychange',function(){if(document.hidden) running=false; else if(vis){if(!started) start(); play();}});
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&!document.hidden){if(!started) start(); if(!paused) play();} else {running=false; release();}}).observe(wrap); else {if(!started) start(); if(!paused) play();}
+    document.addEventListener('visibilitychange',function(){if(document.hidden) running=false; else if(vis){if(!started) start(); if(!paused) play();}});
     return api;
   }
   if(step) window.__story={render:function(dt){insts.forEach(function(i){if(i) i.render(dt);});}};
