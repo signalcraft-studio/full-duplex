@@ -172,22 +172,37 @@ NAV = [('index.html', 'Home'), ('tracker.html', 'Tracker'), ('check/index.html',
 LOGO_MARK = ('<svg class=mark viewBox="254 250 516 516" width="44" height="44" aria-hidden="true" focusable="false">'
              '<g fill="none" stroke-width="32" stroke-linecap="round"><path d="M279 505A233 233 0 0 1 644.3 313.2" stroke="#00cfff"/><path d="M744.9 511.9A233 233 0 0 1 383.7 699.5" stroke="#fff"/></g><circle cx="423" cy="432" r="10" fill="#00cfff"/><path transform="translate(426 517.5) rotate(-15)" fill="#00cfff" fill-rule="evenodd" d="M-23.5 -57.5h47a5 5 0 0 1 5 5v105a5 5 0 0 1 -5 5h-47a5 5 0 0 1 -5 -5v-105a5 5 0 0 1 5 -5zM-8.5 -48h17.0a5.5 5.5 0 0 1 5.5 5.5v0.0a5.5 5.5 0 0 1 -5.5 5.5h-17.0a5.5 5.5 0 0 1 -5.5 -5.5v-0.0a5.5 5.5 0 0 1 5.5 -5.5z"/><g fill="#fff"><path d="M583 488h21l33 32-22 22-32-32z"/><path d="M620 492l20-21 15 14-21 22z"/><path d="M567 545l21-21 14 14-20 20z"/><circle cx="635" cy="541" r="8"/></g>' + '</svg>')  # logo A, approved by Sam 9 Nov 2026 (same as assets/logo.svg)
 
-# Inline 24px stroke icons for the sidebar / tab bar (no libraries). One sprite per page, <use> at each link.
+# Full Duplex HQ icon family: 24px grid, 2px round strokes, favicon A arcs (R8.5 about 12,12) and dot as the signature.
+# Dots are zero-length round-cap paths (stroke 3). One sprite per page, <use> at each link; standalone copies go to assets/icons/.
 NAV_PATHS = {
-    'home': '<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11V10.5"/>',
-    'tracker': '<path d="M5 19V10M10 19V5M15 19v-7M20 19V8"/>',
-    'check': '<rect x="8" y="3" width="8" height="18" rx="1.8"/><path d="M11 18.5h2"/>',
-    'launches': '<path d="M12 19c-3-1-5-5-5-9 0-5 5-8 5-8s5 3 5 8c0 4-2 8-5 9z"/><path d="M10 13.5 7 20l5-2 5 2-3-6.5"/>',
-    'articles': '<path d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v13H8a2 2 0 0 1-2-2V4.5z"/><path d="M8 19.5a2 2 0 0 1 2-2h8"/><path d="M10 8.5h5M10 12h5"/>',
-    'explainers': '<path d="M9 18h6M10 21h4"/><path d="M8.4 14A5 5 0 1 1 15.6 14c0 2-1 3-1.8 3.8-.5.5-.7 1-.7 1.7H10.9c0-.7-.2-1.2-.7-1.7C9.4 17 8.4 16 8.4 14"/>',
-    'signal': '<path d="M8 12a4 4 0 0 1 8 0"/><path d="M5.5 12a6.5 6.5 0 0 1 13 0"/><path d="M3 12a9 9 0 0 1 18 0"/><path d="M12 12v.01"/>',
-    'satellites': '<rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M7 12H4M17 12h3M12 7V4M12 17v3M8.5 8.5 6 6M15.5 8.5 18 6M8.5 15.5 6 18M15.5 15.5 18 18"/>',
-    'resources': '<path d="M6 6.5h12v3.5H6zM6 11.5h12v3.5H6zM6 16.5h12v3H6z"/>',
-    'search': '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/>',
-    'about': '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.2 3.5-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/>',
+    'home': '<path d="M3.5 11 12 3.5l8.5 7.5"/><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="M12 15.5h.01" stroke-width="3"/>',
+    'tracker': '<path d="M5 19v-4M10 19v-8M15 19V7"/><path d="M20 4.5h.01" stroke-width="3"/>',
+    'check': '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M9.2 11.6a4 4 0 0 1 5.6 0"/><path d="M12 15h.01" stroke-width="3"/>',
+    'launches': '<path d="M12 2.5c2.8 2.2 4.5 5.4 4.5 9.2V16h-9v-4.3c0-3.8 1.7-7 4.5-9.2z"/><path d="M7.5 13 5 16.5V19l3-1.5M16.5 13 19 16.5V19l-3-1.5"/><path d="M12 19.5v2"/><path d="M12 9h.01" stroke-width="3"/>',
+    'articles': '<path d="M7 3h7.5L19 7.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14.5 3v4.5H19"/><path d="M8.5 12.5h7M8.5 16.5h4"/>',
+    'explainers': '<path d="M12 2.8a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1V17h5v-1.2c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 2.8z"/><path d="M9.5 20.5h5"/><path d="M9.7 9.3a2.9 2.9 0 0 1 2-2.6"/>',
+    'signal': '<path d="M3.8 14.2A8.5 8.5 0 0 1 17.5 5.5"/><path d="M20.2 9.8A8.5 8.5 0 0 1 6.5 18.5"/><path d="M12 12h.01" stroke-width="3"/>',
+    'satellites': '<path d="M8.3 12L12 8.3L15.7 12L12 15.7Z"/><path d="M2.4 16L4.6 13.7L10.3 19.4L8 21.6Z"/><path d="M13.7 4.6L16 2.4L21.6 8L19.4 10.3Z"/><path d="M7.5 16.5L10.2 13.8M13.8 10.2L16.5 7.5"/><path d="M20.9 15.3A9.5 9.5 0 0 1 15.3 20.9"/>',
+    'resources': '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><circle cx="17" cy="17" r="3.5"/>',
+    'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M7.8 10.2a2.9 2.9 0 0 1 2.2-2.4"/>',
+    'about': '<circle cx="12" cy="7.8" r="3.8"/><path d="M4.8 20.5c.8-3.9 3.6-6 7.2-6s6.4 2.1 7.2 6"/>',
     'more-ico': '<circle cx="6" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
-    'mail': '<rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M4 7l8 6 8-6"/>',
+    'mail': '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 8 8 5.5L20 8"/>',
 }
+def write_icon_files():
+    """Standalone brand-gradient copies of the nav icons (assets/icons/fd-<name>.svg), generated from NAV_PATHS."""
+    d = ROOT / 'assets' / 'icons'
+    d.mkdir(parents=True, exist_ok=True)
+    for name, inner in NAV_PATHS.items():
+        if name == 'more-ico':
+            continue
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+               f'<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#9b7bff"/><stop offset="1" stop-color="#5ec8ff"/></linearGradient></defs>'
+               f'<g stroke="url(#g)">{inner}</g></svg>\n')
+        f = d / f'fd-{name}.svg'
+        if not f.exists() or f.read_text() != svg:
+            f.write_text(svg)
+write_icon_files()
 def nav_sprite():
     syms = ''.join(
         f'<symbol id=nav-{name} viewBox="0 0 24 24">{inner}</symbol>'
@@ -195,22 +210,18 @@ def nav_sprite():
     )
     grad = (
         '<svg class=nav-grad xmlns="http://www.w3.org/2000/svg" width=0 height=0 aria-hidden=true focusable=false>'
-        '<defs><linearGradient id="nav-brand" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">'
+        '<defs><linearGradient id="nav-brand" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21">'
         '<stop offset="0" stop-color="#9b7bff"></stop><stop offset="1" stop-color="#5ec8ff"></stop></linearGradient></defs>'
         '</svg>'
     )
-    return (f'<svg class=nav-sprite xmlns="http://www.w3.org/2000/svg" width=0 height=0 aria-hidden=true focusable=false fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round>{syms}</svg>{grad}')
+    return (f'<svg class=nav-sprite xmlns="http://www.w3.org/2000/svg" width=0 height=0 aria-hidden=true focusable=false fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round>{syms}</svg>{grad}')
 def nav_ico(name, size=20):
     return (f'<svg class=nav-ico width={size} height={size} aria-hidden=true focusable=false><use href="#nav-{name}"/></svg>')
 def nav_ico_branded(name, size=24):
-    """Desktop side-nav only: paths inlined with a local violet-to-cyan stroke so the gradient is reliable."""
-    gid = f'nb-{name}'
-    inner = NAV_PATHS[name]
+    """Desktop side-nav only: paths inlined so the shared violet-to-cyan gradient (#nav-brand, userSpaceOnUse) can stroke them."""
     return (
         f'<svg class=nav-ico width={size} height={size} viewBox="0 0 24 24" aria-hidden=true focusable=false fill=none stroke-width=2 stroke-linecap=round stroke-linejoin=round>'
-        f'<defs><linearGradient id="{gid}" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="#9b7bff"></stop><stop offset="1" stop-color="#5ec8ff"></stop></linearGradient></defs>'
-        f'<g stroke="url(#{gid})">{inner}</g>'
+        f'<g stroke="url(#nav-brand)">{NAV_PATHS[name]}</g>'
         f'</svg>'
     )
 _NAV_MORE = ''
