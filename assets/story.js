@@ -56,8 +56,12 @@
     function emit(a,b,c,dur,bend){if(parts.length<200) parts.push({a:a,b:b,c:c,t0:t,d:dur,bend:bend});}
     function miniPhone(x,y,s,c,a){ctx.globalAlpha=a; ctx.strokeStyle=c; ctx.lineWidth=1.3; var w=s*.62,h=s; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x-w/2,y-h/2,w,h,s*.14); else ctx.rect(x-w/2,y-h/2,w,h); ctx.stroke(); ctx.fillStyle=c; ctx.globalAlpha=a*.25; ctx.fill();}
     // ---- part 1 drawing helpers (C)
-    function ground(){return H*(narrow()?.56:.8);}
-    function phonePos(){return {x:W*(narrow()?.3:.32), y:ground()};}
+    // Desktop hero uses the viewport, not canvas width: the right-hand canvas is often
+    // under 700px wide on a 1440px screen, which used to draw the phone-layout ground
+    // (starting at 56% height) and leave a tall empty field.
+    function desk(){return matchMedia('(min-width:900px)').matches;}
+    function ground(){return H*(desk()?.80:narrow()?.56:.8);}
+    function phonePos(){return {x:W*(desk()||narrow()?.3:.32), y:ground()};}
     function drawGround(a){ctx.globalAlpha=a; var g=ctx.createLinearGradient(0,ground(),0,H); g.addColorStop(0,'rgba(47,224,200,.10)'); g.addColorStop(1,'rgba(47,224,200,0)'); ctx.fillStyle=g; ctx.fillRect(0,ground(),W,H-ground());
       ctx.strokeStyle='rgba(143,219,255,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,ground()); ctx.lineTo(W,ground()); ctx.stroke();}
     function phone(x,y,s,a,lit){var w=s*.5,h=s; ctx.globalAlpha=a; ctx.fillStyle='#0d1730'; ctx.strokeStyle='#cfe3ff'; ctx.lineWidth=2;
@@ -78,7 +82,7 @@
       // Faint decorative preview of the race clusters, desktop only. 1 dot = 1 satellite from D.race (real counts). No labels or invented numbers.
       if(matchMedia('(max-width:899px)').matches) return;
       if(!R.s||!R.s.length) return;
-      var cx=W*.56, cy=H*.36, m=Math.min(W,H), re=m*.11, rx=m*.28, ry=m*.26, c=m*.0036;
+      var m=desk()?Math.min(W*1.08,H*.64):Math.min(W,H), cx=W*.56, cy=H*(desk()?.42:.36), re=m*.12, rx=m*.28, ry=m*.26, c=m*.0036;
       var HANG={'starlink-dtc':180,'ast':-40,'globalstar':2,'lynk':34,'skylo':64};
       var spin=STILL?0:t/90000;
       ctx.save();
@@ -105,14 +109,15 @@
       });
       ctx.restore();
     }
-    var sz=function(){return H*(narrow()?.14:.2);};
+    var sz=function(){return desk()?Math.min(W,H)*.16:H*(narrow()?.14:.2);};
+    var phn=function(){return !desk()&&narrow();};
     var S={
       intro:function(p,a){starfield(a); drawHeroClusters(a); drawGround(a); var P=phonePos(), s=sz(), rise=STILL?1:ease(t/1400); phone(P.x,P.y+(1-rise)*s*1.2,s,a); if(rise>.95) ripples(P.x,P.y-s*.9,-Math.PI/2+.5,'#5ec8ff',a);},
-      phone:function(p,a){starfield(a); drawGround(a); var P=phonePos(), s=sz(); phone(P.x,P.y,s,a); var tx=W*(narrow()?.78:.72); tower(tx,ground(),H*(narrow()?.22:.32),a); dash(P.x+s*.25,P.y-s*.8,tx,ground()-H*(narrow()?.22:.32),'#f5c26b',a,1); ripples(P.x,P.y-s*.9,-Math.PI/2+.5,'#5ec8ff',a);},
-      tower:function(p,a){starfield(a); drawGround(a); var P=phonePos(), s=sz(); phone(P.x,P.y,s,a,'#7f93a8'); var tx=W*(narrow()?.78:.72)+ease(cl(p*1.4-.1))*W*.5, k=1-ease(cl(p*1.4-.1));
-        tower(tx,ground(),H*(narrow()?.22:.32),a); dash(P.x+s*.25,P.y-s*.8,tx,ground()-H*(narrow()?.22:.32),'#f5c26b',a*k,1);
+      phone:function(p,a){starfield(a); drawGround(a); var P=phonePos(), s=sz(); phone(P.x,P.y,s,a); var tx=W*(phn()?.78:.72); tower(tx,ground(),H*(phn()?.22:.32),a); dash(P.x+s*.25,P.y-s*.8,tx,ground()-H*(phn()?.22:.32),'#f5c26b',a,1); ripples(P.x,P.y-s*.9,-Math.PI/2+.5,'#5ec8ff',a);},
+      tower:function(p,a){starfield(a); drawGround(a); var P=phonePos(), s=sz(); phone(P.x,P.y,s,a,'#7f93a8'); var tx=W*(phn()?.78:.72)+ease(cl(p*1.4-.1))*W*.5, k=1-ease(cl(p*1.4-.1));
+        tower(tx,ground(),H*(phn()?.22:.32),a); dash(P.x+s*.25,P.y-s*.8,tx,ground()-H*(phn()?.22:.32),'#f5c26b',a*k,1);
         if(k<.4){ctx.globalAlpha=a*(1-k/.4); ctx.fillStyle='#ff9a8a'; ctx.font='600 '+Math.round(H*.03)+'px "Inter Tight",system-ui'; ctx.textAlign='center'; ctx.fillText('No service',P.x,P.y-s-18);}},
-      sat:function(p,a){starfield(a); drawGround(a); var P=phonePos(), s=sz(); phone(P.x,P.y,s,a,'#6ee79a'); var sx=W*(narrow()?.7:.68), sy=H*(narrow()?.12:.2)-(1-ease(p*2))*H*.4, k=ease(cl(p*2-.5));
+      sat:function(p,a){starfield(a); drawGround(a); var P=phonePos(), s=sz(); phone(P.x,P.y,s,a,'#6ee79a'); var sx=W*(phn()?.7:.68), sy=H*(phn()?.12:.2)-(1-ease(p*2))*H*.4, k=ease(cl(p*2-.5));
         ctx.globalAlpha=a*.25; ctx.strokeStyle='#5ec8ff'; ctx.lineWidth=1; ctx.beginPath(); ctx.ellipse(W*.5,H*1.6,W*.9,H*1.4,0,Math.PI*1.1,Math.PI*1.9); ctx.stroke();
         sat(sx,sy,H*.09,a); dash(P.x,P.y-s,sx,sy,'#6ee79a',a,k); if(k>=1&&!STILL){for(var i=0;i<3;i++){var u=(t/1100+i/3)%1, up=i%2===0; var x=up?P.x+(sx-P.x)*u:sx+(P.x-sx)*u, y=up?(P.y-s)+(sy-P.y+s)*u:sy+(P.y-s-sy)*u; ctx.globalAlpha=a; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x,y,3.5,0,7); ctx.fill();}}},
       race:function(p,a){
@@ -199,8 +204,10 @@
         lastP=p; cur={k:k,p:p};
       }
       var fr=fig.getBoundingClientRect(), wr=wrap.getBoundingClientRect(), stick=parseFloat(getComputedStyle(fig).top)||0;
-      // Stuck only while this story is actually on screen, so a fixed beat card cannot linger over later sections.
-      wrap.classList.toggle('is-stuck', fr.top<=stick+1 && wr.bottom>stick+8);
+      // Stuck only while this story is actually on screen, so a fixed beat card cannot linger over later sections
+      // (in landscape the last card would otherwise sit over the orbital globe).
+      var nxt=sec.nextElementSibling, leave=nxt&&nxt.getBoundingClientRect().top<vh*.5;
+      wrap.classList.toggle('is-stuck', fr.top<=stick+1 && wr.bottom>stick+8 && !leave);
       syncPad();}
     function draw(){ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); var fa=STILL?1:cl((t-fadeT)/350);
       if(prev&&fa<1&&prev.k!=='race') S[prev.k](prev.p,1-fa); S[cur.k](cur.p,fa); ctx.globalAlpha=1;}
