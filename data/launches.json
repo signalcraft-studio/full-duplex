@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-02T08:35:49Z",
- "full_fetched_at": "2026-12-02T08:35:49Z",
+ "fetched_at": "2026-12-03T10:42:02Z",
+ "full_fetched_at": "2026-12-03T10:42:02Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -17,7 +17,7 @@
    "rocket": "Falcon 9 Block 5",
    "mission": "CHORUS",
    "mission_type": "Earth Science",
-   "mission_description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivalled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
+   "mission_description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
    "orbit": "LEO",
    "mission_agencies": [],
    "pad": "Space Launch Complex 40",
@@ -26,7 +26,7 @@
    "pad_lat": 28.56194122,
    "pad_lon": -80.57735736,
    "webcast_live": false,
-   "last_updated": "2026-11-25T18:22:04Z",
+   "last_updated": "2026-12-02T20:29:33Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
    "queries": [
     "spacex"
@@ -90,6 +90,68 @@
    "webcast_live": false,
    "last_updated": "2026-11-30T19:46:24Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
+   "slug": "falcon-9-block-5-nrol-53",
+   "name": "Falcon 9 Block 5 | NROL-53",
+   "net": "2026-12-10T13:50:00Z",
+   "window_start": "2026-12-10T13:50:00Z",
+   "window_end": "2026-12-10T15:53:00Z",
+   "precision": "Minute",
+   "status": "To Be Confirmed",
+   "status_abbrev": "TBC",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "NROL-53",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
+   "orbit": "N/A",
+   "mission_agencies": [
+    "National Reconnaissance Office"
+   ],
+   "pad": "Space Launch Complex 4E",
+   "location": "Vandenberg SFB, CA, USA",
+   "tz": "America/Los_Angeles",
+   "pad_lat": 34.632,
+   "pad_lon": -120.611,
+   "webcast_live": false,
+   "last_updated": "2026-12-02T19:56:43Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
+   "slug": "falcon-9-block-5-ussf-xxx-th-4",
+   "name": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
+   "net": "2026-12-13T00:20:00Z",
+   "window_start": "2026-12-13T00:20:00Z",
+   "window_end": "2026-12-13T04:20:00Z",
+   "precision": "Minute",
+   "status": "To Be Confirmed",
+   "status_abbrev": "TBC",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "USSF-xxx (\"TH-4\")",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
+   "orbit": "PO",
+   "mission_agencies": [
+    "United States Space Force"
+   ],
+   "pad": "Space Launch Complex 4E",
+   "location": "Vandenberg SFB, CA, USA",
+   "tz": "America/Los_Angeles",
+   "pad_lat": 34.632,
+   "pad_lon": -120.611,
+   "webcast_live": false,
+   "last_updated": "2026-12-02T20:04:54Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/",
    "queries": [
     "spacex"
    ]
@@ -2996,66 +3058,6 @@
    "webcast_live": false,
    "last_updated": "2024-10-04T18:22:57Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d259059a-52f0-41fe-88eb-da4f17ae0da2/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "7d1736d2-56e0-43a2-8665-4daf5074e65b",
-   "slug": "falcon-heavy-astrobotic-3",
-   "name": "Falcon Heavy | Astrobotic-3",
-   "net": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z",
-   "window_end": "2027-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon Heavy",
-   "mission": "Astrobotic-3",
-   "mission_type": "Robotic Exploration",
-   "mission_description": "Third Astrobotic lunar mission, details TBA.",
-   "orbit": "LO",
-   "mission_agencies": [],
-   "pad": "Launch Complex 39A",
-   "location": "Kennedy Space Center, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.60822681,
-   "pad_lon": -80.60428186,
-   "webcast_live": false,
-   "last_updated": "2026-04-06T13:01:31Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "c1bd775a-2fff-45bb-9726-765b69817c19",
-   "slug": "falcon-heavy-ussf-75",
-   "name": "Falcon Heavy | USSF-75",
-   "net": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z",
-   "window_end": "2027-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon Heavy",
-   "mission": "USSF-75",
-   "mission_type": "Government/Top Secret",
-   "mission_description": "Classified payload for the United States Space Force",
-   "orbit": "Direct-GEO",
-   "mission_agencies": [
-    "United States Space Force"
-   ],
-   "pad": "Launch Complex 39A",
-   "location": "Kennedy Space Center, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.60822681,
-   "pad_lon": -80.60428186,
-   "webcast_live": false,
-   "last_updated": "2026-11-30T18:40:57Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c1bd775a-2fff-45bb-9726-765b69817c19/",
    "queries": [
     "spacex"
    ]
