@@ -50,6 +50,18 @@
    "tag": "starlink"
   },
   {
+   "slug": "l-starship-starlink-group-31-3-starship-flight-16",
+   "key": "69b4c3d153",
+   "kind": "flight",
+   "page": "launches/flight/?l=starship-starlink-group-31-3-starship-flight-16&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · December 2026",
+   "title": "Starlink Group 31-3 (Starship Flight 16)",
+   "sub": "Starship V3",
+   "tag": "starlink"
+  },
+  {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-05",
    "key": "f9f8535d7b",
    "kind": "flight",
@@ -158,18 +170,6 @@
    "tag": "other"
   },
   {
-   "slug": "l-falcon-9-block-5-inmarsat-7-f1-gx-7",
-   "key": "f179c43dab",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-inmarsat-7-f1-gx-7&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · 2027",
-   "title": "Inmarsat-7 F1 (GX-7)",
-   "sub": "Falcon 9",
-   "tag": "other"
-  },
-  {
    "slug": "l-new-glenn-bluebird-block-2",
    "key": "8f578619f7",
    "kind": "flight",
@@ -235,14 +235,14 @@
   },
   {
    "slug": "flight-globe",
-   "key": "afc2c6c778",
+   "key": "d9abb87e40",
    "kind": "canvas",
    "page": "launches/flight/?nowelcome",
    "sel": "#glview",
    "layout": "square",
    "kicker": "After deployment · real orbits",
    "title": "Where the newest satellites are right now",
-   "sub": "98 satellites from 5 recent broadband and phone-network launches"
+   "sub": "80 satellites from 4 recent broadband and phone-network launches"
   },
   {
    "slug": "sat-scale",

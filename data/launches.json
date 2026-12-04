@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-03T10:42:02Z",
- "full_fetched_at": "2026-12-03T10:42:02Z",
+ "fetched_at": "2026-12-04T07:16:15Z",
+ "full_fetched_at": "2026-12-04T07:16:15Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -67,12 +67,12 @@
    "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
    "slug": "falcon-9-block-5-oneweb-21",
    "name": "Falcon 9 Block 5 | OneWeb 21",
-   "net": "2026-12-06T15:44:00Z",
-   "window_start": "2026-12-06T15:44:00Z",
-   "window_end": "2026-12-06T16:48:00Z",
+   "net": "2026-12-06T15:54:00Z",
+   "window_start": "2026-12-06T15:54:00Z",
+   "window_end": "2026-12-06T15:54:00Z",
    "precision": "Minute",
-   "status": "To Be Confirmed",
-   "status_abbrev": "TBC",
+   "status": "Go for Launch",
+   "status_abbrev": "Go",
    "provider": "SpaceX",
    "rocket": "Falcon 9 Block 5",
    "mission": "OneWeb 21",
@@ -88,7 +88,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-11-30T19:46:24Z",
+   "last_updated": "2026-12-03T21:07:22Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
    "queries": [
     "spacex"
@@ -98,12 +98,12 @@
    "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
    "slug": "falcon-9-block-5-nrol-53",
    "name": "Falcon 9 Block 5 | NROL-53",
-   "net": "2026-12-10T13:50:00Z",
-   "window_start": "2026-12-10T13:50:00Z",
-   "window_end": "2026-12-10T15:53:00Z",
+   "net": "2026-12-10T14:01:00Z",
+   "window_start": "2026-12-10T14:01:00Z",
+   "window_end": "2026-12-10T15:21:00Z",
    "precision": "Minute",
-   "status": "To Be Confirmed",
-   "status_abbrev": "TBC",
+   "status": "Go for Launch",
+   "status_abbrev": "Go",
    "provider": "SpaceX",
    "rocket": "Falcon 9 Block 5",
    "mission": "NROL-53",
@@ -119,7 +119,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-02T19:56:43Z",
+   "last_updated": "2026-12-04T05:36:02Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
    "queries": [
     "spacex"
@@ -278,6 +278,37 @@
    "webcast_live": false,
    "last_updated": "2026-11-20T18:33:02Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+   "slug": "starship-starlink-group-31-3-starship-flight-16",
+   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "net": "2026-12-31T00:00:00Z",
+   "window_start": "2026-12-31T00:00:00Z",
+   "window_end": "2026-12-31T00:00:00Z",
+   "precision": "Month",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Starship V3",
+   "mission": "Starlink Group 31-3 (Starship Flight 16)",
+   "mission_type": "Communications",
+   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
+   "orbit": "LEO",
+   "mission_agencies": [
+    "SpaceX"
+   ],
+   "pad": "Orbital Launch Pad 2",
+   "location": "SpaceX Starbase, TX, USA",
+   "tz": "America/Chicago",
+   "pad_lat": 25.99677,
+   "pad_lon": -97.15799,
+   "webcast_live": false,
+   "last_updated": "2026-12-03T20:17:55Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
    "queries": [
     "spacex"
    ]
@@ -3029,35 +3060,6 @@
    "webcast_live": false,
    "last_updated": "2023-09-11T12:44:49Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bb0b2d4-8553-44a4-bb02-488499ec9698/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "d259059a-52f0-41fe-88eb-da4f17ae0da2",
-   "slug": "falcon-9-block-5-thaicom-10",
-   "name": "Falcon 9 Block 5 | Thaicom 10",
-   "net": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z",
-   "window_end": "2027-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "Thaicom 10",
-   "mission_type": "Communications",
-   "mission_description": "Thaicom 10, built by Airbus Defence and Space, will provide over 120 gigabits per second (Gbps) of capacity, with flexibility and instant configuration to adapt dynamically to the customers’ needs. The satellite will provide extended connectivity over the region for Thaicom’s customers and partners across the Asia Pacific.",
-   "orbit": "GTO",
-   "mission_agencies": [],
-   "pad": "Unknown Pad",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.458,
-   "pad_lon": -80.528,
-   "webcast_live": false,
-   "last_updated": "2024-10-04T18:22:57Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d259059a-52f0-41fe-88eb-da4f17ae0da2/",
    "queries": [
     "spacex"
    ]
