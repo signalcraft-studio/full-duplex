@@ -1,45 +1,16 @@
 {
- "fetched_at": "2026-12-04T07:16:15Z",
- "full_fetched_at": "2026-12-04T07:16:15Z",
+ "fetched_at": "2026-12-04T16:17:18Z",
+ "full_fetched_at": "2026-12-04T16:17:18Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
-  {
-   "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
-   "slug": "falcon-9-block-5-chorus",
-   "name": "Falcon 9 Block 5 | CHORUS",
-   "net": "2026-12-04T12:55:00Z",
-   "window_start": "2026-12-04T12:55:00Z",
-   "window_end": "2026-12-04T13:24:00Z",
-   "precision": "Minute",
-   "status": "Go for Launch",
-   "status_abbrev": "Go",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "CHORUS",
-   "mission_type": "Earth Science",
-   "mission_description": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
-   "orbit": "LEO",
-   "mission_agencies": [],
-   "pad": "Space Launch Complex 40",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.56194122,
-   "pad_lon": -80.57735736,
-   "webcast_live": false,
-   "last_updated": "2026-12-02T20:29:33Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8bf5f61e-a7e1-41e6-aede-7b87e4beebab/",
-   "queries": [
-    "spacex"
-   ]
-  },
   {
    "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
    "slug": "falcon-9-block-5-nrol-132",
    "name": "Falcon 9 Block 5 | NROL-132",
-   "net": "2026-12-04T20:02:00Z",
+   "net": "2026-12-04T20:17:56Z",
    "window_start": "2026-12-04T20:02:00Z",
    "window_end": "2026-12-04T23:02:00Z",
-   "precision": "Minute",
+   "precision": "Second",
    "status": "Go for Launch",
    "status_abbrev": "Go",
    "provider": "SpaceX",
@@ -57,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-02T02:57:26Z",
+   "last_updated": "2026-12-04T14:48:31Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
    "queries": [
     "spacex"
@@ -3060,6 +3031,35 @@
    "webcast_live": false,
    "last_updated": "2023-09-11T12:44:49Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bb0b2d4-8553-44a4-bb02-488499ec9698/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "d259059a-52f0-41fe-88eb-da4f17ae0da2",
+   "slug": "falcon-9-block-5-thaicom-10",
+   "name": "Falcon 9 Block 5 | Thaicom 10",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "Thaicom 10",
+   "mission_type": "Communications",
+   "mission_description": "Thaicom 10, built by Airbus Defence and Space, will provide over 120 gigabits per second (Gbps) of capacity, with flexibility and instant configuration to adapt dynamically to the customers’ needs. The satellite will provide extended connectivity over the region for Thaicom’s customers and partners across the Asia Pacific.",
+   "orbit": "GTO",
+   "mission_agencies": [],
+   "pad": "Unknown Pad",
+   "location": "Cape Canaveral SFS, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.458,
+   "pad_lon": -80.528,
+   "webcast_live": false,
+   "last_updated": "2024-10-04T18:22:57Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d259059a-52f0-41fe-88eb-da4f17ae0da2/",
    "queries": [
     "spacex"
    ]
