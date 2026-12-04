@@ -10,6 +10,15 @@ about every 2 hours, so never fetch more often than that. This script refuses to
 MIN_HOURS of the last successful fetch (unless --force) and is run from the scheduled launches workflow
 (4 times a day). Pages never call CelesTrak: browsers only read the cached JSON from our own site.
 If CelesTrak fails or blocks us (HTTP 403), the cached file is kept unchanged.
+
+--fleets writes data/gp-fleets.json instead: the whole phone-capable fleets for the Satellites page globe's
+"Phone-capable fleets" layer (run once a day from the daily data workflow). Each fleet is identified by name in
+CelesTrak's GP data, then kept only if CelesTrak's SATCAT marks it as a working payload (OPS_STATUS_CODE + P B S X):
+  Starlink Direct to Cell: GP NAME=[DTC], names "STARLINK-NNNNN [DTC]" (CelesTrak's own DTC tag; test objects excluded)
+  AST SpaceMobile BlueBird: NAME=SPACEMOBILE (CelesTrak's name for BlueBirds) plus BLUEWALKER-3, debris excluded
+  Globalstar: NAME=GLOBALSTAR, second generation only (launched 2010 on), the satellites recent iPhones use
+  Lynk: NAME=LYNK
+Counts are whatever CelesTrak publishes; they can differ from the sourced counts in data/constellations.json.
 """
 import json, re, sys, time, pathlib, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
@@ -20,6 +29,18 @@ GP = 'https://celestrak.org/NORAD/elements/gp.php?GROUP=last-30-days&FORMAT=json
 SATCAT = 'https://celestrak.org/satcat/records.php?INTDES={}&FORMAT=json'
 UA = 'FullDuplexSite/1.0 (+https://fullduplexhq.com/; cached 4x daily)'
 MIN_HOURS = 3
+FLEETS_OUT = ROOT / 'data' / 'gp-fleets.json'
+FLEETS_MIN_HOURS = 20
+GP_NAME = 'https://celestrak.org/NORAD/elements/gp.php?NAME={}&FORMAT=json'
+SATCAT_NAME = 'https://celestrak.org/satcat/records.php?NAME={}&FORMAT=json'
+WORKING = set('+PBSX')
+# fleet id, network id (matches NETS), display name, [(CelesTrak name query, keep regex, min launch year)]
+FLEETS = [
+    ('starlink-dtc', 'starlink', 'Starlink Direct to Cell', [('[DTC]', r'^STARLINK-\d+ \[DTC\]$', 0)]),
+    ('ast', 'ast', 'AST SpaceMobile BlueBird', [('SPACEMOBILE', r'^SPACEMOBILE-\d+$', 0), ('BLUEWALKER', r'^BLUEWALKER-3$', 0)]),
+    ('globalstar', 'globalstar', 'Globalstar', [('GLOBALSTAR', r'^GLOBALSTAR M\d+$', 2010)]),
+    ('lynk', 'lynk', 'Lynk', [('LYNK', r'^LYNK', 0)]),
+]
 # name pattern -> (network id, display name, phone-capable?)
 NETS = [
     (r'^STARLINK', 'starlink', 'Starlink', False),
@@ -46,7 +67,47 @@ def net_of(name):
         if re.search(rx, name): return k, label, phone
     return None
 
+def fleets(force):
+    old = json.loads(FLEETS_OUT.read_text()) if FLEETS_OUT.exists() else {}
+    if old.get('fetched_at') and not force:
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(old['fetched_at'].replace('Z', '+00:00'))
+        if age < timedelta(hours=FLEETS_MIN_HOURS):
+            print(f'gp-fleets.json is {age} old; skipping.'); return
+    out_f = []
+    try:
+        for fid, net, label, queries in FLEETS:
+            objs, seen, notes = [], set(), []
+            for q, rx, y0 in queries:
+                qs = urllib.request.quote(q)
+                gp = get(GP_NAME.format(qs)); time.sleep(1)
+                cat = get(SATCAT_NAME.format(qs)); time.sleep(1)
+                if not isinstance(gp, list) or not isinstance(cat, list): raise RuntimeError(f'no data for {q}')
+                st = {c['NORAD_CAT_ID']: c for c in cat}
+                n_name = n_drop = 0
+                for o in gp:
+                    if not re.search(rx, o.get('OBJECT_NAME', '')) or o['NORAD_CAT_ID'] in seen: continue
+                    if y0 and int(o['OBJECT_ID'][:4]) < y0: continue
+                    n_name += 1
+                    c = st.get(o['NORAD_CAT_ID']) or {}
+                    if c.get('OBJECT_TYPE') not in (None, 'PAY') or (c.get('OPS_STATUS_CODE') or '?') not in WORKING:
+                        n_drop += 1; continue
+                    seen.add(o['NORAD_CAT_ID'])
+                    r = {k: o[k] for k in KEEP if k in o}; r['LAUNCH_DATE'] = c.get('LAUNCH_DATE'); objs.append(r)
+                notes.append(f'{q}: {n_name} named in GP data, {n_drop} not marked working in SATCAT')
+            if not objs: raise RuntimeError(f'{label}: nothing found, keeping cache')
+            objs.sort(key=lambda x: x['NORAD_CAT_ID'])
+            out_f.append({'id': fid, 'net': net, 'label': label, 'phone': True, 'n': len(objs), 'notes': notes, 'objects': objs})
+            print(label, len(objs), '|', '; '.join(notes))
+    except (urllib.error.URLError, RuntimeError, ValueError, KeyError) as e:
+        print('CelesTrak fleets fetch failed, keeping cache:', e); return
+    out = {'fetched_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+           'source': 'CelesTrak GP data (OMM JSON) by satellite name, filtered to payloads CelesTrak SATCAT marks as working',
+           'source_url': 'https://celestrak.org/NORAD/elements/', 'fleets': out_f}
+    FLEETS_OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(f"Wrote {FLEETS_OUT.name}: {sum(f['n'] for f in out_f)} satellites")
+
 def main():
+    if '--fleets' in sys.argv: return fleets('--force' in sys.argv)
     force = '--force' in sys.argv
     src = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--from-file=')), None)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}

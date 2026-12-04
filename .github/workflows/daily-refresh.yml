@@ -32,11 +32,15 @@ jobs:
       - run: pip install pillow
       - name: Run the daily checks
         run: python3 scripts/daily_refresh.py
+      # Whole phone-capable fleets for the Satellites page globe (data/gp-fleets.json, CelesTrak GP + SATCAT,
+      # about 8 small requests once a day). A CelesTrak failure keeps the cache and never blocks the daily check.
+      - name: Fetch phone-capable fleet orbits
+        run: python3 scripts/fetch_gp.py --fleets || true
       - name: Build, commit and push
         run: |
           git config user.name "Full Duplex bot"
           git config user.email "actions@users.noreply.github.com"
-          DATA="data/constellations.json data/race.json data/refresh.json src/resources.json"
+          DATA="data/constellations.json data/race.json data/refresh.json src/resources.json data/gp-fleets.json"
           mkdir -p /tmp/fd && for f in $DATA; do cp "$f" "/tmp/fd/$(echo $f | tr / _)"; done
           # "Refresh launches" may push while we run. Each attempt starts from the latest main,
           # puts our checked data files back and rebuilds, so generated pages never conflict.
