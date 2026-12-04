@@ -1665,7 +1665,8 @@ body.nav-more-open{overflow:hidden}
 .glc-p{margin:.55rem 0 0;font-weight:600}.glc-p.is-phone{color:#6ee79a}.glc-p.is-dish{color:#f5c26b}
 .glc-x{position:absolute;top:.35rem;right:.35rem;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer}
 .glc-x:hover,.glc-x:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
-@media (max-width:520px){.gl-card dl{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.gl-card dl{grid-template-columns:1fr 1fr}.gl-layer{display:grid;grid-template-columns:1fr 1fr;width:100%;box-sizing:border-box}.gl-layer .chip{padding:.45rem .4rem;font-size:.8rem}}
+.glx .gl-layer{margin-top:.9rem}
 .glx .gl-head{grid-area:h;min-width:0}.glx .ov-copy{grid-area:c}.glx .ov-fig{grid-area:f}
 .glx{grid-template-areas:"h" "f" "c"}
 .glx .gl-head .ov-intro{margin-bottom:0}

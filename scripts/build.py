@@ -1463,7 +1463,7 @@ def live_globe(root, where):
     gsh = share_item('sat-globe', text='Where the satellites are right now: '
                      + (f'{n_rec} from the last 30 days of launches and ' if GPR else '') + (f'{n_fl:,} phone-capable satellites, ' if GPF else '')
                      + 'placed on their real orbits. Tap a dot to see what it is.',
-                     title='Where the satellites are right now', path='satellites/', anchor='gl-h',
+                     title='Where the satellites are right now', path='satellites/', anchor='live-globe',
                      desc='The newest broadband and phone satellites, plus the Starlink Direct to Cell, AST SpaceMobile, Globalstar and Lynk fleets, on their real orbits from CelesTrak data.',
                      alt='Globe of broadband and phone satellites at their computed positions',
                      render={'kind': 'canvas', 'page': 'satellites/?nowelcome', 'sel': '#glview', 'layout': 'square', 'kicker': 'Live · real orbits',
@@ -1480,10 +1480,10 @@ def live_globe(root, where):
             '<div id=gl-card class=gl-card tabindex=-1 role=group aria-labelledby=glc-n hidden><button type=button class=glc-x aria-label="Close satellite details">×</button>'
             '<p class=glc-n id=glc-n></p><p class=glc-net></p><dl><div><dt>Height now</dt><dd class=glc-h></dd></div><div><dt>Speed</dt><dd class=glc-v></dd></div><div><dt>Launched</dt><dd class=glc-d></dd></div></dl>'
             '<p class=glc-p></p></div><p id=gl-live class=sr role=status aria-live=polite></p>')
-    return (f'<section class="orbit flg glx" id=live-globe aria-labelledby=gl-h data-base="{root}">'
-            f'<div class=gl-head><p class=kicker>Live · real orbits</p><h2 id=gl-h>Where the satellites are right now</h2>'
-            f'<p class=ov-intro>Every dot is a real satellite, placed using its latest published orbit and moving in real time. Start with the newest broadband and phone-network launches, or switch to the phone-capable fleets. Tap or click a dot to see what it is.</p></div>'
-            f'<div class=ov-copy>' + layer +
+    return (f'<section class="orbit flg glx" id=live-globe aria-labelledby=lg-h data-base="{root}">'
+            f'<div class=gl-head><p class=kicker>Live · real orbits</p><h2 id=lg-h>Where the satellites are right now</h2>'
+            f'<p class=ov-intro>Every dot is a real satellite on its latest published orbit, moving in real time. Tap or click one to see what it is.</p>' + layer + '</div>'
+            f'<div class=ov-copy>' +
             f'<div data-for-layer=recent><p class=gl-k id=gl-chips-h>Highlight a launch</p><div class=gl-chips id=gl-chips role=group aria-labelledby=gl-chips-h></div><p class=gl-sum id=gl-sum></p></div>'
             + fleet_p +
             f'<p class=gl-k id=gl-nets-h>Show or hide a network</p><div class="gl-chips gl-nets" id=gl-nets role=group aria-labelledby=gl-nets-h></div>'
@@ -2242,7 +2242,7 @@ def globe_tile():
     line = f'{n_rec} satellites from the last 30 days of launches' + (f' and {n_fl:,} phone-capable satellites' if GPF else '') + ', placed on their real orbits and moving in real time. Tap or click any dot to see what it is.'
     return (f'<section class="card gtile" aria-labelledby=gt-h>{img}<div class=gt-copy><p class=kicker>Live · real orbits</p>'
             f'<h2 id=gt-h><a href="satellites/#live-globe">Where the satellites are right now</a></h2><p>{line}</p>'
-            f'<p class=gt-cta><a class="btn ghost sm" href="satellites/#live-globe" aria-label="Open the live satellite globe">Open the live globe</a></p></div></section>')
+            f'<p class=gt-cta><a class="btn ghost sm" href="satellites/#live-globe">Open the live globe</a></p></div></section>')
 # ---------------------------------------------------------------- home
 feat, rest = arts[0], arts[1:]
 ST1, ST2 = story()
