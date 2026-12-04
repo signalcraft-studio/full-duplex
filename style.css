@@ -1486,7 +1486,7 @@ html.hr-clip .hr-clipcta b{background:linear-gradient(135deg,var(--violet),var(-
   header.site .side-nav,header.site .nav-foot{display:none}
   .tabbar{
     position:fixed;left:0;right:0;bottom:0;z-index:45;
-    display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
+    display:grid;grid-template-columns:repeat(6,1fr);align-items:end;
     gap:0;margin:0;padding:.2rem .2rem calc(.2rem + env(safe-area-inset-bottom,0px));
     background:var(--bg);
     border-top:1px solid var(--line);
@@ -1641,3 +1641,41 @@ body.nav-more-open{overflow:hidden}
 .su-compact .su-in{flex:none;width:100%;box-sizing:border-box}
 @media (max-width:600px){.su-in{flex:none;width:100%;box-sizing:border-box}}
 #get-signal{scroll-margin-top:5rem}
+/* live satellite globe at the top of /satellites/ (preview 4 Dec 2026; assets/flight-globe.js) */
+.glx{margin:0 0 1.6rem}
+.glx .ov-copy{min-width:0}
+.gl-k{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:.9rem 0 .1rem}
+.gl-layer{display:inline-flex;flex-wrap:wrap;gap:.3rem;padding:.25rem;border:1px solid var(--line-2);border-radius:999px;margin:.2rem 0 .3rem}
+.gl-layer .chip{border-color:transparent;font-size:.84rem;font-weight:600;padding:.45rem .9rem;min-height:36px}
+.gl-layer .chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#06101c}
+.glx .gl-chips .chip{min-height:34px}
+.gl-nets .chip[aria-pressed=false]{color:var(--dim);border-style:dashed}
+.gl-nets .chip[aria-pressed=false] i{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--dim)}
+.gl-nets .chip[aria-pressed=true]{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.gl-fleet{font-size:.92rem;color:#cfdbe8;margin:.6rem 0 .2rem}
+.glx [hidden]{display:none!important}
+.gl-pick{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3rem .7rem;margin:1.1rem 0 0;font-size:.82rem;color:var(--dim)}
+.gl-card{position:relative;z-index:2;margin:.7rem auto 0;max-width:24rem;border:1px solid rgba(94,200,255,.35);border-radius:14px;background:linear-gradient(180deg,#101b30,#0b1324);padding:.75rem 2.4rem .8rem 1rem;font-size:.88rem}
+.gl-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.glc-n{font-family:var(--f-head);font-weight:600;color:#fff;font-size:1rem;margin:0}
+.glc-net{color:var(--muted);margin:.1rem 0 .5rem}
+.gl-card dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem .8rem;margin:0}
+.gl-card dt{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.gl-card dd{margin:0;color:#fff;font-variant-numeric:tabular-nums}
+.glc-p{margin:.55rem 0 0;font-weight:600}.glc-p.is-phone{color:#6ee79a}.glc-p.is-dish{color:#f5c26b}
+.glc-x{position:absolute;top:.35rem;right:.35rem;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer}
+.glc-x:hover,.glc-x:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
+@media (max-width:520px){.gl-card dl{grid-template-columns:1fr 1fr}}
+.glx .gl-head{grid-area:h;min-width:0}.glx .ov-copy{grid-area:c}.glx .ov-fig{grid-area:f}
+.glx{grid-template-areas:"h" "f" "c"}
+.glx .gl-head .ov-intro{margin-bottom:0}
+@media (min-width:860px){.glx{grid-template-areas:"h f" "c f";grid-template-rows:auto 1fr;align-items:start}.glx .ov-fig{align-self:center}}
+/* home tile linking to the live globe */
+.gtile{display:grid;gap:1rem 1.6rem;align-items:center;margin:0 0 2.5rem;padding:1rem}
+.gtile .gt-img{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0a1222;max-width:220px;box-shadow:0 0 0 1px rgba(94,200,255,.25),0 0 40px rgba(94,200,255,.12)}
+/* crop the globe out of the flight-view share card (1200x630; globe panel about x 650-1150, y 64-564) */
+.gtile .gt-img img{position:absolute;left:-130%;top:-12.8%;width:240%;max-width:none;height:auto;display:block}
+.gtile h2{margin:.1rem 0 .4rem;font-size:1.3rem}.gtile h2 a{color:#fff;text-decoration:none}.gtile h2 a:hover{color:var(--cyan)}
+.gtile p{margin:.2rem 0;color:#cfdbe8}.gtile .gt-cta{margin:.7rem 0 0}
+@media (min-width:600px){.gtile{grid-template-columns:180px 1fr;padding:1.1rem 1.4rem}}
+@media (max-width:599px){.gtile{grid-template-columns:96px 1fr;gap:.8rem}.gtile h2{font-size:1.08rem}.gtile .gt-copy>p:not(.kicker):not(.gt-cta){font-size:.88rem}}

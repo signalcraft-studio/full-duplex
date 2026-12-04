@@ -325,6 +325,17 @@
    "title": "Globalstar",
    "sub": "32 in orbit · Talks to ordinary phones",
    "color": "#b58cff"
+  },
+  {
+   "slug": "sat-globe",
+   "key": "9df0000056",
+   "kind": "canvas",
+   "page": "satellites/?nowelcome",
+   "sel": "#glview",
+   "layout": "square",
+   "kicker": "Live · real orbits",
+   "title": "Where the satellites are right now",
+   "sub": "80 satellites from 4 recent broadband and phone-network launches"
   }
  ]
 }

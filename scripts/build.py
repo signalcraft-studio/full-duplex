@@ -167,7 +167,7 @@ def signal_block(root, surface, variant='full', heading_level=2, heading=None, i
             f'<a class=more href="{esc(SITE["archive_url"])}">Read past issues</a></p></div></section>')
 
 # ---------------------------------------------------------------- chrome
-NAV = [('index.html', 'Home'), ('tracker.html', 'Tracker'), ('check/index.html', 'Check my phone'), ('launches/index.html', 'Launches'), ('articles/index.html', 'Articles'), ('explainers/index.html', 'Explainers'), ('inner-signal/index.html', 'Inner Signal'), ('satellites/index.html', 'Satellites'), ('resources/index.html', 'Resources'), ('search.html', 'Search'), ('about.html', 'About')]
+NAV = [('index.html', 'Home'), ('tracker.html', 'Tracker'), ('check/index.html', 'Check my phone'), ('launches/index.html', 'Launches'), ('satellites/index.html', 'Satellites'), ('articles/index.html', 'Articles'), ('explainers/index.html', 'Explainers'), ('inner-signal/index.html', 'Inner Signal'), ('resources/index.html', 'Resources'), ('search.html', 'Search'), ('about.html', 'About')]
 
 LOGO_MARK = ('<svg class=mark viewBox="254 250 516 516" width="44" height="44" aria-hidden="true" focusable="false">'
              '<g fill="none" stroke-width="32" stroke-linecap="round"><path d="M279 505A233 233 0 0 1 644.3 313.2" stroke="#00cfff"/><path d="M744.9 511.9A233 233 0 0 1 383.7 699.5" stroke="#fff"/></g><circle cx="423" cy="432" r="10" fill="#00cfff"/><path transform="translate(426 517.5) rotate(-15)" fill="#00cfff" fill-rule="evenodd" d="M-23.5 -57.5h47a5 5 0 0 1 5 5v105a5 5 0 0 1 -5 5h-47a5 5 0 0 1 -5 -5v-105a5 5 0 0 1 5 -5zM-8.5 -48h17.0a5.5 5.5 0 0 1 5.5 5.5v0.0a5.5 5.5 0 0 1 -5.5 5.5h-17.0a5.5 5.5 0 0 1 -5.5 -5.5v-0.0a5.5 5.5 0 0 1 5.5 -5.5z"/><g fill="#fff"><path d="M583 488h21l33 32-22 22-32-32z"/><path d="M620 492l20-21 15 14-21 22z"/><path d="M567 545l21-21 14 14-20 20z"/><circle cx="635" cy="541" r="8"/></g>' + '</svg>')  # logo A, approved by Sam 9 Nov 2026 (same as assets/logo.svg)
@@ -232,8 +232,8 @@ NAV_ICO = {
     'satellites/index.html': 'satellites', 'resources/index.html': 'resources',
     'search.html': 'search', 'about.html': 'about',
 }
-# Four most-used destinations on the mobile tab bar; everything else (plus Get Signal) lives in More.
-NAV_TABS = ['index.html', 'tracker.html', 'check/index.html', 'launches/index.html']
+# Five most-used destinations on the phone tab bar; everything else (plus Get Signal) lives in More.
+NAV_TABS = ['index.html', 'tracker.html', 'check/index.html', 'launches/index.html', 'satellites/index.html']
 NAV_TAB_LABEL = {'check/index.html': 'Check'}
 def header(root, current):
     def link(h, t, label=None, branded=False):
@@ -1413,6 +1413,87 @@ def fl_net(l):
 def flight_url(l, root): return f'{root}launches/flight/?l={l.get("slug") or l["id"]}'
 def flight_events_html(p):
     return ''.join(f'<li class="fe fe-{k}" data-t="{t}"><span class=fe-t>T+{int(t) // 3600:d}:{int(t) % 3600 // 60:02d}:{int(t) % 60:02d}</span><span class=fe-b><b>{esc(lab)}</b> {esc(d)}</span></li>' for t, k, lab, d in p['events'])
+GPF = json.loads((ROOT / 'data/gp-fleets.json').read_text()) if (ROOT / 'data/gp-fleets.json').exists() else None
+def gp_counts():
+    """Real counts for the live globe, straight from the cached CelesTrak files (never typed in)."""
+    n_rec = sum(g['n'] for g in GPR['groups']) if GPR else 0
+    n_fl = sum(f['n'] for f in GPF['fleets']) if GPF else 0
+    return n_rec, (len(GPR['groups']) if GPR else 0), n_fl
+def gp_fleet_parts():
+    parts = []
+    for f in (GPF or {}).get('fleets', []):
+        if f['id'] == 'ast':
+            bw = sum(1 for o in f['objects'] if o['OBJECT_NAME'].startswith('BLUEWALKER'))
+            parts.append(f'{f["n"]:,} AST SpaceMobile' + (f' ({f["n"] - bw} BlueBirds plus the BlueWalker 3 test satellite)' if bw else ''))
+        elif f['id'] == 'globalstar': parts.append(f'{f["n"]:,} Globalstar (second generation)')
+        else: parts.append(f'{f["n"]:,} {f["label"]}')
+    return parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1] if parts else ''
+GLOBE_SPEED = ('<div class=gl-speed role=group aria-label="Playback speed"><button type=button class="chip" data-x=1 aria-pressed=true>Real time</button>'
+               '<button type=button class=chip data-x=60 aria-pressed=false>×60</button><button type=button class=chip data-x=600 aria-pressed=false>×600</button></div>')
+SATCREDIT = ('. Positions are computed in your browser with <a href="https://github.com/shashwatak/satellite-js">satellite.js</a> (SGP4). '
+             'They’re typically within a few kilometres near the data’s date, and drift if a satellite fires its thrusters.')
+def live_globe(root, where):
+    """The live satellite globe (assets/flight-globe.js). One component: 'flight' for /launches/flight/, 'sats' for the top of /satellites/,
+    which adds the layer toggle, network filters and the tap-a-dot card."""
+    n_rec, n_l, n_fl = gp_counts()
+    gp_note = f'{n_rec} satellites from {n_l} recent broadband and phone-network launches' if GPR else ''
+    if where == 'flight':
+        gsh = share_item('flight-globe', text=f'Where the newest broadband and phone satellites are right now'
+                         + (f': {GPR and sum(g["n"] for g in GPR["groups"])} satellites from the last 30 days of launches' if GPR else '')
+                         + ', placed on their real orbits. Fresh batches fly as a tight “train”, then spread out.',
+                         title='Where the newest satellites are right now', path='launches/flight/', anchor='gl-h',
+                         desc='Real orbits of satellites launched in the last 30 days for broadband and phone networks, computed from CelesTrak data.',
+                         alt='Globe of recently launched broadband and phone satellites at their computed positions',
+                         render={'kind': 'canvas', 'page': 'launches/flight/?nowelcome', 'sel': '#glview', 'layout': 'square', 'kicker': 'After deployment · real orbits',
+                                 'title': 'Where the newest satellites are right now', 'sub': gp_note[:1].upper() + gp_note[1:] if gp_note else 'From CelesTrak orbit data'})
+        return (f'<section class="orbit flg" aria-labelledby=gl-h data-base="{root}">'
+            f'<div class=ov-copy><p class=kicker>After deployment</p><h2 id=gl-h>Where the newest satellites are right now</h2>'
+            f'<p class=ov-intro>Each dot is a real satellite launched in the last 30 days for a broadband or phone network, placed using its latest published orbit. A fresh batch flies as a tight “train”, then spreads out around the orbit over the following weeks.</p>'
+            f'<p class=gl-sel id=gl-sel role=status aria-live=polite></p>'
+            f'<div class=gl-chips id=gl-chips role=group aria-label="Highlight a launch"></div>'
+            f'<p class=gl-sum id=gl-sum></p><p class=gl-time id=gl-time></p>'
+            + (share_bar(gsh, root, 'the live satellite globe', canvas='#glview canvas') if GPR else '') +
+            GLOBE_SPEED +
+            f'<p class=checked id=gl-credit>Orbits: <a href="https://celestrak.org/">CelesTrak</a> GP data'
+            + (f', fetched <time datetime="{GPR["fetched_at"]}">{human_dt(GPR["fetched_at"])}</time> ({gp_note})' if GPR else '')
+            + SATCREDIT + '</p></div>'
+            f'<figure class=ov-fig><div id=glview class="globe ov-globe" role=img aria-label="Globe showing recently launched broadband and phone-network satellites at their computed current positions"></div>'
+            f'<figcaption>Real orbits, computed in your browser. Heights to scale; dots enlarged. Drag to spin.</figcaption></figure></section>')
+    # Satellites page: newest launches plus the whole phone-capable fleets
+    gsh = share_item('sat-globe', text='Where the satellites are right now: '
+                     + (f'{n_rec} from the last 30 days of launches and ' if GPR else '') + (f'{n_fl:,} phone-capable satellites, ' if GPF else '')
+                     + 'placed on their real orbits. Tap a dot to see what it is.',
+                     title='Where the satellites are right now', path='satellites/', anchor='gl-h',
+                     desc='The newest broadband and phone satellites, plus the Starlink Direct to Cell, AST SpaceMobile, Globalstar and Lynk fleets, on their real orbits from CelesTrak data.',
+                     alt='Globe of broadband and phone satellites at their computed positions',
+                     render={'kind': 'canvas', 'page': 'satellites/?nowelcome', 'sel': '#glview', 'layout': 'square', 'kicker': 'Live · real orbits',
+                             'title': 'Where the satellites are right now', 'sub': gp_note[:1].upper() + gp_note[1:] if gp_note else 'From CelesTrak orbit data'})
+    fleet_p = (f'<p class=gl-fleet data-for-layer=fleets hidden><strong>{n_fl:,} phone-capable satellites</strong> in CelesTrak’s published orbits: {esc(gp_fleet_parts())}. '
+               f'Our <a href="{root}launches/#cnt-h">sourced count</a> of working phone-capable satellites is {sum(i["count"] for i in CONST["direct_to_device"] if i.get("count")):,}; the two differ slightly because one comes from tracking data and the other from operators and independent catalogues.</p>') if GPF else ''
+    layer = ('<div class=gl-layer id=gl-layer role=group aria-label="What the globe shows"><button type=button class=chip data-layer=recent aria-pressed=true>Newest launches</button>'
+             '<button type=button class=chip data-layer=fleets aria-pressed=false>Phone-capable fleets</button></div>') if GPF else ''
+    credit = (f'<p class=checked id=gl-credit>Orbits: <a href="https://celestrak.org/">CelesTrak</a> GP data'
+              + (f'. Newest launches fetched <time datetime="{GPR["fetched_at"]}">{human_dt(GPR["fetched_at"])}</time> ({gp_note})' if GPR else '')
+              + (f'. Phone-capable fleets fetched <time datetime="{GPF["fetched_at"]}">{human_dt(GPF["fetched_at"])}</time>: satellites CelesTrak names as Starlink Direct to Cell, AST SpaceMobile, second-generation Globalstar and Lynk, and lists as working' if GPF else '')
+              + SATCREDIT + '</p>')
+    card = ('<p class=gl-pick><button type=button class="btn ghost sm" id=gl-next>Next satellite</button><span>or tap a dot on the globe</span></p>'
+            '<div id=gl-card class=gl-card tabindex=-1 role=group aria-labelledby=glc-n hidden><button type=button class=glc-x aria-label="Close satellite details">×</button>'
+            '<p class=glc-n id=glc-n></p><p class=glc-net></p><dl><div><dt>Height now</dt><dd class=glc-h></dd></div><div><dt>Speed</dt><dd class=glc-v></dd></div><div><dt>Launched</dt><dd class=glc-d></dd></div></dl>'
+            '<p class=glc-p></p></div><p id=gl-live class=sr role=status aria-live=polite></p>')
+    return (f'<section class="orbit flg glx" id=live-globe aria-labelledby=gl-h data-base="{root}">'
+            f'<div class=gl-head><p class=kicker>Live · real orbits</p><h2 id=gl-h>Where the satellites are right now</h2>'
+            f'<p class=ov-intro>Every dot is a real satellite, placed using its latest published orbit and moving in real time. Start with the newest broadband and phone-network launches, or switch to the phone-capable fleets. Tap or click a dot to see what it is.</p></div>'
+            f'<div class=ov-copy>' + layer +
+            f'<div data-for-layer=recent><p class=gl-k id=gl-chips-h>Highlight a launch</p><div class=gl-chips id=gl-chips role=group aria-labelledby=gl-chips-h></div><p class=gl-sum id=gl-sum></p></div>'
+            + fleet_p +
+            f'<p class=gl-k id=gl-nets-h>Show or hide a network</p><div class="gl-chips gl-nets" id=gl-nets role=group aria-labelledby=gl-nets-h></div>'
+            f'<p class=gl-time id=gl-time></p>'
+            + GLOBE_SPEED
+            + (share_bar(gsh, root, 'the live satellite globe', canvas='#glview canvas') if GPR else '')
+            + credit + '</div>'
+            f'<figure class=ov-fig><div id=glview class="globe ov-globe" role=img aria-label="Globe showing broadband and phone-network satellites at their computed current positions. Use the Next satellite button for details of each one."></div>'
+            + card +
+            f'<figcaption>Real orbits, computed in your browser. Heights to scale; dots enlarged. Drag to spin.</figcaption></figure></section>')
 def flight_page():
     root = '../../'
     ls = [l for l in UPCOMING if l.get('slug')]
@@ -1428,18 +1509,6 @@ def flight_page():
     opts = ''.join(f'<option value="{esc(l["slug"])}"{" selected" if l is d0 else ""}>{esc(iso_dt(l["net"]).strftime("%-d %b %Y") if l["precision"] in PRECISE + ("Day",) else when_text(l).split(" · ")[0])} · {esc(l.get("mission") or l["name"])} · {esc(l.get("rocket") or "")}</option>' for l in ls)
     chips = ''.join(f'<a class=chip href="?l={esc(l["slug"])}" data-l="{esc(l["slug"])}"{" aria-current=true" if l is d0 else ""}>{esc(l.get("mission") or l["name"])}</a>' for l in quick)
     src0 = p0.get('source')
-    gp_note = ''
-    if GPR:
-        n_sat = sum(g['n'] for g in GPR['groups']); n_l = len(GPR['groups'])
-        gp_note = f'{n_sat} satellites from {n_l} recent broadband and phone-network launches'
-    gsh = share_item('flight-globe', text=f'Where the newest broadband and phone satellites are right now'
-                     + (f': {GPR and sum(g["n"] for g in GPR["groups"])} satellites from the last 30 days of launches' if GPR else '')
-                     + ', placed on their real orbits. Fresh batches fly as a tight “train”, then spread out.',
-                     title='Where the newest satellites are right now', path='launches/flight/', anchor='gl-h',
-                     desc='Real orbits of satellites launched in the last 30 days for broadband and phone networks, computed from CelesTrak data.',
-                     alt='Globe of recently launched broadband and phone satellites at their computed positions',
-                     render={'kind': 'canvas', 'page': 'launches/flight/?nowelcome', 'sel': '#glview', 'layout': 'square', 'kicker': 'After deployment · real orbits',
-                             'title': 'Where the newest satellites are right now', 'sub': gp_note[:1].upper() + gp_note[1:] if gp_note else 'From CelesTrak orbit data'})
     body = (f'<header class=page-head><p class=kicker><a href="{root}launches/">Launches</a> · Flight view</p><h1>Flight view: follow a launch, stage by stage</h1>'
             f'<p class=lede>See a launch the way the webcasts show it: the climb, each stage event and the moment the satellites are let go. Then see where the newest satellites are right now.</p>'
             f'<p class=fl-expl><a class="btn ghost sm" href="{root}explainers/">Watch the explainer</a><span>Starship Flight 15 in three 30-second animations: hot staging, satellite release and the tower catch.</span></p></header>'
@@ -1468,19 +1537,7 @@ def flight_page():
             + (f'Event times: <a href="{esc(src0["url"])}">{esc(src0["label"])}</a>, checked {human(src0["checked"])}. ' if src0 else '')
             + f'{esc(p0.get("basis", ""))} Speed and altitude between events are Full Duplex estimates.</p>'
             f'<p class=fl-fine>Launch times: <a href="https://thespacedevs.com/llapi">The Space Devs Launch Library 2</a>. Times slip often; check on the day.</p></aside></div></section>'
-            f'<section class="orbit flg" aria-labelledby=gl-h data-base="{root}">'
-            f'<div class=ov-copy><p class=kicker>After deployment</p><h2 id=gl-h>Where the newest satellites are right now</h2>'
-            f'<p class=ov-intro>Each dot is a real satellite launched in the last 30 days for a broadband or phone network, placed using its latest published orbit. A fresh batch flies as a tight “train”, then spreads out around the orbit over the following weeks.</p>'
-            f'<p class=gl-sel id=gl-sel role=status aria-live=polite></p>'
-            f'<div class=gl-chips id=gl-chips role=group aria-label="Highlight a launch"></div>'
-            f'<p class=gl-sum id=gl-sum></p><p class=gl-time id=gl-time></p>'
-            + (share_bar(gsh, root, 'the live satellite globe', canvas='#glview canvas') if GPR else '') +
-            f'<div class=gl-speed role=group aria-label="Playback speed"><button type=button class="chip" data-x=1 aria-pressed=true>Real time</button><button type=button class=chip data-x=60 aria-pressed=false>×60</button><button type=button class=chip data-x=600 aria-pressed=false>×600</button></div>'
-            f'<p class=checked id=gl-credit>Orbits: <a href="https://celestrak.org/">CelesTrak</a> GP data'
-            + (f', fetched <time datetime="{GPR["fetched_at"]}">{human_dt(GPR["fetched_at"])}</time> ({gp_note})' if GPR else '')
-            + '. Positions are computed in your browser with <a href="https://github.com/shashwatak/satellite-js">satellite.js</a> (SGP4). They’re typically within a few kilometres near the data’s date, and drift if a satellite fires its thrusters.</p></div>'
-            f'<figure class=ov-fig><div id=glview class="globe ov-globe" role=img aria-label="Globe showing recently launched broadband and phone-network satellites at their computed current positions"></div>'
-            f'<figcaption>Real orbits, computed in your browser. Heights to scale; dots enlarged. Drag to spin.</figcaption></figure></section>'
+            + live_globe(root, 'flight') +
             f'<section class="card fl-why" aria-labelledby=sp-h><h2 id=sp-h>Why new satellites spread out</h2>'
             f'<p>Rockets drop a whole batch of satellites in one place. To cover the planet, each satellite needs its own slot, so over the following weeks they use small thrusters to climb to slightly different heights. Lower satellites go round faster than higher ones, so the batch slowly stretches into a line, then a ring.</p>'
             f'<p><strong>Why it matters for your phone:</strong> a satellite only helps your phone when it’s overhead. Until a new batch has spread out and reached its working height, it adds little coverage. That’s why a launch today usually means better gaps-in-signal coverage weeks later, not tonight.</p></section>'
@@ -1626,9 +1683,10 @@ def satellites_page():
               f'<tbody>{"".join(rows)}</tbody></table></div><p class=l-credit>Sources are listed with each satellite above. Satellite counts come from our <a href="{root}launches/#cnt-h">launch tracker</a> and change with every launch.</p></section>')
     share = share_btn('Meet the satellites that talk to your phone: what Starlink, AST’s BlueBird, Lynk and Globalstar look like and how they work.', url)
     body = (f'<header class="page-head sathead"><p class=kicker>Explainer · satellite to phone</p><h1>Meet the satellites</h1>'
-            f'<p class=lede>The satellites that can talk to an ordinary phone, and one that can’t yet. What each looks like, how high it flies, how it reaches your phone and who it works with.</p>'
-            f'<p class=jcred>Written by a mobile network insider with over 13 years in GSM, from IVR and SMS to call routing and thin and thick MVNOs.</p>'
-            f'<p class=row-cta>{share}{follow_btn()}</p><ul class=sat-jump aria-label="Jump to a satellite">{jump}</ul></header>'
+            f'<p class=lede>The satellites that can talk to an ordinary phone, and one that can’t yet. Where they are right now, what each looks like, how high it flies, how it reaches your phone and who it works with.</p></header>'
+            + live_globe(root, 'sats') +
+            f'<div class="page-head sathead sathead-2"><p class=jcred>Written by a mobile network insider with over 13 years in GSM, from IVR and SMS to call routing and thin and thick MVNOs.</p>'
+            f'<p class=row-cta>{share}{follow_btn()}</p><ul class=sat-jump aria-label="Jump to a satellite">{jump}</ul></div>'
             + scale_html + alt_html + ''.join(cards) + glance
             + f'<p class=l-credit>Checked {human(SATS["checked"])}. Illustrations are drawn by Full Duplex from public descriptions and are not to scale. Where we couldn’t find a reliable figure we say TBC. Watch the next launches on our <a href="{root}launches/">launch tracker</a>.</p>'
             + f'<div class=share-end><p>Know someone who thinks every satellite is the same? Send them this.</p>{share}{follow_btn()}</div>'
@@ -1640,7 +1698,7 @@ def satellites_page():
     page(og=('Explainer', 'Meet the satellites that talk to your phone', SAT_CHIPS()), gloss=True, path='satellites/index.html', title='Meet the satellites',
          full_title='Meet the satellites: Starlink, BlueBird, Lynk, Globalstar and Amazon Leo explained | Full Duplex',
          description='What Starlink Direct to Cell, AST SpaceMobile BlueBird, Amazon Leo, Lynk and Globalstar satellites look like, how high they fly and how they reach an ordinary phone. Plain English, with sources.',
-         body=body, root=root, current='satellites/index.html', jsonld=ld, cls='is-sats', lastmod=SATS['checked'], scripts=f'<script defer src="{root}assets/share.js"></script>')
+         body=body, root=root, current='satellites/index.html', jsonld=ld, cls='is-sats', lastmod=SATS['checked'], scripts=f'<script defer src="{root}assets/flight-globe.js"></script><script defer src="{root}assets/share.js"></script>')
 # ---------------------------------------------------------------- Starship explainer videos (/explainers/; src/explainers.json + assets/explainers/)
 EXPL = json.loads((SRC / 'explainers.json').read_text())
 def expl_file(rel, root): return f'{root}{rel}?v={asset_v(rel)}'
@@ -2174,10 +2232,21 @@ def story():
              f'<div class=st-after>{hero_signup("st-sign")}<details class=st-mslist><summary>All {msn} milestones, with sources</summary><ol>{ms_list}</ol></details></div></section>')
     return part1, part2
 
+def globe_tile():
+    """Home page tile under the phone checker, pointing to the live globe at the top of /satellites/. Counts come from the cached CelesTrak files."""
+    n_rec, n_l, n_fl = gp_counts()
+    if not GPR: return ''
+    img = ''
+    if (SHARE_DIR / 'flight-globe' / 'card.jpg').exists():
+        img = (f'<div class=gt-img aria-hidden=true><img src="share/flight-globe/card.jpg?v={SHARE_MAN.get("flight-globe", {}).get("key", "0")}" alt="" width=1200 height=630 loading=lazy decoding=async></div>')
+    line = f'{n_rec} satellites from the last 30 days of launches' + (f' and {n_fl:,} phone-capable satellites' if GPF else '') + ', placed on their real orbits and moving in real time. Tap or click any dot to see what it is.'
+    return (f'<section class="card gtile" aria-labelledby=gt-h>{img}<div class=gt-copy><p class=kicker>Live · real orbits</p>'
+            f'<h2 id=gt-h><a href="satellites/#live-globe">Where the satellites are right now</a></h2><p>{line}</p>'
+            f'<p class=gt-cta><a class="btn ghost sm" href="satellites/#live-globe" aria-label="Open the live satellite globe">Open the live globe</a></p></div></section>')
 # ---------------------------------------------------------------- home
 feat, rest = arts[0], arts[1:]
 ST1, ST2 = story()
-home = (launch_day() + ST1 + orbital_scene() + ST2
+home = (launch_day() + ST1 + orbital_scene() + globe_tile() + ST2
         + weekly_strip()
         + dash()
         + signal_latest()
