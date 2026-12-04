@@ -132,7 +132,7 @@
   function say(t){ if(elLive){ elLive.textContent=''; setTimeout(function(){ elLive.textContent=t; },30); } }
   function label(s){ return s.kl||s.net; }
   function phoneOf(s){ return s.phone||/\[DTC\]/.test(s.name); }
-  function nice(s){ return s.name.replace(/ \[DTC\]$/,'').replace(/^BLUEWALKER-3$/,'BlueWalker 3 (test satellite)').replace(/^SPACEMOBILE-0*(\d+)$/,'BlueBird $1 (CelesTrak: SPACEMOBILE-$1)'); }
+  function nice(s){ return s.name.replace(/ \[DTC\]$/,'').replace(/^BLUEWALKER-3$/,'BlueWalker 3 (test satellite)'); }
   function card(){
     if(!elCard||!picked||!picked.now) return; var s=picked;
     var v=s.now.v, kms=Math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z), h=(s.now.h-1)*RE;
