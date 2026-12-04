@@ -1,13 +1,13 @@
 {
  "_readme": "Written by scripts/daily_refresh.py (daily-refresh.yml). \"date\" is the one shared \"data checked\" stamp; each item keeps its own as_of and only moves when its check passed.",
- "updated": "2026-12-03T05:08:27Z",
- "date": "2026-12-03",
+ "updated": "2026-12-04T06:00:28Z",
+ "date": "2026-12-04",
  "checks": [
   {
    "item": "count:starlink-dtc",
    "status": "verified",
-   "as_of": "2026-12-03",
-   "was_as_of": "2026-12-01"
+   "as_of": "2026-12-04",
+   "was_as_of": "2026-12-03"
   },
   {
    "item": "count:ast",
@@ -18,14 +18,14 @@
   {
    "item": "count:globalstar",
    "status": "verified",
-   "as_of": "2026-12-03",
-   "was_as_of": "2026-12-01"
+   "as_of": "2026-12-04",
+   "was_as_of": "2026-12-03"
   },
   {
    "item": "count:lynk",
    "status": "verified",
-   "as_of": "2026-12-03",
-   "was_as_of": "2026-12-01"
+   "as_of": "2026-12-04",
+   "was_as_of": "2026-12-03"
   },
   {
    "item": "count:skylo",
@@ -36,52 +36,51 @@
   {
    "item": "count:starlink-broadband",
    "status": "verified",
-   "as_of": "2026-12-03",
-   "was_as_of": "2026-12-01"
+   "as_of": "2026-12-04",
+   "was_as_of": "2026-12-03"
   },
   {
    "item": "count:amazon-leo",
    "status": "verified",
-   "as_of": "2026-12-03",
-   "was_as_of": "2026-12-01"
+   "as_of": "2026-12-04",
+   "was_as_of": "2026-12-03"
   },
   {
    "item": "resources-links",
-   "status": "verified",
+   "status": "review",
    "as_of": "2026-12-03",
-   "was_as_of": "2026-12-01",
-   "note": "48 links OK, 10 block robots"
+   "note": "1 of 48 links look broken: https://www.3gpp.org/technologies/ntn-overview (404)"
   },
   {
    "item": "race-chart",
    "status": "verified",
-   "as_of": "2026-12-03"
+   "as_of": "2026-12-04"
   },
   {
    "item": "tracker",
    "status": "manual",
-   "as_of": "20 Nov 2026",
+   "as_of": "3 Dec 2026",
    "note": "Tracker rows need a person to read each source."
   },
   {
    "item": "src/satellites.json",
    "status": "manual",
-   "as_of": "2026-11-13"
+   "as_of": "2026-11-30"
   },
   {
    "item": "src/phones.json",
    "status": "manual",
-   "as_of": "2026-11-13"
+   "as_of": "2026-11-30"
   },
   {
    "item": "src/glossary.json",
    "status": "manual",
-   "as_of": "2026-11-13"
+   "as_of": "2026-11-30"
   },
   {
    "item": "src/explainers.json",
    "status": "manual",
-   "as_of": "2026-11-19"
+   "as_of": "2026-11-30"
   }
  ]
 }
