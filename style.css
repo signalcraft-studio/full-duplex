@@ -1685,7 +1685,7 @@ body.nav-more-open{overflow:hidden}
 .glx .gl-head{grid-area:h;min-width:0}.glx .ov-copy{grid-area:c}.glx .ov-fig{grid-area:f}
 .glx{grid-template-areas:"h" "f" "c"}
 .glx .gl-head .ov-intro{margin-bottom:0}
-@media (min-width:860px){.glx{grid-template-areas:"h f" "c f";grid-template-rows:auto 1fr;align-items:start}.glx .ov-fig{align-self:center}}
+@media (min-width:860px){.glx{grid-template-areas:"h f" "c f";grid-template-rows:auto 1fr;align-items:start}.glx .ov-fig{align-self:start;position:sticky;top:1rem}}
 /* home tile linking to the live globe */
 .gtile{display:grid;gap:1rem 1.6rem;align-items:center;margin:0 0 2.5rem;padding:1rem}
 .gtile .gt-img{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0a1222;max-width:220px;box-shadow:0 0 0 1px rgba(94,200,255,.25),0 0 40px rgba(94,200,255,.12)}
