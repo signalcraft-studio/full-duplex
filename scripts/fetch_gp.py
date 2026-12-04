@@ -19,6 +19,19 @@ CelesTrak's GP data, then kept only if CelesTrak's SATCAT marks it as a working 
   Globalstar: NAME=GLOBALSTAR, second generation only (launched 2010 on), the satellites recent iPhones use
   Lynk: NAME=LYNK
 Counts are whatever CelesTrak publishes; they can differ from the sourced counts in data/constellations.json.
+
+--orbit writes data/gp-orbit.json: every broadband constellation satellite CelesTrak has GP data for (so, in orbit
+now) for the Satellites page globe's "Everything in orbit" layer, also run once a day from the daily data workflow.
+GP data only lists objects still in orbit, so this counts satellites in orbit (working, spare, raising or lowering
+their orbit), not only the ones in service. Identified by CelesTrak's own names, payload names only (no debris or
+rocket bodies):
+  Starlink: GROUP=starlink, "STARLINK-NNNN" (and "STARLINK-NNNNN [DTC]")
+  Eutelsat OneWeb: GROUP=oneweb, "ONEWEB-NNNN"
+  Amazon Leo: NAME=KUIPER, "KUIPER-NNNNN" (CelesTrak still uses the Kuiper name), prototypes "KUIPER-P1/P2"
+  Qianfan (Spacesail): NAME=QIANFAN, "QIANFAN-NN"
+  China SatNet (Guowang): NAME=HULIANWANG DIGUI, "HULIANWANG DIGUI-NN" (CelesTrak's name for the Guowang batches)
+Stored compactly (one array per satellite, epoch as days after a reference) because Starlink alone is about 10,000.
+A failure on any query keeps the old file.
 """
 import json, re, sys, time, pathlib, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
@@ -106,8 +119,58 @@ def fleets(force):
     FLEETS_OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f"Wrote {FLEETS_OUT.name}: {sum(f['n'] for f in out_f)} satellites")
 
+ORBIT_OUT = ROOT / 'data' / 'gp-orbit.json'
+GP_GROUP = 'https://celestrak.org/NORAD/elements/gp.php?GROUP={}&FORMAT=json'
+# network id (matches NETS), display name, (kind, CelesTrak query), keep regex
+ORBIT = [
+    ('starlink', 'Starlink', ('GROUP', 'starlink'), r'^STARLINK-\d+( \[DTC\])?$'),
+    ('oneweb', 'Eutelsat OneWeb', ('GROUP', 'oneweb'), r'^ONEWEB-\d+$'),
+    ('amazon-leo', 'Amazon Leo', ('NAME', 'KUIPER'), r'^KUIPER-(P)?\d+$'),
+    ('qianfan', 'Qianfan (Spacesail)', ('NAME', 'QIANFAN'), r'^QIANFAN-\d+$'),
+    ('guowang', 'China SatNet (Guowang)', ('NAME', 'HULIANWANG DIGUI'), r'^HULIANWANG DIGUI-\d+$'),
+]
+ORBIT_FIELDS = ['net', 'norad', 'name', 'intl', 'epoch_days', 'mean_motion', 'ecc', 'incl', 'raan', 'argp', 'mean_anomaly',
+                'bstar', 'ndot', 'nddot']
+
+def orbit(force):
+    old = json.loads(ORBIT_OUT.read_text()) if ORBIT_OUT.exists() else {}
+    if old.get('fetched_at') and not force:
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(old['fetched_at'].replace('Z', '+00:00'))
+        if age < timedelta(hours=FLEETS_MIN_HOURS):
+            print(f'gp-orbit.json is {age} old; skipping.'); return
+    nets, rows = [], []
+    ref = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=30)
+    try:
+        for i, (net, label, (kind, q), rx) in enumerate(ORBIT):
+            gp = get((GP_GROUP if kind == 'GROUP' else GP_NAME).format(urllib.request.quote(q))); time.sleep(2)
+            if not isinstance(gp, list) or not gp: raise RuntimeError(f'no data for {kind}={q}')
+            seen, other = set(), 0
+            for o in gp:
+                nm = o.get('OBJECT_NAME', '')
+                if not re.search(rx, nm): other += 1; continue
+                if o['NORAD_CAT_ID'] in seen: continue
+                seen.add(o['NORAD_CAT_ID'])
+                ep = datetime.fromisoformat(o['EPOCH'].replace('Z', '')).replace(tzinfo=timezone.utc)
+                rows.append([i, o['NORAD_CAT_ID'], nm, o['OBJECT_ID'], round((ep - ref).total_seconds() / 86400, 6),
+                             round(o['MEAN_MOTION'], 8), round(o['ECCENTRICITY'], 7), round(o['INCLINATION'], 4),
+                             round(o['RA_OF_ASC_NODE'], 4), round(o['ARG_OF_PERICENTER'], 4), round(o['MEAN_ANOMALY'], 4),
+                             float(f"{o['BSTAR']:.5g}"), float(f"{o['MEAN_MOTION_DOT']:.5g}"), float(f"{o['MEAN_MOTION_DDOT']:.5g}")])
+            if not seen: raise RuntimeError(f'{label}: nothing found, keeping cache')
+            note = f'{kind}={q}: {len(gp)} objects in GP data, {len(seen)} with a {label} satellite name, {other} others left out'
+            nets.append({'net': net, 'label': label, 'phone': False, 'n': len(seen), 'query': f'{kind}={q}', 'note': note})
+            print(note)
+    except (urllib.error.URLError, RuntimeError, ValueError, KeyError) as e:
+        print('CelesTrak orbit fetch failed, keeping cache:', e); return
+    out = {'fetched_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+           'source': 'CelesTrak GP data (OMM JSON): every broadband constellation satellite in orbit, by CelesTrak satellite name',
+           'source_url': 'https://celestrak.org/NORAD/elements/', 'epoch_ref': ref.strftime('%Y-%m-%dT%H:%M:%SZ'),
+           'fields': ORBIT_FIELDS, 'nets': nets, 'sats': rows}
+    ORBIT_OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(f"Wrote {ORBIT_OUT.name}: {len(rows)} satellites, {ORBIT_OUT.stat().st_size // 1024} KB")
+
 def main():
     if '--fleets' in sys.argv: return fleets('--force' in sys.argv)
+    if '--orbit' in sys.argv: return orbit('--force' in sys.argv)
     force = '--force' in sys.argv
     src = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--from-file=')), None)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
