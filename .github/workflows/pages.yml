@@ -67,7 +67,7 @@ jobs:
           # gp-recent.json, launches.json, race.json, constellations.json,
           # tracker-changes.json).
           mkdir -p _site
-          tar --exclude='./.git' --exclude='./_site' -cf - . | tar -C _site -xf -
+          tar --exclude='./.git' --exclude='./_site' --exclude='./infra' -cf - . | tar -C _site -xf -
           rm -rf _site/.github _site/src _site/scripts _site/.gitignore
           rm -f _site/README.md \
                 _site/data/launch-overrides.json \
