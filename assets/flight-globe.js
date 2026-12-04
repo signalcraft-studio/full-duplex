@@ -23,7 +23,7 @@
       simBase=Date.now(), perfBase=performance.now(), lastSum=0, layer='recent', hide={}, picked=null, nextIdx=0, slow=0, propAt=0, propFor=null;
   function $(id){ return document.getElementById(id); }
   var elLayer=$('gl-layer'), elNets=$('gl-nets'), elCard=$('gl-card'), elLive=$('gl-live'), elNext=$('gl-next'), elMe=$('gl-me');
-  var PHONE='#ffd84d', DISH='#5f86b3', wk=null, ALL=null, wkBusy=false, wkT=0, wkWait=null, me=null, meOver=null, meNext=null, meTick=null, tween=null,
+  var wk=null, ALL=null, wkBusy=false, wkT=0, wkWait=null, me=null, meOver=null, meNext=null, meTick=null, tween=null,
       perf=/glperf/.test(location.search)?(window.FDGlobePerf={frames:0,ms:0,max:0,pos:0}):null;
   function simNow(){ return new Date(simBase+(performance.now()-perfBase)*x); }
   function vec(lat,lon){ var c=Math.cos(lat); return [c*Math.cos(lon),c*Math.sin(lon),Math.sin(lat)]; }
@@ -70,14 +70,19 @@
   // ---- "Everything in orbit": positions come from the worker; frames only re-project them as the globe turns
   function drawAll(d){
     var t=d.getTime(); if(wk&&!wkBusy&&Math.abs(t-wkT)>(x>1?0:1500)) ask(t);
-    var DF=[], DB=[], PF=[], PB=[], cl=Math.cos(lam), sl=Math.sin(lam), cp=Math.cos(phi), sp=Math.sin(phi);
+    var B={}, cl=Math.cos(lam), sl=Math.sin(lam), cp=Math.cos(phi), sp=Math.sin(phi);
     // same maths as proj(), inlined without allocating: about 12,800 points a frame
     for(var k=0;k<sats.length;k++){ var s=sats[k], Q=s.now; s.q=null; if(!Q||hide[s.k]) continue;
       var u=Q.u, h=Q.h, a=u[0]*cl-u[1]*sl, X=(u[1]*cl+u[0]*sl)*h, Y=(cp*u[2]-sp*a)*h, Z=(sp*u[2]+cp*a)*h, D=X*X+Y*Y;
       if(Z<0&&D<1) continue; var q=s.qa||(s.qa=[0,0,0,0]); q[0]=cx+r*X; q[1]=cx-r*Y; q[2]=Z; q[3]=D; s.q=q;
-      (s.phone?(Z<0?PB:PF):(Z<0?DB:DF)).push(q[0],q[1]); }
-    var f=picked||me?0.8:1;
-    dots(DB,DISH,0.22*f,1.3,false); dots(DF,DISH,0.6*f,1.3,false); dots(PB,PHONE,0.4*f,1.9,true); dots(PF,PHONE,f,1.9,true);
+      var key=(s.phone?'p':'d')+'|'+(Z<0?'b':'f')+'|'+(COL[s.net]||'#e8eef7');
+      (B[key]||(B[key]=[])).push(q[0],q[1]); }
+    var f=picked||me?0.8:1, keys=Object.keys(B);
+    // dish-only fleets first (smaller, dimmer), then phone-capable (larger, with a soft glow) so the 5% sit on top
+    keys.sort();
+    for(var i=0;i<keys.length;i++){ var parts=keys[i].split('|'), a=B[keys[i]], c=parts[2], phone=parts[0]==='p', back=parts[1]==='b';
+      if(phone){ if(!back) dots(a,c,0.2*f,4.6,true); dots(a,c,(back?0.45:1)*f,2.2,true); }
+      else dots(a,c,(back?0.2:0.48)*f,1.3,false); }
   }
   function dots(a,c,al,sz,round){ if(!a.length) return; ctx.globalAlpha=al; ctx.fillStyle=c; ctx.beginPath(); var m;
     if(round) for(m=0;m<a.length;m+=2){ ctx.moveTo(a[m]+sz,a[m+1]); ctx.arc(a[m],a[m+1],sz,0,7); }
@@ -146,7 +151,8 @@
     if(!elNets) return; elNets.innerHTML=''; var seen={}, list=[];
     sats.forEach(function(s){ if(!seen[s.k]){ seen[s.k]={k:s.k,l:s.kl,net:s.net,phone:s.phone,n:0}; list.push(seen[s.k]); } seen[s.k].n++; });
     list.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',!hide[o.k]);
-      b.innerHTML='<i style="background:'+(layer==='all'?(o.phone?PHONE:DISH):(COL[o.net]||'#fff'))+'"></i>'; b.appendChild(document.createTextNode(o.l+' ('+num(o.n)+')'));
+      var c=COL[o.net]||'#fff'; b.innerHTML='<i class="'+(o.phone?'is-glow':'is-dim')+'" style="background:'+c+(o.phone?';box-shadow:0 0 7px 1px '+c:'')+'"></i>';
+      b.appendChild(document.createTextNode(o.l+' ('+num(o.n)+')'));
       b.addEventListener('click',function(){ hide[o.k]=!hide[o.k]; b.setAttribute('aria-pressed',!hide[o.k]);
         if(picked&&hide[picked.k]) unpick(); say((hide[o.k]?'Hiding ':'Showing ')+o.l+' satellites.'); if(!running) render(); });
       elNets.appendChild(b); });
@@ -167,7 +173,7 @@
     sel=l==='recent'?chooseDefault():null; if(l==='recent'){ [].forEach.call($('gl-chips').children,function(b,i){ b.setAttribute('aria-pressed',G.groups[i].id===sel); }); }
     nets(); lastSum=-1e9;
     render(); if(l==='recent'){ aimAt(); render(); }
-    if(ready&&started) say(l==='fleets'?'Showing '+num(fleet.length)+' phone-capable satellites from CelesTrak’s published orbits.':l==='all'?'Showing '+num(ALL.n)+' satellites in orbit. '+num(ALL.np)+' of them can talk to a phone, shown in yellow.':'Showing satellites from the newest broadband and phone-network launches.');
+    if(ready&&started) say(l==='fleets'?'Showing '+num(fleet.length)+' phone-capable satellites from CelesTrak’s published orbits.':l==='all'?'Showing '+num(ALL.n)+' satellites in orbit. '+num(ALL.np)+' of them can talk to a phone, shown as larger, glowing dots in each fleet’s colour.':'Showing satellites from the newest broadband and phone-network launches.');
   }
   // ---- picking a dot (Satellites page)
   function say(t){ if(elLive){ elLive.textContent=''; setTimeout(function(){ elLive.textContent=t; },30); } }
@@ -204,7 +210,7 @@
     var near=meOver&&layer==='all'?meOver.near:[]; ctx.lineWidth=1; ctx.strokeStyle='#fff';
     near.forEach(function(a){ var s=sats[a[0]]; if(!s||!s.q||s.q[2]<0) return; ctx.globalAlpha=0.55; ctx.beginPath(); ctx.moveTo(q[0],q[1]); ctx.lineTo(s.q[0],s.q[1]); ctx.stroke();
       ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(s.q[0],s.q[1],4.5,0,7); ctx.stroke(); });
-    var ns=meNext&&meNext.i!=null&&sats[meNext.i]; if(ns&&ns.q&&ns.q[2]>=0){ ctx.globalAlpha=1; ctx.strokeStyle=PHONE; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(ns.q[0],ns.q[1],7,0,7); ctx.stroke(); }
+    var ns=meNext&&meNext.i!=null&&sats[meNext.i]; if(ns&&ns.q&&ns.q[2]>=0){ ctx.globalAlpha=1; ctx.strokeStyle=COL[ns.net]||'#fff'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(ns.q[0],ns.q[1],7,0,7); ctx.stroke(); }
     ctx.globalAlpha=0.35; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(q[0],q[1],9,0,7); ctx.fill();
     ctx.globalAlpha=1; ctx.fillStyle='#ff4d6d'; ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(q[0],q[1],4.5,0,7); ctx.fill(); ctx.stroke(); }
   function dur(ms){ var s=Math.max(0,Math.round(ms/1000)), h=Math.floor(s/3600), m=Math.floor(s%3600/60); s%=60;

@@ -1502,8 +1502,8 @@ def live_globe(root, where):
     fleet_p = (f'<p class=gl-fleet data-for-layer=fleets hidden><strong>{n_fl:,} phone-capable satellites</strong> in CelesTrak’s published orbits: {esc(gp_fleet_parts())}. '
                f'Our <a href="{root}launches/#cnt-h">sourced count</a> of working phone-capable satellites is {sum(i["count"] for i in CONST["direct_to_device"] if i.get("count")):,}; the two differ slightly because one comes from tracking data and the other from operators and independent catalogues.</p>') if GPF else ''
     n_all, n_allph, all_txt = gp_orbit_counts()
-    all_p = (f'<p class=gl-fleet data-for-layer=all hidden><strong>{n_all:,} satellites in orbit, {n_allph:,} can talk to a phone</strong> (about {round(100 * n_allph / n_all)}%, '
-             f'<span class=gl-sw style="background:#ffd84d"></span>yellow; the rest, <span class=gl-sw style="background:#5f86b3"></span>blue, serve dishes only): {esc(all_txt)}. '
+    all_p = (f'<p class=gl-fleet data-for-layer=all hidden><strong>{n_all:,} satellites in orbit, {n_allph:,} can talk to a phone</strong> (about {round(100 * n_allph / n_all)}%; '
+             f'the phone-capable fleets are larger and glow, the rest are smaller and dimmer and serve dishes only; each colour is a fleet, matching the key below): {esc(all_txt)}. '
              'That’s everything CelesTrak tracks under these names, including satellites still climbing to their working orbit, spares and ones being retired.</p>') if n_all else ''
     layer = ('<div class=gl-layer id=gl-layer role=group aria-label="What the globe shows"><button type=button class=chip data-layer=recent aria-pressed=true>Newest launches</button>'
              '<button type=button class=chip data-layer=fleets aria-pressed=false>Phone-capable fleets</button>'

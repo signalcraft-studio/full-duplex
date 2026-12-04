@@ -1650,7 +1650,9 @@ body.nav-more-open{overflow:hidden}
 .gl-layer .chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#06101c}
 .glx .gl-chips .chip{min-height:34px}
 .gl-nets .chip[aria-pressed=false]{color:var(--dim);border-style:dashed}
-.gl-nets .chip[aria-pressed=false] i{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--dim)}
+.gl-nets .chip i.is-glow{width:11px;height:11px}
+.gl-nets .chip i.is-dim{width:8px;height:8px;opacity:.72}
+.gl-nets .chip[aria-pressed=false] i{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--dim)!important;opacity:1}
 .gl-nets .chip[aria-pressed=true]{border-color:var(--line-2);background:rgba(255,255,255,.04)}
 .gl-fleet{font-size:.92rem;color:#cfdbe8;margin:.6rem 0 .2rem}
 .glx [hidden]{display:none!important}
