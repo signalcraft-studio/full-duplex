@@ -30,7 +30,7 @@
   "key": "5c960a14bd"
  },
  "l-falcon-9-block-5-oneweb-21": {
-  "key": "e0af7e82a4"
+  "key": "54d7ef068a"
  },
  "l-falcon-9-block-5-starlink-group-15-21": {
   "key": "2a3210af37"
@@ -64,6 +64,9 @@
  },
  "sat-globalstar": {
   "key": "d33ad2464b"
+ },
+ "sat-globe": {
+  "key": "9df0000056"
  },
  "sat-height": {
   "key": "3659855079"

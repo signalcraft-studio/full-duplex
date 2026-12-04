@@ -1,16 +1,16 @@
 {
- "fetched_at": "2026-12-04T16:17:18Z",
- "full_fetched_at": "2026-12-04T16:17:18Z",
+ "fetched_at": "2026-12-04T20:35:55Z",
+ "full_fetched_at": "2026-12-04T20:35:55Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
    "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
    "slug": "falcon-9-block-5-nrol-132",
    "name": "Falcon 9 Block 5 | NROL-132",
-   "net": "2026-12-04T20:17:56Z",
-   "window_start": "2026-12-04T20:02:00Z",
-   "window_end": "2026-12-04T23:02:00Z",
-   "precision": "Second",
+   "net": "2026-12-05T19:48:00Z",
+   "window_start": "2026-12-05T19:48:00Z",
+   "window_end": "2026-12-05T22:48:00Z",
+   "precision": "Minute",
    "status": "Go for Launch",
    "status_abbrev": "Go",
    "provider": "SpaceX",
@@ -28,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-04T14:48:31Z",
+   "last_updated": "2026-12-04T18:40:35Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5591cfa3-6336-41ab-a37a-7c57aa28ab5f/",
    "queries": [
     "spacex"
@@ -38,9 +38,9 @@
    "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
    "slug": "falcon-9-block-5-oneweb-21",
    "name": "Falcon 9 Block 5 | OneWeb 21",
-   "net": "2026-12-06T15:54:00Z",
-   "window_start": "2026-12-06T15:54:00Z",
-   "window_end": "2026-12-06T15:54:00Z",
+   "net": "2026-12-07T15:50:00Z",
+   "window_start": "2026-12-07T15:50:00Z",
+   "window_end": "2026-12-07T15:50:00Z",
    "precision": "Minute",
    "status": "Go for Launch",
    "status_abbrev": "Go",
@@ -59,7 +59,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-03T21:07:22Z",
+   "last_updated": "2026-12-04T20:17:36Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
    "queries": [
     "spacex"
