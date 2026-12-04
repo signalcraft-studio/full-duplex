@@ -1384,7 +1384,7 @@ def launches_page():
             + signal_block(root, 'launches', heading='Get launch alerts in Signal', intro='Signal is our free weekly direct-to-cell briefing. Subscribe for the launches that matter for your phone and what changed in the tracker, in one email a week.'))
     ld = [crumbs([('Home', ''), ('Launches', 'launches/')]),
           {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'Full Duplex: phone-capable satellites in orbit by operator', 'description': 'Direct-to-device satellite counts by operator, each with a source and an as-of date, kept separate from broadband-only constellations.',
-           'url': BASE + 'launches/', 'creator': PUBLISHER, 'isAccessibleForFree': True, 'dateModified': CONST['last_checked'],
+           'url': BASE + 'launches/', 'creator': PUBLISHER, 'license': SITE['data_license'], 'isAccessibleForFree': True, 'dateModified': CONST['last_checked'],
            'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': BASE + 'data/constellations.json'}]}]
     page(og=('Launches', 'Launch tracker: what’s going up, and what it means for your phone', LAUNCH_CHIPS()), path='launches/index.html', title='Launch tracker',
          full_title='Launch tracker: SpaceX, AST SpaceMobile and phone-satellite launches | Full Duplex',
