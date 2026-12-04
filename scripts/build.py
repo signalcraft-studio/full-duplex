@@ -1428,6 +1428,37 @@ def gp_fleet_parts():
         elif f['id'] == 'globalstar': parts.append(f'{f["n"]:,} Globalstar (second generation)')
         else: parts.append(f'{f["n"]:,} {f["label"]}')
     return parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1] if parts else ''
+GPO = json.loads((ROOT / 'data/gp-orbit.json').read_text()) if (ROOT / 'data/gp-orbit.json').exists() else None
+def gp_orbit_counts():
+    """'Everything in orbit' layer: every broadband satellite in data/gp-orbit.json plus the phone-capable fleets (deduplicated by
+    NORAD number: Starlink Direct to Cell satellites are in both). Returns (total, phone, parts text)."""
+    if not GPO or not GPF: return 0, 0, ''
+    fl = {o['NORAD_CAT_ID'] for f in GPF['fleets'] for o in f['objects']}
+    extra = sum(1 for r in GPO['sats'] if r[1] not in fl)
+    n_ph = len(fl); total = n_ph + extra
+    dtc = next((f['n'] for f in GPF['fleets'] if f['id'] == 'starlink-dtc'), 0)
+    parts = [f'{n["n"]:,} {n["label"]}' + (f' ({dtc:,} of them Direct to Cell)' if n['net'] == 'starlink' and dtc else '') for n in sorted(GPO['nets'], key=lambda n: -n['n'])]
+    others = [f'{f["n"]:,} {"Globalstar" if f["id"] == "globalstar" else f["label"]}' for f in GPF['fleets'] if f['id'] != 'starlink-dtc']
+    txt = ', '.join(parts) + (', plus ' + ', '.join(others[:-1]) + ' and ' + others[-1] if len(others) > 1 else (', plus ' + others[0] if others else ''))
+    return total, n_ph, txt
+ME_PLACES = [('London', 51.507, -0.128), ('Manchester', 53.481, -2.243), ('Birmingham', 52.486, -1.890), ('Glasgow', 55.864, -4.252),
+             ('Edinburgh', 55.953, -3.188), ('Cardiff', 51.481, -3.179), ('Belfast', 54.597, -5.930), ('Dublin', 53.350, -6.260),
+             ('Paris', 48.857, 2.352), ('Berlin', 52.520, 13.405), ('Madrid', 40.417, -3.704), ('New York', 40.713, -74.006),
+             ('Los Angeles', 34.052, -118.244), ('Toronto', 43.653, -79.383), ('São Paulo', -23.551, -46.633), ('Lagos', 6.524, 3.379),
+             ('Nairobi', -1.292, 36.822), ('Dubai', 25.205, 55.271), ('Mumbai', 19.076, 72.878), ('Singapore', 1.352, 103.820),
+             ('Tokyo', 35.676, 139.650), ('Sydney', -33.869, 151.209), ('Auckland', -36.848, 174.763)]
+def over_me_panel():
+    opts = ''.join(f'<option value="{esc(n)}" data-lat={la} data-lon={lo}>{esc(n)}</option>' for n, la, lo in ME_PLACES)
+    return ('<div class=gl-me id=gl-me role=group aria-labelledby=gl-me-h><p class=gl-k id=gl-me-h>What’s over me right now</p>'
+            '<div class=gl-me-ctl><button type=button class="btn sm" id=gl-me-go>Use my location</button>'
+            '<label class=gl-me-pl><span>or pick a place</span><select id=gl-me-place><option value="">Choose…</option>' + opts + '</select></label>'
+            '<button type=button class="btn ghost sm" id=gl-me-x hidden>Stop</button></div>'
+            '<p class=gl-me-fine>Your browser asks first, and only when you press the button. Your location stays in your browser: we don’t store it or send it anywhere.</p>'
+            '<p class=gl-me-st id=gl-me-st role=status aria-live=polite></p>'
+            '<div id=gl-me-out class=gl-me-out hidden><p id=gl-me-sum></p>'
+            '<p class=gl-me-next>Next phone-capable satellite above 25°: <b id=gl-me-cd>working it out…</b> <span id=gl-me-nn></span></p>'
+            '<p class=gl-k id=gl-me-lh>Nearest to you</p><ol id=gl-me-list class=gl-me-list aria-labelledby=gl-me-lh></ol>'
+            '<p class=gl-me-fine>25° above the horizon is a common minimum angle for a satellite link, clear of most buildings and trees. Worked out in your browser from the published orbits with satellite.js look angles.</p></div></div>')
 GLOBE_SPEED = ('<div class=gl-speed role=group aria-label="Playback speed"><button type=button class="chip" data-x=1 aria-pressed=true>Real time</button>'
                '<button type=button class=chip data-x=60 aria-pressed=false>×60</button><button type=button class=chip data-x=600 aria-pressed=false>×600</button></div>')
 SATCREDIT = ('. Positions are computed in your browser with <a href="https://github.com/shashwatak/satellite-js">satellite.js</a> (SGP4). '
@@ -1470,22 +1501,28 @@ def live_globe(root, where):
                              'title': 'Where the satellites are right now', 'sub': gp_note[:1].upper() + gp_note[1:] if gp_note else 'From CelesTrak orbit data'})
     fleet_p = (f'<p class=gl-fleet data-for-layer=fleets hidden><strong>{n_fl:,} phone-capable satellites</strong> in CelesTrak’s published orbits: {esc(gp_fleet_parts())}. '
                f'Our <a href="{root}launches/#cnt-h">sourced count</a> of working phone-capable satellites is {sum(i["count"] for i in CONST["direct_to_device"] if i.get("count")):,}; the two differ slightly because one comes from tracking data and the other from operators and independent catalogues.</p>') if GPF else ''
+    n_all, n_allph, all_txt = gp_orbit_counts()
+    all_p = (f'<p class=gl-fleet data-for-layer=all hidden><strong>{n_all:,} satellites in orbit, {n_allph:,} can talk to a phone</strong> (about {round(100 * n_allph / n_all)}%, '
+             f'<span class=gl-sw style="background:#ffd84d"></span>yellow; the rest, <span class=gl-sw style="background:#5f86b3"></span>blue, serve dishes only): {esc(all_txt)}. '
+             'That’s everything CelesTrak tracks under these names, including satellites still climbing to their working orbit, spares and ones being retired.</p>') if n_all else ''
     layer = ('<div class=gl-layer id=gl-layer role=group aria-label="What the globe shows"><button type=button class=chip data-layer=recent aria-pressed=true>Newest launches</button>'
-             '<button type=button class=chip data-layer=fleets aria-pressed=false>Phone-capable fleets</button></div>') if GPF else ''
+             '<button type=button class=chip data-layer=fleets aria-pressed=false>Phone-capable fleets</button>'
+             + ('<button type=button class=chip data-layer=all aria-pressed=false>Everything in orbit</button>' if n_all else '') + '</div>') if GPF else ''
     credit = (f'<p class=checked id=gl-credit>Orbits: <a href="https://celestrak.org/">CelesTrak</a> GP data'
               + (f'. Newest launches fetched <time datetime="{GPR["fetched_at"]}">{human_dt(GPR["fetched_at"])}</time> ({gp_note})' if GPR else '')
               + (f'. Phone-capable fleets fetched <time datetime="{GPF["fetched_at"]}">{human_dt(GPF["fetched_at"])}</time>: satellites CelesTrak names as Starlink Direct to Cell, AST SpaceMobile, second-generation Globalstar and Lynk, and lists as working' if GPF else '')
+              + (f'. Everything in orbit fetched <time datetime="{GPO["fetched_at"]}">{human_dt(GPO["fetched_at"])}</time>: every satellite in CelesTrak’s Starlink and OneWeb groups, and every one it names KUIPER (Amazon Leo), QIANFAN or HULIANWANG DIGUI (China SatNet), plus the phone-capable fleets' if n_all else '')
               + SATCREDIT + '</p>')
     card = ('<p class=gl-pick><button type=button class="btn ghost sm" id=gl-next>Next satellite</button><span>or tap a dot on the globe</span></p>'
             '<div id=gl-card class=gl-card tabindex=-1 role=group aria-labelledby=glc-n hidden><button type=button class=glc-x aria-label="Close satellite details">×</button>'
             '<p class=glc-n id=glc-n></p><p class=glc-net></p><dl><div><dt>Height now</dt><dd class=glc-h></dd></div><div><dt>Speed</dt><dd class=glc-v></dd></div><div><dt>Launched</dt><dd class=glc-d></dd></div></dl>'
             '<p class=glc-p></p></div><p id=gl-live class=sr role=status aria-live=polite></p>')
-    return (f'<section class="orbit flg glx" id=live-globe aria-labelledby=lg-h data-base="{root}">'
+    return (f'<section class="orbit flg glx" id=live-globe aria-labelledby=lg-h data-base="{root}" data-wv="{asset_v("assets/globe-worker.js")}">'
             f'<div class=gl-head><p class=kicker>Live · real orbits</p><h2 id=lg-h>Where the satellites are right now</h2>'
             f'<p class=ov-intro>Every dot is a real satellite on its latest published orbit, moving in real time. Tap or click one to see what it is.</p>' + layer + '</div>'
-            f'<div class=ov-copy>' +
+            f'<div class=ov-copy>' + (over_me_panel() if n_all else '') +
             f'<div data-for-layer=recent><p class=gl-k id=gl-chips-h>Highlight a launch</p><div class=gl-chips id=gl-chips role=group aria-labelledby=gl-chips-h></div><p class=gl-sum id=gl-sum></p></div>'
-            + fleet_p +
+            + fleet_p + all_p +
             f'<p class=gl-k id=gl-nets-h>Show or hide a network</p><div class="gl-chips gl-nets" id=gl-nets role=group aria-labelledby=gl-nets-h></div>'
             f'<p class=gl-time id=gl-time></p>'
             + GLOBE_SPEED
