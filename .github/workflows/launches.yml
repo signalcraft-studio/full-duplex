@@ -7,6 +7,9 @@
 # .github/workflows/pages.yml also runs on workflow_run of this workflow
 # (and skips the deploy if this run did not push a new commit to main).
 #
+# Schedule: every 15 minutes (GitHub's own cron is unreliable and often skipped,
+# so a Cloudflare Worker in infra/launch-timer/ also dispatches this workflow
+# every 15 minutes with source=timer; concurrency below stops overlaps).
 # Schedule: every 15 minutes. A cheap gate reads the committed
 # data/launches.json and skips the rest unless:
 #   - a full (hourly) refresh is due, or this run was a workflow_dispatch, or
@@ -20,6 +23,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      source:
+        description: 'Set to "timer" for the Cloudflare 15-minute timer (gated like a schedule run). Leave blank for a manual forced full refresh.'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -34,7 +42,15 @@ jobs:
           fetch-depth: 1   # deepened below only if we actually need to rebuild
       - id: gate
         name: Decide whether a refresh is due
-        run: python3 scripts/launch_refresh_due.py --event "${{ github.event_name }}" >> "$GITHUB_OUTPUT"
+        env:
+          EVENT: ${{ github.event_name }}
+          SOURCE: ${{ github.event.inputs.source }}
+        run: |
+          # The Cloudflare timer dispatches with source=timer. Treat it like a
+          # schedule tick (gated), not a manual forced full refresh, so 96 ticks
+          # a day stay inside the Launch Library 2 free rate limit.
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$SOURCE" = "timer" ]; then EVENT=schedule; fi
+          python3 scripts/launch_refresh_due.py --event "$EVENT" >> "$GITHUB_OUTPUT"
 
       - name: Fetch launch data
         id: fetch
