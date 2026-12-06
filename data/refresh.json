@@ -1,13 +1,13 @@
 {
  "_readme": "Written by scripts/daily_refresh.py (daily-refresh.yml). \"date\" is the one shared \"data checked\" stamp; each item keeps its own as_of and only moves when its check passed.",
- "updated": "2026-12-05T14:26:31Z",
- "date": "2026-12-05",
+ "updated": "2026-12-06T14:28:54Z",
+ "date": "2026-12-06",
  "checks": [
   {
    "item": "count:starlink-dtc",
    "status": "verified",
-   "as_of": "2026-12-05",
-   "was_as_of": "2026-12-04"
+   "as_of": "2026-12-06",
+   "was_as_of": "2026-12-05"
   },
   {
    "item": "count:ast",
@@ -18,14 +18,14 @@
   {
    "item": "count:globalstar",
    "status": "verified",
-   "as_of": "2026-12-05",
-   "was_as_of": "2026-12-04"
+   "as_of": "2026-12-06",
+   "was_as_of": "2026-12-05"
   },
   {
    "item": "count:lynk",
    "status": "verified",
-   "as_of": "2026-12-05",
-   "was_as_of": "2026-12-04"
+   "as_of": "2026-12-06",
+   "was_as_of": "2026-12-05"
   },
   {
    "item": "count:skylo",
@@ -36,15 +36,15 @@
   {
    "item": "count:starlink-broadband",
    "status": "updated",
-   "as_of": "2026-12-05",
-   "was_as_of": "2026-12-04",
-   "note": "10530 -> 10528 (McDowell)"
+   "as_of": "2026-12-06",
+   "was_as_of": "2026-12-05",
+   "note": "10528 -> 10526 (McDowell)"
   },
   {
    "item": "count:amazon-leo",
    "status": "verified",
-   "as_of": "2026-12-05",
-   "was_as_of": "2026-12-04"
+   "as_of": "2026-12-06",
+   "was_as_of": "2026-12-05"
   },
   {
    "item": "resources-links",
@@ -55,7 +55,7 @@
   {
    "item": "race-chart",
    "status": "verified",
-   "as_of": "2026-12-05"
+   "as_of": "2026-12-06"
   },
   {
    "item": "tracker",
