@@ -20,9 +20,6 @@
  "l-falcon-9-block-5-bluebird-14-16-block-2-9-11": {
   "key": "099c3616d9"
  },
- "l-falcon-9-block-5-chinggis-sat": {
-  "key": "8123eb4b18"
- },
  "l-falcon-9-block-5-geo-kompsat-3": {
   "key": "99f5dff0c7"
  },
@@ -46,6 +43,9 @@
  },
  "l-new-glenn-bluebird-block-2": {
   "key": "8f578619f7"
+ },
+ "l-starship-starlink-group-30-1-starship-flight-17": {
+  "key": "53c0b9382a"
  },
  "l-starship-starlink-group-31-3-starship-flight-16": {
   "key": "69b4c3d153"

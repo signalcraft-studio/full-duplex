@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-06T22:01:02Z",
- "full_fetched_at": "2026-12-06T22:01:02Z",
+ "fetched_at": "2026-12-06T23:15:56Z",
+ "full_fetched_at": "2026-12-06T23:15:56Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -894,6 +894,37 @@
    "webcast_live": false,
    "last_updated": "2026-08-20T20:12:53Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+   "slug": "starship-starlink-group-30-1-starship-flight-17",
+   "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
+   "net": "2027-03-31T00:00:00Z",
+   "window_start": "2027-03-31T00:00:00Z",
+   "window_end": "2027-03-31T00:00:00Z",
+   "precision": "Quarter 1",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Starship V3",
+   "mission": "Starlink Group 30-1 (Starship Flight 17)",
+   "mission_type": "Communications",
+   "mission_description": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+   "orbit": "LEO",
+   "mission_agencies": [
+    "SpaceX"
+   ],
+   "pad": "Launch Complex 39A Starship Pad",
+   "location": "Kennedy Space Center, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.60822681,
+   "pad_lon": -80.60428186,
+   "webcast_live": false,
+   "last_updated": "2026-12-06T23:14:44Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
    "queries": [
     "spacex"
    ]
@@ -3029,35 +3060,6 @@
    "webcast_live": false,
    "last_updated": "2024-10-04T18:22:57Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d259059a-52f0-41fe-88eb-da4f17ae0da2/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "7d1736d2-56e0-43a2-8665-4daf5074e65b",
-   "slug": "falcon-heavy-astrobotic-3",
-   "name": "Falcon Heavy | Astrobotic-3",
-   "net": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z",
-   "window_end": "2027-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon Heavy",
-   "mission": "Astrobotic-3",
-   "mission_type": "Robotic Exploration",
-   "mission_description": "Third Astrobotic lunar mission, details TBA.",
-   "orbit": "LO",
-   "mission_agencies": [],
-   "pad": "Launch Complex 39A",
-   "location": "Kennedy Space Center, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.60822681,
-   "pad_lon": -80.60428186,
-   "webcast_live": false,
-   "last_updated": "2026-04-06T13:01:31Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
    "queries": [
     "spacex"
    ]

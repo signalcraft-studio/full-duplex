@@ -98,6 +98,18 @@
    "tag": "ast"
   },
   {
+   "slug": "l-starship-starlink-group-30-1-starship-flight-17",
+   "key": "53c0b9382a",
+   "kind": "flight",
+   "page": "launches/flight/?l=starship-starlink-group-30-1-starship-flight-17&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Q1 2027",
+   "title": "Starlink Group 30-1 (Starship Flight 17)",
+   "sub": "Starship V3",
+   "tag": "starlink"
+  },
+  {
    "slug": "l-falcon-9-block-5-telesat-lightspeed-1",
    "key": "07a2506153",
    "kind": "flight",
@@ -154,18 +166,6 @@
    "layout": "wide",
    "kicker": "Launch · 2027",
    "title": "GEO-KOMPSAT-3",
-   "sub": "Falcon 9",
-   "tag": "other"
-  },
-  {
-   "slug": "l-falcon-9-block-5-chinggis-sat",
-   "key": "8123eb4b18",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-chinggis-sat&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · 2027",
-   "title": "Chinggis Sat",
    "sub": "Falcon 9",
    "tag": "other"
   },
