@@ -1,13 +1,13 @@
 {
  "_readme": "Written by scripts/daily_refresh.py (daily-refresh.yml). \"date\" is the one shared \"data checked\" stamp; each item keeps its own as_of and only moves when its check passed.",
- "updated": "2026-12-06T14:28:54Z",
- "date": "2026-12-06",
+ "updated": "2026-12-07T17:07:57Z",
+ "date": "2026-12-07",
  "checks": [
   {
    "item": "count:starlink-dtc",
    "status": "verified",
-   "as_of": "2026-12-06",
-   "was_as_of": "2026-12-05"
+   "as_of": "2026-12-07",
+   "was_as_of": "2026-12-06"
   },
   {
    "item": "count:ast",
@@ -17,15 +17,16 @@
   },
   {
    "item": "count:globalstar",
-   "status": "verified",
-   "as_of": "2026-12-06",
-   "was_as_of": "2026-12-05"
+   "status": "updated",
+   "as_of": "2026-12-07",
+   "was_as_of": "2026-12-06",
+   "note": "33 -> 32 (McDowell)"
   },
   {
    "item": "count:lynk",
    "status": "verified",
-   "as_of": "2026-12-06",
-   "was_as_of": "2026-12-05"
+   "as_of": "2026-12-07",
+   "was_as_of": "2026-12-06"
   },
   {
    "item": "count:skylo",
@@ -35,53 +36,53 @@
   },
   {
    "item": "count:starlink-broadband",
-   "status": "updated",
-   "as_of": "2026-12-06",
-   "was_as_of": "2026-12-05",
-   "note": "10528 -> 10526 (McDowell)"
+   "status": "verified",
+   "as_of": "2026-12-07",
+   "was_as_of": "2026-12-06"
   },
   {
    "item": "count:amazon-leo",
    "status": "verified",
-   "as_of": "2026-12-06",
-   "was_as_of": "2026-12-05"
+   "as_of": "2026-12-07",
+   "was_as_of": "2026-12-06"
   },
   {
    "item": "resources-links",
-   "status": "review",
-   "as_of": "2026-12-03",
-   "note": "1 of 48 links look broken: https://www.3gpp.org/technologies/ntn-overview (404)"
+   "status": "verified",
+   "as_of": "2026-12-07",
+   "was_as_of": "2026-12-03",
+   "note": "48 links OK, 10 block robots"
   },
   {
    "item": "race-chart",
    "status": "verified",
-   "as_of": "2026-12-06"
+   "as_of": "2026-12-07"
   },
   {
    "item": "tracker",
    "status": "manual",
-   "as_of": "3 Dec 2026",
+   "as_of": "7 Dec 2026",
    "note": "Tracker rows need a person to read each source."
   },
   {
    "item": "src/satellites.json",
    "status": "manual",
-   "as_of": "2026-11-30"
+   "as_of": "2026-12-07"
   },
   {
    "item": "src/phones.json",
    "status": "manual",
-   "as_of": "2026-11-30"
+   "as_of": "2026-12-07"
   },
   {
    "item": "src/glossary.json",
    "status": "manual",
-   "as_of": "2026-11-30"
+   "as_of": "2026-12-07"
   },
   {
    "item": "src/explainers.json",
    "status": "manual",
-   "as_of": "2026-11-30"
+   "as_of": "2026-12-07"
   }
  ]
 }
