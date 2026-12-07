@@ -336,6 +336,29 @@
    "checked": "7 Dec 2026"
   },
   {
+   "country": "Philippines",
+   "iso_n3": "608",
+   "operator": "Smart (PLDT)",
+   "satellite": "Elveo Mobile (Lynk + Omnispace)",
+   "status": "trial",
+   "services": "Direct-to-device tests announced 23 Nov 2026 on sea vessels on the Batangas Port to Calapan (Oriental Mindoro) route, using standard LTE smartphones connected to Elveo's low Earth orbit satellites: texts sent to contacts in Manila, emergency broadcast messages received, and the official Smart and TNT websites loaded. A trial, not a service you can buy; no commercial date. Elveo has no commercial service yet and targets early 2028.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.prnewswire.com/news-releases/smart-and-elveo-mobile-successfully-test-direct-to-device-satellite-connectivity-on-key-philippine-sea-route-302947592.html"
+    },
+    {
+     "label": "Elveo",
+     "url": "https://www.elveo.com/news/smart-and-elveo-mobile-successfully-test-direct-to-device-satellite-connectivity-on-key-philippine-sea-route"
+    },
+    {
+     "label": "BusinessWorld",
+     "url": "https://bworldonline.com/corporate/2026/11/22/795747/smart-completes-batangas-mindoro-satellite-trials/"
+    }
+   ],
+   "checked": "7 Dec 2026"
+  },
+  {
    "country": "Ukraine",
    "iso_n3": "804",
    "operator": "Kyivstar",
