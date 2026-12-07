@@ -1,5 +1,5 @@
 {
- "last_checked": "3 Dec 2026",
+ "last_checked": "7 Dec 2026",
  "note": "Single source of truth for tracker.html (table + map). Edit here, then run: python3 scripts/build_tracker.py. iso_n3 = ISO 3166-1 numeric code for the map; null = multi-country/non-country row, listed under the map.",
  "rows": [
   {
@@ -19,7 +19,7 @@
      "url": "https://www.t-mobile.com/news/un-carrier/reaching-for-the-stars-with-t-satellite"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "United States",
@@ -46,7 +46,7 @@
      "url": "https://urgentcomm.com/satellite-direct-to-device/at-t-ast-spacemobile-test-terrestrial-satellite-d2d-handoff"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Canada",
@@ -69,7 +69,7 @@
      "url": "https://www.cbc.ca/news/canada/toronto/rogers-launching-new-satellite-mobile-text-trial-1.7585401"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Canada",
@@ -84,15 +84,11 @@
      "url": "https://www.prnewswire.com/news-releases/telus-and-ast-spacemobile-successfully-complete-first-satellite-to-smartphone-integration-test-on-the-telus-network-302897355.html"
     },
     {
-     "label": "Update",
-     "url": "https://www.businesswire.com/news/home/20261020527793/en/AST-SpaceMobile-Advances-Service-Readiness-Ahead-of-Initial-Space-Based-Cellular-Broadband-Coverage-in-Key-Global-Markets"
-    },
-    {
      "label": "Q3",
      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_1.htm"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "United Kingdom",
@@ -115,7 +111,7 @@
      "url": "https://www.lightreading.com/satellite/virgin-media-o2-feels-highs-and-lows-of-starlink-in-wales"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "United Kingdom",
@@ -130,10 +126,6 @@
      "url": "https://www.ispreview.co.uk/index.php/2026/07/vodafone-uk-says-space-5g-mobile-service-still-on-track-for-early-2027-beta.html"
     },
     {
-     "label": "Update",
-     "url": "https://www.businesswire.com/news/home/20261020527793/en/AST-SpaceMobile-Advances-Service-Readiness-Ahead-of-Initial-Space-Based-Cellular-Broadband-Coverage-in-Key-Global-Markets"
-    },
-    {
      "label": "Q3",
      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_1.htm"
     },
@@ -142,7 +134,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_2.htm"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "New Zealand",
@@ -161,7 +153,7 @@
      "url": "https://www.ookla.com/articles/d2d-comes-of-age-in-apac-2026"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "New Zealand",
@@ -195,7 +187,7 @@
      "url": "https://www.2degrees.nz/media-release/2degrees-opens-ast-spacemobile-ground-station"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Japan",
@@ -214,7 +206,7 @@
      "url": "https://newsroom.kddi.com/english/news/detail/kddi_nr-1129_4719.html"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Japan",
@@ -237,7 +229,7 @@
      "url": "https://www.ookla.com/articles/d2d-comes-of-age-in-apac-2026"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Japan",
@@ -245,7 +237,7 @@
    "operator": "Rakuten Mobile",
    "satellite": "AST SpaceMobile",
    "status": "trial",
-   "services": "First broadband video call on unmodified phones (23 Apr 2025, experimental licence). Rakuten Saikyo Satellite Service (700 MHz): a test in the commercial environment is due to start before the end of 2026 (Rakuten, 9 Nov 2026). At the briefing, Mikitani said it will be open to all users and free for now, but not available 24 hours a day with about 13 satellites in operation (AST's Q3 slides list 12 BlueBirds unfolded and operating). AST (9 Nov 2026) also targets initial, intermittent Japan coverage before end-2026, starting with strategic partners. Separately, the Rakuten AST joint venture (agreed 6 Nov 2026, up to ¥148bn from MIC's J-LEO, which AST puts at about $1.0bn) targets a mid-band domestic service by end-March 2029.",
+   "services": "First broadband video call on unmodified phones (April 2025, announced 23 Apr 2025, experimental licence). Rakuten Saikyo Satellite Service (700 MHz): a test in the commercial environment is due to start before the end of 2026 (Rakuten, 9 Nov 2026). At the briefing, Mikitani said it will be open to all users and free for now, but not available 24 hours a day with about 13 satellites in operation (AST's Q3 slides list 12 BlueBirds unfolded and operating). AST (9 Nov 2026) also targets initial, intermittent Japan coverage before end-2026, starting with strategic partners. Separately, the Rakuten AST joint venture (agreed 6 Nov 2026, up to ¥148bn from MIC's J-LEO, which AST puts at about $1.0bn) targets a mid-band domestic service by end-March 2029.",
    "sources": [
     {
      "label": "Source",
@@ -276,7 +268,7 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_2.htm"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Australia",
@@ -295,7 +287,7 @@
      "url": "https://www.ookla.com/articles/d2d-comes-of-age-in-apac-2026"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Australia",
@@ -303,7 +295,7 @@
    "operator": "Optus",
    "satellite": "Starlink",
    "status": "announced",
-   "services": "Signed with SpaceX in July 2023; SMS was due by late 2024. Not launched and no launch date announced as of Nov 2026.",
+   "services": "Signed with SpaceX in July 2023; SMS was due by late 2024. Not launched and no launch date announced as of early Dec 2026.",
    "sources": [
     {
      "label": "Source",
@@ -314,7 +306,7 @@
      "url": "https://blog.voiceplus.com.au/en-au/satellite-to-mobile-in-australia-market-and-regulatory-update-august-2026"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Philippines",
@@ -322,8 +314,12 @@
    "operator": "Globe",
    "satellite": "Starlink",
    "status": "live",
-   "services": "Commercial launch 29 Jun 2026 after NTC approval: SMS and light data for messaging, maps and weather apps on compatible Android LTE/4G/5G phones, and iPhone since 28 Oct 2026. No calls yet. ₱99 (30 days) or ₱299 (90 days) for Globe Prepaid and TM. Free for Platinum and for Postpaid Plan 1499 and up.",
+   "services": "Commercial launch 29 Jun 2026 after NTC approval: SMS and light data for messaging, maps and weather apps on compatible Android, iPhone (since 28 Oct 2026) and HarmonyOS LTE/4G/5G phones. No calls yet. ₱99 (30 days) or ₱299 (90 days) for Globe Prepaid and TM. Included in Platinum GPlan; free for up to 12 months on GPlan 1499 and up.",
    "sources": [
+    {
+     "label": "Service",
+     "url": "https://www.globe.com.ph/starlink"
+    },
     {
      "label": "Source",
      "url": "https://www.globe.com.ph/about-us/newsroom/corporate/globe-launches-starlink-satellite-to-mobile-in-ph"
@@ -337,7 +333,7 @@
      "url": "https://bworldonline.com/corporate/2026/06/30/759947/globe-launches-starlink-direct-to-cell-service-after-ntc-approval/"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Ukraine",
@@ -345,8 +341,16 @@
    "operator": "Kyivstar",
    "satellite": "Starlink",
    "status": "live",
-   "services": "Launched 24 Nov 2025 with SMS, free to all ~15.5m Kyivstar 4G smartphone users; light data for Viber, WhatsApp and Google Maps nationwide since 16 Jun 2026 on 4G Android phones; no voice calls yet",
+   "services": "Launched 24 Nov 2025 with SMS at no extra charge (SMS billed under the normal tariff) for all ~15.5m Kyivstar 4G smartphone users, on Android and on iPhone 13 or newer with iOS 26.2+. Light data for Viber, WhatsApp and Google Maps nationwide since 16 Jun 2026 on 4G Android phones, with the Є зв'язок service (included in some tariffs or as an add-on); Kyiv Digital city app test access from 30 Nov 2026 (air-raid alerts, offline shelter maps, power-cut schedules). No voice calls yet.",
    "sources": [
+    {
+     "label": "Provider",
+     "url": "https://kyivstar.ua/starlink"
+    },
+    {
+     "label": "News",
+     "url": "https://kyivstar.ua/news/id301120261700"
+    },
     {
      "label": "Source",
      "url": "https://investors.kyivstar.ua/news-releases/news-release-details/kyivstar-launches-starlink-direct-cell-satellite-connectivity"
@@ -360,7 +364,7 @@
      "url": "https://www.veon.com/newsroom/press-releases/in-less-than-one-year-starlink-mobile-connects-11-million-people-across-veons-three-high-growth-markets"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Chile",
@@ -379,7 +383,7 @@
      "url": "https://informacioncorporativa.entel.cl/comunicados-de-prensa/entel-amplia-su-servicio-con-starlink-d2c-y-ahora-incluye-aplicaciones-como-whatsapp-y-google-maps"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Peru",
@@ -394,7 +398,7 @@
      "url": "https://www.entel.pe/noticias/entel-starlink-conectividad-satelital-datos-whatsapp"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Switzerland",
@@ -417,7 +421,7 @@
      "url": "https://www.swissinfo.ch/eng/various/swiss-operators-are-keeping-an-eye-on-starlink-but-are-focusing-on-terrestrial-networks/91655587"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Spain",
@@ -425,7 +429,7 @@
    "operator": "Orange España (formerly MasOrange)",
    "satellite": "Starlink",
    "status": "trial",
-   "services": "Technical pilot in Valladolid (announced Feb 2026); opened temporarily, free, during the July 2026 wildfires; no commercial service found as of 30 Nov 2026",
+   "services": "Technical pilot in Valladolid (announced Feb 2026); opened temporarily, free, during the July 2026 wildfires; no commercial service found as of 7 Dec 2026",
    "sources": [
     {
      "label": "Source",
@@ -440,7 +444,7 @@
      "url": "https://www.orange.es/static/pdf/260922_Nota_Prensa_Orange_Espana.pdf"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "41 countries",
@@ -459,7 +463,7 @@
      "url": "https://rcrwireless.com/20261029/networks/direct-to-device-orange-kyivstar"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "60+ countries (contracts)",
@@ -474,7 +478,7 @@
      "url": "https://www.lightreading.com/satellite/lynk-and-omnispace-merger-creates-d2d-challenger-elveo-mobile"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Bangladesh",
@@ -489,7 +493,7 @@
      "url": "https://www.veon.com/newsroom/press-releases/veon-brings-starlinks-satellite-to-mobile-service-to-south-asia-with-banglalink-launch"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Kazakhstan",
@@ -516,7 +520,7 @@
      "url": "https://beeline.kz/ru/products/services/promo"
     }
    ],
-   "checked": "3 Dec 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Uganda",
@@ -531,7 +535,7 @@
      "url": "https://ict.go.ug/media/news/airtel-uganda-launches-satellite-to-mobile-service-with-starlink-to-expand-connectivity"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "DR Congo",
@@ -550,7 +554,7 @@
      "url": "https://techafricanews.com/2026/10/15/from-towers-to-satellites-what-airtels-starlink-rollouts-actually-change/"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Kenya",
@@ -569,7 +573,7 @@
      "url": "https://techafricanews.com/2026/10/15/from-towers-to-satellites-what-airtels-starlink-rollouts-actually-change/"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Brazil",
@@ -592,7 +596,7 @@
      "url": "https://vivo.com.br/content/dam/vivo-sites/vivo-com-br/para-empresas/pdf/produtos-e-servicos/servicos-essenciais/ultrabanda-larga/vivo-empresas-satelite-termos-e-condicoes.pdf"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Brazil",
@@ -600,12 +604,8 @@
    "operator": "Brisanet; Unifique; Iez! Telecom; Amazônia 5G",
    "satellite": "AST SpaceMobile",
    "status": "announced",
-   "services": "Agreements announced Oct 2026: the four regional operators lend AST up to 10+10 MHz of 700 MHz spectrum (secondary use), alongside AST's 15+15 MHz S-band authorisation from Anatel (9 Oct 2026); AST's 9 Nov 2026 update calls this authorisation for commercial service, with a combined 50 MHz of S-band and low-band spectrum; four ground gateways being built; no launch date",
+   "services": "Agreements announced Oct 2026: the four regional operators lend AST up to 10+10 MHz of 700 MHz spectrum (secondary use), alongside AST's 15+15 MHz S-band authorisation from Anatel (9 Oct 2026); AST's 9 Nov 2026 update calls this authorisation for commercial service, with a combined 50 MHz of S-band and low-band spectrum; four ground gateways being built; AST has set no launch date, but Brisanet's CEO said on 11 Nov 2026 that it plans to start commercial service in early 2028",
    "sources": [
-    {
-     "label": "Source",
-     "url": "https://www.businesswire.com/news/home/20261026540919/en/AST-SpaceMobile-Advances-Brazil-Expansion-with-Anatels-Approval-for-S-band-Spectrum-and-Secondary-Use-of-the-700-MHz-Band-Agreements-with-Four-Regional-Operators-and-Planned-Ground-Infrastructure"
-    },
     {
      "label": "Update",
      "url": "https://exame.com/invest/mercados/rival-da-starlink-avanca-no-brasil-e-quer-levar-satelite-a-200-milhoes-de-celulares/"
@@ -613,9 +613,13 @@
     {
      "label": "Q3",
      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_1.htm"
+    },
+    {
+     "label": "Update",
+     "url": "https://www.mobiletime.com.br/noticias/11/11/2026/brisanet-mira-lancamento-de-d2d-com-ast-spacemobile-em-2028/"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "France",
@@ -636,9 +640,13 @@
     {
      "label": "Business",
      "url": "https://smartmobility.orange-business.com/nos-solutions/forfaits-et-connectivite/message-satellite/"
+    },
+    {
+     "label": "Terms",
+     "url": "https://boutique.orange.fr/informations/message-satellite/"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Saudi Arabia",
@@ -653,15 +661,11 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315225020005/ex99-1.htm"
     },
     {
-     "label": "Update",
-     "url": "https://www.businesswire.com/news/home/20261020527793/en/AST-SpaceMobile-Advances-Service-Readiness-Ahead-of-Initial-Space-Based-Cellular-Broadband-Coverage-in-Key-Global-Markets"
-    },
-    {
      "label": "Q3",
      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_1.htm"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Costa Rica",
@@ -680,7 +684,7 @@
      "url": "https://teslanorth.com/2026/08/28/starlink-costa-rica-mobile/"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Panama",
@@ -688,8 +692,12 @@
    "operator": "+Móvil (Cable & Wireless Panamá)",
    "satellite": "Starlink",
    "status": "live",
-   "services": "Más Starlink launched 16 Sep 2026: SMS, WhatsApp calls and messages, and apps such as Google Maps and X, for prepaid and postpaid customers; Android phones first, iOS from Dec 2026; postpaid plans from US$26/month, prepaid pack introductory price US$5 for 30 days",
+   "services": "Más Starlink launched 16 Sep 2026: SMS, WhatsApp calls and messages, and apps such as Google Maps and X, for prepaid and postpaid customers; Android phones only so far; iPhone support was promised from Dec 2026 but +Móvil still lists Apple as 'coming soon' (7 Dec 2026); postpaid plans from US$26/month, prepaid pack introductory price US$5 for 30 days",
    "sources": [
+    {
+     "label": "Provider",
+     "url": "https://www.masmovilpanama.com/movil/mas-starlink"
+    },
     {
      "label": "Source",
      "url": "https://dplnews.com/movil-lanza-servicio-d2d-panama-con-starlink/"
@@ -699,7 +707,7 @@
      "url": "https://teslanorth.com/2026/09/17/starlink-mobile-panama/"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Mongolia",
@@ -707,8 +715,12 @@
    "operator": "Mobicom",
    "satellite": "Starlink",
    "status": "live",
-   "services": "mobispace launched 16 Nov 2026 and Starlink confirmed availability on 18 Nov: SMS and selected apps (WhatsApp, Telegram, Viber, iMessage, Messenger, Google/Apple Maps) at limited speeds, no voice calls; first month's fee waived for activations until 30 Nov; needs open sky and Mobicom coverage to activate, not available near the border",
+   "services": "mobispace launched 16 Nov 2026 and Starlink confirmed availability on 18 Nov: SMS and selected apps (WhatsApp, Telegram, Viber, iMessage, Messenger, Google/Apple Maps) at limited speeds, no voice calls; free 30-day trial for activations from 16 Nov 2026 to 3 Jan 2027 (extended from 30 Nov), standard terms after that (price not published); needs open sky and Mobicom coverage to activate, not available near the border",
    "sources": [
+    {
+     "label": "Provider",
+     "url": "https://support.mobicom.mn/mon/mobispace/mobispace-service"
+    },
     {
      "label": "Source",
      "url": "https://x.com/Starlink/status/2123132631596556767"
@@ -718,7 +730,7 @@
      "url": "https://teslanorth.com/2026/11/18/starlink-mobile-mongolia-mobispace-launch/"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Italy",
@@ -737,7 +749,7 @@
      "url": "https://www.webmasterpoint.org/notizie/business/starlink-mobile-italia-fastweb-come-funziona-e-quando-arriva-ai-clienti_p67323.html"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Zambia",
@@ -745,7 +757,7 @@
    "operator": "MTN Zambia",
    "satellite": "Starlink",
    "status": "trial",
-   "services": "Field tests completed Mar 2026 (first satellite data session and first MoMo transaction over satellite in Zambia); MTN targeted commercial service pending ZICTA approval; no commercial launch found as of 30 Nov 2026",
+   "services": "Field tests completed Mar 2026 (first satellite data session and first MoMo transaction over satellite in Zambia); MTN targeted commercial service pending ZICTA approval; no commercial launch found as of 7 Dec 2026",
    "sources": [
     {
      "label": "Source",
@@ -756,7 +768,7 @@
      "url": "https://itweb.africa/article/mtn-zambia-starlink-first-to-direct-to-cell-connectivity/mQwkoM6Ym8x73r9A"
     }
    ],
-   "checked": "30 Nov 2026"
+   "checked": "7 Dec 2026"
   },
   {
    "country": "Hungary",
@@ -771,7 +783,7 @@
      "url": "https://nmhh.hu/cikk/263127/Muholdas_rendszer_innovativ_hasznalatahoz_adott_kiserleti_radioengedelyt_az_NMHH"
     }
    ],
-   "checked": "3 Dec 2026"
+   "checked": "7 Dec 2026"
   }
  ]
 }

@@ -267,7 +267,7 @@
   },
   "3gpp-ntn": {
    "label": "3GPP: non-terrestrial networks",
-   "url": "https://www.3gpp.org/technologies/ntn-overview",
+   "url": "https://www.3gpp.org/technologies/deep-dive/ntn-overview",
    "why": "The standards body's overview of how satellites fit into 5G and LTE, which is what lets one phone work on both."
   },
   "gsma-ntn": {

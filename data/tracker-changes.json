@@ -1,5 +1,89 @@
 [
  {
+  "date": "2026-12-07",
+  "commit": "working-tree",
+  "items": [
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Canada",
+    "text": "Updated details for Canada: Telus + AST SpaceMobile."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "United Kingdom",
+    "text": "Updated details for United Kingdom: VodafoneThree + AST SpaceMobile (via Satellite Connect Europe)."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Japan",
+    "text": "Updated details for Japan: Rakuten Mobile + AST SpaceMobile."
+   },
+   {
+    "type": "updated",
+    "status": "announced",
+    "country": "Australia",
+    "text": "Updated details for Australia: Optus + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Philippines",
+    "text": "Updated details for Philippines: Globe + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Ukraine",
+    "text": "Updated details for Ukraine: Kyivstar + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Spain",
+    "text": "Updated details for Spain: Orange España (formerly MasOrange) + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "announced",
+    "country": "Brazil",
+    "text": "Updated details for Brazil: Brisanet; Unifique; Iez! Telecom; Amazônia 5G + AST SpaceMobile."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "France",
+    "text": "Updated details for France: Orange + Skylo."
+   },
+   {
+    "type": "updated",
+    "status": "announced",
+    "country": "Saudi Arabia",
+    "text": "Updated details for Saudi Arabia: stc + AST SpaceMobile."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Panama",
+    "text": "Updated details for Panama: +Móvil (Cable & Wireless Panamá) + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Mongolia",
+    "text": "Updated details for Mongolia: Mobicom + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Zambia",
+    "text": "Updated details for Zambia: MTN Zambia + Starlink."
+   }
+  ]
+ },
+ {
   "date": "2026-12-03",
   "commit": "f09fcf27d19f84cd408f034d39cef50f8ecb89e8",
   "items": [

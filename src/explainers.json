@@ -1,6 +1,6 @@
 {
  "_note": "30-second Starship explainer videos for /explainers/ (built by explainers_page() in scripts/build.py). Videos and posters live in assets/explainers/. Illustrative physics; mission times and facts are sourced below.",
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "videos": [
   {
    "id": "hot-staging",
@@ -120,7 +120,7 @@
    "kicker": "Satellite · Globalstar",
    "title": "Globalstar: where does your iPhone’s SOS go?",
    "intro": "An iPhone Emergency SOS goes up to a Globalstar satellite, down to a ground station, then on to emergency services or a relay team. Replacement satellites are being added, and a 48-satellite next generation (C-3) is planned, with launches expected in 2027. Amazon has agreed to buy Globalstar; the FCC approved the transfer on 27 Oct 2026, and the deal has not closed (closing is expected in 2027).",
-   "status": "Replacement satellites: 8 of 17 launched on 15 Aug 2026; MDA said on 10 Nov that all 8 passed initial tests and 2 had begun orbit-raising. The other 9 are due to launch in December 2026 (Globalstar 10-Q). Checked 30 Nov 2026.",
+   "status": "Replacement satellites: 8 of 17 launched on 15 Aug 2026; MDA said on 10 Nov that all 8 passed initial tests and 2 had begun orbit-raising. The other 9 are due to launch in December 2026 (Globalstar 10-Q). Checked 7 Dec 2026.",
    "alt": "Animated, stylised 3D model of a Globalstar satellite relaying an iPhone SOS to a ground station",
    "sources": [
     [

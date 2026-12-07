@@ -1,6 +1,6 @@
 {
  "_readme": "Glossary for hover/tap tooltips (first use on a page, articles and explainers) and /glossary/. Plain UK English. Each term carries the source used for its definition.",
- "checked": "2026-11-30",
+ "checked": "2026-12-07",
  "terms": [
   {
    "id": "d2d",
@@ -13,7 +13,7 @@
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
     ]
    ]
   },
@@ -43,7 +43,7 @@
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
     ]
    ]
   },
@@ -87,7 +87,7 @@
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
     ],
     [
      "KeepTrack: a V2 Mini Direct to Cell satellite, 2 Aug 2026",
@@ -106,7 +106,7 @@
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
     ]
    ]
   },
@@ -177,8 +177,8 @@
    "def": "A numbered block of mobile spectrum defined by 3GPP, such as band 25 (1900 MHz). Your phone has to support the band a satellite uses for the satellite to reach it.",
    "src": [
     [
-     "3GPP: LTE",
-     "https://www.3gpp.org/technologies/lte"
+     "3GPP TS 36.101 (E-UTRA UE radio transmission and reception)",
+     "https://www.3gpp.org/dynareport/36101.htm"
     ]
    ]
   },
@@ -208,7 +208,7 @@
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
     ]
    ]
   },
@@ -222,7 +222,7 @@
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
     ],
     [
      "Wikipedia: Link budget",
@@ -296,7 +296,7 @@
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
     ]
    ]
   },
@@ -309,8 +309,12 @@
    "def": "Long Term Evolution, the standard behind 4G. Starlink’s direct-to-cell service speaks LTE, which is why it works with phones people already own.",
    "src": [
     [
-     "3GPP: LTE",
-     "https://www.3gpp.org/technologies/lte"
+     "3GPP TS 36.300 (E-UTRAN overall description)",
+     "https://www.3gpp.org/dynareport/36300.htm"
+    ],
+    [
+     "Starlink Mobile (SpaceX)",
+     "https://www.starlink.com/business/direct-to-cell"
     ]
    ]
   },
@@ -366,7 +370,7 @@
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
-     "https://www.3gpp.org/technologies/ntn-overview"
+     "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
     ]
    ]
   },

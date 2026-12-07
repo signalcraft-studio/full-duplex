@@ -195,13 +195,13 @@
   },
   {
    "slug": "orbit-view",
-   "key": "03d4e1d02a",
+   "key": "6c09575201",
    "kind": "canvas",
    "page": "launches/?nowelcome",
    "sel": "#orbitview",
    "layout": "square",
    "kicker": "Orbit view · 9 Nov 2026 (AST); others 6 Dec",
-   "title": "688 satellites that can talk to your phone",
+   "title": "689 satellites that can talk to your phone",
    "sub": "One dot = one satellite",
    "chips": [
     [
@@ -213,7 +213,7 @@
      "#ff9a3c"
     ],
     [
-     "32 Globalstar",
+     "33 Globalstar",
      "#b58cff"
     ],
     [
@@ -316,14 +316,14 @@
   },
   {
    "slug": "sat-globalstar",
-   "key": "d33ad2464b",
+   "key": "628bb372a0",
    "kind": "dom",
    "page": "satellites/?nowelcome",
    "sel": "#globalstar .sc-art > :first-child",
    "layout": "square",
    "kicker": "Meet the satellites · Globalstar (agreed to be bought by Amazon)",
    "title": "Globalstar",
-   "sub": "32 in orbit · Talks to ordinary phones",
+   "sub": "33 in orbit · Talks to ordinary phones",
    "color": "#b58cff"
   },
   {

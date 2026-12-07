@@ -1,6 +1,6 @@
 {
  "_readme": "Content for /satellites/ ('Meet the satellites') and the static payload-card pictures + 'card' stats on /launches/ (the 'card' values restate the sourced facts above). Every fact needs a source key from 'sources'. Counts are NOT stored here: they are read from data/constellations.json (count_id) so there is one sourced number per network. Write TBC rather than guess. Illustrations are drawn in code (scripts/satviz.py) from public descriptions: preview only until Sam approves.",
- "checked": "2026-11-30",
+ "checked": "2026-12-07",
  "sources": {
   "starlink-mobile": [
    "Starlink Mobile (SpaceX), accessed 13 Nov 2026",
@@ -43,7 +43,7 @@
    "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_2.htm"
   ],
   "att-ast": [
-   "AT&T, Oct 2026",
+   "AT&T, 2 Nov 2026",
    "https://about.att.com/story/2026/att-ast-spacemobile-engineering-connected-world.html"
   ],
   "rakuten-ast": [
