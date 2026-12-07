@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-07T05:15:56Z",
- "full_fetched_at": "2026-12-07T05:15:56Z",
+ "fetched_at": "2026-12-07T06:15:55Z",
+ "full_fetched_at": "2026-12-07T06:15:55Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -440,37 +440,6 @@
    ]
   },
   {
-   "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
-   "slug": "falcon-heavy-griffin-mission-one",
-   "name": "Falcon Heavy | Griffin Mission One",
-   "net": "2027-01-06T00:00:00Z",
-   "window_start": "2027-01-06T00:00:00Z",
-   "window_end": "2027-01-06T00:00:00Z",
-   "precision": "Day",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon Heavy",
-   "mission": "Griffin Mission One",
-   "mission_type": "Lunar Exploration",
-   "mission_description": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
-   "orbit": "LO",
-   "mission_agencies": [
-    "Voyager Technologies"
-   ],
-   "pad": "Launch Complex 39A",
-   "location": "Kennedy Space Center, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.60822681,
-   "pad_lon": -80.60428186,
-   "webcast_live": false,
-   "last_updated": "2026-11-09T18:22:21Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee07d2fde67/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
    "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
    "slug": "falcon-9-block-5-amazon-leo-lf-05",
    "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
@@ -589,6 +558,37 @@
    "webcast_live": false,
    "last_updated": "2025-04-10T05:43:50Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5276b922-e440-466b-9b19-5851a2d67e75/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
+   "slug": "falcon-heavy-griffin-mission-one",
+   "name": "Falcon Heavy | Griffin Mission One",
+   "net": "2027-01-31T00:00:00Z",
+   "window_start": "2027-01-31T00:00:00Z",
+   "window_end": "2027-01-31T00:00:00Z",
+   "precision": "Month",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon Heavy",
+   "mission": "Griffin Mission One",
+   "mission_type": "Lunar Exploration",
+   "mission_description": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
+   "orbit": "LO",
+   "mission_agencies": [
+    "Voyager Technologies"
+   ],
+   "pad": "Launch Complex 39A",
+   "location": "Kennedy Space Center, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.60822681,
+   "pad_lon": -80.60428186,
+   "webcast_live": false,
+   "last_updated": "2026-12-07T06:01:51Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee07d2fde67/",
    "queries": [
     "spacex"
    ]
