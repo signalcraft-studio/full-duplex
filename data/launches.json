@@ -1,39 +1,8 @@
 {
- "fetched_at": "2026-12-07T16:00:57Z",
- "full_fetched_at": "2026-12-07T15:15:56Z",
+ "fetched_at": "2026-12-07T16:15:57Z",
+ "full_fetched_at": "2026-12-07T16:15:57Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
-  {
-   "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-   "slug": "falcon-9-block-5-oneweb-21",
-   "name": "Falcon 9 Block 5 | OneWeb 21",
-   "net": "2026-12-07T15:50:00Z",
-   "window_start": "2026-12-07T15:50:00Z",
-   "window_end": "2026-12-07T15:50:00Z",
-   "precision": "Minute",
-   "status": "Go for Launch",
-   "status_abbrev": "Go",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "OneWeb 21",
-   "mission_type": "Communications",
-   "mission_description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-   "orbit": "PO",
-   "mission_agencies": [
-    "Eutelsat OneWeb"
-   ],
-   "pad": "Space Launch Complex 4E",
-   "location": "Vandenberg SFB, CA, USA",
-   "tz": "America/Los_Angeles",
-   "pad_lat": 34.632,
-   "pad_lon": -120.611,
-   "webcast_live": true,
-   "last_updated": "2026-12-07T15:59:27Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c/",
-   "queries": [
-    "spacex"
-   ]
-  },
   {
    "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
    "slug": "falcon-9-block-5-nrol-53",
@@ -3060,6 +3029,35 @@
    "webcast_live": false,
    "last_updated": "2024-10-04T18:22:57Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d259059a-52f0-41fe-88eb-da4f17ae0da2/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "7d1736d2-56e0-43a2-8665-4daf5074e65b",
+   "slug": "falcon-heavy-astrobotic-3",
+   "name": "Falcon Heavy | Astrobotic-3",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon Heavy",
+   "mission": "Astrobotic-3",
+   "mission_type": "Robotic Exploration",
+   "mission_description": "Third Astrobotic lunar mission, details TBA.",
+   "orbit": "LO",
+   "mission_agencies": [],
+   "pad": "Launch Complex 39A",
+   "location": "Kennedy Space Center, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.60822681,
+   "pad_lon": -80.60428186,
+   "webcast_live": false,
+   "last_updated": "2026-04-06T13:01:31Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
    "queries": [
     "spacex"
    ]
