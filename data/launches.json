@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-07T19:33:29Z",
- "full_fetched_at": "2026-12-07T19:33:29Z",
+ "fetched_at": "2026-12-07T20:45:56Z",
+ "full_fetched_at": "2026-12-07T20:45:56Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -36,19 +36,19 @@
   },
   {
    "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-   "slug": "falcon-9-block-5-ussf-xxx-th-4",
-   "name": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
+   "slug": "falcon-9-block-5-ussf-321",
+   "name": "Falcon 9 Block 5 | USSF-321",
    "net": "2026-12-13T00:20:00Z",
    "window_start": "2026-12-13T00:20:00Z",
    "window_end": "2026-12-13T04:20:00Z",
    "precision": "Minute",
-   "status": "To Be Confirmed",
-   "status_abbrev": "TBC",
+   "status": "Go for Launch",
+   "status_abbrev": "Go",
    "provider": "SpaceX",
    "rocket": "Falcon 9 Block 5",
-   "mission": "USSF-xxx (\"TH-4\")",
+   "mission": "USSF-321",
    "mission_type": "Government/Top Secret",
-   "mission_description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
+   "mission_description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
    "orbit": "PO",
    "mission_agencies": [
     "United States Space Force"
@@ -59,7 +59,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-02T20:04:54Z",
+   "last_updated": "2026-12-07T20:43:25Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/204d06d4-dc38-4551-9f8b-129db30504c5/",
    "queries": [
     "spacex"
@@ -92,6 +92,37 @@
    "webcast_live": false,
    "last_updated": "2026-12-07T18:11:29Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+   "slug": "falcon-9-block-5-starlink-group-15-21",
+   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "net": "2026-12-18T21:14:00Z",
+   "window_start": "2026-12-18T21:14:00Z",
+   "window_end": "2026-12-19T01:14:00Z",
+   "precision": "Minute",
+   "status": "Go for Launch",
+   "status_abbrev": "Go",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "Starlink Group 15-21",
+   "mission_type": "Communications",
+   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+   "orbit": "LEO",
+   "mission_agencies": [
+    "SpaceX"
+   ],
+   "pad": "Space Launch Complex 4E",
+   "location": "Vandenberg SFB, CA, USA",
+   "tz": "America/Los_Angeles",
+   "pad_lat": 34.632,
+   "pad_lon": -120.611,
+   "webcast_live": false,
+   "last_updated": "2026-12-07T20:22:38Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
    "queries": [
     "spacex"
    ]
@@ -187,37 +218,6 @@
    "webcast_live": false,
    "last_updated": "2026-11-20T18:32:25Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-   "slug": "falcon-9-block-5-starlink-group-15-21",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Month",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "Starlink Group 15-21",
-   "mission_type": "Communications",
-   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "SpaceX"
-   ],
-   "pad": "Space Launch Complex 4E",
-   "location": "Vandenberg SFB, CA, USA",
-   "tz": "America/Los_Angeles",
-   "pad_lat": 34.632,
-   "pad_lon": -120.611,
-   "webcast_live": false,
-   "last_updated": "2026-11-20T18:33:02Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
    "queries": [
     "spacex"
    ]

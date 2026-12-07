@@ -2,6 +2,18 @@
  "_readme": "What scripts/render_share.py renders into share/<slug>/card.jpg. Written by build.py.",
  "items": [
   {
+   "slug": "l-falcon-9-block-5-starlink-group-15-21",
+   "key": "4fd8b26c3f",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-21&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Fri 18 Dec",
+   "title": "Starlink Group 15-21",
+   "sub": "Falcon 9 · 27 Starlink broadband satellites",
+   "tag": "starlink"
+  },
+  {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-04",
    "key": "28be661bf6",
    "kind": "flight",
@@ -24,18 +36,6 @@
    "title": "Globalstar 2-R Mission 2 (x 9)",
    "sub": "Falcon 9 · 9 Globalstar replacement satellites",
    "tag": "d2d-other"
-  },
-  {
-   "slug": "l-falcon-9-block-5-starlink-group-15-21",
-   "key": "2a3210af37",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-21&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · December 2026",
-   "title": "Starlink Group 15-21",
-   "sub": "Falcon 9 · 27 Starlink broadband satellites",
-   "tag": "starlink"
   },
   {
    "slug": "l-starship-starlink-group-31-3-starship-flight-16",
