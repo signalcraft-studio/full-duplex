@@ -14,6 +14,18 @@
    "tag": "starlink"
   },
   {
+   "slug": "l-falcon-9-block-5-starlink-group-15-19",
+   "key": "e1ff0e8685",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-19&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Mon 21 Dec",
+   "title": "Starlink Group 15-19",
+   "sub": "Falcon 9 · 27 Starlink broadband satellites",
+   "tag": "starlink"
+  },
+  {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-04",
    "key": "28be661bf6",
    "kind": "flight",
@@ -154,18 +166,6 @@
    "layout": "wide",
    "kicker": "Launch · 2027",
    "title": "GEO-KOMPSAT-3",
-   "sub": "Falcon 9",
-   "tag": "other"
-  },
-  {
-   "slug": "l-falcon-9-block-5-chinggis-sat",
-   "key": "8123eb4b18",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-chinggis-sat&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · 2027",
-   "title": "Chinggis Sat",
    "sub": "Falcon 9",
    "tag": "other"
   },
