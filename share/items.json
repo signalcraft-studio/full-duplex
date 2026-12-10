@@ -2,18 +2,6 @@
  "_readme": "What scripts/render_share.py renders into share/<slug>/card.jpg. Written by build.py.",
  "items": [
   {
-   "slug": "l-falcon-9-block-5-starlink-group-15-21",
-   "key": "4fd8b26c3f",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-21&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · Fri 18 Dec",
-   "title": "Starlink Group 15-21",
-   "sub": "Falcon 9 · 27 Starlink broadband satellites",
-   "tag": "starlink"
-  },
-  {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-04",
    "key": "41ebde8984",
    "kind": "flight",
@@ -26,13 +14,25 @@
    "tag": "amazon-leo"
   },
   {
+   "slug": "l-falcon-9-block-5-starlink-group-15-21",
+   "key": "1f98c5bc8c",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-21&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Sat 19 Dec",
+   "title": "Starlink Group 15-21",
+   "sub": "Falcon 9 · 27 Starlink broadband satellites",
+   "tag": "starlink"
+  },
+  {
    "slug": "l-falcon-9-block-5-starlink-group-15-19",
-   "key": "e1ff0e8685",
+   "key": "88e111bafc",
    "kind": "flight",
    "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-19&nowelcome",
    "sel": "#fl-hud",
    "layout": "wide",
-   "kicker": "Launch · Mon 21 Dec",
+   "kicker": "Launch · 22 Dec",
    "title": "Starlink Group 15-19",
    "sub": "Falcon 9 · 27 Starlink broadband satellites",
    "tag": "starlink"
