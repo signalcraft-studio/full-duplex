@@ -110,6 +110,18 @@
    "tag": "starlink"
   },
   {
+   "slug": "l-new-glenn-bluebird-17-19-block-2-12-14",
+   "key": "0865f46806",
+   "kind": "flight",
+   "page": "launches/flight/?l=new-glenn-bluebird-17-19-block-2-12-14&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Q1 2027",
+   "title": "BlueBird 17-19 (Block 2 #12-14)",
+   "sub": "New Glenn · 3 BlueBird Block 2 satellites",
+   "tag": "ast"
+  },
+  {
    "slug": "l-falcon-9-block-5-telesat-lightspeed-1",
    "key": "07a2506153",
    "kind": "flight",
@@ -168,18 +180,6 @@
    "title": "GEO-KOMPSAT-3",
    "sub": "Falcon 9",
    "tag": "other"
-  },
-  {
-   "slug": "l-new-glenn-bluebird-block-2",
-   "key": "8f578619f7",
-   "kind": "flight",
-   "page": "launches/flight/?l=new-glenn-bluebird-block-2&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · 2027",
-   "title": "BlueBird Block 2",
-   "sub": "New Glenn",
-   "tag": "ast"
   },
   {
    "slug": "l-new-glenn-amazon-leo-ln-01",
