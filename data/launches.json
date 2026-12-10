@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-10T21:46:01Z",
- "full_fetched_at": "2026-12-10T21:46:01Z",
+ "fetched_at": "2026-12-10T22:45:56Z",
+ "full_fetched_at": "2026-12-10T22:45:56Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -69,9 +69,9 @@
    "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
    "slug": "falcon-9-block-5-ussf-xxx-r-8",
    "name": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
-   "net": "2026-12-16T02:35:00Z",
-   "window_start": "2026-12-16T02:35:00Z",
-   "window_end": "2026-12-16T06:35:00Z",
+   "net": "2026-12-17T02:21:00Z",
+   "window_start": "2026-12-17T02:21:00Z",
+   "window_end": "2026-12-17T06:21:00Z",
    "precision": "Minute",
    "status": "To Be Confirmed",
    "status_abbrev": "TBC",
@@ -90,7 +90,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-07T18:11:29Z",
+   "last_updated": "2026-12-10T22:32:10Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
    "queries": [
     "spacex"
