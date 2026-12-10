@@ -60,7 +60,7 @@
     var h=op?'Get told when '+op+' changes':(c==='other'?'Get told when satellite-to-phone reaches you':'Get told when anything changes in '+the);
     var uc=(c||'none')+(op?'-'+op.toLowerCase().replace(/[^a-z0-9]+/g,'-'):'');
     var u=D.sub+'&utm_content='+encodeURIComponent(uc);
-    var priv=D.privacy||'../privacy.html';
+    var priv=D.privacy||'../privacy/';
     return '<div class=ck-signal><div><p class=ck-sig-h>'+e(h)+'</p><p class=ck-sig-p>Signal is free, one email a week: new launches, trials and status changes, with the sources.</p></div>'+
       '<a class="btn signal-btn" href="'+e(u)+'">Get Signal free <span aria-hidden=true>→</span></a>'+
       '<p class=fine>Free, one email a week. Opens beehiiv’s sign-up page; your email is used only to send Signal. Unsubscribe any time. <a href="'+e(priv)+'">Privacy notice</a>.</p></div>';
@@ -89,7 +89,7 @@
       h=(o==='other'?'Your network isn’t one we track in '+the+'. ':'')+(nl?'Satellite-to-phone is live in '+the+' on '+nl+' network'+(nl>1?'s':'')+'.':'Nothing is live in '+the+' yet.');
       list=rows.map(function(r){return card(r,p);}).join(''); tw='Satellite-to-phone in '+the+': '+(nl?nl+' network'+(nl>1?'s':'')+' live':'nothing live yet')+'.';
     }
-    var mu='<p class=ck-also>Multi-country services we track: '+multi.map(function(r){return e(r.sat)+' ('+e(r.c)+', '+short(r)+')';}).join('; ')+'. See the <a href="../tracker.html">tracker</a>.</p>';
+    var mu='<p class=ck-also>Multi-country services we track: '+multi.map(function(r){return e(r.sat)+' ('+e(r.c)+', '+short(r)+')';}).join('; ')+'. See the <a href="../tracker/">tracker</a>.</p>';
     var q='?c='+encodeURIComponent(c)+(o?'&o='+encodeURIComponent(o):'')+(p?'&p='+encodeURIComponent(p):''), url=D.base+'check/'+q;
     if(push&&history.replaceState)history.replaceState(null,'',q);
     var share='https://x.com/intent/post?text='+encodeURIComponent(tw+' Check yours:')+'&url='+encodeURIComponent(url)+'&via=FullDuplexHQ';

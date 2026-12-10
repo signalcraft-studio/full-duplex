@@ -5,7 +5,7 @@
   var tip=document.getElementById('fd-map-tip'), multi=document.getElementById('fd-map-multi');
   function esc(t){var d=document.createElement('div');d.innerHTML=t;return d.textContent;}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-  Promise.all([fetch('data/tracker.json').then(function(r){return r.json()}),fetch('assets/vendor/countries-110m.json').then(function(r){return r.json()})]).then(function(res){
+  Promise.all([fetch('../data/tracker.json').then(function(r){return r.json()}),fetch('../assets/vendor/countries-110m.json').then(function(r){return r.json()})]).then(function(res){
     var data=res[0], world=res[1], by={}, others=[];
     data.rows.forEach(function(r){ if(r.iso_n3){(by[r.iso_n3]=by[r.iso_n3]||[]).push(r);} else others.push(r); });
     var W=960,H=480, proj=d3.geoNaturalEarth1().fitExtent([[4,4],[W-4,H-4]],{type:'Sphere'}), path=d3.geoPath(proj);

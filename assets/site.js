@@ -17,7 +17,7 @@
     setTimeout(function(){try{dispatchEvent(new Event('resize'));}catch(e){}},230);
   });
 })();
-/* Full Duplex site script: hide-on-scroll mobile header, sticky subscribe bar, checker forms, glossary, welcome. No third-party trackers; see privacy.html. */
+/* Full Duplex site script: hide-on-scroll mobile header, sticky subscribe bar, checker forms, glossary, welcome. No third-party trackers; see /privacy/. */
 (function(){
   /* (The lazy beehiiv iframe loader lived here until 14 Nov 2026; every Signal block is now our own button.) */
   // 1. The top header used to hide on scroll below 860px. The new sidebar / tab bar stays put, so that behaviour is off.
@@ -111,7 +111,7 @@
 /* Source passthrough: if a visitor lands with utm_* tags in the URL (e.g. from an X post), keep them for this visit only
    (sessionStorage, cleared when the tab closes; no cookies, no third-party calls) and carry them onto beehiiv subscribe links,
    so beehiiv credits the signup to X instead of "fullduplex-site". The link's own placement (header, footer, ...) moves to
-   utm_content; an existing utm_content (e.g. the checker's country/network) is never overwritten. Documented in privacy.html. */
+   utm_content; an existing utm_content (e.g. the checker's country/network) is never overwritten. Documented in /privacy/. */
 (function(){
   try{
     var KEYS=['utm_source','utm_medium','utm_campaign'], SEL='a[href^="https://fullduplexhq.beehiiv.com/subscribe"]';
@@ -168,7 +168,7 @@
 
 /* On-site Signal sign-up (Nov 2026). Forms (.su) post to our Cloudflare Worker, which adds the subscriber through beehiiv's API,
    so no beehiiv script or cookie loads here. Cloudflare Turnstile (spam check) loads only when someone focuses an email box.
-   Without JavaScript the form is a plain link-style GET to beehiiv's sign-up page. Documented in privacy.html. */
+   Without JavaScript the form is a plain link-style GET to beehiiv's sign-up page. Documented in /privacy/. */
 (function(){
   var forms=document.querySelectorAll('form.su'); if(!forms.length) return;
   var RE=/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[A-Za-z]{2,}$/, tsState=0, tsQ=[];

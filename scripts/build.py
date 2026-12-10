@@ -5,8 +5,8 @@ Sources: src/ (page bodies with a JSON <!--meta ... --> header), src/site.json, 
 Run from anywhere:  python3 scripts/build.py   then commit the output.
 GitHub Pages serves the committed files from main; there is no CI step.
 
-Generates: every HTML page, articles/index.html, tracker.html, tracker/<country>/index.html,
-tracker/changes/index.html, search.html, 404.html, data/tracker.csv, data/tracker-changes.json,
+Generates: every HTML page, articles/index.html, tracker/index.html, tracker/<country>/index.html,
+tracker/changes/index.html, search/, 404.html, data/tracker.csv, data/tracker-changes.json,
 search-index.json, sitemap.xml, robots.txt, feed.xml, launches/index.html (+ launches/cal/*.ics)
 from data/launches.json (scripts/fetch_launches.py) and data/constellations.json.
 
@@ -95,20 +95,15 @@ def git_lastmod(*rels):
 def inferred_sources(path):
     """Source files that usually feed a built page, used to date the sitemap."""
     rels = []
+    def add(cand):
+        if cand.exists() and str(cand.relative_to(ROOT)) not in rels: rels.append(str(cand.relative_to(ROOT)))
     if path.endswith('/index.html'):
         slug = path[:-len('/index.html')]
-        for cand in (SRC / 'pages' / f'{slug}.html', SRC / f'{slug}.json'):
-            if cand.exists(): rels.append(str(cand.relative_to(ROOT)))
+        add(SRC / 'pages' / f'{slug}.html'); add(SRC / f'{slug}.json')
+        if slug.startswith('articles/'): add(SRC / 'articles' / f'{slug.split("/", 1)[1]}.html')
+        if slug.startswith('play/'): add(SRC / 'pages' / f'{slug.split("/", 1)[1]}.html')
     elif path.endswith('.html'):
-        cand = SRC / 'pages' / path
-        if cand.exists(): rels.append(str(cand.relative_to(ROOT)))
-        base = pathlib.Path(path).name
-        cand2 = SRC / 'pages' / base
-        if cand2.exists() and str(cand2.relative_to(ROOT)) not in rels:
-            rels.append(str(cand2.relative_to(ROOT)))
-        if path.startswith('articles/') and path != 'articles/index.html':
-            art = SRC / 'articles' / path.split('/', 1)[1]
-            if art.exists(): rels.append(str(art.relative_to(ROOT)))
+        add(SRC / 'pages' / path)
     return rels
 
 def merge_lastmod(explicit, sources):
@@ -142,7 +137,7 @@ def signup_form(placement, root='', cls='', button='Get Signal free', arrow=True
     _SU_N[0] += 1; i = f'su-{_SU_N[0]}'
     hid = ''.join(f'<input type=hidden name={k} value="{esc(v)}">' for k, v in (('utm_source', 'site'), ('utm_medium', placement), ('utm_campaign', 'onsite-signup')))
     ar = ' <span aria-hidden=true>→</span>' if arrow else ''
-    fine_h = f'<p class=fine>{SU_FINE} <a href="{root}privacy.html">Privacy notice</a>.</p>' if fine else ''
+    fine_h = f'<p class=fine>{SU_FINE} <a href="{root}privacy/">Privacy notice</a>.</p>' if fine else ''
     return (f'<form class="su {cls}" action="{esc(SUB)}" method=get data-su="{esc(placement)}" data-ep="{esc(SIGNUP_EP)}" data-sk="{esc(TS_KEY)}">{hid}'
             f'<label class=su-l for={i}>{esc(label)}</label>'
             f'<div class=su-row><input id={i} class=su-in type=email name=email autocomplete=email inputmode=email required placeholder="you@example.com" aria-describedby="{i}-m">'
@@ -167,7 +162,7 @@ def signal_block(root, surface, variant='full', heading_level=2, heading=None, i
             f'<a class=more href="{esc(SITE["archive_url"])}">Read past issues</a></p></div></section>')
 
 # ---------------------------------------------------------------- chrome
-NAV = [('index.html', 'Home'), ('tracker.html', 'Tracker'), ('check/index.html', 'Check my phone'), ('launches/index.html', 'Launches'), ('satellites/index.html', 'Satellites'), ('articles/index.html', 'Articles'), ('explainers/index.html', 'Explainers'), ('inner-signal/index.html', 'Inner Signal'), ('resources/index.html', 'Resources'), ('search.html', 'Search'), ('about.html', 'About')]
+NAV = [('index.html', 'Home'), ('tracker/index.html', 'Tracker'), ('check/index.html', 'Check my phone'), ('launches/index.html', 'Launches'), ('satellites/index.html', 'Satellites'), ('articles/index.html', 'Articles'), ('explainers/index.html', 'Explainers'), ('inner-signal/index.html', 'Inner Signal'), ('resources/index.html', 'Resources'), ('search/index.html', 'Search'), ('about/index.html', 'About')]
 
 LOGO_MARK = ('<svg class=mark viewBox="254 250 516 516" width="44" height="44" aria-hidden="true" focusable="false">'
              '<g fill="none" stroke-width="32" stroke-linecap="round"><path d="M279 505A233 233 0 0 1 644.3 313.2" stroke="#00cfff"/><path d="M744.9 511.9A233 233 0 0 1 383.7 699.5" stroke="#fff"/></g><circle cx="423" cy="432" r="10" fill="#00cfff"/><path transform="translate(426 517.5) rotate(-15)" fill="#00cfff" fill-rule="evenodd" d="M-23.5 -57.5h47a5 5 0 0 1 5 5v105a5 5 0 0 1 -5 5h-47a5 5 0 0 1 -5 -5v-105a5 5 0 0 1 5 -5zM-8.5 -48h17.0a5.5 5.5 0 0 1 5.5 5.5v0.0a5.5 5.5 0 0 1 -5.5 5.5h-17.0a5.5 5.5 0 0 1 -5.5 -5.5v-0.0a5.5 5.5 0 0 1 5.5 -5.5z"/><g fill="#fff"><path d="M583 488h21l33 32-22 22-32-32z"/><path d="M620 492l20-21 15 14-21 22z"/><path d="M567 545l21-21 14 14-20 20z"/><circle cx="635" cy="541" r="8"/></g>' + '</svg>')  # logo A, approved by Sam 9 Nov 2026 (same as assets/logo.svg)
@@ -226,15 +221,20 @@ def nav_ico_branded(name, size=24):
     )
 _NAV_MORE = ''
 NAV_ICO = {
-    'index.html': 'home', 'tracker.html': 'tracker', 'check/index.html': 'check',
+    'index.html': 'home', 'tracker/index.html': 'tracker', 'check/index.html': 'check',
     'launches/index.html': 'launches', 'articles/index.html': 'articles',
     'explainers/index.html': 'explainers', 'inner-signal/index.html': 'signal',
     'satellites/index.html': 'satellites', 'resources/index.html': 'resources',
-    'search.html': 'search', 'about.html': 'about',
+    'search/index.html': 'search', 'about/index.html': 'about',
 }
 # Five most-used destinations on the phone tab bar; everything else (plus Get Signal) lives in More.
-NAV_TABS = ['index.html', 'tracker.html', 'check/index.html', 'launches/index.html', 'satellites/index.html']
+NAV_TABS = ['index.html', 'tracker/index.html', 'check/index.html', 'launches/index.html', 'satellites/index.html']
 NAV_TAB_LABEL = {'check/index.html': 'Check'}
+def nav_href(root, h):
+    """Folder-style href for a page path: 'check/index.html' -> '<root>check/', home -> the site root."""
+    h = h[:-len('index.html')] if h.endswith('index.html') else h
+    return root + h or './'
+
 def header(root, current):
     def link(h, t, label=None, branded=False):
         cur = ' aria-current=page' if h == current else ''
@@ -242,7 +242,7 @@ def header(root, current):
         al = f' aria-label="{esc(t)}"' if label and label != t else ''
         ico = nav_ico_branded(NAV_ICO[h]) if branded else nav_ico(NAV_ICO[h])
         ttl = '' if branded else f' title="{esc(t)}"'  # side nav shows its own label or tooltip; a native title would double it
-        return f'<a href="{root}{h}"{cur}{al}{ttl}>{ico}<span>{esc(lab)}</span></a>'
+        return f'<a href="{nav_href(root, h)}"{cur}{al}{ttl}>{ico}<span>{esc(lab)}</span></a>'
     items = ''.join(f'<li>{link(h, t, branded=True)}</li>' for h, t in NAV)
     tabs = ''.join(f'{link(h, t, NAV_TAB_LABEL.get(h))}' for h, t in NAV if h in NAV_TABS)
     more_pages = [(h, t) for h, t in NAV if h not in NAV_TABS]
@@ -262,7 +262,7 @@ def header(root, current):
     return (
         f'<a class=skip href="#main">Skip to content</a>{nav_sprite()}'
         f'<header class=site>'
-        f'<a class=logo href="{root}index.html">{LOGO_MARK}<span class=logo-t>Full<span>Duplex</span></span></a>'
+        f'<a class=logo href="{root or './'}">{LOGO_MARK}<span class=logo-t>Full<span>Duplex</span></span></a>'
         f'<button type=button class=nav-tg aria-expanded=true aria-controls=side-nav aria-label="Side menu" data-tip="Collapse menu"><svg viewBox="0 0 24 24" width=16 height=16 aria-hidden=true focusable=false fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M14.5 6 8.5 12l6 6"/></svg></button>'
         f'<nav class=side-nav id=side-nav aria-label="Main"><ul>{items}</ul></nav>'
         f'<div class=nav-foot><div id=su-side class="nav-su nav-su-pop" hidden role=group aria-label="Get Signal"><p class=nav-su-h>Signal · free, every Friday</p>{signup_form("nav-signal", root, "su-compact", "Subscribe", False)}</div>'
@@ -276,12 +276,12 @@ def header(root, current):
 def footer(root, sticky=True):
     bar = (f'<div class=stickybar hidden role=region aria-label="Subscribe to Signal"><p><strong>Signal</strong> · the weekly direct-to-cell briefing</p>'
            f'<a class="btn pill" href="{esc(sub_url("sticky-bar"))}">Subscribe free</a><button class=x type=button aria-label="Dismiss">×</button></div>') if sticky else ''
-    return (f'<footer class=site><div class=wrap><div><a class=logo href="{root}index.html">{LOGO_MARK}Full<span>Duplex</span></a><p>Independent analysis of satellite-to-phone and mobile networks. Made in the UK.</p>'
+    return (f'<footer class=site><div class=wrap><div><a class=logo href="{root or './'}">{LOGO_MARK}Full<span>Duplex</span></a><p>Independent analysis of satellite-to-phone and mobile networks. Made in the UK.</p>'
             f'<p class=copy>© 2026 Full Duplex.</p></div>'
             f'<nav aria-label="Footer"><a href="{esc(sub_url("footer"))}">Subscribe to Signal</a><a href="https://x.com/{X}" target=_blank rel="noopener me">Follow @{X} on X</a>'
-            f'<a href="{root}start/">Start here</a><a href="{root}articles/index.html">Articles</a><a href="{root}tracker.html">Tracker</a><a href="{root}tracker/changes/">Tracker changes</a><a href="{root}launches/">Launches</a><a href="{root}explainers/">Starship explainers</a><a href="{root}journey/">What happens when you hit send</a><a href="{root}inner-signal/">Inner Signal</a><a href="{root}satellites/">Meet the satellites</a><a href="{root}check/">Can my phone connect?</a><a href="{root}glossary/">Glossary</a>'
-            f'<a href="{root}play/constellation.html">Constellation</a><a href="{root}search.html">Search</a><a href="{root}feed.xml">RSS</a>'
-            f'<a href="{root}resources/">Resources</a><a href="{root}about.html">About</a><a href="{root}sponsor.html">Partner with Full Duplex</a><a href="{root}privacy.html">Privacy</a><a href="{root}disclosure/">Disclosure</a></nav></div></footer>{bar}{_NAV_MORE}')
+            f'<a href="{root}start/">Start here</a><a href="{root}articles/">Articles</a><a href="{root}tracker/">Tracker</a><a href="{root}tracker/changes/">Tracker changes</a><a href="{root}launches/">Launches</a><a href="{root}explainers/">Starship explainers</a><a href="{root}journey/">What happens when you hit send</a><a href="{root}inner-signal/">Inner Signal</a><a href="{root}satellites/">Meet the satellites</a><a href="{root}check/">Can my phone connect?</a><a href="{root}glossary/">Glossary</a>'
+            f'<a href="{root}play/constellation/">Constellation</a><a href="{root}search/">Search</a><a href="{root}feed.xml">RSS</a>'
+            f'<a href="{root}resources/">Resources</a><a href="{root}about/">About</a><a href="{root}sponsor/">Partner with Full Duplex</a><a href="{root}privacy/">Privacy</a><a href="{root}disclosure/">Disclosure</a></nav></div></footer>{bar}{_NAV_MORE}')
 
 import hashlib
 _AV = {}
@@ -332,10 +332,10 @@ def gloss_html(body, root, limit=14):
 
 built = []  # (path, lastmod)
 SEO = json.loads((SRC / 'seo.json').read_text())['pages']
-CRUMB = {'tracker.html': [('Tracker', 'tracker.html')], 'tracker/changes/index.html': [('Tracker', 'tracker.html'), ('Change log', 'tracker/changes/')],
-         'articles/index.html': [('Articles', 'articles/')], 'about.html': [('About', 'about.html')], 'sponsor.html': [('Sponsor', 'sponsor.html')],
-         'privacy.html': [('Privacy', 'privacy.html')], 'search.html': [('Search', 'search.html')], 'check/index.html': [('Phone checker', 'check/')],
-         'glossary/index.html': [('Glossary', 'glossary/')], 'explainers/index.html': [('Launches', 'launches/'), ('Explainers', 'explainers/')], 'inner-signal/index.html': [('Inner Signal', 'inner-signal/')], 'resources/index.html': [('Resources', 'resources/')], 'play/constellation.html': [('Constellation', 'play/constellation.html')], 'start/index.html': [('Start here', 'start/')]}
+CRUMB = {'tracker/index.html': [('Tracker', 'tracker/')], 'tracker/changes/index.html': [('Tracker', 'tracker/'), ('Change log', 'tracker/changes/')],
+         'articles/index.html': [('Articles', 'articles/')], 'about/index.html': [('About', 'about/')], 'sponsor/index.html': [('Sponsor', 'sponsor/')],
+         'privacy/index.html': [('Privacy', 'privacy/')], 'search/index.html': [('Search', 'search/')], 'check/index.html': [('Phone checker', 'check/')],
+         'glossary/index.html': [('Glossary', 'glossary/')], 'explainers/index.html': [('Launches', 'launches/'), ('Explainers', 'explainers/')], 'inner-signal/index.html': [('Inner Signal', 'inner-signal/')], 'resources/index.html': [('Resources', 'resources/')], 'play/constellation/index.html': [('Constellation', 'play/constellation/')], 'start/index.html': [('Start here', 'start/')]}
 # ---------------------------------------------------------------- outbound links: /resources/ and the "Sources and further reading" boxes (src/resources.json)
 RES = json.loads((SRC / 'resources.json').read_text())
 def ext_link(l, label=None):
@@ -418,14 +418,14 @@ def page(*, path, title, description, body, root='', current='', og_type='websit
 
 LOGO = {'@type': 'ImageObject', 'url': BASE + 'assets/logo.svg', 'width': 516, 'height': 516}  # logo A
 PUBLISHER = {'@type': 'Organization', '@id': BASE + '#organization', 'name': 'Full Duplex', 'url': BASE, 'logo': LOGO, 'sameAs': [f'https://x.com/{X}']}
-AUTHOR = {'@type': 'Person', '@id': BASE + 'about.html#sam', 'name': SITE['author'], 'url': BASE + 'about.html'}
+AUTHOR = {'@type': 'Person', '@id': BASE + 'about/#sam', 'name': SITE['author'], 'url': BASE + 'about/'}
 ORG = {'@context': 'https://schema.org', **PUBLISHER, 'description': 'Independent analysis of satellite-to-phone and mobile networks.',
        'founder': AUTHOR}
 PERSON = {'@context': 'https://schema.org', **AUTHOR, 'description': 'Mobile network insider with over 13 years in GSM, writing Full Duplex.',
           'knowsAbout': ['GSM', 'Mobile networks', 'MVNOs', 'Satellite-to-phone', 'Direct-to-cell'], 'worksFor': {'@id': PUBLISHER['@id']}}
 def crumbs(items):
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate(items)]}
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + (u[:-len('index.html')] if u.endswith('index.html') else u)} for i, (n, u) in enumerate(items)]}
 
 # ---------------------------------------------------------------- tracker data
 TRACK = json.loads((ROOT / 'data/tracker.json').read_text())
@@ -534,8 +534,8 @@ def deal_cards(root=''):
     shown = f'{preview} of {n} deals' if rest else f'{n} deal{"s" if n != 1 else ""}'
     tools = (f'<div class=t-tools><a class="btn ghost" href="{root}data/tracker.csv" download>Download CSV</a>'
              f'<a class="btn ghost" href="{root}data/tracker.json">JSON</a>'
-             + share_btn(f"Direct-to-cell tracker: {C['live']} live services, {C['trial']} trials, {C['announced']} announced. Country by country, with sources.", BASE + 'tracker.html') +
-             f'</div><p class=cite><strong>Cite this tracker:</strong> Full Duplex, “Direct-to-cell tracker”, last checked {TRACK["last_checked"]}, {BASE}tracker.html</p>'
+             + share_btn(f"Direct-to-cell tracker: {C['live']} live services, {C['trial']} trials, {C['announced']} announced. Country by country, with sources.", BASE + 'tracker/') +
+             f'</div><p class=cite><strong>Cite this tracker:</strong> Full Duplex, “Direct-to-cell tracker”, last checked {TRACK["last_checked"]}, {BASE}tracker/</p>'
              f'<p class=cite>Tracker data: <a href="{SITE["data_license"]}" rel="license">CC BY 4.0</a>, credit Full Duplex.</p>')
     return (f'<section class=deals id=deals aria-labelledby=deals-h>'
             f'<div class=deals-head id=tbl-h><h2 id=deals-h>Every deal, with sources</h2>'
@@ -557,7 +557,7 @@ def deal_cards(root=''):
 def stats_strip(root='', compact=False):
     items = [(C['live'], 'live services', 'live'), (NLIVE_C, 'countries with live service', 'live'), (C['trial'], 'trials', 'trial'), (C['announced'], 'announced', 'ann')]
     li = ''.join(f'<li class=s-{k}><b>{n}</b><span>{t}</span></li>' for n, t, k in items)
-    return (f'<div class=stats><ul aria-label="Tracker totals">{li}</ul><p class=checked>From the <a href="{root}tracker.html">Full Duplex tracker</a>, last checked '
+    return (f'<div class=stats><ul aria-label="Tracker totals">{li}</ul><p class=checked>From the <a href="{root}tracker/">Full Duplex tracker</a>, last checked '
             f'<time datetime="{parse_human(TRACK["last_checked"])}">{TRACK["last_checked"]}</time>.</p></div>')
 
 def tracker_table(root=''):
@@ -672,7 +672,7 @@ def tracker_when():
 def board_dates_html(root=''):
     """Services/countries/trials/announced from the tracker; satellite column from each constellation as_of."""
     iso, label = tracker_when()
-    return (f'Services, countries, trials and announced: <a href="{root}tracker.html">tracker</a>, <time datetime="{iso}">{esc(label)}</time>. '
+    return (f'Services, countries, trials and announced: <a href="{root}tracker/">tracker</a>, <time datetime="{iso}">{esc(label)}</time>. '
             f'Satellites: <a href="{root}launches/#cnt-h">launch tracker</a>, {sat_date_phrase()}, each count linked to its source.')
 BOARD = [  # (label, tracker provider, constellations.json id, race.json series id, colour)
     ('Starlink Direct to Cell', 'Starlink', 'starlink-dtc', 'starlink-dtc', '#00cfff'),
@@ -737,11 +737,11 @@ def race_board(root, compact=False):
     note = ('Ranked by live services, then countries with a live service, trials, announced deals and satellites in orbit. '
             + board_dates_html(root) + ' '
             'Skylo’s “via partners” figure is the 41-country row in the tracker. Globalstar works through Apple’s own iPhone features rather than operator deals, so it has no tracker rows.')
-    if compact: note = (f'Ranked by live services, then countries live. ' + board_dates_html(root) + f' <a href="{root}tracker.html#lb-h">Full leaderboard</a>.')
+    if compact: note = (f'Ranked by live services, then countries live. ' + board_dates_html(root) + f' <a href="{root}tracker/#lb-h">Full leaderboard</a>.')
     return (f'<section class="lboard{" compact" if compact else ""}" aria-labelledby=lb-h><div class=lb-top><div><p class=kicker>This week in the race</p>'
             f'<h2 id=lb-h>{"Who’s winning satellite-to-phone" if compact else "The race leaderboard"}</h2>'
             f'<p class=lb-dates>{board_dates_html(root)}</p></div>'
-            + ('' if compact else share_btn('Who’s winning satellite-to-phone this week? The Full Duplex race leaderboard, with sources.', BASE + 'tracker.html#lb-h'))
+            + ('' if compact else share_btn('Who’s winning satellite-to-phone this week? The Full Duplex race leaderboard, with sources.', BASE + 'tracker/#lb-h'))
             + f'</div><div class=lb-grid><div class="tablewrap lbwrap"><table class=lb-table><thead>{head}</thead><tbody>{"".join(tr)}</tbody></table></div>'
             f'<div class=lb-countries><h3>Most connected countries</h3><ol>{cb}</ol></div></div><p class=l-credit>{note}</p></section>')
 BUILD_DAY = date.today()
@@ -760,12 +760,12 @@ def insert_mid(body, block):
 def art_meta(a):
     return f'<p class=meta><time datetime="{a["published"]}">{human(a["published"], False)}</time> · {reading_time(a["body"])} min read</p>'
 def art_card(a, root='', level=3, cls='card'):
-    inner = (f'<h{level}><a href="{root}articles/{a["slug"]}.html">{esc(a["title"])}</a></h{level}>'
+    inner = (f'<h{level}><a href="{root}articles/{a["slug"]}/">{esc(a["title"])}</a></h{level}>'
              f'<p>{esc(a["summary"])}</p>{art_meta(a)}')
     if 'feature' not in cls.split():
         return f'<article class="{cls}">{inner}</article>'
     # Lead card: approved article plate as a cover background, with a dark fade so the type stays readable.
-    href = f'{root}articles/{a["slug"]}.html'
+    href = f'{root}articles/{a["slug"]}/'
     img = (f'<img class="feature-img" src="{root}assets/img/article-plate-1280.webp" '
            f'srcset="{root}assets/img/article-plate-640.webp 640w, {root}assets/img/article-plate-960.webp 960w, {root}assets/img/article-plate-1280.webp 1280w" '
            f'sizes="(min-width:900px) 50vw, 100vw" width="1280" height="512" alt="" decoding="async" loading="lazy">')
@@ -776,13 +776,13 @@ def mentions(a, country):
     return re.search(alias.get(country, r'\b' + re.escape(country) + r'\b'), strip_tags(a['body']))
 
 for i, a in enumerate(arts):
-    path = f"articles/{a['slug']}.html"; url = BASE + path; root = '../'
+    path = f"articles/{a['slug']}/index.html"; url = BASE + path[:-len('index.html')]; root = '../../'
     dates = f"<time datetime=\"{a['published']}\">{human(a['published'])}</time>"
     if a.get('updated'): dates += f" · Updated <time datetime=\"{a['updated']}\">{human(a['updated'])}</time>"
     related = [b for b in arts if b is not a][:3] if i else arts[1:4]
-    body = (f'<article class=post><header class=art-head><p class=kicker><a href="{root}articles/index.html">Analysis</a></p><h1>{esc(a["title"])}</h1>'
+    body = (f'<article class=post><header class=art-head><p class=kicker><a href="{root}articles/">Analysis</a></p><h1>{esc(a["title"])}</h1>'
             f'<p class=dek>{esc(a["summary"])}</p>'
-            f'<div class=byline><p>By <a href="{root}about.html">{esc(SITE["author"])}</a> · {dates} · {reading_time(a["body"])} min read</p>{share_btn(a["title"], url)}</div></header>'
+            f'<div class=byline><p>By <a href="{root}about/">{esc(SITE["author"])}</a> · {dates} · {reading_time(a["body"])} min read</p>{share_btn(a["title"], url)}</div></header>'
             f'<figure class=art-plate><img src="{root}assets/img/article-plate-1280.webp" srcset="{root}assets/img/article-plate-640.webp 640w, {root}assets/img/article-plate-960.webp 960w, {root}assets/img/article-plate-1280.webp 1280w" sizes="(min-width:860px) 820px, 100vw" width="1280" height="512" alt="" decoding="async" fetchpriority="high"></figure>'
             f'<div class=prose>' + insert_mid(a['body'], signal_block(root, 'mid-article', 'mid')) + '</div>'
             f'<div class=share-end><p>Found this useful? Share it, or follow us for daily updates.</p>{share_btn(a["title"], url)}{follow_btn()}</div></article>'
@@ -807,44 +807,44 @@ page(og=('Analysis', 'All articles'), path='articles/index.html', title='Article
 for p in ['about', 'sponsor', 'privacy']:
     meta, body, scripts = read_src(SRC / 'pages' / f'{p}.html')
     body = f'<div class=prose-page>{body}</div>'
-    if p == 'about': body += f'<p class=follow-row>{follow_btn()}</p>' + signal_block('', 'about')
-    if p == 'sponsor': body += signal_block('', 'sponsor', heading='See the newsletter sponsors would appear in')
-    ld = [{'@context': 'https://schema.org', '@type': 'AboutPage', 'url': BASE + 'about.html', 'name': 'About Full Duplex', 'about': {'@id': PUBLISHER['@id']}, 'mainEntity': {'@id': AUTHOR['@id']}}, PERSON, ORG] if p == 'about' else None
-    page(path=f'{p}.html', title=meta['title'], description=meta['description'], body=body, current=f'{p}.html', jsonld=ld, sticky=(p != 'privacy'), search_text=strip_tags(read_src(SRC / 'pages' / f'{p}.html')[1]))
+    if p == 'about': body += f'<p class=follow-row>{follow_btn()}</p>' + signal_block('../', 'about')
+    if p == 'sponsor': body += signal_block('../', 'sponsor', heading='See the newsletter sponsors would appear in')
+    ld = [{'@context': 'https://schema.org', '@type': 'AboutPage', 'url': BASE + 'about/', 'name': 'About Full Duplex', 'about': {'@id': PUBLISHER['@id']}, 'mainEntity': {'@id': AUTHOR['@id']}}, PERSON, ORG] if p == 'about' else None
+    page(path=f'{p}/index.html', title=meta['title'], description=meta['description'], body=body, root='../', current=f'{p}/index.html', jsonld=ld, sticky=(p != 'privacy'), search_text=strip_tags(read_src(SRC / 'pages' / f'{p}.html')[1]))
 
 meta, body, scripts = read_src(SRC / 'pages' / 'disclosure.html')
 page(path='disclosure/index.html', title=meta['title'], description=meta['description'], body=f'<div class=prose-page>{body}</div>', root='../', current='disclosure/index.html', search_text=strip_tags(body))
 
 meta, body, scripts = read_src(SRC / 'pages' / 'constellation.html')
-body = body + f'<div class=share-end><p>Beat your score? Challenge someone.</p>{share_btn("I just played Constellation: deploy direct-to-cell satellites before time runs out.", BASE + "play/constellation.html", "Share the game on X")}{follow_btn()}</div>' + signal_block('../', 'game')
-page(og=('Play', 'Constellation: deploy direct-to-cell satellites'), path='play/constellation.html', title=meta['title'], description=meta['description'], body=body, root='../', cls='is-game',
+body = body + f'<div class=share-end><p>Beat your score? Challenge someone.</p>{share_btn("I just played Constellation: deploy direct-to-cell satellites before time runs out.", BASE + "play/constellation/", "Share the game on X")}{follow_btn()}</div>' + signal_block('../../', 'game')
+page(og=('Play', 'Constellation: deploy direct-to-cell satellites'), path='play/constellation/index.html', title=meta['title'], description=meta['description'], body=body, root='../../', cls='is-game',
      head_extra=meta['head_extra'], scripts=scripts, viewport=meta['viewport'], full_title='Constellation — deploy D2C satellites | Full Duplex')
 
 # ---------------------------------------------------------------- tracker
 meta, tbody, tscripts = read_src(SRC / 'pages' / 'tracker.html')
-country_links = ''.join(f'<a class="cc s-{CLS[best(rs)]}" href="tracker/{country_slug(c)}/">{esc(c)}</a>' for c, rs in sorted(COUNTRIES.items()))
+country_links = ''.join(f'<a class="cc s-{CLS[best(rs)]}" href="{country_slug(c)}/">{esc(c)}</a>' for c, rs in sorted(COUNTRIES.items()))
 # The old country table used to sit under the map as well as the deal cards, so the
 # same 36 partnerships appeared twice. The cards are now the single list: they keep
 # the sources, checked dates, search, region, sort, CSV/JSON and cite tools that
 # only the table used to have. #tbl-h stays on the cards heading so old links still land.
 tbody = tbody.replace('<!--TRACKER-TABLE-->', '')
 tbody = re.sub(r'<span id=tracker-checked>.*?</span>', f"<span id=tracker-checked>{TRACK['last_checked']}</span>", tbody)
-tbody = tbody.replace('<h1>Direct-to-cell around the world</h1>', '<header class=page-head><p class=kicker>Tracker</p><h1>Direct-to-cell around the world</h1></header>' + stats_strip() + race_board(''), 1)
-tbody = tbody.replace('</section><p class=note>Spotted a change?', '</section>' + signal_block('', 'tracker', heading='Get told when this map changes',
-    intro=f"{C['live']} live services, {NLIVE_C} countries, last checked {TRACK['last_checked']}. Signal is the Friday email when those numbers move.", label='Get told when this map changes') + deal_cards() + '<p class=note>Spotted a change?', 1)
+tbody = tbody.replace('<h1>Direct-to-cell around the world</h1>', '<header class=page-head><p class=kicker>Tracker</p><h1>Direct-to-cell around the world</h1></header>' + stats_strip('../') + race_board('../'), 1)
+tbody = tbody.replace('</section><p class=note>Spotted a change?', '</section>' + signal_block('../', 'tracker', heading='Get told when this map changes',
+    intro=f"{C['live']} live services, {NLIVE_C} countries, last checked {TRACK['last_checked']}. Signal is the Friday email when those numbers move.", label='Get told when this map changes') + deal_cards('../') + '<p class=note>Spotted a change?', 1)
 assert 'data-su="tracker"' in tbody, 'tracker: map section not found for the Signal block'
 assert 'id=deals-h' in tbody, 'tracker: deal cards section missing'
 assert 'id=tbl-h' in tbody, 'tracker: #tbl-h anchor missing on the deal cards'
 assert 'id=tracker-table' not in tbody, 'tracker: old country table should have been removed'
 tbody += (f'<section aria-labelledby=bc-h><h2 id=bc-h>Browse by country</h2><div class=cclist>{country_links}</div></section>'
-          f'<p class=note>Next satellites going up: see the <a href="launches/">launch tracker</a> for upcoming SpaceX, AST SpaceMobile and other direct-to-cell launches, and how many phone-capable satellites each operator has in orbit.</p>'
-          f'<section aria-labelledby=ch-h><h2 id=ch-h>What changed</h2>{change_list(CHANGES, "", 8)}<p><a href="tracker/changes/">Full change log</a></p></section>')
+          f'<p class=note>Next satellites going up: see the <a href="../launches/">launch tracker</a> for upcoming SpaceX, AST SpaceMobile and other direct-to-cell launches, and how many phone-capable satellites each operator has in orbit.</p>'
+          f'<section aria-labelledby=ch-h><h2 id=ch-h>What changed</h2>{change_list(CHANGES, "../", 8)}<p><a href="changes/">Full change log</a></p></section>')
 ld = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'Full Duplex direct-to-cell tracker', 'description': meta['description'],
-       'url': BASE + 'tracker.html', 'creator': PUBLISHER, 'license': SITE['data_license'], 'isAccessibleForFree': True, 'inLanguage': 'en-GB', 'dateModified': parse_human(TRACK['last_checked']),
+       'url': BASE + 'tracker/', 'creator': PUBLISHER, 'license': SITE['data_license'], 'isAccessibleForFree': True, 'inLanguage': 'en-GB', 'dateModified': parse_human(TRACK['last_checked']),
        'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': BASE + 'data/tracker.csv'},
                         {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': BASE + 'data/tracker.json'}]}]
-page(og=('Tracker', 'Direct-to-cell around the world', [(f"{C['live']} live", OGC['live']), (f"{C['trial']} trials", OGC['trial']), (f"{C['announced']} announced", OGC['announced']), (f'{NLIVE_C} countries live', OGC['cyan'])]), path='tracker.html', title=meta['title'], description=meta['description'], body=tbody, current='tracker.html', cls='is-tracker',
-     head_extra=meta['head_extra'] + '<link rel="preload" as="image" href="assets/img/tracker-map-640.webp" media="(max-width:699px)"><link rel="preload" as="image" href="assets/img/tracker-map-1280.webp" media="(min-width:700px)">', scripts=tscripts + '<script defer src="assets/deal-filters.js"></script>', jsonld=ld, lastmod=parse_human(TRACK['last_checked']), sources=['src/pages/tracker.html', 'data/tracker.json'],
+page(og=('Tracker', 'Direct-to-cell around the world', [(f"{C['live']} live", OGC['live']), (f"{C['trial']} trials", OGC['trial']), (f"{C['announced']} announced", OGC['announced']), (f'{NLIVE_C} countries live', OGC['cyan'])]), path='tracker/index.html', title=meta['title'], description=meta['description'], body=tbody, root='../', current='tracker/index.html', cls='is-tracker',
+     head_extra=meta['head_extra'] + '<link rel="preload" as="image" href="../assets/img/tracker-map-640.webp" media="(max-width:699px)"><link rel="preload" as="image" href="../assets/img/tracker-map-1280.webp" media="(min-width:700px)">', scripts=tscripts + '<script defer src="../assets/deal-filters.js"></script>', jsonld=ld, lastmod=parse_human(TRACK['last_checked']), sources=['src/pages/tracker.html', 'data/tracker.json'],
      search_text=meta['description'] + ' ' + ' '.join(f"{r['country']} {r['operator']} {r['satellite']} {r['status']}. {strip_tags(r['services'])}." for r in ROWS))
 
 # country pages
@@ -863,24 +863,24 @@ for c, rs in sorted(COUNTRIES.items()):
     chg = [{'date': e['date'], 'items': [it for it in e['items'] if it.get('country') == c]} for e in CHANGES]
     chg = [e for e in chg if e['items']]
     chh = f'<section aria-labelledby=ch-h><h2 id=ch-h>Changes for {esc(c)}</h2>{change_list(chg, root)}</section>' if chg else ''
-    body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="{root}tracker.html">Tracker</a> <span aria-hidden=true>/</span> <span aria-current=page>{esc(c)}</span></nav>'
+    body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="{root}tracker/">Tracker</a> <span aria-hidden=true>/</span> <span aria-current=page>{esc(c)}</span></nav>'
             f'<header class=page-head><p class=kicker>{esc(REGION.get(c, ""))} · {pill(b)}</p><h1>Satellite-to-phone in {esc(the(c))}</h1>'
             f'<p class=lede>{len(rs)} direct-to-cell partnership{"s" if len(rs) > 1 else ""} tracked in {esc(the(c))}: {parts}. Last checked {human(checked)}.</p>'
-            f'<p class=row-cta>{share_btn(f"Satellite-to-phone in {the(c)}: who is live, trialling or announced, with sources.", BASE + path[:-10])}<a class="btn ghost" href="{root}tracker.html">All countries</a></p></header>'
-            f'{cards}<p class=note>Status reflects what the source says on the date checked. Multi-country services such as Skylo are listed on the <a href="{root}tracker.html">main tracker</a>.</p>'
+            f'<p class=row-cta>{share_btn(f"Satellite-to-phone in {the(c)}: who is live, trialling or announced, with sources.", BASE + path[:-10])}<a class="btn ghost" href="{root}tracker/">All countries</a></p></header>'
+            f'{cards}<p class=note>Status reflects what the source says on the date checked. Multi-country services such as Skylo are listed on the <a href="{root}tracker/">main tracker</a>.</p>'
             + signal_block(root, 'tracker-country', heading=f'Get told when {esc(the(c))} changes', content=slug, label=f'Get told when {the(c)} changes',
                            intro=f'Live, trial and announced satellite-to-phone services in {esc(the(c))}, with the sources. One email a week, when the row moves.')
             + f'{chh}{relh}')
-    ld = [crumbs([('Home', ''), ('Tracker', 'tracker.html'), (c, path[:-10])])]
-    page(og=('Tracker', f'Satellite-to-phone in {the(c)}', status_chips(rs)), path=path, title=f'Satellite-to-phone in {the(c)}', description=desc, body=body, root=root, current='tracker.html', jsonld=ld, lastmod=checked,
+    ld = [crumbs([('Home', ''), ('Tracker', 'tracker/'), (c, path[:-10])])]
+    page(og=('Tracker', f'Satellite-to-phone in {the(c)}', status_chips(rs)), path=path, title=f'Satellite-to-phone in {the(c)}', description=desc, body=body, root=root, current='tracker/index.html', jsonld=ld, lastmod=checked,
          search_text=' '.join(f"{r['operator']} with {r['satellite']}: {r['status']}. {strip_tags(r['services'])}." for r in rs))
 
 # change log page
-body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="../../tracker.html">Tracker</a> <span aria-hidden=true>/</span> <span aria-current=page>Changes</span></nav>'
+body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="../../tracker/">Tracker</a> <span aria-hidden=true>/</span> <span aria-current=page>Changes</span></nav>'
         f'<header class=page-head><p class=kicker>Tracker</p><h1>Tracker change log</h1><p class=lede>Every change to the direct-to-cell tracker, newest first. Generated from the tracker data’s history.</p></header>'
         + change_list(CHANGES, '../../') + signal_block('../../', 'tracker-changes', heading='Get tracker changes in Signal', intro='Signal rounds up what changed in the tracker every week.'))
 page(og=('Tracker', 'Tracker change log'), path='tracker/changes/index.html', title='Tracker change log', description='Every change to the Full Duplex direct-to-cell tracker: new launches, trials and status changes, newest first.',
-     body=body, root='../../', current='tracker.html', lastmod=CHANGES[0]['date'] if CHANGES else None,
+     body=body, root='../../', current='tracker/index.html', lastmod=CHANGES[0]['date'] if CHANGES else None,
      search_text=' '.join(it['text'] for e in CHANGES for it in e['items']))
 
 # ---------------------------------------------------------------- launches (data/launches.json from scripts/fetch_launches.py)
@@ -1376,9 +1376,9 @@ def launches_page():
             f'<h3 class=bb-h>Broadband-only constellations (not phone-capable)</h3><p class=l-intro>For scale: these networks serve dishes and terminals, not phones directly.</p>'
             + count_rows(CONST['broadband_only'], root) +
             f'<p class=l-credit>Counts: {sat_date_phrase()}' + (f' (daily check, last run <time datetime="{REFRESH["updated"]}">{human_dt(REFRESH["updated"])}</time>; a count only gets a new date when its source confirms it)' if REFRESH.get('updated') else '') + f'. Satellite totals change with every launch and re-entry. Data: <a href="{root}data/constellations.json">constellations.json</a> · <a href="{root}data/launches.json">launches.json</a></p></section>'
-            f'<section class="card tlink" aria-labelledby=tl-h><p class=kicker>From the tracker</p><h2 id=tl-h><a href="{root}tracker.html">Where these satellites already reach phones</a></h2>'
+            f'<section class="card tlink" aria-labelledby=tl-h><p class=kicker>From the tracker</p><h2 id=tl-h><a href="{root}tracker/">Where these satellites already reach phones</a></h2>'
             f'<p>{C["live"]} live direct-to-cell services in {NLIVE_C} countries, plus {C["trial"]} trials and {C["announced"]} announced. See who’s live, country by country, with sources.</p>'
-            f'<p class=row-cta><a class="btn ghost" href="{root}tracker.html">Open the tracker</a><a class="btn ghost" href="{root}articles/why-starship-is-a-telco-story.html">Why Starship is a telco story</a></p></section>'
+            f'<p class=row-cta><a class="btn ghost" href="{root}tracker/">Open the tracker</a><a class="btn ghost" href="{root}articles/why-starship-is-a-telco-story/">Why Starship is a telco story</a></p></section>'
             + explainers_card(root) + inner_signal_card(root) + journey_card(root) + sats_card(root)
             + sources_box(root, 'launches/index.html')
             + signal_block(root, 'launches', heading='Get launch alerts in Signal', intro='Signal is our free weekly direct-to-cell briefing. Subscribe for the launches that matter for your phone and what changed in the tracker, in one email a week.'))
@@ -1780,9 +1780,9 @@ def explainers_page():
             f'<section class=xsat aria-labelledby=xs-h><p class=kicker>Satellites · 30 seconds each</p><h2 id=xs-h>The satellites, unfolded</h2>'
             f'<p class=l-intro>Four stylised 3D models of the satellites we cover: how each one is built to reach a phone, with the sources underneath. Our <a href="{root}satellites/">Meet the satellites</a> page has the facts and counts.</p>'
             f'<div class=xlist>{sat_figs}</div></section>'
-            f'<section class="card tlink" aria-labelledby=xw-h><p class=kicker>Why Starship matters to telcos</p><h2 id=xw-h><a href="{root}articles/why-starship-is-a-telco-story.html">Why Starship is a telco story</a></h2>'
+            f'<section class="card tlink" aria-labelledby=xw-h><p class=kicker>Why Starship matters to telcos</p><h2 id=xw-h><a href="{root}articles/why-starship-is-a-telco-story/">Why Starship is a telco story</a></h2>'
             f'<p>Cheaper, bigger launches change how many satellites can be put up, and that includes the satellites that talk straight to ordinary phones.</p>'
-            f'<p class=row-cta><a class="btn ghost" href="{root}articles/why-starship-is-a-telco-story.html">Read the analysis</a><a class="btn ghost" href="{root}launches/flight/">Open the flight view</a><a class="btn ghost" href="{root}launches/">Upcoming launches</a></p></section>'
+            f'<p class=row-cta><a class="btn ghost" href="{root}articles/why-starship-is-a-telco-story/">Read the analysis</a><a class="btn ghost" href="{root}launches/flight/">Open the flight view</a><a class="btn ghost" href="{root}launches/">Upcoming launches</a></p></section>'
             f'<p class=l-credit>The animations use illustrative physics (simple models with round-number inputs), not flight telemetry. Mission times and facts: {srcs}. Videos have captions burned in, so they work with the sound off.</p>'
             + sources_box(root, 'explainers/index.html')
             + signal_block(root, 'explainers', heading='Get launch alerts in Signal', intro='Signal is our free weekly direct-to-cell briefing: the launches that matter for your phone, explained simply, in one email a week.'))
@@ -1806,7 +1806,7 @@ def resources_page():
             f'<p class=res-disc><strong>Independent site, not affiliated with any company listed.</strong> {esc(RES["disclaimer"])}</p>'
             f'<ul class=res-jump aria-label="Jump to a section">{jump}</ul></header>'
             f'{secs}'
-            f'<p class=l-credit>Links last checked {human(RES["checked"])}. Pages change and some sites block automated checks, so if a link has moved, <a href="https://x.com/{X}" target=_blank rel="noopener me">tell us on X</a>. Our own data and sources are on the <a href="{root}tracker.html">tracker</a>, the <a href="{root}launches/">launch tracker</a> and <a href="{root}satellites/">Meet the satellites</a>.</p>'
+            f'<p class=l-credit>Links last checked {human(RES["checked"])}. Pages change and some sites block automated checks, so if a link has moved, <a href="https://x.com/{X}" target=_blank rel="noopener me">tell us on X</a>. Our own data and sources are on the <a href="{root}tracker/">tracker</a>, the <a href="{root}launches/">launch tracker</a> and <a href="{root}satellites/">Meet the satellites</a>.</p>'
             + signal_block(root, 'resources', heading='Get Signal: the weekly direct-to-cell briefing', intro='One email a week on satellite-to-phone, mobile networks and what it means for you, from a mobile network insider with over 13 years in GSM. Plain English, with sources.'))
     ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Sources and further reading', 'url': BASE + 'resources/', 'publisher': PUBLISHER, 'inLanguage': 'en-GB',
            'mainEntity': {'@type': 'ItemList', 'itemListElement': ld_items}}]
@@ -1861,7 +1861,7 @@ def check_data():
     rows = [{'c': r['country'], 'cs': country_slug(r['country']) if r['iso_n3'] else '', 'o': r['operator'], 'os': slugify(short_op(r['operator'])),
              'p': provider(r['satellite']), 'sat': r['satellite'], 'st': r['status'], 'sv': strip_tags(r['services']),
              'src': [[x['label'], x['url']] for x in r['sources']], 'chk': r['checked'], **({'on': op_names(r['operator'])} if ';' in r['operator'] else {})} for r in ROWS]
-    return {'rows': rows, 'phones': PHONES, 'checked': TRACK['last_checked'], 'base': BASE, 'sub': sub_url('check-my-phone'), 'privacy': '../privacy.html'}
+    return {'rows': rows, 'phones': PHONES, 'checked': TRACK['last_checked'], 'base': BASE, 'sub': sub_url('check-my-phone'), 'privacy': '../privacy/'}
 def op_names(o):
     """A tracker row can group several networks ("SoftBank; NTT docomo"); the checker offers each one on its own."""
     return {slugify(short_op(n)): n.strip() for n in o.split(';') if n.strip()}
@@ -1894,9 +1894,9 @@ def check_page():
             f'<p class=jcred>Built by a mobile network insider with over 13 years in GSM. We never ask for your IMEI and nothing you pick leaves your browser.</p></header>'
             f'<form id=chk class="card ck-form big" action="./" method=get data-chk data-ops="{esc(check_ops())}">{check_selects("ck", sorted(COUNTRIES), PHONES["models"])}<button class=btn type=submit>Check</button></form>'
             f'<div id=chk-out class=ck-out aria-live=polite></div>'
-            f'<noscript><p class=note>The checker needs JavaScript. Every service is listed in the <a href="{root}tracker.html">tracker</a>, with sources.</p></noscript>'
+            f'<noscript><p class=note>The checker needs JavaScript. Every service is listed in the <a href="{root}tracker/">tracker</a>, with sources.</p></noscript>'
             f'<section class=ck-about aria-labelledby=ca-h><h2 id=ca-h>How the checker works</h2><ul>'
-            f'<li>Network answers come straight from the <a href="{root}tracker.html">Full Duplex tracker</a> (last checked {TRACK["last_checked"]}): {len(ROWS)} services in {NCOUNTRIES} countries.</li>'
+            f'<li>Network answers come straight from the <a href="{root}tracker/">Full Duplex tracker</a> (last checked {TRACK["last_checked"]}): {len(ROWS)} services in {NCOUNTRIES} countries.</li>'
             f'<li>Phone answers only use official compatibility lists from networks, Apple and Google. If we don’t have one for your network and phone, we say so and show you how to check on the phone itself.</li>'
             f'<li>Lists change often. Always confirm on your network’s own page before you pay for anything.</li></ul>'
             f'<p class=l-credit>Phone lists used (checked {human(PHONES["checked"])}): ' + ' · '.join(f'<a href="{esc(u)}">{esc(l)}</a>' for l, u in srcs) + '. Orange and Telstra details come from the tracker’s own sources.</p></section>'
@@ -1942,14 +1942,14 @@ start_page()
 
 # ---------------------------------------------------------------- search + 404
 body = ('<header class=page-head><p class=kicker>Search</p><h1>Search Full Duplex</h1></header>'
-        '<form class=searchbox role=search action="search.html" method=get><label for=q class=sr>Search articles, countries and operators</label>'
+        '<form class=searchbox role=search action="./" method=get><label for=q class=sr>Search articles, countries and operators</label>'
         '<input id=q name=q type=search placeholder="Try Starlink, Japan or 2G" autocomplete=off><button type=submit class=btn>Search</button></form>'
         '<p id=s-status class=t-count role=status aria-live=polite></p><ol id=s-results class=results></ol>'
-        '<noscript><p>Search needs JavaScript. Browse the <a href="articles/index.html">articles</a> or the <a href="tracker.html">tracker</a>.</p></noscript>')
-page(path='search.html', title='Search', description='Search Full Duplex articles, tracker countries and operators.', body=body, current='search.html',
-     scripts='<script defer src="assets/search.js"></script>', search=False, index=True, sources=['scripts/build.py', 'assets/search.js'])
+        '<noscript><p>Search needs JavaScript. Browse the <a href="../articles/">articles</a> or the <a href="../tracker/">tracker</a>.</p></noscript>')
+page(path='search/index.html', title='Search', description='Search Full Duplex articles, tracker countries and operators.', body=body, root='../', current='search/index.html',
+     scripts='<script defer src="../assets/search.js"></script>', search=False, index=True, sources=['scripts/build.py', 'assets/search.js'])
 body = ('<header class=page-head><p class=kicker>404</p><h1>Lost signal</h1><p class=lede>That page isn’t here. It may have moved.</p></header>'
-        f'<p class=row-cta><a class=btn href="{BASE}">Go to the home page</a><a class="btn ghost" href="{BASE}search.html">Search the site</a><a class="btn ghost" href="{BASE}tracker.html">Open the tracker</a></p>')
+        f'<p class=row-cta><a class=btn href="{BASE}">Go to the home page</a><a class="btn ghost" href="{BASE}search/">Search the site</a><a class="btn ghost" href="{BASE}tracker/">Open the tracker</a></p>')
 # 404 is served at any depth, so it uses absolute URLs
 page(path='404.html', title='Page not found', description='Page not found.', body=body, root=BASE, search=False, index=False, sticky=False)
 
@@ -1966,7 +1966,7 @@ SAT_ASOF_OLDEST = min(i['as_of'] for i in SAT_ITEMS) if SAT_ITEMS else ''
 def totals_source_html():
     """Services/countries from the tracker; satellites from the launch-tracker counts, with an honest mixed-date line."""
     iso, label = tracker_when()
-    return (f'Services and countries: <a href="tracker.html">tracker</a>, <time datetime="{iso}">{esc(label)}</time>. '
+    return (f'Services and countries: <a href="tracker/">tracker</a>, <time datetime="{iso}">{esc(label)}</time>. '
             f'Satellites: <a href="launches/#cnt-h">launch tracker</a>, {sat_date_phrase()}.')
 def hero_data():
     race = jdata('data/race.json')
@@ -2002,7 +2002,7 @@ def hero_race():
             f'<p class=lede>Satellites that connect straight to ordinary phones are going up every month. We track who’s live, where, and whether your phone can join in.</p>'
             + cta +
             f'<div class=hr-author><span class=hr-av aria-hidden=true>SB</span><p><strong>Plain English from a network insider.</strong> '
-            f'By <a href="about.html">{esc(SITE["author"])}</a>, 13+ years in mobile networks (GSM). {follow_btn("xinline")}</p></div>'
+            f'By <a href="about/">{esc(SITE["author"])}</a>, 13+ years in mobile networks (GSM). {follow_btn("xinline")}</p></div>'
             f'<p class=start-hint>New here? <a href="start/">Start here</a>.</p></div>'
             f'<figure class=hr-fig><div id=hr-stage class=hr-stage data-race="{esc(json.dumps(D, ensure_ascii=False, separators=(",", ":")))}">'
             f'<div class=hr-cv><canvas role=img aria-label="{esc(alt)}"></canvas><div class=hr-brand aria-hidden=true>{LOGO_MARK}Full<span>Duplex</span></div></div>'
@@ -2010,7 +2010,7 @@ def hero_race():
             f'<div class=hr-msg><div class=hr-pops aria-hidden=true></div><div class=hr-end>{tot}<p class=hr-clipcta aria-hidden=true>Check your phone at <b>fullduplexhq.com</b></p></div></div>'
             f'<button type=button id=hr-replay class="btn ghost sm hr-replay">↻ Replay<span class=sr> the animation</span></button></div></div>'
             f'<figcaption><ul class=hr-legend aria-label="Phone-capable satellites in orbit, by network">{legend}</ul>'
-            f'<p>1 dot = 1 satellite, from <a href="launches/#cnt-h">our launch tracker</a> (as of {human(SAT_ASOF)}). Phones = partner networks in the <a href="tracker.html">tracker</a> '
+            f'<p>1 dot = 1 satellite, from <a href="launches/#cnt-h">our launch tracker</a> (as of {human(SAT_ASOF)}). Phones = partner networks in the <a href="tracker/">tracker</a> '
             f'(<span class=k-live>live</span> <span class=k-trial>trial</span> <span class=k-ann>announced</span>).'
             + (f' Amazon Leo ({leo["count"]:,}) isn’t shown: it serves dishes, not phones.' if leo and leo.get('count') else '') + '</p>'
             f'<details><summary>Milestones in this animation</summary><ol class=hr-ms>{ms}</ol><p>From <a href="launches/#race-h">the race chart</a> data, each with a source.</p></details></figcaption></figure></section>')
@@ -2025,7 +2025,7 @@ def dash():
     last_ch = CHANGES[0] if CHANGES else None
     def added(st): return sum(1 for it in (last_ch or {}).get('items', []) if it['type'] == 'added' and it['status'] == st)
     skylo_multi = next((r for r in ROWS if provider(r['satellite']) == 'Skylo' and not r['iso_n3'] and r['status'] == 'live'), None)
-    trk = f'<p class=d-stamp><a href="tracker.html">Source: tracker</a> · checked <time datetime="{parse_human(TRACK["last_checked"])}">{TRACK["last_checked"]}</time></p>'
+    trk = f'<p class=d-stamp><a href="tracker/">Source: tracker</a> · checked <time datetime="{parse_human(TRACK["last_checked"])}">{TRACK["last_checked"]}</time></p>'
     n_all = sum(C.values())
     split = ''.join(f'<i class=s-{CLS[k]} style="width:{100 * C[k] / n_all:.1f}%"></i>' for k in ('live', 'trial', 'announced'))
     tiles = (f'<li class="dtile t-live"><p class=d-lab>Live services</p><p class=d-num>{C["live"]}</p>'
@@ -2051,7 +2051,7 @@ def dash():
         bar = f'<span class=d-bar aria-hidden=true><i style="width:{max(2, 100 * x["n"]["live"] / top_live):.0f}%"></i></span>' if x['prov'] else ''
         tr.append(f'<tr style="--c:{x["col"]}"><td class=d-rk>{i}</td><th scope=row><i aria-hidden=true></i>{esc(x["label"])}</th>'
                   f'<td data-l="Status">{pills}{bar}</td><td data-l="Countries live">{cn}</td><td data-l="Satellites">{sat}</td></tr>')
-    board = (f'<section class="dcard d-board" aria-labelledby=db-h><div class=d-head><h2 id=db-h>Provider leaderboard</h2><a href="tracker.html#lb-h">Full leaderboard →</a></div>'
+    board = (f'<section class="dcard d-board" aria-labelledby=db-h><div class=d-head><h2 id=db-h>Provider leaderboard</h2><a href="tracker/#lb-h">Full leaderboard →</a></div>'
              f'<div class=tablewrap><table class=d-table><thead><tr><th scope=col><span class=sr>Rank</span>#</th><th scope=col>Provider</th><th scope=col>Tracker status</th><th scope=col>Countries live</th><th scope=col>Satellites</th></tr></thead>'
              f'<tbody>{"".join(tr)}</tbody></table></div><p class=d-stamp>Ranked by live services, then countries. Tracker {TRACK["last_checked"]} · satellites {sat_date_phrase()}, <a href="launches/#cnt-h">sources</a>.</p>'
              f'<p class=d-note>Why is Skylo No. 2? The ranking counts live services first, and Skylo has two live tracker rows (one covers 41 countries through partners). It doesn’t own satellites: it uses partners’ geostationary ones.</p></section>')
@@ -2075,8 +2075,8 @@ def dash():
     chk = REFRESH.get('checks', []); ver = sum(1 for c in chk if c['status'] == 'verified'); man = sum(1 for c in chk if c['status'] == 'manual')
     lf = LDATA.get('fetched_at')
     status = (f'<section class="dcard d-status" aria-labelledby=ds-h><h2 id=ds-h>Mission control</h2>'
-              f'<nav aria-label="Dashboard shortcuts"><ul class=d-nav><li><a href="tracker.html">Tracker</a></li><li><a href="check/">Check my phone</a></li><li><a href="launches/">Launches</a></li>'
-              f'<li><a href="articles/index.html">Articles</a></li><li><a href="play/constellation.html">Play</a></li><li><a href="sponsor.html">Sponsor</a></li></ul></nav>'
+              f'<nav aria-label="Dashboard shortcuts"><ul class=d-nav><li><a href="tracker/">Tracker</a></li><li><a href="check/">Check my phone</a></li><li><a href="launches/">Launches</a></li>'
+              f'<li><a href="articles/">Articles</a></li><li><a href="play/constellation/">Play</a></li><li><a href="sponsor/">Sponsor</a></li></ul></nav>'
               f'<h3>Data status</h3><ul class=d-log>'
               + (f'<li><span class="dot ok" aria-hidden=true></span>Daily check <time datetime="{REFRESH["updated"]}">{human_dt(REFRESH["updated"])}</time>: {ver} sources confirmed, {man} checked by hand</li>' if REFRESH.get('updated') else '')
               + (f'<li><span class="dot ok" aria-hidden=true></span>Launches refreshed <time datetime="{lf}">{human_dt(lf)}</time></li>' if lf else '')
@@ -2109,7 +2109,7 @@ def switchoff_card():
     i = items[0]
     cd = f'<p class=nl-cd data-countdown="{esc(i["start"])}T00:00:00Z" role=timer aria-live=off>T− <span>--d --h --m --s</span></p>' if i.get('start') else ''
     li = ''.join(f'<li><b>{esc(x["operator"])} {esc(x["tech"])}</b>, {esc(x["country"])}: {esc(x["when"])} <a href="{esc(x["src"]["url"])}">source</a></li>' for x in items[1:])
-    return (f'<section class="dcard d-switch" aria-labelledby=sw-h><div class=d-head><h2 id=sw-h>2G/3G switch-offs</h2><a href="articles/2g-3g-switch-off.html">What it means →</a></div>'
+    return (f'<section class="dcard d-switch" aria-labelledby=sw-h><div class=d-head><h2 id=sw-h>2G/3G switch-offs</h2><a href="articles/2g-3g-switch-off/">What it means →</a></div>'
             f'<p class=sw-next><b>Next: {esc(i["operator"])} {esc(i["tech"])}, {esc(i["country"])}</b> · {esc(i["when"])} · <a href="{esc(i["src"]["url"])}">source</a></p>{cd}'
             f'<ul class=sw-list>{li}</ul><p class=d-stamp>Official operator or regulator dates only' + (f' · checked {human(i["checked"])}' if i.get('checked') else '') + '</p></section>')
 PHONE_TAGS = ('starlink-dtc', 'ast', 'd2d-other')
@@ -2248,14 +2248,14 @@ def story():
             + cta('home-hero') +
             f'<ul class=st-tot aria-label="Totals today"><li><b>{C["live"]}</b> live services</li><li><b>{NLIVE_C}</b> countries live</li><li><b>{SAT_TOTAL:,}</b> satellites</li></ul>'
             f'<p class=st-dates>{totals_source_html()}</p>'
-            f'<div class=hr-author><span class=hr-av aria-hidden=true>SB</span><p><strong>Plain English from a network insider.</strong> By <a href="about.html">{esc(SITE["author"])}</a>, 13+ years in mobile networks (GSM).</p></div>'
+            f'<div class=hr-author><span class=hr-av aria-hidden=true>SB</span><p><strong>Plain English from a network insider.</strong> By <a href="about/">{esc(SITE["author"])}</a>, 13+ years in mobile networks (GSM).</p></div>'
             f'<p class=st-down aria-hidden=true>Scroll ↓</p></div></div>')
     p1 = [('phone', 'This is your phone.', 'It already talks to the sky, just not to space. Every call, text and scroll goes to a mast a few kilometres away.'),
           ('tower', 'Out of range, it goes quiet.', 'Walk far enough from the masts, onto a hill, a boat or a rural road, and the signal has nowhere to go.'),
           ('sat', 'Now a satellite can catch it.', f'Satellites in low orbit now act like masts in the sky, using the same mobile spectrum, so ordinary phones can connect. <b>{SAT_TOTAL:,}</b> phone-capable satellites are up today: {esc(sats)}. Which one would catch yours? Find out next.')]
     p2 = [('race', 'The race, month by month.', f'One dot per phone-capable satellite, month by month since {human(race["frames"][0]["d"], False)}, then the partner networks in our tracker. Drag the rewind bar through {msn} sourced milestones from {D["ms"][0][0][:4] if D["ms"] else ""} on.'
                      + (f' Amazon Leo ({leo["count"]:,}) isn’t shown: it serves dishes, not phones.' if leo and leo.get('count') else '')),
-          ('board', 'Who’s ahead.', f'{esc(lead["label"])} leads on live services. Ranked by live services, then countries, from our <a href="tracker.html">tracker</a> ({TRACK["last_checked"]}). Skylo is second because it has two live tracker rows (one covers 41 countries via partners); it uses partners’ satellites, not its own.'),
+          ('board', 'Who’s ahead.', f'{esc(lead["label"])} leads on live services. Ranked by live services, then countries, from our <a href="tracker/">tracker</a> ({TRACK["last_checked"]}). Skylo is second because it has two live tracker rows (one covers 41 countries via partners); it uses partners’ satellites, not its own.'),
           ('today', 'Where it stands today.', f'<b>{C["live"]}</b> live services in <b>{NLIVE_C}</b> countries, and <b>{SAT_TOTAL:,}</b> satellites overhead. Is your phone one of them? <span class=st-dates>{totals_source_html()}</span>')]
     ms_list = ''.join(f'<li><time datetime="{m[0]}">{human(m[0])}</time> {esc(m[1])} <a href="{esc(m[2])}">Source</a></li>' for m in D['ms'])
     data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -2291,26 +2291,37 @@ home = (launch_day() + ST1 + orbital_scene() + globe_tile() + ST2
           f'<div class=grid3>{"".join(art_card(a) for a in rest[:3])}</div></div></section>'
         + signal_block('', 'home').replace('<section class=signal', '<section id=get-signal class=signal', 1)
         + f'<section aria-labelledby=ft-h class=from-tracker><h2 id=ft-h class=sec>From the tracker</h2><div class=two><div>{change_list(CHANGES, "", 5)}<p><a href="tracker/changes/">All tracker changes</a></p></div>'
-          f'<div class="card"><h3><a href="tracker.html">Direct-to-cell tracker</a></h3><p>Who’s live, who’s trialling and who’s announced, country by country, with sources. Filter by status, provider and region, or download the CSV.</p>'
+          f'<div class="card"><h3><a href="tracker/">Direct-to-cell tracker</a></h3><p>Who’s live, who’s trialling and who’s announced, country by country, with sources. Filter by status, provider and region, or download the CSV.</p>'
           f'<div class=cclist>{"".join(f"<a class=\"cc s-{CLS[best(rs)]}\" href=\"tracker/{country_slug(c)}/\">{esc(c)}</a>" for c, rs in sorted(COUNTRIES.items(), key=lambda kv: -RANK[best(kv[1])])[:8])}</div></div></div></section>'
-        + f'<section aria-labelledby=more-h><h2 id=more-h class=sec>More analysis</h2><div class=list>{"".join(art_card(a, "", 3, "row") for a in rest[3:])}</div><p><a href="articles/index.html">All articles</a></p></section>'
-        + '<section aria-labelledby=play-h class="card play"><p class=kicker>Play</p><h2 id=play-h><a href="play/constellation.html">Constellation</a></h2><p>Deploy direct-to-cell satellites into orbit. A 75-second browser game: hit the slots before time runs out.</p></section>'
+        + f'<section aria-labelledby=more-h><h2 id=more-h class=sec>More analysis</h2><div class=list>{"".join(art_card(a, "", 3, "row") for a in rest[3:])}</div><p><a href="articles/">All articles</a></p></section>'
+        + '<section aria-labelledby=play-h class="card play"><p class=kicker>Play</p><h2 id=play-h><a href="play/constellation/">Constellation</a></h2><p>Deploy direct-to-cell satellites into orbit. A 75-second browser game: hit the slots before time runs out.</p></section>'
         + inner_signal_card('') + journey_card('')
         + '<aside class=sponsor-card aria-label="Sponsorship"><p class=kicker>Presented by · slot available</p><h2>Put your brand in front of the people building satellite-to-phone</h2>'
           '<p>Engineers, operator teams, investors and early adopters read Full Duplex. One sponsor at a time, always clearly labelled.</p>'
-          '<p><a class="btn ghost" href="sponsor.html">See sponsor options</a></p></aside>')
+          '<p><a class="btn ghost" href="sponsor/">See sponsor options</a></p></aside>')
 ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Full Duplex', 'url': BASE, 'inLanguage': 'en-GB', 'publisher': PUBLISHER,
-       'potentialAction': {'@type': 'SearchAction', 'target': BASE + 'search.html?q={q}', 'query-input': 'required name=q'}}, ORG]
+       'potentialAction': {'@type': 'SearchAction', 'target': BASE + 'search/?q={q}', 'query-input': 'required name=q'}}, ORG]
 page(og=('Full Duplex', HOME_H1, [(f"{C['live']} live services", OGC['live']), (f'{NLIVE_C} countries', OGC['cyan']), ('Weekly briefing: Signal', OGC['muted'])]), path='index.html', title='Satellite-to-phone and the future of mobile', full_title='Satellite-to-phone and the future of mobile | Full Duplex',
      description=SITE['home_description'], body=home, current='index.html', jsonld=ld, cls='is-home',
      head_extra="<meta name='impact-site-verification' value='129cb172-d554-4bf7-90f2-92a71d514675'>",
      scripts='<script defer src="assets/story.js"></script><script defer src="assets/orbital.js"></script><script defer src="assets/launches.js"></script>', lastmod=max(a.get('updated', a['published']) for a in arts), sources=['scripts/build.py', 'src/site.json', 'data/tracker.json', 'data/launches.json', 'data/race.json', 'data/constellations.json', 'data/refresh.json', 'data/milestones.json', 'assets/story.js', 'assets/orbital.js', 'src/pages/inner-signal.html', 'src/pages/start.html'], search=False)
 
-# /tracker/ has country pages under it but the tracker itself is /tracker.html: send the bare folder there (UAT 14 Nov 2026)
-(ROOT / 'tracker' / 'index.html').write_text('<!doctype html><html lang=en-GB><head><meta charset=utf-8><title>Direct-to-cell tracker | Full Duplex</title>'
-    f'<link rel=canonical href="{BASE}tracker.html"><meta name=robots content="noindex,follow"><meta http-equiv=refresh content="0; url=../tracker.html">'
-    '<script>location.replace("../tracker.html"+location.search+location.hash)</script></head>'
-    '<body><p><a href="../tracker.html">Go to the direct-to-cell tracker</a></p></body></html>\n')
+# ---------------------------------------------------------------- legacy .html addresses (moved to folder-style URLs, Dec 2026)
+# GitHub Pages cannot send a server 301, so every old <name>.html address stays as a small stub: noindex, canonical to the new
+# address, meta refresh as the no-JavaScript fallback and location.replace (query string and #hash kept) as the normal route.
+MOVED = ['about', 'sponsor', 'privacy', 'search', 'tracker', 'play/constellation'] + [f'articles/{a["slug"]}' for a in arts]
+def redirect_stub(old, new_dir):
+    """old: site-relative path ending .html; new_dir: the folder URL it moved to (site-relative, ends with /)."""
+    rel = new_dir[len(old.rsplit('/', 1)[0]) + 1:] if '/' in old else new_dir  # target relative to the stub's own folder
+    ttl = 'Page moved'
+    (ROOT / old).parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / old).write_text('<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">'
+        f'<title>{esc(ttl)} | Full Duplex</title><meta name=robots content="noindex"><link rel=canonical href="{BASE}{new_dir}">'
+        f'<meta http-equiv=refresh content="0; url={rel}"><meta name=color-scheme content=dark>'
+        f'<style>body{{background:#070b14;color:#cfd6e4;font:16px/1.5 system-ui,sans-serif;padding:2rem}}a{{color:#8ab4ff}}</style>'
+        f'<script>location.replace({json.dumps(rel)}+location.search+location.hash)</script></head>'
+        f'<body><p>This page has moved to <a href="{rel}">{BASE}{new_dir}</a>.</p></body></html>\n')
+for m in MOVED: redirect_stub(f'{m}.html', f'{m}/')
 
 # ---------------------------------------------------------------- feeds, sitemap, search index
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2326,7 +2337,7 @@ sm.append('</urlset>')
     f'\nSitemap: {BASE}sitemap.xml\n'
 )
 latest = max(a.get('updated', a['published']) for a in arts)
-items = ''.join(f'<item><title>{esc(a["title"])}</title><link>{BASE}articles/{a["slug"]}.html</link><guid>{BASE}articles/{a["slug"]}.html</guid>'
+items = ''.join(f'<item><title>{esc(a["title"])}</title><link>{BASE}articles/{a["slug"]}/</link><guid>{BASE}articles/{a["slug"]}/</guid>'
                 f'<pubDate>{rfc822(a["published"])}</pubDate><description>{esc(a["description"])}</description></item>'
                 for a in sorted(arts, key=lambda a: a['published'], reverse=True))
 (ROOT / 'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Full Duplex</title><link>{BASE}</link>'

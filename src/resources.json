@@ -37,7 +37,7 @@
   {
    "id": "carriers",
    "title": "Carriers with satellite services or partnerships",
-   "intro": "Official pages from mobile operators. Each one is a live service or a named partnership we track on our own <a href=\"{root}tracker.html\">direct-to-cell tracker</a>.",
+   "intro": "Official pages from mobile operators. Each one is a live service or a named partnership we track on our own <a href=\"{root}tracker/\">direct-to-cell tracker</a>.",
    "items": [
     "tmobile",
     "vmo2",
@@ -367,19 +367,19 @@
    "3gpp-ntn",
    "ofcom-d2d"
   ],
-  "articles/2g-3g-switch-off.html": [
+  "articles/2g-3g-switch-off/index.html": [
    "ofcom-switchoff",
    "ofcom-d2d",
    "gsma-ntn"
   ],
-  "articles/d2c-and-mvnos.html": [
+  "articles/d2c-and-mvnos/index.html": [
    "gsma-ntn",
    "3gpp-ntn",
    "skylo",
    "elveo",
    "ofcom-d2d"
   ],
-  "articles/how-phone-talks-to-satellite.html": [
+  "articles/how-phone-talks-to-satellite/index.html": [
    "3gpp-ntn",
    "starlink-mobile",
    "ast",
@@ -387,39 +387,39 @@
    "skylo",
    "itu-r"
   ],
-  "articles/o2-satellite-uk.html": [
+  "articles/o2-satellite-uk/index.html": [
    "vmo2",
    "ofcom-d2d",
    "ofcom-space",
    "starlink-mobile"
   ],
-  "articles/roaming-vs-esim-vs-satellite.html": [
+  "articles/roaming-vs-esim-vs-satellite/index.html": [
    "ofcom-abroad",
    "vmo2",
    "tmobile",
    "apple-satellite"
   ],
-  "articles/t-satellite-reality-check.html": [
+  "articles/t-satellite-reality-check/index.html": [
    "tmobile",
    "fcc-scs",
    "fcc-rules",
    "starlink-mobile"
   ],
-  "articles/uk-d2d-race.html": [
+  "articles/uk-d2d-race/index.html": [
    "vodafone-sce",
    "ast",
    "starlink-mobile",
    "vmo2",
    "ofcom-d2d"
   ],
-  "articles/where-satellite-phones-are-used.html": [
+  "articles/where-satellite-phones-are-used/index.html": [
    "opensignal",
    "ookla-d2d",
    "mcdowell-starlink",
    "starlink-mobile",
    "ast"
   ],
-  "articles/why-starship-is-a-telco-story.html": [
+  "articles/why-starship-is-a-telco-story/index.html": [
    "spacex-starship",
    "spacex-flight15",
    "starlink-mobile",

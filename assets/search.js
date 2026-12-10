@@ -19,9 +19,9 @@
       return {d:d,s:score};
     }).filter(Boolean).sort(function(a,b){ return b.s-a.s; }).slice(0,20);
     status.textContent=res.length?res.length+' result'+(res.length>1?'s':'')+' for “'+raw+'”':'No results for “'+raw+'”. Try a country, operator or satellite company.';
-    out.innerHTML=res.map(function(r){ return '<li><a href="'+esc(r.d.u)+'">'+esc(r.d.t)+'</a><p>'+snippet(r.d.x,terms)+'</p></li>'; }).join('');
+    out.innerHTML=res.map(function(r){ return '<li><a href="../'+esc(r.d.u)+'">'+esc(r.d.t)+'</a><p>'+snippet(r.d.x,terms)+'</p></li>'; }).join('');
   }
-  fetch('search-index.json').then(function(r){return r.json()}).then(function(d){
+  fetch('../search-index.json').then(function(r){return r.json()}).then(function(d){
     idx=d; var q=new URLSearchParams(location.search).get('q'); if(q) input.value=q; run();
     input.addEventListener('input',run);
     input.form.addEventListener('submit',function(e){ e.preventDefault(); run(); });
