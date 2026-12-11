@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-11T01:46:03Z",
- "full_fetched_at": "2026-12-11T01:46:03Z",
+ "fetched_at": "2026-12-11T02:45:56Z",
+ "full_fetched_at": "2026-12-11T02:45:56Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -28,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-10T14:52:23Z",
+   "last_updated": "2026-12-11T02:25:38Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8fca9e92-5fe8-405e-8713-a4c9ccff9c95/",
    "queries": [
     "spacex"
@@ -163,12 +163,12 @@
    "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
    "slug": "falcon-9-block-5-starlink-group-15-19",
    "name": "Falcon 9 Block 5 | Starlink Group 15-19",
-   "net": "2026-12-22T00:00:00Z",
-   "window_start": "2026-12-22T00:00:00Z",
-   "window_end": "2026-12-22T00:00:00Z",
-   "precision": "Day",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
+   "net": "2026-12-22T20:16:00Z",
+   "window_start": "2026-12-22T20:16:00Z",
+   "window_end": "2026-12-23T00:16:00Z",
+   "precision": "Minute",
+   "status": "Go for Launch",
+   "status_abbrev": "Go",
    "provider": "SpaceX",
    "rocket": "Falcon 9 Block 5",
    "mission": "Starlink Group 15-19",
@@ -184,7 +184,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-10T15:05:12Z",
+   "last_updated": "2026-12-11T02:27:41Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
    "queries": [
     "spacex"
