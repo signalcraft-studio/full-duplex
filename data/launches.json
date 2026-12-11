@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-11T17:45:59Z",
- "full_fetched_at": "2026-12-11T17:45:59Z",
+ "fetched_at": "2026-12-11T18:46:02Z",
+ "full_fetched_at": "2026-12-11T18:46:02Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -563,6 +563,37 @@
    ]
   },
   {
+   "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+   "slug": "starship-starlink-group-30-1-starship-flight-17",
+   "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
+   "net": "2027-01-31T00:00:00Z",
+   "window_start": "2027-01-31T00:00:00Z",
+   "window_end": "2027-01-31T00:00:00Z",
+   "precision": "Month",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Starship V3",
+   "mission": "Starlink Group 30-1 (Starship Flight 17)",
+   "mission_type": "Communications",
+   "mission_description": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+   "orbit": "LEO",
+   "mission_agencies": [
+    "SpaceX"
+   ],
+   "pad": "Launch Complex 39A Starship Pad",
+   "location": "Kennedy Space Center, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.60822681,
+   "pad_lon": -80.60428186,
+   "webcast_live": false,
+   "last_updated": "2026-12-11T18:31:06Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
    "id": "3624047e-9891-420b-820f-7db4a7570383",
    "slug": "falcon-9-block-5-sda-tranche-2-transport-layer-g",
    "name": "Falcon 9 Block 5 | SDA Tranche 2 Transport Layer G",
@@ -863,37 +894,6 @@
    "webcast_live": false,
    "last_updated": "2026-08-20T20:12:53Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
-   "slug": "starship-starlink-group-30-1-starship-flight-17",
-   "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
-   "net": "2027-03-31T00:00:00Z",
-   "window_start": "2027-03-31T00:00:00Z",
-   "window_end": "2027-03-31T00:00:00Z",
-   "precision": "Quarter 1",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Starship V3",
-   "mission": "Starlink Group 30-1 (Starship Flight 17)",
-   "mission_type": "Communications",
-   "mission_description": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "SpaceX"
-   ],
-   "pad": "Launch Complex 39A Starship Pad",
-   "location": "Kennedy Space Center, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.60822681,
-   "pad_lon": -80.60428186,
-   "webcast_live": false,
-   "last_updated": "2026-12-06T23:17:33Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
    "queries": [
     "spacex"
    ]

@@ -74,6 +74,18 @@
    "tag": "amazon-leo"
   },
   {
+   "slug": "l-starship-starlink-group-30-1-starship-flight-17",
+   "key": "538e0f4ce1",
+   "kind": "flight",
+   "page": "launches/flight/?l=starship-starlink-group-30-1-starship-flight-17&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · January 2027",
+   "title": "Starlink Group 30-1 (Starship Flight 17)",
+   "sub": "Starship V3",
+   "tag": "starlink"
+  },
+  {
    "slug": "l-falcon-9-block-5-5x-astranis-microgeo",
    "key": "a19da080d6",
    "kind": "flight",
@@ -96,18 +108,6 @@
    "title": "BlueBird 14-16 (Block 2 #9-11)",
    "sub": "Falcon 9 · 3 BlueBird Block 2 satellites",
    "tag": "ast"
-  },
-  {
-   "slug": "l-starship-starlink-group-30-1-starship-flight-17",
-   "key": "53c0b9382a",
-   "kind": "flight",
-   "page": "launches/flight/?l=starship-starlink-group-30-1-starship-flight-17&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · Q1 2027",
-   "title": "Starlink Group 30-1 (Starship Flight 17)",
-   "sub": "Starship V3",
-   "tag": "starlink"
   },
   {
    "slug": "l-new-glenn-bluebird-17-19-block-2-12-14",
