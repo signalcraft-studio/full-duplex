@@ -279,7 +279,7 @@ def footer(root, sticky=True):
     return (f'<footer class=site><div class=wrap><div><a class=logo href="{root or './'}">{LOGO_MARK}Full<span>Duplex</span></a><p>Independent analysis of satellite-to-phone and mobile networks. Made in the UK.</p>'
             f'<p class=copy>© 2026 Full Duplex.</p></div>'
             f'<nav aria-label="Footer"><a href="{esc(sub_url("footer"))}">Subscribe to Signal</a><a href="https://x.com/{X}" target=_blank rel="noopener me">Follow @{X} on X</a>'
-            f'<a href="{root}start/">Start here</a><a href="{root}articles/">Articles</a><a href="{root}tracker/">Tracker</a><a href="{root}tracker/changes/">Tracker changes</a><a href="{root}launches/">Launches</a><a href="{root}explainers/">Starship explainers</a><a href="{root}journey/">What happens when you hit send</a><a href="{root}inner-signal/">Inner Signal</a><a href="{root}satellites/">Meet the satellites</a><a href="{root}check/">Can my phone connect?</a><a href="{root}glossary/">Glossary</a>'
+            f'<a href="{root}start/">Start here</a><a href="{root}articles/">Articles</a><a href="{root}tracker/">Tracker</a><a href="{root}tracker/changes/">Tracker changes</a><a href="{root}launches/">Launches</a><a href="{root}explainers/">Starship explainers</a><a href="{root}journey/">What happens when you hit send</a><a href="{root}inner-signal/">Inner Signal</a><a href="{root}satellites/">Meet the satellites</a><a href="{root}check/">Can my phone connect?</a><a href="{root}lab/phone-connect/">Lab: would my phone connect here?</a><a href="{root}glossary/">Glossary</a>'
             f'<a href="{root}play/constellation/">Constellation</a><a href="{root}search/">Search</a><a href="{root}feed.xml">RSS</a>'
             f'<a href="{root}resources/">Resources</a><a href="{root}about/">About</a><a href="{root}sponsor/">Partner with Full Duplex</a><a href="{root}privacy/">Privacy</a><a href="{root}disclosure/">Disclosure</a></nav></div></footer>{bar}{_NAV_MORE}')
 
@@ -2322,6 +2322,58 @@ def redirect_stub(old, new_dir):
         f'<script>location.replace({json.dumps(rel)}+location.search+location.hash)</script></head>'
         f'<body><p>This page has moved to <a href="{rel}">{BASE}{new_dir}</a>.</p></body></html>\n')
 for m in MOVED: redirect_stub(f'{m}.html', f'{m}/')
+
+# ---------------------------------------------------------------- Lab: "Would my phone connect here?" (preview, needs Sam's OK)
+LAB_COL = {'starlink-dtc': '#00cfff', 'ast': '#ff9a3c', 'globalstar': '#b58cff', 'lynk': '#6ee79a'}
+LAB_PARTNER = {'starlink-dtc': ('Starlink',), 'ast': ('AST SpaceMobile',), 'lynk': ('Elveo Mobile',), 'globalstar': ()}  # tracker "satellite" column prefixes
+LAB_PLACES = [  # (group, name, lat, lon): coordinates only, no provider claims
+    ('UK', 'London', 51.507, -0.128), ('UK', 'Snowdon summit', 53.0685, -4.0763), ('UK', 'Ben Nevis summit', 56.7969, -5.0036),
+    ('UK', 'Scafell Pike summit', 54.4542, -3.2116), ('UK', 'Cairngorms (Cairn Gorm)', 57.116, -3.642), ('UK', 'Shetland (Lerwick)', 60.155, -1.145),
+    ('Around the world', 'New York', 40.713, -74.006), ('Around the world', 'Death Valley, California', 36.46, -116.87), ('Around the world', 'Torres del Paine, Chile', -51.0, -73.0),
+    ('Around the world', 'Mid-Atlantic Ocean', 30.0, -40.0), ('Around the world', 'Sahara (Hoggar, Algeria)', 23.3, 5.6), ('Around the world', 'Masai Mara, Kenya', -1.5, 35.1),
+    ('Around the world', 'Uluru, Australia', -25.344, 131.036), ('Around the world', 'Sydney', -33.869, 151.209), ('Around the world', 'Tromsø, Norway (Arctic)', 69.65, 18.96),
+    ('Around the world', 'Antarctic Peninsula', -64.8, -62.9)]
+def lab_modes(r):
+    """Which of text / app data the tracker wording mentions for a LIVE row. Native voice calls are never marked live: the tracker's live rows list none
+    (checked 12 Dec 2026). app_voice = voice or calls inside apps such as WhatsApp. The build warns if a live row seems to mention native voice calls."""
+    s = r['services']; live = r['status'] == 'live'
+    text = live and bool(re.search(r'text|sms|messag', s, re.I))
+    data = live and bool(re.search(r'data|apps?\b|whatsapp|maps', s, re.I))
+    app_voice = live and bool(re.search(r'whatsapp (voice|calling|calls)|voice and video calls|messages and calls|calls and messages|app-based data/voice', s, re.I))
+    if live and re.search(r'voice calls?|calling', s, re.I) and not re.search(r'\bno (native )?(voice|calls)|aiming for|promised|app-based|whatsapp', s, re.I):
+        print(f'WARNING: lab: check native voice wording for {r["country"]} / {r["operator"]}')
+    return {'text': text, 'data': data, 'app_voice': app_voice, 'voice': False}
+def lab_data():
+    const = jdata('data/constellations.json'); gpf = jdata('data/gp-fleets.json')
+    by = {c['id']: c for c in const['direct_to_device']}; fl = {f['id']: f for f in gpf['fleets']}
+    provs = []
+    for pid, col in LAB_COL.items():
+        c = by[pid]; f = fl[pid]; pre = LAB_PARTNER[pid]
+        svc = {}
+        for r in ROWS:
+            if r['iso_n3'] and pre and r['satellite'].startswith(pre):
+                m = lab_modes(r)
+                svc.setdefault(r['iso_n3'], []).append({'operator': r['operator'], 'country': r['country'], 'status': r['status'], 'text': m['text'], 'data': m['data'],
+                    'app_voice': m['app_voice'], 'voice': m['voice'], 'services': r['services'], 'url': r['sources'][0]['url'], 'checked': r['checked']})
+        provs.append({'id': pid, 'short': c['short'], 'operator': c['operator'], 'network': c['network'], 'color': col, 'orbit_n': f['n'], 'count': c.get('count'), 'count_label': c.get('count_label'),
+                      'as_of': c['as_of'], 'source': c['source'], 'note': c['note'], 'planned': (c.get('planned') or {}).get('text'),
+                      'service': (svc if pre else None),
+                      'service_note': None if pre else "The tracker doesn't list Globalstar by country, so for this network we only check the sky, not whether a service is open where you are."})
+    return {'root': '../../', 'orbit_at': gpf['fetched_at'], 'tracker_checked': TRACK['last_checked'], 'providers': provs,
+            'places': [{'g': g, 'n': n, 'lat': la, 'lon': lo} for g, n, la, lo in LAB_PLACES], 'base': BASE,
+            'share_url': BASE + 'lab/phone-connect/', 'x': X}
+
+meta, body, scripts = read_src(SRC / 'pages' / 'lab-phone-connect.html')
+LABD = lab_data()
+body = body.replace('<!--SUBURL-->', esc(sub_url('lab-phone-connect', content='result'))).replace('<!--TRACKED-->', esc(TRACK['last_checked']))
+body = body + signal_block('../../', 'lab-phone-connect', variant='mid', heading='Signal: the weekly briefing behind this lab')
+body += '<script type="application/json" id="lab-data">' + json.dumps(LABD, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+lab_head = f'<link rel="stylesheet" href="../../assets/lab-phone.css?v={asset_v("assets/lab-phone.css")}">'
+lab_scripts = ('<script src="../../assets/vendor/satellite.min.js" defer></script><script src="../../assets/vendor/geo-bundle.min.js" defer></script>'
+               f'<script src="../../assets/lab-phone.js?v={asset_v("assets/lab-phone.js")}" defer></script>')
+page(og=('Lab', 'Would my phone connect here?'), path='lab/phone-connect/index.html', title=meta['title'], description=meta['description'], body=body, root='../../', cls='is-lab',
+     head_extra=lab_head, scripts=lab_scripts, viewport=meta['viewport'],
+     search_text=strip_tags(re.sub(r'<script.*?</script>', ' ', body, flags=re.S)))
 
 # ---------------------------------------------------------------- feeds, sitemap, search index
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

@@ -1,0 +1,120 @@
+<!--meta
+{
+ "slug": "lab-phone-connect",
+ "title": "Would my phone connect here?",
+ "description": "Drop a pin, pick a satellite network and see whether a direct-to-cell satellite could reach your phone. A hands-on Full Duplex Lab experiment.",
+ "viewport": "width=device-width,initial-scale=1"
+}
+-->
+<section class="lab-hero">
+<p class="kicker">Full Duplex Lab · Station 1</p>
+<h1>Would my phone connect here?</h1>
+<p class="lab-lede">Drop a pin, pick a satellite network and watch the signal travel from your phone to the network. It takes about a minute.</p>
+<p class="lab-flag" role="note"><strong>Illustrative, not a guarantee of service.</strong> A simple model built from public orbit data and our <a href="../../tracker/">direct-to-cell tracker</a>. It can’t see your phone, plan, surroundings or existing signal. <a href="#lab-method">What’s real, what’s approximate</a>.</p>
+</section>
+
+<section class="lab" id="lab" aria-labelledby="lab-h">
+<h2 id="lab-h" class="sr">The signal path simulator</h2>
+<noscript><p class="lab-nojs">This experiment needs JavaScript. Without it, see the <a href="../../tracker/">tracker</a> for where direct-to-cell services are live, or the <a href="../../satellites/">satellite globe</a>.</p></noscript>
+<div class="lab-grid">
+<div class="lab-col lab-map-col">
+<h3 class="lab-step"><span>1</span> Pick a spot</h3>
+<div class="lab-mapbox">
+<canvas id="lab-map" class="lab-map" tabindex="0" aria-label="World map. Tap or click to drop a phone pin. With the map focused, arrow keys move the pin." role="application"></canvas>
+<div class="lab-zoom" role="group" aria-label="Map zoom"><button type="button" id="lab-zin" aria-label="Zoom in">+</button><button type="button" id="lab-zout" aria-label="Zoom out">−</button><button type="button" id="lab-zworld" aria-label="Show the whole world">World</button></div>
+<p class="lab-maphint" id="lab-maphint">Loading the map and satellite data…</p>
+</div>
+<div class="lab-place">
+<label for="lab-spot" class="lab-l">Or jump to a spot</label>
+<select id="lab-spot"><option value="">Choose a place…</option></select>
+<button type="button" class="btn ghost" id="lab-geo" data-ev="lab_use_location">Use my location</button>
+</div>
+<p class="lab-status" id="lab-pin-st" role="status" aria-live="polite">No pin yet. Tap the map.</p>
+<p class="lab-fine">Your location stays in your browser. Nothing is stored or sent. The map shows the selected network’s satellites at the time you pick, as dots, or as large circles for the small fleets (each circle is where a satellite is more than 25° up).</p>
+</div>
+<div class="lab-col lab-ctl-col">
+<h3 class="lab-step"><span>2</span> Pick a network</h3>
+<div class="chips" id="lab-prov" role="group" aria-label="Satellite network"></div>
+<p class="lab-fine" id="lab-prov-note"></p>
+<h3 class="lab-step"><span>3</span> What do you want to do?</h3>
+<div class="chips" id="lab-mode" role="group" aria-label="What to do over satellite">
+<button type="button" class="chip" data-mode="text" aria-pressed="true">Send a text</button>
+<button type="button" class="chip" data-mode="data" aria-pressed="false">Use an app</button>
+<button type="button" class="chip" data-mode="voice" aria-pressed="false">Make a call <span class="lab-tag">future</span></button>
+</div>
+<h3 class="lab-step"><span>4</span> When?</h3>
+<div class="lab-time">
+<input type="range" id="lab-t" min="0" max="96" step="1" value="0" aria-label="Time, from now up to 24 hours ahead" aria-describedby="lab-t-l">
+<p id="lab-t-l" class="lab-tl"></p>
+</div>
+<button type="button" class="btn lab-go" id="lab-go" disabled data-ev="lab_play">Check my signal <span aria-hidden="true">→</span></button>
+<p class="lab-fine" id="lab-go-note">Drop a pin to begin.</p>
+</div>
+</div>
+
+<div class="lab-out" id="lab-out" hidden aria-live="polite">
+<div class="lab-stage">
+<canvas id="lab-path" class="lab-path" role="img" aria-label="Diagram of the signal path from the phone, up to a satellite, down to a ground station and into the network"></canvas>
+<ol class="lab-steps" id="lab-steps" aria-label="Signal path steps">
+<li data-s="0"><b>Phone</b><span>your pin</span></li>
+<li data-s="1"><b>Satellite beam</b><span></span></li>
+<li data-s="2"><b>Ground station</b><span>schematic</span></li>
+<li data-s="3"><b>Network</b><span></span></li>
+</ol>
+</div>
+<div class="lab-verdict" id="lab-verdict" tabindex="-1"></div>
+<div class="lab-compare" id="lab-compare-w" hidden>
+<h3>All networks, same spot, same time</h3>
+<div class="lab-tw"><table class="lab-tbl" id="lab-compare"><caption class="sr">Side-by-side comparison of the satellite networks at this spot and time</caption></table></div>
+<p class="lab-fine">The coloured strip shows the next 60 minutes at this spot: green means a satellite more than 25° up, amber 10 to 25°, dark none. Tap a row to run it.</p>
+</div>
+<div class="lab-science" id="lab-science"></div>
+<div class="lab-share" id="lab-share" hidden>
+<h3>Share your result</h3>
+<div class="lab-share-grid">
+<canvas id="lab-card" class="lab-card" width="1200" height="630" role="img" aria-label="Share card showing your result"></canvas>
+<div class="lab-share-btns">
+<a class="btn" id="lab-sh-x" href="#" target="_blank" rel="noopener" data-ev="lab_share_x">Share on X</a>
+<button type="button" class="btn ghost" id="lab-sh-native" hidden data-ev="lab_share_native">Share…</button>
+<a class="btn ghost" id="lab-sh-dl" href="#" download="full-duplex-lab-phone-connect.png" data-ev="lab_share_download">Save image</a>
+<button type="button" class="btn ghost" id="lab-sh-copy" data-ev="lab_share_copy">Copy link and text</button>
+<p class="lab-fine" id="lab-sh-st" role="status" aria-live="polite"></p>
+</div>
+</div>
+<div class="lab-join">
+<p><strong>Want to know when this changes?</strong> Signal is the free weekly briefing on direct-to-cell: new launches, new services and what they mean for your phone.</p>
+<a class="btn signal-btn" id="lab-signup" href="<!--SUBURL-->" data-ev="lab_signup_click" target="_blank" rel="noopener">Get Signal free <span aria-hidden="true">→</span></a>
+</div>
+<p class="lab-again"><button type="button" class="btn ghost pill" id="lab-again" data-ev="lab_again">Try another spot</button> <span class="lab-fine">Try a mountain top, the Sahara, or the Arctic and see what changes.</span></p>
+</div>
+</div>
+</section>
+
+<section class="lab-method" id="lab-method" aria-labelledby="lab-m-h">
+<h2 id="lab-m-h">What’s real, what’s approximate</h2>
+<div class="lab-mgrid">
+<div class="card"><h3>Real data</h3>
+<ul>
+<li><strong>Satellite positions.</strong> Worked out in your browser (the SGP4 orbit maths) from <a href="https://celestrak.org/NORAD/elements/">CelesTrak</a> orbit data for the satellites it lists as working: <span id="lab-m-fleet"></span>. Orbit data fetched <span id="lab-m-at"></span>.</li>
+<li><strong>Where services exist.</strong> Taken from our <a href="../../tracker/">tracker</a> (last checked <!--TRACKED-->), which links a source for every row. We read each row’s wording to see whether it mentions texts, apps and voice.</li>
+<li><strong>Counts and sources</strong> for each fleet come from <a href="../../launches/#cnt-h">the launch page</a>.</li>
+</ul></div>
+<div class="card"><h3>Approximate, and marked as such</h3>
+<ul>
+<li><strong>“More than 25° up” is our rule of thumb</strong> (the same one our <a href="../../satellites/">globe</a> uses for “what’s over me”). It isn’t any operator’s published limit. Between 10° and 25° we say “might struggle”.</li>
+<li><strong>Latency is the speed-of-light minimum</strong> for the path (phone to satellite to ground station and back), not what any operator delivers. Real networks add processing time.</li>
+<li><strong>The Doppler shift</strong> uses an example frequency of 1.9 GHz, not a provider’s licensed frequency.</li>
+<li><strong>The ground station is a schematic.</strong> We don’t have gateway locations, so we assume one within reach of the satellite.</li>
+<li><strong>Country is a rough match.</strong> The map’s borders are simplified, so a pin right on a coast or border can land in the wrong country.</li>
+</ul></div>
+<div class="card"><h3>Not checked</h3>
+<ul>
+<li>Your phone model, SIM, plan or roaming. Operators often need a compatible phone and a plan that includes it. For that, try <a href="../../check/">Can my phone connect?</a></li>
+<li>Whether the service covers your exact location: the tracker lists countries, and some operators only cover part of one.</li>
+<li>Trees, buildings, terrain, weather and indoor use. Direct-to-cell is meant for outdoors with a clear view of the sky, in places with no normal mobile signal.</li>
+<li>Satellite capacity at busy times, and spectrum rules.</li>
+<li><strong>Skylo</strong> (it uses other companies’ satellites, so we have no orbit data) and satellites that aren’t working.</li>
+</ul></div>
+</div>
+<p class="lab-fine">Orbit predictions drift the further ahead you look, so the time slider stops at 24 hours. Learn more in <a href="../../inner-signal/">Inner Signal</a> or play <a href="../../play/constellation/">Constellation</a>.</p>
+</section>
