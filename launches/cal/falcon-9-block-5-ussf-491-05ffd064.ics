@@ -5,10 +5,10 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:05ffd064-8ad7-417e-a36c-905f046c602f@fullduplex
-DTSTAMP:20261212T051557Z
+DTSTAMP:20261212T061557Z
 DTSTART:20261217T022100Z
 DTEND:20261217T062100Z
-SUMMARY:Launch: USSF-xxx ("R-8") (Falcon 9 Block 5)
+SUMMARY:Launch: USSF-491 (Falcon 9 Block 5)
 DESCRIPTION:Falcon 9 Block 5 from Space Launch Complex 4E\, Vandenberg SFB
  \, CA\, USA. Other: Not a phone-satellite launch. Listed so you can see e
  verything SpaceX and its rivals are flying. Launch times move: check http
