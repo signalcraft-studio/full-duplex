@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-13",
+  "commit": "working-tree",
+  "items": [
+   {
+    "type": "added",
+    "status": "live",
+    "country": "Seychelles",
+    "text": "Added Seychelles: Airtel Seychelles (Airtel Africa) + Starlink (live)."
+   }
+  ]
+ },
+ {
   "date": "2026-12-07",
   "commit": "1674918c684d2fe08e1128ebda6be6ff30be7d39",
   "items": [

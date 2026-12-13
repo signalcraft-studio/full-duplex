@@ -599,6 +599,25 @@
    "checked": "7 Dec 2026"
   },
   {
+   "country": "Seychelles",
+   "iso_n3": "690",
+   "operator": "Airtel Seychelles (Airtel Africa)",
+   "satellite": "Starlink",
+   "status": "live",
+   "services": "Commercial launch 11 Dec 2026, Airtel Africa's third Starlink Mobile market after DR Congo and Uganda: SMS and light-data apps such as WhatsApp and maps beyond terrestrial coverage, including surrounding waters, on compatible smartphones with a clear view of the sky; needs an Airtel Starlink plan. No price or handset list published.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://techafricanews.com/2026/12/11/airtel-africa-expands-starlink-satellite-to-mobile-service-to-seychelles/"
+    },
+    {
+     "label": "Seychelles Nation",
+     "url": "https://www.nation.sc/articles/33579/airtel-seychelles-introduces-starlink-direct-to-cell-service"
+    }
+   ],
+   "checked": "13 Dec 2026"
+  },
+  {
    "country": "Brazil",
    "iso_n3": "076",
    "operator": "Vivo (Telefônica Brasil)",
