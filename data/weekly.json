@@ -1,32 +1,41 @@
 {
- "_readme": "From News Desk, homepage-feed.md (26 Nov 2026). PREVIEW ONLY, pending Sam's approval. Each line has its source; unconfirmed items left out.",
- "week_of": "2026-11-23",
+ "_readme": "Refreshed in the 14 Dec 2026 date check (Ben, preview for Sam's approval): items from w/c 7 Dec 2026, each with its source; the w/c 23 Nov items it replaces are in git history.",
+ "week_of": "2026-12-07",
  "items": [
   {
-   "d": "2026-11-23",
-   "t": "The FCC said it will vote next month on proposed rules to treat foreign satellite operators in the United States as their home countries treat US operators; the notice cites the EU’s planned overhaul of 2 GHz mobile-satellite licensing and the EU Space Act. This is a proposal, not a decision.",
+   "d": "2026-12-08",
+   "t": "AT&T and AST SpaceMobile handed live calls from AT&T’s ground network to a BlueBird satellite and back without dropping them, on an everyday AT&T phone in Texas. AT&T calls it the first native VoLTE call to hand off between satellite and ground networks. It is still a test, with no commercial service yet.",
    "secondary": false,
    "src": {
-    "label": "docs.fcc.gov",
-    "url": "https://docs.fcc.gov/public/attachments/DOC-427492A1.txt"
+    "label": "about.att.com",
+    "url": "https://about.att.com/blogs/2026/ast-volte-call.html"
    }
   },
   {
-   "d": "2026-11-24",
-   "t": "Beeline Kazakhstan’s CEO, Jabbor Kayumov, told a government briefing that about 130,000 customers have activated Starlink Mobile, and that the satellite signal covers an area with about 3 million subscribers; the company’s press office said more than 50,000 texts and over 16 TB of data had gone over the satellite link. No Beeline or VEON release with these figures was found.",
+   "d": "2026-12-09",
+   "t": "Telstra extended Telstra Satellite (Select Satellite Apps and Messaging, over Starlink) to eligible Enterprise customers in Australia.",
+   "secondary": false,
+   "src": {
+    "label": "telstra.com.au",
+    "url": "https://www.telstra.com.au/business-enterprise/news-research/articles/how-telstra-satellite-is-helping-australian-businesses"
+   }
+  },
+  {
+   "d": "2026-12-09",
+   "t": "South Africa’s regulator, ICASA, published Globalstar’s applications to transfer control of its South African licences to Amazon and invited comments. Amazon’s purchase of Globalstar has not closed yet.",
+   "secondary": false,
+   "src": {
+    "label": "gov.za (Government Gazette)",
+    "url": "https://www.gov.za/sites/default/files/gcis_document/202612/55880gen4315.pdf"
+   }
+  },
+  {
+   "d": "2026-12-11",
+   "t": "Airtel launched Starlink Mobile in Seychelles: WhatsApp, maps and SMS on compatible phones outside mobile coverage, with an Airtel Starlink plan. It is Airtel Africa’s third live satellite-to-phone market, after DR Congo and Uganda. We couldn’t find Airtel’s own release online.",
    "secondary": true,
    "src": {
-    "label": "zakon.kz (secondary source)",
-    "url": "https://www.zakon.kz/obshestvo/6539766-Ckolko-stoit-zhizn--glava-Beeline-o-razvitii-svyazi-i-Starlink-Mobile.html"
-   }
-  },
-  {
-   "d": "2026-11-25",
-   "t": "Hong Kong’s Communications Authority approved HKT’s request to switch off 3G on 25 February 2027.",
-   "secondary": false,
-   "src": {
-    "label": "info.gov.hk",
-    "url": "https://www.info.gov.hk/gia/general/202611/25/P2026112500189.htm"
+    "label": "Seychelles Nation (secondary source)",
+    "url": "https://www.nation.sc/articles/33579/airtel-seychelles-introduces-starlink-direct-to-cell-service"
    }
   }
  ]
