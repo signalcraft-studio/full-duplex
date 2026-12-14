@@ -2177,6 +2177,12 @@ def country_centres():
                 f = x1 * y2 - x2 * y1; a += f; cxs += (x1 + x2) * f; cys += (y1 + y2) * f
             if a and (best is None or abs(a) > abs(best[0])): best = (a, cxs / (3 * a), cys / (3 * a))
         if best: res[want[gid]] = [round(best[2], 1), round(best[1], 1)]
+    # tiny countries with no shape in the atlas: use the marker position from data/map-markers.json
+    mf = ROOT / 'data/map-markers.json'
+    if mf.exists():
+        iso = {r['iso_n3']: country_slug(r['country']) for r in ROWS if r['iso_n3']}
+        for k, (la, lo) in json.loads(mf.read_text()).get('markers', {}).items():
+            if k in iso and iso[k] not in res: res[iso[k]] = [la, lo]
     return res
 def orbital_data():
     shells = []

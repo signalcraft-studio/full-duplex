@@ -1,0 +1,6 @@
+{
+  "note": "Marker positions for tracker countries that are too small to have a shape in assets/vendor/countries-110m.json. Keyed by iso_n3; [lat, lon] in degrees (capital or centroid). Used by the tracker map (assets/tracker-map.js) and the home globe (scripts/globe_dots.py).",
+  "markers": {
+    "690": [-4.62, 55.45]
+  }
+}

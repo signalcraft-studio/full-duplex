@@ -1697,3 +1697,12 @@ body.nav-more-open{overflow:hidden}
 .gtile p{margin:.2rem 0;color:#cfdbe8}.gtile .gt-cta{margin:.7rem 0 0}
 @media (min-width:600px){.gtile{grid-template-columns:180px 1fr;padding:1.1rem 1.4rem}}
 @media (max-width:599px){.gtile{grid-template-columns:96px 1fr;gap:.8rem}.gtile h2{font-size:1.08rem}.gtile .gt-copy>p:not(.kicker):not(.gt-cta){font-size:.88rem}}
+
+/* map markers for tracker countries too small for the 110m outline (preview/map-markers) */
+.mapbox g.mk{cursor:pointer;outline:none}
+.mapbox g.mk .mk-ring{fill:none;stroke-width:1.6;opacity:.75}
+.mapbox g.mk .mk-dot{stroke:#070b14;stroke-width:1.4}
+.mapbox g.mk .mk-hit{fill:transparent;stroke:none;pointer-events:all}
+.mapbox g.mk:hover .mk-ring,.mapbox g.mk:focus .mk-ring,.mapbox g.mk.sel .mk-ring{opacity:1;stroke:#fff;stroke-width:2.4}
+.mapbox g.mk.sel .mk-dot{stroke:#fff}
+.maplegend .k-marker{background:var(--live);border:2px solid rgba(110,231,154,.55);background-clip:padding-box;box-shadow:0 0 0 2px rgba(110,231,154,.35)}

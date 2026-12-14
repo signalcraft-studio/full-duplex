@@ -15,7 +15,7 @@
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches&&!clip, SMALL=matchMedia('(max-width: 699px)').matches&&!clip;
   var POSTER=RM||SMALL; // still frame; animate only briefly after a user action
   var W=0,H=0,DPR=1,cx=0,cy=0,rad=0, lam=-10*R, phi=22*R, tl=lam, tp=phi, zoom=1, tz=1, t=0, last=0, running=false, visible=true, until=0;
-  var land=null, sats=[], stars=null, glow={}, beam=null, drag=null;
+  var land=null, marks=[], sats=[], stars=null, glow={}, beam=null, drag=null;
   // satellites: one per real satellite, spread over planes; speed follows Kepler (period ~ a^1.5), sped up
   D.s.forEach(function(sh){var a=(RE+sh.alt)/RE, per=Math.pow(a,1.5), pl=Math.max(1,sh.pl), per_pl=Math.ceil(sh.n/pl);
     for(var k=0;k<sh.n;k++){var p=k%pl, j=Math.floor(k/pl); sats.push({id:sh.id,c:sh.c,a:a,inc:sh.inc*R,raan:2*Math.PI*p/pl+(sh.alt%7),u0:2*Math.PI*j/per_pl+p*0.37,w:0.00016/per});}});
@@ -53,6 +53,10 @@
     if(land){var dl=Math.max(1.1,r/170); for(var i=0;i<land.length;i+=3){var p=cam(world(land[i]/10*R,land[i+1]/10*R,1)); if(p.z<=0.02) continue; var st=land[i+2];
       ctx.globalAlpha=Math.min(1,.25+p.z*.9); ctx.fillStyle=st===3?'#6ee79a':st===2?'#f5c26b':st===1?'#8ea3b8':'#3d5f88'; ctx.fillRect(p.x-dl/2,p.y-dl/2,dl,dl);}}
     else{ctx.strokeStyle='rgba(143,219,255,.18)'; ctx.lineWidth=.8; for(var la=-60;la<=60;la+=30){ctx.beginPath(); for(var lo=-180;lo<=180;lo+=6){var p=cam(world(la*R,lo*R,1)); if(p.z<0){ctx.moveTo(p.x,p.y); continue;} ctx.lineTo(p.x,p.y);} ctx.stroke();}}
+    // markers for tracker countries too small to have land dots (e.g. Seychelles), in their status colour
+    marks.forEach(function(m){var p=cam(world(m[0]/10*R,m[1]/10*R,1)); if(p.z<=0.02) return; var c=m[2]===3?'#6ee79a':m[2]===2?'#f5c26b':'#8ea3b8', rr=Math.max(3.2,r/42);
+      ctx.globalAlpha=Math.min(1,.45+p.z*.7); ctx.strokeStyle=c; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(p.x,p.y,rr*1.9,0,7); ctx.stroke();
+      ctx.globalAlpha=1; ctx.fillStyle=c; ctx.beginPath(); ctx.arc(p.x,p.y,rr,0,7); ctx.fill(); ctx.strokeStyle='#070b14'; ctx.lineWidth=1; ctx.stroke();});
     ctx.globalAlpha=1; ctx.strokeStyle='rgba(143,219,255,.45)'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,r*1.02,0,7); ctx.stroke();
     // shell rings (true relative height) as faint halos
     D.s.forEach(function(sh){ctx.globalAlpha=.10; ctx.strokeStyle=sh.c; ctx.beginPath(); ctx.arc(cx,cy,r*(RE+sh.alt)/RE*1.0,0,7); ctx.stroke();});
@@ -91,7 +95,7 @@
   try{matchMedia('(max-width: 699px)').addEventListener('change',onResize);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',onResize);}catch(e){}
   // land dots load after first paint (52 KB); the globe draws a graticule until then
-  function loadLand(){fetch(sec.getAttribute('data-dots')).then(function(r){return r.json();}).then(function(j){land=j.p; draw();}).catch(function(){});}
+  function loadLand(){fetch(sec.getAttribute('data-dots')).then(function(r){return r.json();}).then(function(j){land=j.p; marks=j.m||[]; draw();}).catch(function(){});}
   if('requestIdleCallback' in window) requestIdleCallback(loadLand,{timeout:1500}); else setTimeout(loadLand,300);
   // drag to spin: only a horizontal-dominant gesture past a slop starts the spin, so a vertical swipe can scroll the page
   var SLOP=8;
