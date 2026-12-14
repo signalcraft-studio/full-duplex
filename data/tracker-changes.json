@@ -1,6 +1,72 @@
 [
  {
   "date": "2026-12-14",
+  "commit": "106246c4dadb9d94e76fe5f75ef1ddda12c52464",
+  "items": [
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "United States",
+    "text": "Updated details for United States: AT&T + AST SpaceMobile."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "New Zealand",
+    "text": "Updated details for New Zealand: Spark + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Australia",
+    "text": "Updated details for Australia: Telstra + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Philippines",
+    "text": "Updated details for Philippines: Smart (PLDT) + Elveo Mobile (Lynk + Omnispace)."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Spain",
+    "text": "Updated details for Spain: Orange España (formerly MasOrange) + Starlink."
+   },
+   {
+    "type": "added",
+    "status": "announced",
+    "country": "60 countries (contracts)",
+    "text": "Added 60 countries (contracts): 57 MNO contracts (Elveo CEO, Dec 2026) + Elveo Mobile (Lynk + Omnispace) (announced)."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "France",
+    "text": "Updated details for France: Orange + Skylo."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Panama",
+    "text": "Updated details for Panama: +Móvil (Cable & Wireless Panamá) + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Zambia",
+    "text": "Updated details for Zambia: MTN Zambia + Starlink."
+   },
+   {
+    "type": "removed",
+    "status": "announced",
+    "country": "60+ countries (contracts)",
+    "text": "Removed 60+ countries (contracts): 56 MNO and distribution contracts + Elveo Mobile (Lynk + Omnispace)."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-14",
   "commit": "965bb94cb617cbac60e36cecb6282e4a177117f8",
   "items": [
    {
