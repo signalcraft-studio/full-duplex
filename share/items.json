@@ -26,6 +26,18 @@
    "tag": "starlink"
   },
   {
+   "slug": "l-starship-starlink-group-31-3-starship-flight-16",
+   "key": "163412a02c",
+   "kind": "flight",
+   "page": "launches/flight/?l=starship-starlink-group-31-3-starship-flight-16&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Sun 20 Dec",
+   "title": "Starlink Group 31-3 (Starship Flight 16)",
+   "sub": "Starship V3",
+   "tag": "starlink"
+  },
+  {
    "slug": "l-falcon-9-block-5-starlink-group-15-19",
    "key": "6d8bbd265e",
    "kind": "flight",
@@ -48,18 +60,6 @@
    "title": "Globalstar 2-R Mission 2 (x 9)",
    "sub": "Falcon 9 · 9 Globalstar replacement satellites",
    "tag": "d2d-other"
-  },
-  {
-   "slug": "l-starship-starlink-group-31-3-starship-flight-16",
-   "key": "69b4c3d153",
-   "kind": "flight",
-   "page": "launches/flight/?l=starship-starlink-group-31-3-starship-flight-16&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · December 2026",
-   "title": "Starlink Group 31-3 (Starship Flight 16)",
-   "sub": "Starship V3",
-   "tag": "starlink"
   },
   {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-05",

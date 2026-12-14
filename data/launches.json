@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-14T18:45:56Z",
- "full_fetched_at": "2026-12-14T18:45:56Z",
+ "fetched_at": "2026-12-14T19:46:03Z",
+ "full_fetched_at": "2026-12-14T19:46:03Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -98,6 +98,37 @@
    ]
   },
   {
+   "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+   "slug": "starship-starlink-group-31-3-starship-flight-16",
+   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "net": "2026-12-20T21:00:00Z",
+   "window_start": "2026-12-20T21:00:00Z",
+   "window_end": "2026-12-20T22:15:00Z",
+   "precision": "Minute",
+   "status": "To Be Confirmed",
+   "status_abbrev": "TBC",
+   "provider": "SpaceX",
+   "rocket": "Starship V3",
+   "mission": "Starlink Group 31-3 (Starship Flight 16)",
+   "mission_type": "Communications",
+   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
+   "orbit": "LEO",
+   "mission_agencies": [
+    "SpaceX"
+   ],
+   "pad": "Orbital Launch Pad 2",
+   "location": "SpaceX Starbase, TX, USA",
+   "tz": "America/Chicago",
+   "pad_lat": 25.99677,
+   "pad_lon": -97.15799,
+   "webcast_live": false,
+   "last_updated": "2026-12-14T19:23:08Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
    "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
    "slug": "falcon-9-block-5-starlink-group-15-19",
    "name": "Falcon 9 Block 5 | Starlink Group 15-19",
@@ -158,37 +189,6 @@
    "queries": [
     "spacex",
     "globalstar"
-   ]
-  },
-  {
-   "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-   "slug": "starship-starlink-group-31-3-starship-flight-16",
-   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "net": "2026-12-31T00:00:00Z",
-   "window_start": "2026-12-31T00:00:00Z",
-   "window_end": "2026-12-31T00:00:00Z",
-   "precision": "Month",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Starship V3",
-   "mission": "Starlink Group 31-3 (Starship Flight 16)",
-   "mission_type": "Communications",
-   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "SpaceX"
-   ],
-   "pad": "Orbital Launch Pad 2",
-   "location": "SpaceX Starbase, TX, USA",
-   "tz": "America/Chicago",
-   "pad_lat": 25.99677,
-   "pad_lon": -97.15799,
-   "webcast_live": false,
-   "last_updated": "2026-12-03T20:17:55Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
-   "queries": [
-    "spacex"
    ]
   },
   {

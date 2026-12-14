@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Full Duplex//Launch tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:82873f6f-dc68-46bd-a3cb-456a3871ed27@fullduplex
+DTSTAMP:20261214T194603Z
+DTSTART:20261220T210000Z
+DTEND:20261220T221500Z
+SUMMARY:Launch: Starlink Group 31-3 (Starship Flight 16) (Starship V3)
+DESCRIPTION:Starship V3 from Orbital Launch Pad 2\, SpaceX Starbase\, TX\,
+  USA. Starlink: These serve Starlink dishes\, not phones directly. More o
+ f them mainly adds broadband capacity\, including links some mobile netwo
+ rks use to connect remote masts. Launch times move: check https://fulldup
+ lexhq.com/launches/ before you watch.
+LOCATION:Orbital Launch Pad 2\, SpaceX Starbase\, TX\, USA
+URL:https://fullduplexhq.com/launches/
+END:VEVENT
+END:VCALENDAR
