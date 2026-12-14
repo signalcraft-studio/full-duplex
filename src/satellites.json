@@ -42,6 +42,14 @@
    "AST SpaceMobile Q3 2026 business update (SEC filing, 9 Nov 2026)",
    "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453758/asts-ex99_2.htm"
   ],
+  "att-volte": [
+   "AT&T, 10 Dec 2026 (first native VoLTE call handed between satellite and ground)",
+   "https://about.att.com/blogs/2026/ast-volte-call.html"
+  ],
+  "ast-att-1211": [
+   "AST SpaceMobile, 11 Dec 2026 (AT&T voice and data handoff release)",
+   "https://www.businesswire.com/news/home/20261211844209/en/AST-SpaceMobile-and-ATT-Advance-U.S.-Service-Readiness-with-Seamless-Voice-and-Data-Handoff-Integration"
+  ],
   "att-ast": [
    "AT&T, 2 Nov 2026",
    "https://about.att.com/story/2026/att-ast-spacemobile-engineering-connected-world.html"
@@ -280,9 +288,11 @@
     },
     {
      "k": "What you can do today",
-     "v": "Built for full 4G and 5G broadband. Voice calls, video calls, texts and data have been tested on unmodified phones, but there is no commercial service yet. AST is aiming for first, patchy coverage before the end of 2026.",
+     "v": "Built for full 4G and 5G broadband. Voice calls, video calls, texts and data have been tested on unmodified phones, and in December 2026 a live call was handed between AT&T’s ground network and a BlueBird without dropping. There is no commercial service yet. AST is aiming for first, patchy coverage before the end of 2026.",
      "s": [
       "att-ast",
+      "att-volte",
+      "ast-att-1211",
       "ast-q3"
      ]
     },

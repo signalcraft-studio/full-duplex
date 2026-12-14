@@ -268,7 +268,7 @@
    "United States"
   ],
   "text": "Apple’s own satellite features (Emergency SOS, and in some countries messages and Find My) work on iPhone 14 or later in {country}, separately from your network. They run on Globalstar satellites.",
-  "caveat": "Not offered on iPhones bought in Armenia, Belarus, mainland China, Kazakhstan, Kyrgyzstan or Russia."
+  "caveat": "Not offered on iPhones bought in Armenia, Belarus, mainland China, Kazakhstan, Kyrgyzstan or Russia. iPhones bought in Hong Kong or Macao need to be an iPhone 16e or later."
  },
  "pixel_sos": {
   "label": "Google: Get emergency help through satellite with your Pixel phone",
