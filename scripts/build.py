@@ -459,7 +459,7 @@ def pill(status): return f'<span class="spill s-{CLS[status]}">{LABEL[status]}</
 def sources_html(r): return ' · '.join(f"<a href='{s['url']}'>{s['label']}</a>" for s in r['sources'])
 
 ISO2 = {
-    '036': 'AU', '050': 'BD', '076': 'BR', '124': 'CA', '152': 'CL', '180': 'CD',
+    '008': 'AL', '036': 'AU', '050': 'BD', '076': 'BR', '124': 'CA', '152': 'CL', '180': 'CD',
     '188': 'CR', '250': 'FR', '348': 'HU', '380': 'IT', '392': 'JP', '398': 'KZ', '404': 'KE',
     '496': 'MN', '554': 'NZ', '591': 'PA', '604': 'PE', '608': 'PH', '682': 'SA', '690': 'SC',
     '724': 'ES', '756': 'CH', '800': 'UG', '804': 'UA', '826': 'GB', '840': 'US',

@@ -1,6 +1,18 @@
 [
  {
   "date": "2026-12-14",
+  "commit": "working-tree",
+  "items": [
+   {
+    "type": "added",
+    "status": "trial",
+    "country": "Albania",
+    "text": "Added Albania: One Albania (4iG) + Starlink (SpaceX) (trial)."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-14",
   "commit": "7eadd573783060612b4c98ccc1dede29768b224d",
   "items": [
    {
