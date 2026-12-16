@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-16T18:46:01Z",
- "full_fetched_at": "2026-12-16T18:46:01Z",
+ "fetched_at": "2026-12-16T19:45:56Z",
+ "full_fetched_at": "2026-12-16T19:45:56Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
    "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
    "slug": "falcon-9-block-5-ussf-491",
    "name": "Falcon 9 Block 5 | USSF-491",
-   "net": "2026-12-17T02:25:37Z",
+   "net": "2026-12-17T04:16:56Z",
    "window_start": "2026-12-17T02:21:00Z",
    "window_end": "2026-12-17T06:21:00Z",
    "precision": "Second",
@@ -28,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-16T17:13:13Z",
+   "last_updated": "2026-12-16T19:33:18Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
    "queries": [
     "spacex"
@@ -1657,6 +1657,37 @@
    ]
   },
   {
+   "id": "388a2d4d-7779-4967-a825-56e751cc5ced",
+   "slug": "falcon-9-block-5-muse-multi-slit-solar-explorer",
+   "name": "Falcon 9 Block 5 | MUSE (Multi-slit Solar Explorer)",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Quarter 4",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon 9 Block 5",
+   "mission": "MUSE (Multi-slit Solar Explorer)",
+   "mission_type": "Heliophysics",
+   "mission_description": "NASA’s Multi-slit Solar Explorer (MUSE) mission will help scientists understand the forces driving the heating of the Sun’s corona and the eruptions in that outermost region that are at the foundation of space weather. The mission will offer deeper insight into the physics of the solar atmosphere by using a powerful instrument known as a multi-slit spectrometer to observe the Sun’s extreme ultraviolet radiation and obtain the highest resolution images ever captured of the solar transition region and the corona.\r\n\r\nThe mission will also provide complementary observations from heliophysics research such as the Extreme UltraViolet Spectroscopic Telescope and ground-based observatories and improve our understanding of the dynamics of the Sun, the Sun-Earth connection, and the constantly changing space environment.\r\n\r\nThe primary goal of the MUSE mission is to investigate the causes of coronal heating and instability, such as flares and coronal mass ejections, and gain insight into the basic plasma properties of the corona. MUSE will obtain high-resolution images of the evolution of solar flare ribbons in a field of view focused on a large, active region on the Sun. It will use breakthrough imaging spectroscopy techniques to observe radial motion and heating at ten times the current resolution – and 35 times faster – a key capability when trying to study the phenomena driving heating and eruption processes, which occur on time scales shorter than previous spectrographs could observe. Such data would enable advanced numerical solar modelling and help unpack long-standing questions about coronal heating and the foundation of space weather events that can send giant bursts of solar particles and energy toward Earth.",
+   "orbit": "SSO",
+   "mission_agencies": [
+    "National Aeronautics and Space Administration"
+   ],
+   "pad": "Space Launch Complex 4E",
+   "location": "Vandenberg SFB, CA, USA",
+   "tz": "America/Los_Angeles",
+   "pad_lat": 34.632,
+   "pad_lon": -120.611,
+   "webcast_live": false,
+   "last_updated": "2026-12-16T19:32:17Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/388a2d4d-7779-4967-a825-56e751cc5ced/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
    "id": "f615ff6a-a077-4b89-bb9a-f07c2171b962",
    "slug": "falcon-9-block-5-thor-8",
    "name": "Falcon 9 Block 5 | Thor 8",
@@ -3058,35 +3089,6 @@
    "webcast_live": false,
    "last_updated": "2024-10-04T18:22:57Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d259059a-52f0-41fe-88eb-da4f17ae0da2/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "7d1736d2-56e0-43a2-8665-4daf5074e65b",
-   "slug": "falcon-heavy-astrobotic-3",
-   "name": "Falcon Heavy | Astrobotic-3",
-   "net": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z",
-   "window_end": "2027-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon Heavy",
-   "mission": "Astrobotic-3",
-   "mission_type": "Robotic Exploration",
-   "mission_description": "Third Astrobotic lunar mission, details TBA.",
-   "orbit": "LO",
-   "mission_agencies": [],
-   "pad": "Launch Complex 39A",
-   "location": "Kennedy Space Center, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.60822681,
-   "pad_lon": -80.60428186,
-   "webcast_live": false,
-   "last_updated": "2026-04-06T13:01:31Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
    "queries": [
     "spacex"
    ]
