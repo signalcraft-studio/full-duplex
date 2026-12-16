@@ -1,13 +1,13 @@
 {
  "_readme": "Written by scripts/daily_refresh.py (daily-refresh.yml). \"date\" is the one shared \"data checked\" stamp; each item keeps its own as_of and only moves when its check passed.",
- "updated": "2026-12-16T01:17:39Z",
+ "updated": "2026-12-16T16:01:54Z",
  "date": "2026-12-16",
  "checks": [
   {
    "item": "count:starlink-dtc",
    "status": "verified",
    "as_of": "2026-12-16",
-   "was_as_of": "2026-12-14"
+   "was_as_of": "2026-12-16"
   },
   {
    "item": "count:ast",
@@ -19,13 +19,13 @@
    "item": "count:globalstar",
    "status": "verified",
    "as_of": "2026-12-16",
-   "was_as_of": "2026-12-14"
+   "was_as_of": "2026-12-16"
   },
   {
    "item": "count:lynk",
    "status": "verified",
    "as_of": "2026-12-16",
-   "was_as_of": "2026-12-14"
+   "was_as_of": "2026-12-16"
   },
   {
    "item": "count:skylo",
@@ -37,20 +37,19 @@
    "item": "count:starlink-broadband",
    "status": "verified",
    "as_of": "2026-12-16",
-   "was_as_of": "2026-12-14"
+   "was_as_of": "2026-12-16"
   },
   {
    "item": "count:amazon-leo",
    "status": "verified",
    "as_of": "2026-12-16",
-   "was_as_of": "2026-12-14"
+   "was_as_of": "2026-12-16"
   },
   {
    "item": "resources-links",
-   "status": "verified",
+   "status": "review",
    "as_of": "2026-12-16",
-   "was_as_of": "2026-12-14",
-   "note": "48 links OK, 11 block robots"
+   "note": "1 of 48 links look broken: https://celestrak.org/ (error: TimeoutError)"
   },
   {
    "item": "race-chart",
