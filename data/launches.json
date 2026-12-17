@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-17T02:45:58Z",
+ "fetched_at": "2026-12-17T03:15:56Z",
  "full_fetched_at": "2026-12-17T02:45:58Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
@@ -7,7 +7,7 @@
    "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
    "slug": "falcon-9-block-5-ussf-491",
    "name": "Falcon 9 Block 5 | USSF-491",
-   "net": "2026-12-17T04:16:56Z",
+   "net": "2026-12-17T06:19:16Z",
    "window_start": "2026-12-17T02:21:00Z",
    "window_end": "2026-12-17T06:21:00Z",
    "precision": "Second",
@@ -28,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-16T22:22:23Z",
+   "last_updated": "2026-12-17T03:14:34Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
    "queries": [
     "spacex"
