@@ -220,6 +220,96 @@
     "iphone-duo": "Satellite messaging and Select Satellite Apps"
    },
    "extra": "Telstra’s satellite apps need an eligible Upfront Mobile or Business plan with an iPhone 13 or newer or a Galaxy S26. Other phones may still get satellite texts: check Telstra’s list."
+  },
+  "New Zealand|One NZ": {
+   "label": "One NZ’s list of phones eligible for One NZ Satellite",
+   "url": "https://one.nz/faq/one-nz-satellite-frequently-asked-questions#eligibility",
+   "checked": "2026-12-17",
+   "only": true,
+   "yes": {
+    "iphone-18": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-duo": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-17": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-17e": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-air": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-16": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-16e": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-15": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-14": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "iphone-13": "Satellite TXT, MMS and iMessage, plus data on select apps",
+    "galaxy-s26": "Satellite TXT, MMS and RCS, plus data on select apps",
+    "galaxy-s24": "Satellite TXT, MMS and RCS, plus data on select apps",
+    "galaxy-s23": "Satellite TXT, MMS and RCS, plus data on select apps"
+   },
+   "part": {
+    "galaxy-s22": "Listed for satellite TXT, MMS and RCS, but not for satellite data",
+    "galaxy-other": "Many A series, Z Fold, Z Flip and XCover models are listed. Most also get satellite data, but the XCover6 Pro, Z Flip4 and Z Fold4 are listed for TXT, MMS and RCS only",
+    "other": "One NZ also lists OPPO, Motorola, HONOR and Smart phones. Check your exact model",
+    "galaxy-s25": "The S25, S25+, S25 Ultra and S25 FE are listed for satellite TXT, MMS, RCS and data. The S25 Edge isn’t listed"
+   },
+   "no_text": "One NZ publishes a full list of eligible phones. Android phones bought outside New Zealand, including parallel imports, may not be compatible.",
+   "extra": "One NZ says you need an eligible plan and the latest software. Satellite TXT is included on all Pay Monthly plans and $50+ Prepay plans; Satellite Data is included on One Plan, One Team Plan and Unlimited Prepay, or is a $20-a-month add-on."
+  },
+  "Japan|KDDI (au)": {
+   "label": "au’s au Starlink Direct compatible device list",
+   "url": "https://www.au.com/mobile/service/starlink-direct/enabled-device/",
+   "checked": "2026-12-17",
+   "yes": {
+    "iphone-18": "Satellite data and messaging",
+    "iphone-duo": "Satellite data and messaging",
+    "iphone-17": "Satellite data and messaging",
+    "iphone-17e": "Satellite data and messaging",
+    "iphone-air": "Satellite data and messaging",
+    "iphone-16": "Satellite data and messaging",
+    "iphone-16e": "Satellite data and messaging",
+    "iphone-15": "Satellite data and messaging",
+    "iphone-14": "Satellite data and messaging",
+    "iphone-13": "Satellite data and messaging",
+    "pixel-11": "Satellite data and messaging",
+    "pixel-10": "Satellite data and messaging",
+    "pixel-10a": "Satellite data and messaging",
+    "pixel-9": "Satellite data and messaging"
+   },
+   "part": {
+    "pixel-9a": "Messaging only, and no photo, video or file attachments",
+    "pixel-8": "Pixel 8, 8 Pro, 8a, 7, 7 Pro and 7a are listed for messaging only, with no photo, video or file attachments. Older Pixels aren’t listed",
+    "galaxy-s26": "The S26, S26+ and S26 Ultra are listed for satellite data and messaging. The S26 FE isn’t listed",
+    "galaxy-s25": "The S25 and S25 Ultra are listed for satellite data and messaging. The S25+, S25 Edge and S25 FE aren’t listed",
+    "galaxy-s24": "The S24, S24 Ultra and S24 FE are listed for satellite data and messaging. The S24+ isn’t listed",
+    "galaxy-s23": "The S23, S23 Ultra and S23 FE are listed for satellite data and messaging. The S23+ isn’t listed",
+    "galaxy-s22": "The S22 and S22 Ultra are listed for satellite data and messaging. The S22+ isn’t listed",
+    "galaxy-other": "Some A series, Z Fold and Z Flip models are listed for satellite data and messaging. Check your exact model",
+    "other": "au also lists FCNT, Kyocera, Motorola, OPPO, Sharp, Sony and Xiaomi phones, plus some Apple Watch models. Check your exact model"
+   },
+   "extra": "This follows au’s list for phones bought from au or UQ mobile; au says the list differs for phones bought elsewhere. au’s list is dated December 2026, and voice calls aren’t available over au Starlink Direct."
+  },
+  "Peru|Entel": {
+   "label": "Entel Peru’s satellite D2C compatible device checker",
+   "url": "https://www.entel.pe/starlink",
+   "checked": "2026-12-17",
+   "only": true,
+   "yes": {
+    "iphone-18": "Satellite SMS and apps",
+    "iphone-duo": "Satellite SMS and apps",
+    "iphone-17": "Satellite SMS and apps",
+    "iphone-17e": "Satellite SMS and apps",
+    "iphone-air": "Satellite SMS and apps",
+    "iphone-16": "Satellite SMS and apps",
+    "iphone-16e": "Satellite SMS and apps",
+    "iphone-15": "Satellite SMS and apps",
+    "iphone-14": "Satellite SMS and apps",
+    "iphone-13": "Satellite SMS and apps",
+    "galaxy-s26": "Satellite SMS and apps",
+    "galaxy-s24": "Satellite SMS and apps",
+    "galaxy-s23": "Satellite SMS and apps"
+   },
+   "part": {
+    "galaxy-s22": "Listed for satellite SMS only, not satellite apps",
+    "galaxy-other": "Many A series models and some Z Fold and Z Flip models are listed, most for satellite SMS and apps. The A33, A53, Z Flip 4 and Z Fold 4 are listed for satellite SMS only",
+    "other": "Entel Peru also lists HONOR, Huawei, Motorola, OPPO, vivo, Xiaomi and ZTE phones, some for satellite SMS only. Check your exact model",
+    "galaxy-s25": "The S25, S25 Plus, S25 Ultra and S25 FE are listed for satellite SMS and apps. The S25 Edge isn’t listed"
+   },
+   "no_text": "Phones marked not listed aren’t on Entel Peru’s compatible device list."
   }
  },
  "apple_carrier": {

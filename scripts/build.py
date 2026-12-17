@@ -1920,42 +1920,63 @@ def phone_list_sources(country, operator, L):
             names = {'Source': f'{short_op(operator)} announcement', 'Provider': f'{short_op(operator)} service page'}
             return [(names.get(x['label'], f"Ookla {x['label'].lower()}" if 'ookla.com' in x['url'] else x['label']), x['url']) for x in r['sources'][:2]]
     return []
-def phone_tables_html(root):
-    """Static, crawlable compatibility tables for /check/, generated from src/phones.json (same data the interactive checker uses)."""
+PHONE_TABLE_OPEN = ['United States|T-Mobile', 'United Kingdom|Virgin Media O2', 'Australia|Telstra']
+def phone_anchor(key):
+    country, operator = key.split('|', 1)
+    return f'phones-{country_slug(country)}-{slugify(short_op(operator))}'
+def phone_table_card(root, key, L, heading=True):
+    """One network's static compatibility table. heading=False when a <summary> already names the network."""
     labels = {m[0]: m[1] for m in PHONES['models']}
     order = [m[0] for m in PHONES['models'] if m[0] != 'unsure']
     status = {'yes': ('Works', 's-live'), 'part': ('Partly', 's-trial'), 'no': ('Not listed', 's-ann')}
-    out = []
-    for key, L in PHONES['lists'].items():
-        country, operator = key.split('|', 1)
-        cs, os_ = country_slug(country), slugify(short_op(operator))
-        yes, part = L.get('yes', {}), L.get('part', {})
-        rows = []
-        for mid in order:
-            if mid in yes: st, note = 'yes', yes[mid]
-            elif mid in part: st, note = 'part', part[mid]
-            elif L.get('only') and mid != 'other': st, note = 'no', ''
-            else: continue
-            if note == 'Listed': note = ''
-            lab, cls = status[st]
-            rows.append(f'<tr><th scope=row>{esc(labels[mid])}</th><td data-label="Status"><span class="spill {cls}">{lab}</span></td>'
-                        f'<td data-label="Notes">{esc(note) if note else "&mdash;"}</td></tr>')
-        srcs = ' · '.join(f'<a href="{esc(u)}" rel="noopener">{esc(l)}</a>' for l, u in phone_list_sources(country, operator, L))
-        extra = ''.join(f'<p class=ck-note>{esc(L[k])}</p>' for k in ('no_text', 'extra') if L.get(k))
-        tc = the(country); tc = tc[0].upper() + tc[1:]
-        out.append(f'<section class="ck-tbl card" id="phones-{cs}-{os_}" aria-labelledby="ph-{cs}-{os_}">'
-                   f'<h3 id="ph-{cs}-{os_}">{esc(operator)} ({esc(country)})</h3>'
-                   f'<div class=ck-tw><table class=ph-tbl><thead><tr><th scope=col>Phone</th><th scope=col>Status</th><th scope=col>Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-                   f'{extra}<p class=meta>{"Official list: " + srcs + " · " if srcs else ""}List checked {human(L["checked"])}. '
-                   f'<a href="./?c={cs}&amp;o={os_}">Check {esc(operator)} with your phone</a> · <a href="{root}tracker/{cs}/">Satellite-to-phone in {esc(the(country))}</a></p></section>')
+    country, operator = key.split('|', 1)
+    cs, os_ = country_slug(country), slugify(short_op(operator))
+    yes, part = L.get('yes', {}), L.get('part', {})
+    rows = []
+    for mid in order:
+        if mid in yes: st, note = 'yes', yes[mid]
+        elif mid in part: st, note = 'part', part[mid]
+        elif L.get('only') and mid != 'other': st, note = 'no', ''
+        else: continue
+        if note == 'Listed': note = ''
+        lab, cls = status[st]
+        rows.append(f'<tr><th scope=row>{esc(labels[mid])}</th><td data-label="Status"><span class="spill {cls}">{lab}</span></td>'
+                    f'<td data-label="Notes">{esc(note) if note else "&mdash;"}</td></tr>')
+    srcs = ' · '.join(f'<a href="{esc(u)}" rel="noopener">{esc(l)}</a>' for l, u in phone_list_sources(country, operator, L))
+    extra = ''.join(f'<p class=ck-note>{esc(L[k])}</p>' for k in ('no_text', 'extra') if L.get(k))
+    aid = phone_anchor(key)
+    name = short_op(operator)
+    head = f'<h3 id="ph-{cs}-{os_}">{esc(name)} ({esc(country)})</h3>' if heading else ''
+    card = (f'<section class="ck-tbl card"' + (f' id="{aid}"' if heading else '') + (f' aria-labelledby="ph-{cs}-{os_}"' if heading else f' aria-label="{esc(name)} ({esc(country)})"') + '>'
+            f'{head}'
+            f'<div class=ck-tw><table class=ph-tbl><thead><tr><th scope=col>Phone</th><th scope=col>Status</th><th scope=col>Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            f'{extra}<p class=meta>{"Official list: " + srcs + " · " if srcs else ""}List checked {human(L["checked"])}. '
+            f'<a href="./?c={cs}&amp;o={os_}">Check {esc(name)} with your phone</a> · <a href="{root}tracker/{cs}/">Satellite-to-phone in {esc(the(country))}</a></p></section>')
+    return card, sum(1 for r in rows if 'Not listed' not in r)
+def phone_tables_html(root):
+    """Static, crawlable compatibility tables for /check/, generated from src/phones.json (same data the interactive checker uses).
+    The biggest networks stay open in a grid; the rest sit in <details> sections so the page stays tidy while crawlers still read every row."""
+    lists = PHONES['lists']
+    open_keys = [k for k in PHONE_TABLE_OPEN if k in lists]
+    more_keys = [k for k in lists if k not in open_keys]
+    cards = [phone_table_card(root, k, lists[k])[0] for k in open_keys]
+    more = []
+    for k in more_keys:
+        country, operator = k.split('|', 1)
+        card, n = phone_table_card(root, k, lists[k], heading=False)
+        aid = phone_anchor(k)
+        more.append(f'<details class=ck-more id="{aid}"><summary><span class=ck-more-n>{esc(short_op(operator))}</span> <span class=ck-more-c>{esc(country)}</span>'
+                    f'<span class=ck-more-k>{n} phone groups on its list</span></summary>{card}</details>')
     how = ''.join(f'<div><h3>{esc(h["h"])}</h3><ol>{"".join(f"<li>{esc(x)}</li>" for x in h["steps"])}</ol>'
                   f'<p class=meta>Source: <a href="{esc(h["src"][1])}" rel="noopener">{esc(h["src"][0])}</a></p></div>' for h in PHONES['howto'])
     apple = PHONES['apple_carrier']
-    jump = ''.join(f'<a href="#phones-{country_slug(k.split("|")[0])}-{slugify(short_op(k.split("|", 1)[1]))}">{esc(k.split("|", 1)[1])}</a>' for k in PHONES['lists'])
+    jump = ''.join(f'<a href="#{phone_anchor(k)}">{esc(short_op(k.split("|", 1)[1]))}</a>' for k in open_keys + more_keys)
+    more_html = (f'<div class=ck-more-wrap><h3 id=more-nets>More networks with an official phone list</h3>'
+                 f'<p class=ck-more-i>Open a network to see its table.</p>{"".join(more)}</div>') if more else ''
     return (f'<section class=ck-lists aria-labelledby=pl-h><h2 id=pl-h>Which phones work with satellite, by network</h2>'
             f'<p>These tables use the same official lists as the checker above. <strong>Works</strong> means the phone is on the network\'s list; <strong>partly</strong> means some models in that group are listed, or only some features work; <strong>not listed</strong> means the phone isn\'t on that network\'s list. Where a network hasn\'t published a complete list for a phone, the phone is left out of its table rather than marked. Lists change often, so confirm on your network\'s own page before you pay for anything. {esc(apple["rule"])}</p>'
             f'<nav class=ck-jump aria-label="Jump to a network">{jump}</nav>'
-            f'<div class=ck-grid>{"".join(out)}</div></section>'
+            f'<div class=ck-grid>{"".join(cards)}</div>{more_html}</section>'
             f'<section class=ck-setup aria-labelledby=setup-h><h2 id=setup-h>How to check and use satellite on your phone</h2><div class=ck-how-g>{how}</div></section>')
 def check_page():
     root = '../'; url = BASE + 'check/'

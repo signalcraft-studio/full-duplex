@@ -105,4 +105,9 @@
   form.addEventListener('submit',function(ev){ev.preventDefault();if(!sC.value){sC.focus();return;}render(sC.value,sO.value,sP.value,true);});
   var u=new URLSearchParams(location.search), c=u.get('c')||'', o=u.get('o')||'', p=u.get('p')||'';
   if(c){sC.value=c; sC.dispatchEvent(new Event('change')); if(o)sO.value=o; if(p&&M[p])sP.value=p; render(sC.value,sO.value,sP.value,false);}
+  /* Jump links and #anchors to a tucked-away network table open its <details> (17 Dec 2026) */
+  function openHash(){var id=decodeURIComponent(location.hash.slice(1)); if(!id)return; var el=document.getElementById(id); if(!el)return;
+    for(var d=el; d; d=d.parentElement){if(d.tagName==='DETAILS')d.open=true;}
+    if(el.tagName==='DETAILS'||el.closest('details'))setTimeout(function(){el.scrollIntoView();},0);}
+  window.addEventListener('hashchange',openHash); openHash();
 })();

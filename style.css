@@ -1729,3 +1729,21 @@ table.ph-tbl .spill{font-size:.64rem;white-space:nowrap}
  table.ph-tbl th,table.ph-tbl td{border:0;padding:.2rem 0}
  table.ph-tbl td[data-label]::before{content:attr(data-label) ": ";font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:.3rem}
 }
+
+/* Phone tables: extra networks tucked into <details> (17 Dec 2026) */
+.ck-more-wrap{margin:1.6rem 0 0}
+.ck-more-wrap>h3{font-size:1.1rem;margin:0 0 .2rem}
+.ck-more-i{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
+details.ck-more{border:1px solid var(--line-2);border-radius:12px;margin:0 0 .7rem;background:rgba(255,255,255,.015);scroll-margin-top:5rem}
+details.ck-more>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;padding:.85rem 2.6rem .85rem 1rem;position:relative;font-family:var(--f-head)}
+details.ck-more>summary::-webkit-details-marker{display:none}
+details.ck-more>summary::after{content:"+";position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:1.3rem;line-height:1;color:var(--cyan)}
+details.ck-more[open]>summary::after{content:"\2212"}
+details.ck-more>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:12px}
+.ck-more-n{font-weight:700;font-size:1.05rem;color:#fff}
+.ck-more-c{color:#cfdbe8;font-size:.92rem}
+.ck-more-k{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);margin-left:auto}
+details.ck-more[open]>summary{border-bottom:1px solid var(--line)}
+details.ck-more>section.ck-tbl{border:0;background:none;padding:.6rem 1rem 1rem;margin:0}
+.ck-grid>section.ck-tbl{scroll-margin-top:5rem}
+@media (max-width:640px){.ck-more-k{margin-left:0;flex-basis:100%}details.ck-more>summary{padding-right:2.3rem}}
