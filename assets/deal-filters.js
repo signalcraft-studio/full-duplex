@@ -79,3 +79,57 @@
   if(sort) sort.addEventListener('change', apply);
   apply();
 })();
+
+(function(){
+  var openBtn=document.getElementById('embed-open');
+  var panel=document.getElementById('embed-panel');
+  if(!openBtn || !panel) return;
+  var closeBtn=document.getElementById('embed-close');
+  var codeEl=document.getElementById('embed-code');
+  var linkEl=document.getElementById('embed-link');
+  var prevLink=document.getElementById('embed-preview-link');
+  var tabs=Array.prototype.slice.call(panel.querySelectorAll('[data-embed-kind]'));
+  var KINDS={
+    tracker:{
+      src:'https://fullduplexhq.com/embed/tracker/',
+      rel:'../embed/tracker/',
+      title:'Full Duplex direct-to-cell tracker',
+      height:'520',
+      html:'Data: <a href="https://fullduplexhq.com/tracker/">Full Duplex direct-to-cell tracker</a> (CC BY 4.0)'
+    },
+    leaderboard:{
+      src:'https://fullduplexhq.com/embed/leaderboard/',
+      rel:'../embed/leaderboard/',
+      title:'Full Duplex direct-to-cell race leaderboard',
+      height:'580',
+      html:'Data: <a href="https://fullduplexhq.com/tracker/#lb-h">Full Duplex direct-to-cell race leaderboard</a> (CC BY 4.0)'
+    }
+  };
+  function setKind(k){
+    var cfg=KINDS[k]||KINDS.tracker;
+    if(codeEl) codeEl.value='<iframe src="'+cfg.src+'" title="'+cfg.title+'" width="100%" height="'+cfg.height+'" loading="lazy" style="border:0;border-radius:12px;max-width:100%"></iframe>';
+    if(linkEl) linkEl.value=cfg.html;
+    if(prevLink) prevLink.setAttribute('href', cfg.rel);
+    tabs.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-embed-kind')===k)); });
+  }
+  function setOpen(v){
+    panel.hidden=!v;
+    openBtn.setAttribute('aria-expanded', v?'true':'false');
+  }
+  openBtn.addEventListener('click', function(){ setOpen(panel.hidden); });
+  if(closeBtn) closeBtn.addEventListener('click', function(){ setOpen(false); openBtn.focus(); });
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ setKind(b.getAttribute('data-embed-kind')); }); });
+  Array.prototype.forEach.call(panel.querySelectorAll('[data-copy-target]'), function(btn){
+    btn.addEventListener('click', function(){
+      var ta=document.getElementById(btn.getAttribute('data-copy-target'));
+      if(!ta) return;
+      var orig=btn.textContent;
+      function done(){ btn.textContent='Copied'; setTimeout(function(){ btn.textContent=orig; }, 1800); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); try{document.execCommand('copy');}catch(e){} done(); });
+      } else {
+        ta.select(); try{document.execCommand('copy');}catch(e){} done();
+      }
+    });
+  });
+})();

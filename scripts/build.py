@@ -50,8 +50,8 @@ def human(iso, long=True):
     y, m, d = map(int, iso.split('-')); return f"{d} {(MONL if long else MON)[m-1]} {y}"
 def parse_human(t):
     d, m, y = t.split(); m = m[:3]; return f"{y}-{MON.index(m)+1:02d}-{int(d):02d}"
-def rfc822(iso):
-    y, m, d = map(int, iso.split('-')); return date(y, m, d).strftime('%a, ') + f"{d:02d} {MON[m-1]} {y} 08:00:00 +0000"
+def rfc822(iso, hour=8):
+    y, m, d = map(int, iso.split('-')); return date(y, m, d).strftime('%a, ') + f"{d:02d} {MON[m-1]} {y} {hour:02d}:00:00 +0000"
 def slugify(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
 def read_src(path):
@@ -532,10 +532,32 @@ def deal_cards(root=''):
                 f'<button type=button class="btn ghost" id=deals-more-btn hidden aria-expanded=false aria-controls=deals-grid>Show all {n} deals</button>'
                 f'</p>')
     shown = f'{preview} of {n} deals' if rest else f'{n} deal{"s" if n != 1 else ""}'
+    emb_iframe = f'<iframe src="{BASE}embed/tracker/" title="Full Duplex direct-to-cell tracker" width="100%" height="520" loading="lazy" style="border:0;border-radius:12px;max-width:100%"></iframe>'
+    emb_html = f'Data: <a href="{BASE}tracker/">Full Duplex direct-to-cell tracker</a> (CC BY 4.0)'
+    embed_panel = (
+        f'<div id=embed-panel class=embed-panel hidden role=region aria-labelledby=embed-h>'
+        f'<div class=embed-head><div><h3 id=embed-h>Embed this tracker</h3>'
+        f'<p class=embed-sub>Self-contained, script-free widget with live numbers and attribution. Updates automatically.</p></div>'
+        f'<button type=button class="btn ghost sm" id=embed-close aria-label="Close embed panel">Close ×</button></div>'
+        f'<div class=embed-tabs role=group aria-label="Widget type">'
+        f'<button type=button class=chip data-embed-kind=tracker aria-pressed=true>Tracker summary</button>'
+        f'<button type=button class=chip data-embed-kind=leaderboard aria-pressed=false>Race leaderboard</button>'
+        f'<a class="btn ghost sm" id=embed-preview-link href="{root}embed/tracker/" target=_blank rel=noopener>Preview widget ↗</a>'
+        f'</div>'
+        f'<div class=embed-field><label for=embed-code>Iframe embed code</label>'
+        f'<textarea id=embed-code readonly rows=3 spellcheck=false>{esc(emb_iframe)}</textarea>'
+        f'<div class=embed-actions><button type=button class="btn ghost sm" data-copy-target=embed-code>Copy iframe code</button></div></div>'
+        f'<div class=embed-field><label for=embed-link>Plain HTML link (for forums, Reddit &amp; newsletters that strip iframes)</label>'
+        f'<textarea id=embed-link readonly rows=2 spellcheck=false>{esc(emb_html)}</textarea>'
+        f'<div class=embed-actions><button type=button class="btn ghost sm" data-copy-target=embed-link>Copy HTML link</button></div></div>'
+        f'</div>'
+    )
     tools = (f'<div class=t-tools><a class="btn ghost" href="{root}data/tracker.csv" download>Download CSV</a>'
              f'<a class="btn ghost" href="{root}data/tracker.json">JSON</a>'
+             f'<button type=button class="btn ghost" id=embed-open aria-expanded=false aria-controls=embed-panel>Embed</button>'
              + share_btn(f"Direct-to-cell tracker: {C['live']} live services, {C['trial']} trials, {C['announced']} announced. Country by country, with sources.", BASE + 'tracker/') +
-             f'</div><p class=cite><strong>Cite this tracker:</strong> Full Duplex, “Direct-to-cell tracker”, last checked {TRACK["last_checked"]}, {BASE}tracker/</p>'
+             f'</div>{embed_panel}'
+             f'<p class=cite><strong>Cite this tracker:</strong> Full Duplex, “Direct-to-cell tracker”, last checked {TRACK["last_checked"]}, {BASE}tracker/</p>'
              f'<p class=cite>Tracker data: <a href="{SITE["data_license"]}" rel="license">CC BY 4.0</a>, credit Full Duplex.</p>')
     return (f'<section class=deals id=deals aria-labelledby=deals-h>'
             f'<div class=deals-head id=tbl-h><h2 id=deals-h>Every deal, with sources</h2>'
@@ -620,7 +642,10 @@ CHANGES = build_changes()
 if CHANGES is None: CHANGES = json.loads(CH_PATH.read_text()) if CH_PATH.exists() else []
 else: CH_PATH.write_text(json.dumps(CHANGES, ensure_ascii=False, indent=1) + '\n')
 
-def change_list(entries, root='', limit=None):
+def change_id(e):
+    return 'c-' + (e.get('commit') or e['date'])[:7]
+
+def change_list(entries, root='', limit=None, anchors=False):
     out = []; n = 0
     for e in entries:
         lis = ''
@@ -631,7 +656,9 @@ def change_list(entries, root='', limit=None):
             txt = esc(it['text'])
             if c in COUNTRIES: txt = txt.replace(esc(c), f'<a href="{root}tracker/{country_slug(c)}/">{esc(c)}</a>', 1)
             lis += f'<li><span class="tag t-{it["type"]}">{tag}</span> {txt}</li>'; n += 1
-        if lis: out.append(f'<li class=chg><time datetime="{e["date"]}">{human(e["date"], False)}</time><ul>{lis}</ul></li>')
+        if lis:
+            aid = f' id="{change_id(e)}"' if anchors else ''
+            out.append(f'<li class=chg{aid}><time datetime="{e["date"]}">{human(e["date"], False)}</time><ul>{lis}</ul></li>')
         if limit and n >= limit: break
     return f'<ol class=changes>{"".join(out)}</ol>'
 
@@ -867,7 +894,7 @@ ld = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'Full Duple
        'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': BASE + 'data/tracker.csv'},
                         {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': BASE + 'data/tracker.json'}]}]
 page(og=('Tracker', 'Direct-to-cell around the world', [(f"{C['live']} live", OGC['live']), (f"{C['trial']} trials", OGC['trial']), (f"{C['announced']} announced", OGC['announced']), (f'{NLIVE_C} countries live', OGC['cyan'])]), path='tracker/index.html', title=meta['title'], description=meta['description'], body=tbody, root='../', current='tracker/index.html', cls='is-tracker',
-     head_extra=meta['head_extra'] + '<link rel="preload" as="image" href="../assets/img/tracker-map-640.webp" media="(max-width:699px)"><link rel="preload" as="image" href="../assets/img/tracker-map-1280.webp" media="(min-width:700px)">', scripts=tscripts + '<script defer src="../assets/deal-filters.js"></script>', jsonld=ld, lastmod=parse_human(TRACK['last_checked']), sources=['src/pages/tracker.html', 'data/tracker.json'],
+     head_extra=meta['head_extra'] + f'<link rel="alternate" type="application/rss+xml" title="Full Duplex — Tracker changes" href="{BASE}tracker/changes/feed.xml">' + '<link rel="preload" as="image" href="../assets/img/tracker-map-640.webp" media="(max-width:699px)"><link rel="preload" as="image" href="../assets/img/tracker-map-1280.webp" media="(min-width:700px)">', scripts=tscripts + '<script defer src="../assets/deal-filters.js"></script>', jsonld=ld, lastmod=parse_human(TRACK['last_checked']), sources=['src/pages/tracker.html', 'data/tracker.json'],
      search_text=meta['description'] + ' ' + ' '.join(f"{r['country']} {r['operator']} {r['satellite']} {r['status']}. {strip_tags(r['services'])}." for r in ROWS))
 
 COUNTRY_H1 = {'United States': 'T-Mobile T-Satellite and satellite-to-phone in the United States',
@@ -893,8 +920,10 @@ for c, rs in sorted(COUNTRIES.items()):
     body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="{root}tracker/">Tracker</a> <span aria-hidden=true>/</span> <span aria-current=page>{esc(c)}</span></nav>'
             f'<header class=page-head><p class=kicker>{esc(REGION.get(c, ""))} · {pill(b)}</p><h1>{esc(COUNTRY_H1.get(c, f'Satellite-to-phone in {the(c)}'))}</h1>'
             f'<p class=lede>{len(rs)} direct-to-cell partnership{"s" if len(rs) > 1 else ""} tracked in {esc(the(c))}: {parts}. Last checked {human(checked)}.</p>'
-            f'<p class=row-cta>{share_btn(f"Satellite-to-phone in {the(c)}: who is live, trialling or announced, with sources.", BASE + path[:-10])}<a class="btn ghost" href="{root}tracker/">All countries</a><a class="btn ghost" href="{root}check/?c={slug}">Check your phone in {esc(the(c))}</a></p></header>'
+            f'<p class=row-cta>{share_btn(f"Satellite-to-phone in {the(c)}: who is live, trialling or announced, with sources.", BASE + path[:-10])}<button type=button class="btn ghost copy-link" data-copy="{BASE}{path[:-10]}">Copy link</button><a class="btn ghost" href="{root}tracker/">All countries</a><a class="btn ghost" href="{root}check/?c={slug}">Check your phone in {esc(the(c))}</a></p></header>'
             f'{cards}<p class=note>Status reflects what the source says on the date checked. Multi-country services such as Skylo are listed on the <a href="{root}tracker/">main tracker</a>.</p>'
+            f'<div class=cite-box><p class=cite><strong>Cite this page:</strong> Full Duplex, “Satellite-to-phone in {esc(the(c))}”, checked {human(checked)}, {BASE}{path[:-10]}</p>'
+            f'<p class=cite>Tracker data: <a href="{SITE["data_license"]}" rel="license">CC BY 4.0</a>, credit Full Duplex.</p></div>'
             + signal_block(root, 'tracker-country', heading=f'Get told when {esc(the(c))} changes', content=slug, label=f'Get told when {the(c)} changes',
                            intro=f'Live, trial and announced satellite-to-phone services in {esc(the(c))}, with the sources. One email a week, when the row moves.')
             + f'{chh}{relh}')
@@ -902,13 +931,101 @@ for c, rs in sorted(COUNTRIES.items()):
     page(og=('Tracker', f'Satellite-to-phone in {the(c)}', status_chips(rs)), path=path, title=f'Satellite-to-phone in {the(c)}', description=desc, body=body, root=root, current='tracker/index.html', jsonld=ld, lastmod=checked,
          search_text=' '.join(f"{r['operator']} with {r['satellite']}: {r['status']}. {strip_tags(r['services'])}." for r in rs))
 
-# change log page
+# change log page + RSS feed
 body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="../../tracker/">Tracker</a> <span aria-hidden=true>/</span> <span aria-current=page>Changes</span></nav>'
-        f'<header class=page-head><p class=kicker>Tracker</p><h1>Tracker change log</h1><p class=lede>Every change to the direct-to-cell tracker, newest first. Generated from the tracker data’s history.</p></header>'
-        + change_list(CHANGES, '../../') + signal_block('../../', 'tracker-changes', heading='Get tracker changes in Signal', intro='Signal rounds up what changed in the tracker every week.'))
+        f'<header class=page-head><p class=kicker>Tracker</p><h1>Tracker change log</h1><p class=lede>Every change to the direct-to-cell tracker, newest first. Generated from the tracker data’s history.</p>'
+        f'<p class=row-cta><a class="btn ghost" href="feed.xml">RSS feed</a><a class="btn ghost" href="../../tracker/">Back to tracker</a></p></header>'
+        + change_list(CHANGES, '../../', anchors=True) + signal_block('../../', 'tracker-changes', heading='Get tracker changes in Signal', intro='Signal rounds up what changed in the tracker every week.'))
 page(og=('Tracker', 'Tracker change log'), path='tracker/changes/index.html', title='Tracker change log', description='Every change to the Full Duplex direct-to-cell tracker: new launches, trials and status changes, newest first.',
      body=body, root='../../', current='tracker/index.html', lastmod=CHANGES[0]['date'] if CHANGES else None,
+     head_extra=f'<link rel="alternate" type="application/rss+xml" title="Full Duplex — Tracker changes" href="{BASE}tracker/changes/feed.xml">',
      search_text=' '.join(it['text'] for e in CHANGES for it in e['items']))
+
+def _ch_desc(e):
+    return '\n'.join(f'- {it["text"]}' for it in e['items']) if len(e['items']) > 1 else e['items'][0]['text']
+
+ch_items = ''.join(
+    f'<item><title>{esc("Tracker changes, " + human(e["date"], False))}</title>'
+    f'<link>{BASE}tracker/changes/#{change_id(e)}</link>'
+    f'<guid isPermaLink="true">{BASE}tracker/changes/#{change_id(e)}</guid>'
+    f'<pubDate>{rfc822(e["date"], 12)}</pubDate>'
+    f'<description>{esc(_ch_desc(e))}</description></item>'
+    for e in CHANGES if e.get('items')
+)
+ch_last = rfc822(CHANGES[0]['date'], 12) if CHANGES else rfc822(BUILD_DAY.isoformat(), 12)
+(ROOT / 'tracker/changes/feed.xml').write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    f'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+    f'<title>Full Duplex — Tracker changes</title>'
+    f'<link>{BASE}tracker/changes/</link>'
+    f'<atom:link href="{BASE}tracker/changes/feed.xml" rel="self" type="application/rss+xml"/>'
+    f'<description>Every change to the Full Duplex direct-to-cell tracker: new launches, trials and status changes, newest first.</description>'
+    f'<language>en-gb</language><lastBuildDate>{ch_last}</lastBuildDate>'
+    f'{ch_items}</channel></rss>\n'
+)
+
+# embeddable widgets (noindex,follow; canonical to /tracker/; excluded from sitemap and search-index)
+def embed_links_blank(h):
+    def fix(m):
+        tag = m[0]
+        if not re.search(r'\starget=', tag): tag = tag[:-1] + ' target=_blank>'
+        if re.search(r'\srel=', tag):
+            tag = re.sub(r'\srel=("[^"]*"|\S+)', lambda r: ' rel="' + ' '.join(dict.fromkeys(r[1].strip('"').split() + ['noopener'])) + '"', tag)
+        else:
+            tag = tag[:-1] + ' rel="noopener">'
+        return tag
+    return re.sub(r'<a\s[^>]*?href="[^"]+"[^>]*>', fix, h)
+
+def write_embed(slug, title, inner):
+    out_dir = ROOT / 'embed' / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    css_href = f'../../style.css?v={asset_v("style.css")}'
+    doc = (
+        f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{esc(title)} | Full Duplex</title>'
+        f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{BASE}tracker/">'
+        f'<meta name="theme-color" content="#070b14"><meta name="color-scheme" content="dark">'
+        f'<link rel="stylesheet" href="{css_href}"></head><body class="is-embed">'
+        f'<div class="emb-wrap">'
+        f'<header class="emb-head">'
+        f'<a class="logo" href="{BASE}tracker/" target="_blank" rel="noopener">{LOGO_MARK}<span class="logo-t">Full<span>Duplex</span></span></a>'
+        f'<div class="emb-meta"><span class="emb-title">{esc(title)}</span>'
+        f'<span class="emb-date">Last checked <time datetime="{parse_human(TRACK["last_checked"])}">{TRACK["last_checked"]}</time></span></div>'
+        f'</header>'
+        f'<main class="emb-main">{embed_links_blank(inner)}</main>'
+        f'<footer class="emb-foot">'
+        f'<span>Data by <a href="{BASE}tracker/" target="_blank" rel="noopener">Full Duplex</a> · '
+        f'<a href="{SITE["data_license"]}" rel="license noopener" target="_blank">CC BY 4.0</a></span>'
+        f'<a class="emb-more" href="{BASE}tracker/" target="_blank" rel="noopener">Full tracker →</a>'
+        f'</footer></div></body></html>\n'
+    )
+    (out_dir / 'index.html').write_text(doc)
+
+# /embed/tracker/: stats_strip totals + compact live services by country
+live_by_country = []
+for c, rs in sorted(COUNTRIES.items()):
+    lrs = [r for r in rs if r['status'] == 'live']
+    if not lrs: continue
+    ops = ', '.join(f'{short_op(r["operator"])} ({provider(r["satellite"])})' for r in lrs)
+    live_by_country.append(
+        f'<li><a href="{BASE}tracker/{country_slug(c)}/"><b>{esc(c)}</b><span>{esc(ops)}</span></a></li>'
+    )
+multi_live = [r for r in ROWS if not r['iso_n3'] and r['status'] == 'live']
+for r in multi_live:
+    live_by_country.append(
+        f'<li><a href="{BASE}tracker/"><b>{esc(r["country"])}</b><span>{esc(short_op(r["operator"]))} ({esc(provider(r["satellite"]))})</span></a></li>'
+    )
+emb_tracker_body = (
+    stats_strip(BASE)
+    + f'<section class="emb-live" aria-labelledby="emb-live-h"><h2 id="emb-live-h">Live services by country ({NLIVE_C} countries, {C["live"]} services)</h2>'
+    + f'<ul class="emb-clist">{"".join(live_by_country)}</ul></section>'
+)
+write_embed('tracker', 'Direct-to-cell tracker', emb_tracker_body)
+
+# /embed/leaderboard/: race leaderboard table with honest as-of dates preserved
+lb_html = race_board(BASE, compact=False)
+lb_html = re.sub(r'<a class="btn ghost" href="https://x\.com/intent/post\?[^"]*"[^>]*>Share on X</a>', '', lb_html, count=1)
+write_embed('leaderboard', 'Direct-to-cell race leaderboard', lb_html)
 
 # ---------------------------------------------------------------- launches (data/launches.json from scripts/fetch_launches.py)
 from datetime import datetime, timezone, timedelta

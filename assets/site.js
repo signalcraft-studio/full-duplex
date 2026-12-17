@@ -226,3 +226,19 @@
     document.addEventListener('click',function(e){if(!p.hidden&&p.classList.contains('nav-su-pop')&&!p.contains(e.target)&&!a.contains(e.target)) set(false);});
   });
 })();
+
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-link[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var val=btn.getAttribute('data-copy')||location.href;
+      var orig=btn.textContent;
+      function done(){ btn.textContent='Copied'; setTimeout(function(){ btn.textContent=orig; }, 1800); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(done, function(){ done(); });
+      } else {
+        var ta=document.createElement('textarea'); ta.value=val; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
+      }
+    });
+  });
+})();
