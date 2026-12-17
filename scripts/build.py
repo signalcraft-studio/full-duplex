@@ -1920,7 +1920,7 @@ def phone_list_sources(country, operator, L):
             names = {'Source': f'{short_op(operator)} announcement', 'Provider': f'{short_op(operator)} service page'}
             return [(names.get(x['label'], f"Ookla {x['label'].lower()}" if 'ookla.com' in x['url'] else x['label']), x['url']) for x in r['sources'][:2]]
     return []
-PHONE_TABLE_OPEN = ['United States|T-Mobile', 'United Kingdom|Virgin Media O2', 'Australia|Telstra']
+PHONE_TABLE_OPEN = ['United States|T-Mobile', 'United Kingdom|Virgin Media O2', 'Australia|Telstra', 'Japan|KDDI (au)']  # KDDI au takes the fourth open slot (Sam, 17 Dec 2026)
 def phone_anchor(key):
     country, operator = key.split('|', 1)
     return f'phones-{country_slug(country)}-{slugify(short_op(operator))}'
