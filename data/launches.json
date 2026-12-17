@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-17T00:30:57Z",
- "full_fetched_at": "2026-12-16T23:46:05Z",
+ "fetched_at": "2026-12-17T00:45:56Z",
+ "full_fetched_at": "2026-12-17T00:45:56Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -59,7 +59,7 @@
    "pad_lat": 28.56194122,
    "pad_lon": -80.57735736,
    "webcast_live": false,
-   "last_updated": "2026-12-13T22:29:04Z",
+   "last_updated": "2026-12-17T00:15:16Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
    "queries": [
     "spacex",
@@ -122,7 +122,7 @@
    "pad_lat": 25.99677,
    "pad_lon": -97.15799,
    "webcast_live": false,
-   "last_updated": "2026-12-15T18:57:17Z",
+   "last_updated": "2026-12-17T00:17:08Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
    "queries": [
     "spacex"
