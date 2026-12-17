@@ -774,12 +774,32 @@ def art_card(a, root='', level=3, cls='card'):
 def mentions(a, country):
     alias = {'United Kingdom': r'\b(UK|United Kingdom|Britain)\b', 'United States': r'\b(US|USA|United States|America)\b'}
     return re.search(alias.get(country, r'\b' + re.escape(country) + r'\b'), strip_tags(a['body']))
+def mention_count(a, country):
+    alias = {'United Kingdom': r'\b(UK|United Kingdom|Britain)\b', 'United States': r'\b(US|USA|United States|America)\b'}
+    return len(re.findall(alias.get(country, r'\b' + re.escape(country) + r'\b'), strip_tags(a['body'])))
+RELATED = {  # article "Keep reading": topic-related articles, most relevant first
+    'why-starship-is-a-telco-story': ['how-phone-talks-to-satellite', 'uk-d2d-race', 'where-satellite-phones-are-used'],
+    'roaming-vs-esim-vs-satellite': ['o2-satellite-uk', 't-satellite-reality-check', 'how-phone-talks-to-satellite'],
+    'where-satellite-phones-are-used': ['t-satellite-reality-check', 'o2-satellite-uk', 'roaming-vs-esim-vs-satellite'],
+    '2g-3g-switch-off': ['where-satellite-phones-are-used', 'roaming-vs-esim-vs-satellite', 'how-phone-talks-to-satellite'],
+    'how-phone-talks-to-satellite': ['o2-satellite-uk', 'why-starship-is-a-telco-story', 'roaming-vs-esim-vs-satellite'],
+    'd2c-and-mvnos': ['t-satellite-reality-check', 'o2-satellite-uk', 'uk-d2d-race'],
+    'o2-satellite-uk': ['uk-d2d-race', 'roaming-vs-esim-vs-satellite', 'how-phone-talks-to-satellite'],
+    't-satellite-reality-check': ['where-satellite-phones-are-used', 'roaming-vs-esim-vs-satellite', 'uk-d2d-race'],
+    'uk-d2d-race': ['o2-satellite-uk', 'why-starship-is-a-telco-story', 't-satellite-reality-check'],
+}
+def faq_items(body):
+    """Visible FAQ on an article: <section class="faq"> with <h3>question</h3><p>answer</p> pairs. Used for FAQPage JSON-LD."""
+    m = re.search(r'<section class="faq"[^>]*>(.*?)</section>', body, re.S)
+    if not m: return []
+    return [(strip_tags(q), strip_tags(ans)) for q, ans in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>', m.group(1), re.S)]
 
 for i, a in enumerate(arts):
     path = f"articles/{a['slug']}/index.html"; url = BASE + path[:-len('index.html')]; root = '../../'
     dates = f"<time datetime=\"{a['published']}\">{human(a['published'])}</time>"
     if a.get('updated'): dates += f" · Updated <time datetime=\"{a['updated']}\">{human(a['updated'])}</time>"
-    related = [b for b in arts if b is not a][:3] if i else arts[1:4]
+    by_slug = {b['slug']: b for b in arts}
+    related = [by_slug[x] for x in RELATED.get(a['slug'], []) if x in by_slug and x != a['slug']][:3] or ([b for b in arts if b is not a][:3] if i else arts[1:4])
     body = (f'<article class=post><header class=art-head><p class=kicker><a href="{root}articles/">Analysis</a></p><h1>{esc(a["title"])}</h1>'
             f'<p class=dek>{esc(a["summary"])}</p>'
             f'<div class=byline><p>By <a href="{root}about/">{esc(SITE["author"])}</a> · {dates} · {reading_time(a["body"])} min read</p>{share_btn(a["title"], url)}</div></header>'
@@ -793,6 +813,9 @@ for i, a in enumerate(arts):
            'datePublished': a['published'], 'dateModified': a.get('updated', a['published']), 'author': AUTHOR,
            'publisher': PUBLISHER, 'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f"{BASE}assets/og/articles-{a['slug']}.jpg"]},
           crumbs([('Home', ''), ('Articles', 'articles/'), (a['short_title'], path)])]
+    if faq_items(a['body']):
+        ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in faq_items(a['body'])]})
     page(path=path, title=a['title'], description=a['description'], body=body, root=root, og_type='article', jsonld=ld, current='articles/index.html',
          full_title=f"{a['short_title']} | Full Duplex", lastmod=a.get('updated', a['published']), cls='is-article', search_text=strip_tags(a['body']), og=('Analysis', a['title'], [(f'By {SITE["author"]}', OGC['cyan']), (f'{reading_time(a["body"])} min read', OGC['muted'])]), gloss=True,
          head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">')
@@ -829,7 +852,7 @@ country_links = ''.join(f'<a class="cc s-{CLS[best(rs)]}" href="{country_slug(c)
 # only the table used to have. #tbl-h stays on the cards heading so old links still land.
 tbody = tbody.replace('<!--TRACKER-TABLE-->', '')
 tbody = re.sub(r'<span id=tracker-checked>.*?</span>', f"<span id=tracker-checked>{TRACK['last_checked']}</span>", tbody)
-tbody = tbody.replace('<h1>Direct-to-cell around the world</h1>', '<header class=page-head><p class=kicker>Tracker</p><h1>Direct-to-cell around the world</h1></header>' + stats_strip('../') + race_board('../'), 1)
+tbody = tbody.replace('<h1>Direct-to-cell around the world</h1>', '<header class=page-head><p class=kicker>Tracker</p><h1>Direct-to-cell around the world</h1><p class=lede>Starlink Direct to Cell countries and other satellite-to-phone services, country by country.</p></header>' + stats_strip('../') + race_board('../'), 1)
 tbody = tbody.replace('</section><p class=note>Spotted a change?', '</section>' + signal_block('../', 'tracker', heading='Get told when this map changes',
     intro=f"{C['live']} live services, {NLIVE_C} countries, last checked {TRACK['last_checked']}. Signal is the Friday email when those numbers move.", label='Get told when this map changes') + deal_cards('../') + '<p class=note>Spotted a change?', 1)
 assert 'data-su="tracker"' in tbody, 'tracker: map section not found for the Signal block'
@@ -847,6 +870,9 @@ page(og=('Tracker', 'Direct-to-cell around the world', [(f"{C['live']} live", OG
      head_extra=meta['head_extra'] + '<link rel="preload" as="image" href="../assets/img/tracker-map-640.webp" media="(max-width:699px)"><link rel="preload" as="image" href="../assets/img/tracker-map-1280.webp" media="(min-width:700px)">', scripts=tscripts + '<script defer src="../assets/deal-filters.js"></script>', jsonld=ld, lastmod=parse_human(TRACK['last_checked']), sources=['src/pages/tracker.html', 'data/tracker.json'],
      search_text=meta['description'] + ' ' + ' '.join(f"{r['country']} {r['operator']} {r['satellite']} {r['status']}. {strip_tags(r['services'])}." for r in ROWS))
 
+COUNTRY_H1 = {'United States': 'T-Mobile T-Satellite and satellite-to-phone in the United States',
+              'United Kingdom': 'O2 Satellite and satellite-to-phone in the United Kingdom'}
+
 # country pages
 for c, rs in sorted(COUNTRIES.items()):
     slug = country_slug(c); path = f'tracker/{slug}/index.html'; root = '../../'
@@ -858,15 +884,16 @@ for c, rs in sorted(COUNTRIES.items()):
     if len(desc) > 160: desc = f"Satellite-to-phone in {the(c)}: {len(rs)} direct-to-cell partnerships tracked ({parts}). Status, services and sources, last checked {human(checked)}."
     cards = ''.join(f'<article class="card op"><div class=op-head><h2>{r["operator"]} <span class=plus>+</span> {r["satellite"]}</h2>{pill(r["status"])}</div>'
                     f'<p>{r["services"]}</p><p class=meta>Source: {sources_html(r)} · Last checked {r["checked"]}</p></article>' for r in rs)
-    rel = sorted((a for a in arts if mentions(a, c)), key=lambda a: not (c == 'United Kingdom' and a['slug'] == 'o2-satellite-uk'))[:3]  # UK: lead with the O2 Satellite explainer
+    lead = {'United Kingdom': 'o2-satellite-uk', 'United States': 't-satellite-reality-check'}.get(c)  # lead with the service explainer readers search for
+    rel = sorted((a for a in arts if mentions(a, c)), key=lambda a: (a['slug'] != lead, -mention_count(a, c), arts.index(a)))[:3]
     relh = f'<section aria-labelledby=rel-h><h2 id=rel-h>Related analysis</h2><div class=grid3>{"".join(art_card(a, root) for a in rel)}</div></section>' if rel else ''
     chg = [{'date': e['date'], 'items': [it for it in e['items'] if it.get('country') == c]} for e in CHANGES]
     chg = [e for e in chg if e['items']]
     chh = f'<section aria-labelledby=ch-h><h2 id=ch-h>Changes for {esc(c)}</h2>{change_list(chg, root)}</section>' if chg else ''
     body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="{root}tracker/">Tracker</a> <span aria-hidden=true>/</span> <span aria-current=page>{esc(c)}</span></nav>'
-            f'<header class=page-head><p class=kicker>{esc(REGION.get(c, ""))} · {pill(b)}</p><h1>Satellite-to-phone in {esc(the(c))}</h1>'
+            f'<header class=page-head><p class=kicker>{esc(REGION.get(c, ""))} · {pill(b)}</p><h1>{esc(COUNTRY_H1.get(c, f'Satellite-to-phone in {the(c)}'))}</h1>'
             f'<p class=lede>{len(rs)} direct-to-cell partnership{"s" if len(rs) > 1 else ""} tracked in {esc(the(c))}: {parts}. Last checked {human(checked)}.</p>'
-            f'<p class=row-cta>{share_btn(f"Satellite-to-phone in {the(c)}: who is live, trialling or announced, with sources.", BASE + path[:-10])}<a class="btn ghost" href="{root}tracker/">All countries</a></p></header>'
+            f'<p class=row-cta>{share_btn(f"Satellite-to-phone in {the(c)}: who is live, trialling or announced, with sources.", BASE + path[:-10])}<a class="btn ghost" href="{root}tracker/">All countries</a><a class="btn ghost" href="{root}check/?c={slug}">Check your phone in {esc(the(c))}</a></p></header>'
             f'{cards}<p class=note>Status reflects what the source says on the date checked. Multi-country services such as Skylo are listed on the <a href="{root}tracker/">main tracker</a>.</p>'
             + signal_block(root, 'tracker-country', heading=f'Get told when {esc(the(c))} changes', content=slug, label=f'Get told when {the(c)} changes',
                            intro=f'Live, trial and announced satellite-to-phone services in {esc(the(c))}, with the sources. One email a week, when the row moves.')
@@ -1885,16 +1912,62 @@ def check_box(root):
     return (f'<section class="card chkbox" aria-labelledby=ck-h><div class=ck-copy><p class=kicker>New · 3 taps, no sign-up</p><h2 id=ck-h><a href="{root}check/">Can my phone connect to a satellite?</a></h2>'
             f'<p>Pick your country, network and phone. We’ll tell you what’s live, what’s on trial and how to check your handset, with sources. No IMEI needed.</p></div>'
             f'<form class=ck-form action="{root}check/" method=get data-chk data-ops="{esc(check_ops())}">{check_selects("hk", sorted(COUNTRIES), PHONES["models"])}<button class=btn type=submit>Check</button></form></section>')
+def phone_list_sources(country, operator, L):
+    """Official list link(s) for a phone-compatibility list: its own URL, or the tracker row's sources when the list comes from the tracker."""
+    if L.get('url'): return [(L['label'], L['url'])]
+    for r in ROWS:
+        if r['country'] == country and short_op(r['operator']) == short_op(operator):
+            names = {'Source': f'{short_op(operator)} announcement', 'Provider': f'{short_op(operator)} service page'}
+            return [(names.get(x['label'], f"Ookla {x['label'].lower()}" if 'ookla.com' in x['url'] else x['label']), x['url']) for x in r['sources'][:2]]
+    return []
+def phone_tables_html(root):
+    """Static, crawlable compatibility tables for /check/, generated from src/phones.json (same data the interactive checker uses)."""
+    labels = {m[0]: m[1] for m in PHONES['models']}
+    order = [m[0] for m in PHONES['models'] if m[0] != 'unsure']
+    status = {'yes': ('Works', 's-live'), 'part': ('Partly', 's-trial'), 'no': ('Not listed', 's-ann')}
+    out = []
+    for key, L in PHONES['lists'].items():
+        country, operator = key.split('|', 1)
+        cs, os_ = country_slug(country), slugify(short_op(operator))
+        yes, part = L.get('yes', {}), L.get('part', {})
+        rows = []
+        for mid in order:
+            if mid in yes: st, note = 'yes', yes[mid]
+            elif mid in part: st, note = 'part', part[mid]
+            elif L.get('only') and mid != 'other': st, note = 'no', ''
+            else: continue
+            if note == 'Listed': note = ''
+            lab, cls = status[st]
+            rows.append(f'<tr><th scope=row>{esc(labels[mid])}</th><td data-label="Status"><span class="spill {cls}">{lab}</span></td>'
+                        f'<td data-label="Notes">{esc(note) if note else "&mdash;"}</td></tr>')
+        srcs = ' · '.join(f'<a href="{esc(u)}" rel="noopener">{esc(l)}</a>' for l, u in phone_list_sources(country, operator, L))
+        extra = ''.join(f'<p class=ck-note>{esc(L[k])}</p>' for k in ('no_text', 'extra') if L.get(k))
+        tc = the(country); tc = tc[0].upper() + tc[1:]
+        out.append(f'<section class="ck-tbl card" id="phones-{cs}-{os_}" aria-labelledby="ph-{cs}-{os_}">'
+                   f'<h3 id="ph-{cs}-{os_}">{esc(operator)} ({esc(country)})</h3>'
+                   f'<div class=ck-tw><table class=ph-tbl><thead><tr><th scope=col>Phone</th><th scope=col>Status</th><th scope=col>Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                   f'{extra}<p class=meta>{"Official list: " + srcs + " · " if srcs else ""}List checked {human(L["checked"])}. '
+                   f'<a href="./?c={cs}&amp;o={os_}">Check {esc(operator)} with your phone</a> · <a href="{root}tracker/{cs}/">Satellite-to-phone in {esc(the(country))}</a></p></section>')
+    how = ''.join(f'<div><h3>{esc(h["h"])}</h3><ol>{"".join(f"<li>{esc(x)}</li>" for x in h["steps"])}</ol>'
+                  f'<p class=meta>Source: <a href="{esc(h["src"][1])}" rel="noopener">{esc(h["src"][0])}</a></p></div>' for h in PHONES['howto'])
+    apple = PHONES['apple_carrier']
+    jump = ''.join(f'<a href="#phones-{country_slug(k.split("|")[0])}-{slugify(short_op(k.split("|", 1)[1]))}">{esc(k.split("|", 1)[1])}</a>' for k in PHONES['lists'])
+    return (f'<section class=ck-lists aria-labelledby=pl-h><h2 id=pl-h>Which phones work with satellite, by network</h2>'
+            f'<p>These tables use the same official lists as the checker above. <strong>Works</strong> means the phone is on the network\'s list; <strong>partly</strong> means some models in that group are listed, or only some features work; <strong>not listed</strong> means the phone isn\'t on that network\'s list. Where a network hasn\'t published a complete list for a phone, the phone is left out of its table rather than marked. Lists change often, so confirm on your network\'s own page before you pay for anything. {esc(apple["rule"])}</p>'
+            f'<nav class=ck-jump aria-label="Jump to a network">{jump}</nav>'
+            f'<div class=ck-grid>{"".join(out)}</div></section>'
+            f'<section class=ck-setup aria-labelledby=setup-h><h2 id=setup-h>How to check and use satellite on your phone</h2><div class=ck-how-g>{how}</div></section>')
 def check_page():
     root = '../'; url = BASE + 'check/'
     data = json.dumps(check_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     srcs = sorted({(v['label'], v['url']) for v in PHONES['lists'].values() if v.get('url')} | {(PHONES[k]['label'], PHONES[k]['url']) for k in ('apple_carrier', 'apple_sos', 'pixel_sos')} | {(h['src'][0], h['src'][1]) for h in PHONES['howto']})
-    body = (f'<header class=page-head><p class=kicker>Checker · satellite to phone</p><h1>Can my phone connect?</h1>'
-            f'<p class=lede>Pick your country, your network and your phone. You’ll get a plain-English answer from our tracker: what’s live, what’s only on trial, what it does, and whether your phone is on the official list.</p>'
+    body = (f'<header class=page-head><p class=kicker>Checker · satellite to phone</p><h1>Can my phone connect to a satellite?</h1>'
+            f'<p class=lede>Pick your country, your network and your phone. You’ll get a plain-English answer from our tracker: what’s live, what’s only on trial, what it does, and whether your phone is on the official list. Below the checker, tables show which phones work with satellite on each network that publishes a list.</p>'
             f'<p class=jcred>Built by a mobile network insider with over 13 years in GSM. We never ask for your IMEI and nothing you pick leaves your browser.</p></header>'
             f'<form id=chk class="card ck-form big" action="./" method=get data-chk data-ops="{esc(check_ops())}">{check_selects("ck", sorted(COUNTRIES), PHONES["models"])}<button class=btn type=submit>Check</button></form>'
             f'<div id=chk-out class=ck-out aria-live=polite></div>'
             f'<noscript><p class=note>The checker needs JavaScript. Every service is listed in the <a href="{root}tracker/">tracker</a>, with sources.</p></noscript>'
+            f'{phone_tables_html(root)}'
             f'<section class=ck-about aria-labelledby=ca-h><h2 id=ca-h>How the checker works</h2><ul>'
             f'<li>Network answers come straight from the <a href="{root}tracker/">Full Duplex tracker</a> (last checked {TRACK["last_checked"]}): {len(ROWS)} services in {NCOUNTRIES} countries.</li>'
             f'<li>Phone answers only use official compatibility lists from networks, Apple and Google. If we don’t have one for your network and phone, we say so and show you how to check on the phone itself.</li>'
@@ -1902,10 +1975,14 @@ def check_page():
             f'<p class=l-credit>Phone lists used (checked {human(PHONES["checked"])}): ' + ' · '.join(f'<a href="{esc(u)}">{esc(l)}</a>' for l, u in srcs) + '. Orange and Telstra details come from the tracker’s own sources.</p></section>'
             f'<script type=application/json id=chk-data>{data}</script>'
             + signal_block(root, 'checker', heading='Get told when your network goes live', intro='Signal covers new launches, trials and status changes every week, country by country, with the sources.'))
+    ld = [{'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Can my phone connect to a satellite?', 'url': url,
+           'description': 'Check whether satellite-to-phone works on your network and phone: pick your country, network and handset for a plain-English answer with sources.',
+           'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any (web browser)', 'browserRequirements': 'Requires JavaScript for the interactive checker; the compatibility tables on the page need no JavaScript.',
+           'isAccessibleForFree': True, 'inLanguage': 'en-GB', 'publisher': PUBLISHER, 'dateModified': PHONES['checked']}]
     page(og=('Checker', 'Can my phone connect to a satellite?', [(f'{len(ROWS)} services', OGC['cyan']), (f'{NCOUNTRIES} countries', OGC['live']), ('No IMEI needed', OGC['muted'])]),
          path='check/index.html', title='Can my phone connect?', full_title='Can my phone connect to a satellite? Check by country, network and phone | Full Duplex',
          description='Check whether satellite-to-phone works on your network and phone: pick your country, network and handset for a plain-English answer with sources. No IMEI needed.',
-         body=body, root=root, current='check/index.html', cls='is-check', scripts='<script defer src="../assets/check.js"></script>', lastmod=parse_human(TRACK['last_checked']), sources=['src/phones.json', 'data/tracker.json', 'assets/check.js'],
+         body=body, root=root, current='check/index.html', cls='is-check', jsonld=ld, scripts='<script defer src="../assets/check.js"></script>', lastmod=parse_human(TRACK['last_checked']), sources=['src/phones.json', 'data/tracker.json', 'assets/check.js'],
          search_text='Can my phone connect to a satellite? Phone checker by country, network and phone model. ' + ' '.join(f"{r['country']} {r['operator']}" for r in ROWS))
 
 def glossary_page():
