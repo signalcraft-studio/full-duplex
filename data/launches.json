@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-17T06:15:57Z",
+ "fetched_at": "2026-12-17T06:30:57Z",
  "full_fetched_at": "2026-12-17T05:45:55Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
@@ -11,8 +11,8 @@
    "window_start": "2026-12-17T02:21:00Z",
    "window_end": "2026-12-17T06:21:00Z",
    "precision": "Second",
-   "status": "Go for Launch",
-   "status_abbrev": "Go",
+   "status": "Launch in Flight",
+   "status_abbrev": "In Flight",
    "provider": "SpaceX",
    "rocket": "Falcon 9 Block 5",
    "mission": "USSF-491",
@@ -28,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": true,
-   "last_updated": "2026-12-17T06:07:34Z",
+   "last_updated": "2026-12-17T06:29:47Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/05ffd064-8ad7-417e-a36c-905f046c602f/",
    "queries": [
     "spacex"
