@@ -15,12 +15,12 @@
   },
   {
    "slug": "l-falcon-9-block-5-starlink-group-15-21",
-   "key": "1f98c5bc8c",
+   "key": "a7f9cda7fc",
    "kind": "flight",
    "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-21&nowelcome",
    "sel": "#fl-hud",
    "layout": "wide",
-   "kicker": "Launch · Sat 19 Dec",
+   "kicker": "Launch · Sun 20 Dec",
    "title": "Starlink Group 15-21",
    "sub": "Falcon 9 · 27 Starlink broadband satellites",
    "tag": "starlink"
