@@ -50,18 +50,6 @@
    "tag": "starlink"
   },
   {
-   "slug": "l-falcon-9-block-5-globalstar-2-r-mission-2-x-9",
-   "key": "5c960a14bd",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-globalstar-2-r-mission-2-x-9&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · December 2026",
-   "title": "Globalstar 2-R Mission 2 (x 9)",
-   "sub": "Falcon 9 · 9 Globalstar replacement satellites",
-   "tag": "d2d-other"
-  },
-  {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-05",
    "key": "f9f8535d7b",
    "kind": "flight",
@@ -108,6 +96,18 @@
    "title": "BlueBird 14-16 (Block 2 #9-11)",
    "sub": "Falcon 9 · 3 BlueBird Block 2 satellites",
    "tag": "ast"
+  },
+  {
+   "slug": "l-falcon-9-block-5-globalstar-2-r-mission-2-x-9",
+   "key": "d501b7199d",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-globalstar-2-r-mission-2-x-9&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · Q1 2027",
+   "title": "Globalstar 2-R Mission 2 (x 9)",
+   "sub": "Falcon 9 · 9 Globalstar replacement satellites",
+   "tag": "d2d-other"
   },
   {
    "slug": "l-new-glenn-bluebird-17-19-block-2-12-14",
