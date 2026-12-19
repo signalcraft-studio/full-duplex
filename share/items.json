@@ -2,18 +2,6 @@
  "_readme": "What scripts/render_share.py renders into share/<slug>/card.jpg. Written by build.py.",
  "items": [
   {
-   "slug": "l-falcon-9-block-5-amazon-leo-lf-04",
-   "key": "41ebde8984",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-amazon-leo-lf-04&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · Sat 19 Dec",
-   "title": "Amazon Leo (LF-04)",
-   "sub": "Falcon 9",
-   "tag": "amazon-leo"
-  },
-  {
    "slug": "l-falcon-9-block-5-starlink-group-15-21",
    "key": "a7f9cda7fc",
    "kind": "flight",
@@ -178,6 +166,18 @@
    "layout": "wide",
    "kicker": "Launch · 2027",
    "title": "GEO-KOMPSAT-3",
+   "sub": "Falcon 9",
+   "tag": "other"
+  },
+  {
+   "slug": "l-falcon-9-block-5-chinggis-sat",
+   "key": "8123eb4b18",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-chinggis-sat&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · 2027",
+   "title": "Chinggis Sat",
    "sub": "Falcon 9",
    "tag": "other"
   },

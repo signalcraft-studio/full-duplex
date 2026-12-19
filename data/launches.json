@@ -1,40 +1,8 @@
 {
- "fetched_at": "2026-12-19T11:31:01Z",
- "full_fetched_at": "2026-12-19T10:46:01Z",
+ "fetched_at": "2026-12-19T11:46:00Z",
+ "full_fetched_at": "2026-12-19T11:46:00Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
-  {
-   "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-   "slug": "falcon-9-block-5-amazon-leo-lf-04",
-   "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
-   "net": "2026-12-19T11:18:00Z",
-   "window_start": "2026-12-19T08:54:00Z",
-   "window_end": "2026-12-19T11:18:00Z",
-   "precision": "Minute",
-   "status": "Launch in Flight",
-   "status_abbrev": "In Flight",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "Amazon Leo (LF-04)",
-   "mission_type": "Communications",
-   "mission_description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "Amazon Leo"
-   ],
-   "pad": "Space Launch Complex 40",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.56194122,
-   "pad_lon": -80.57735736,
-   "webcast_live": true,
-   "last_updated": "2026-12-19T11:28:35Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
-   "queries": [
-    "spacex",
-    "amazon-leo"
-   ]
-  },
   {
    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
    "slug": "falcon-9-block-5-starlink-group-15-21",
@@ -3089,6 +3057,35 @@
    "webcast_live": false,
    "last_updated": "2026-12-18T14:18:08Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4c78e865-8f03-4f47-a081-b507da270d19/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "7d1736d2-56e0-43a2-8665-4daf5074e65b",
+   "slug": "falcon-heavy-astrobotic-3",
+   "name": "Falcon Heavy | Astrobotic-3",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon Heavy",
+   "mission": "Astrobotic-3",
+   "mission_type": "Robotic Exploration",
+   "mission_description": "Third Astrobotic lunar mission, details TBA.",
+   "orbit": "LO",
+   "mission_agencies": [],
+   "pad": "Launch Complex 39A",
+   "location": "Kennedy Space Center, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.60822681,
+   "pad_lon": -80.60428186,
+   "webcast_live": false,
+   "last_updated": "2026-04-06T13:01:31Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
    "queries": [
     "spacex"
    ]
