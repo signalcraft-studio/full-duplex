@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T11:16:01Z",
+ "fetched_at": "2026-12-19T11:31:01Z",
  "full_fetched_at": "2026-12-19T10:46:01Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
@@ -11,8 +11,8 @@
    "window_start": "2026-12-19T08:54:00Z",
    "window_end": "2026-12-19T11:18:00Z",
    "precision": "Minute",
-   "status": "Go for Launch",
-   "status_abbrev": "Go",
+   "status": "Launch in Flight",
+   "status_abbrev": "In Flight",
    "provider": "SpaceX",
    "rocket": "Falcon 9 Block 5",
    "mission": "Amazon Leo (LF-04)",
@@ -28,7 +28,7 @@
    "pad_lat": 28.56194122,
    "pad_lon": -80.57735736,
    "webcast_live": true,
-   "last_updated": "2026-12-19T11:06:20Z",
+   "last_updated": "2026-12-19T11:28:35Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9b9db235-8ffb-4569-b09b-0e852ad231a0/",
    "queries": [
     "spacex",
