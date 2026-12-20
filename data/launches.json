@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-20T21:01:02Z",
- "full_fetched_at": "2026-12-20T20:46:00Z",
+ "fetched_at": "2026-12-20T21:46:00Z",
+ "full_fetched_at": "2026-12-20T21:46:00Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -11,8 +11,8 @@
    "window_start": "2026-12-21T21:00:00Z",
    "window_end": "2026-12-21T22:15:00Z",
    "precision": "Minute",
-   "status": "To Be Confirmed",
-   "status_abbrev": "TBC",
+   "status": "Go for Launch",
+   "status_abbrev": "Go",
    "provider": "SpaceX",
    "rocket": "Starship V3",
    "mission": "Starlink Group 31-3 (Starship Flight 16)",
@@ -28,7 +28,7 @@
    "pad_lat": 25.99677,
    "pad_lon": -97.15799,
    "webcast_live": true,
-   "last_updated": "2026-12-20T20:59:23Z",
+   "last_updated": "2026-12-20T21:31:40Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
    "queries": [
     "spacex"
