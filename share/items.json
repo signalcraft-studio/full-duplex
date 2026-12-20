@@ -3,12 +3,12 @@
  "items": [
   {
    "slug": "l-starship-starlink-group-31-3-starship-flight-16",
-   "key": "163412a02c",
+   "key": "0551ade0ad",
    "kind": "flight",
    "page": "launches/flight/?l=starship-starlink-group-31-3-starship-flight-16&nowelcome",
    "sel": "#fl-hud",
    "layout": "wide",
-   "kicker": "Launch · Sun 20 Dec",
+   "kicker": "Launch · Mon 21 Dec",
    "title": "Starlink Group 31-3 (Starship Flight 16)",
    "sub": "Starship V3",
    "tag": "starlink"
