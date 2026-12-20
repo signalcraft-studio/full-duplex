@@ -2182,6 +2182,129 @@ def cmp_table(rows, root, caption):
                    f'<td data-label="Source">{sources_html(r)}</td></tr>')
     return (f'<div class=cmp-tw tabindex=0 role=region aria-label="{esc(caption)}"><table class=cmp-tbl><caption class=sr>{esc(caption)}</caption>'
             f'{head}<tbody>{"".join(out)}</tbody></table></div>')
+CMP_3D_FEATURED = [
+    ('United States', 'T-Mobile', 'T-Mobile', 'US', '#e20074', '#ff6ec7'),
+    ('United Kingdom', 'Virgin Media O2', 'O2', 'UK', '#0050ff', '#5ca4ff'),
+    ('Canada', 'Rogers', 'Rogers', 'CA', '#da291c', '#ff6e63'),
+    ('New Zealand', 'One NZ', 'One NZ', 'NZ', '#00c389', '#52f5c0'),
+    ('Ukraine', 'Kyivstar', 'Kyivstar', 'UA', '#00a8ff', '#6bd4ff'),
+    ('Australia', 'Telstra', 'Telstra', 'AU', '#ff6a00', '#ffa35c'),
+    ('France', 'Orange', 'Orange', 'FR', '#ff7900', '#ffb35c'),
+    ('Japan', 'KDDI (au)', 'KDDI (au)', 'JP', '#ff9e00', '#ffd266'),
+]
+def _cmp_bolt_on(key, val):
+    v = (val or '').strip()
+    if not v or v.lower() == 'not stated':
+        return False
+    low = v.lower()
+    if key == 'emergency':
+        # Active if emergency texting/911/999 EmergencySMS is supported; false for flat refusals like "No Triple Zero calls or texts"
+        if low.startswith('no triple zero') or low in ('no', 'none', 'not supported'):
+            return False
+        return ('911' in low) or ('999' in low) or ('emergencysms' in low) or ('alert' in low) or ('text' in low) or (not low.startswith('no '))
+    return not low.startswith('no ')
+
+def cmp_3d_stage(live, root):
+    by_key = {(r['country'], r['operator']): r for r in live}
+    items = []
+    for country, op, label, cc, col, acc in CMP_3D_FEATURED:
+        r = by_key.get((country, op))
+        if not r:
+            continue
+        c = r.get('caps') or {}
+        list_key = CMP_LISTS.get((country, op))
+        if list_key and list_key in PHONES['lists']:
+            if list_key == 'United States|T-Mobile':
+                phones_href = f'{root}check/t-satellite/'
+                phones_label = 'T-Satellite phone list'
+            else:
+                phones_href = f'{root}check/#{phone_anchor(list_key)}'
+                phones_label = f'{label} compatible phones'
+        else:
+            phones_href = f'{root}check/'
+            phones_label = 'Check your phone'
+        items.append({
+            'id': f'{country_slug(country)}-{label.lower().replace(" ", "-")}',
+            'name': label,
+            'operator': op,
+            'country': country,
+            'cc': cc,
+            'color': col,
+            'accent': acc,
+            'satellite': r['satellite'],
+            'checked': r['checked'],
+            'caps': {
+                'texts': c.get('texts', 'Not stated'),
+                'apps': c.get('apps', 'Not stated'),
+                'app_calls': c.get('app_calls', 'Not stated'),
+                'voice': c.get('voice', 'Not stated'),
+                'emergency': c.get('emergency', 'Not stated'),
+                'price': c.get('price', 'Not stated'),
+            },
+            'bolts': {
+                'texts': _cmp_bolt_on('texts', c.get('texts')),
+                'apps': _cmp_bolt_on('apps', c.get('apps')),
+                'app_calls': _cmp_bolt_on('app_calls', c.get('app_calls')),
+                'emergency': _cmp_bolt_on('emergency', c.get('emergency')),
+            },
+            'phones_href': phones_href,
+            'phones_label': phones_label,
+            'tracker_href': f'{root}tracker/{country_slug(country)}/',
+        })
+    if not items:
+        return ''
+    pills = ''.join(
+        f'<button type=button role=tab class="c3d-pill{" is-active" if i == 0 else ""}" '
+        f'aria-selected="{"true" if i == 0 else "false"}" style="--p-col:{it["color"]}">'
+        f'<span class=c3d-pdot aria-hidden=true></span>'
+        f'<span class=c3d-pname>{esc(it["name"])}</span>'
+        f'<span class=c3d-pcc>{esc(it["cc"])}</span></button>'
+        for i, it in enumerate(items)
+    )
+    first = items[0]
+    data_json = json.dumps(items, ensure_ascii=False).replace('</', '<\\/')
+    return (
+        f'<section id=cmp-3d class=c3d aria-labelledby=c3d-h style="--c3d-col:{first["color"]};--c3d-acc:{first["accent"]}">'
+        f'<div class=c3d-top>'
+        f'<div><p class=c3d-kicker>Interactive 3D carrier stage · live tracker data</p>'
+        f'<h2 id=c3d-h>Pick a carrier to see its satellite bolt-ons</h2></div>'
+        f'<p class=c3d-hint>Drag the stage to orbit · bolt-ons match the verified table below</p>'
+        f'</div>'
+        f'<div class=c3d-pills role=tablist aria-label="Featured live satellite-to-phone carriers">{pills}</div>'
+        f'<div class=c3d-grid>'
+        f'<div class=c3d-stage>'
+        f'<div class=c3d-stage-bg aria-hidden=true></div>'
+        f'<div class=c3d-canvas-wrap aria-hidden=true></div>'
+        f'<div class=c3d-legend aria-hidden=true>'
+        f'<span><i style="background:#38bdf8"></i>Texts</span>'
+        f'<span><i style="background:#60a5fa"></i>Apps</span>'
+        f'<span><i style="background:#c084fc"></i>App calls</span>'
+        f'<span><i style="background:#f59e0b"></i>Emergency</span>'
+        f'</div>'
+        f'</div>'
+        f'<aside class=c3d-hud aria-live=polite>'
+        f'<div class=c3d-hud-head>'
+        f'<div><span class=c3d-country data-c3d="country">{esc(first["country"])}</span>'
+        f'<h3 class=c3d-title data-c3d="title">{esc(first["name"])}</h3></div>'
+        f'<span class="c3d-sat-pill is-starlink" data-c3d="sat">{esc(first["satellite"])} orbital ring</span>'
+        f'</div>'
+        f'<div class=c3d-count-bar><span class=c3d-count data-c3d="count">4 of 4 bolt-ons active</span>'
+        f'<span class=c3d-checked data-c3d="checked">Checked {esc(first["checked"])}</span></div>'
+        f'<ul class=c3d-bolts data-c3d="bolts"></ul>'
+        f'<div class=c3d-meta-box>'
+        f'<div><span class=c3d-mlab>Price</span><p class=c3d-mval data-c3d="price">{esc(first["caps"]["price"])}</p></div>'
+        f'<div><span class=c3d-mlab>Native voice</span><p class=c3d-mval data-c3d="voice">{esc(first["caps"]["voice"])}</p></div>'
+        f'</div>'
+        f'<div class=c3d-actions>'
+        f'<a class="btn c3d-cta" data-c3d="phones" href="{first["phones_href"]}">{esc(first["phones_label"])}</a>'
+        f'<a class="btn ghost" data-c3d="tracker" href="{first["tracker_href"]}">{esc(first["country"])} tracker</a>'
+        f'</div>'
+        f'</aside>'
+        f'</div>'
+        f'<script id=cmp-3d-data type="application/json">{data_json}</script>'
+        f'</section>'
+    )
+
 def compare_page():
     root = '../'; path = 'compare/index.html'; url = BASE + 'compare/'
     live = [r for r in ROWS if r['status'] == 'live']
@@ -2197,7 +2320,8 @@ def compare_page():
             f'<p class=lede>What each live satellite-to-phone service can actually do today: texts, apps and light data, calls through apps, native voice calls, emergency use and price, side by side. '
             f'{len(live)} live services, including {countries} countries with a live country service, taken from the <a href="{root}tracker/">Full Duplex tracker</a> (last checked {TRACK["last_checked"]}).</p>'
             f'<p class=row-cta><a class="btn ghost" href="{root}check/">Check my phone</a><a class="btn ghost" href="{root}tracker/">Open the tracker</a></p></header>'
-            f'<section aria-labelledby=live-h><h2 id=live-h>Live services, side by side</h2>'
+            + cmp_3d_stage(live, root)
+            + f'<section aria-labelledby=live-h><h2 id=live-h>Live services, side by side</h2>'
             f'<p class=cmp-note><strong>Not stated</strong> means the sources we track don’t say either way; it does not mean “no”. '
             f'<strong>Calls through apps</strong> means calls made inside an app such as WhatsApp, which is different from a normal phone call (<strong>native voice</strong>). '
             f'On a wide screen, scroll the table sideways to see every column.</p>'
@@ -2216,7 +2340,8 @@ def compare_page():
     page(og=('Compare', 'Satellite-to-phone services compared', [(f'{len(live)} live services', OGC['live']), ('Side by side', OGC['cyan'])]),
          path=path, title='Compare satellite-to-phone services', full_title='Compare satellite-to-phone: what works where | Full Duplex',
          description=desc, body=body, root=root, current='tracker/index.html', jsonld=ld, lastmod=parse_human(TRACK['last_checked']),
-         sources=['scripts/build.py', 'data/tracker.json', 'src/phones.json'],
+         scripts='<script type="module" src="../assets/compare-3d.js"></script>',
+         sources=['scripts/build.py', 'data/tracker.json', 'src/phones.json', 'assets/compare-3d.js'],
          search_text='Compare satellite-to-phone services side by side: what each live service supports, texts, apps, calls, emergency, price. ' + ' '.join(f"{r['country']} {r['operator']}" for r in live))
 compare_page()
 
@@ -2577,6 +2702,40 @@ def story_data():
             'tot': {'live': C['live'], 'cty': NLIVE_C, 'sats': SAT_TOTAL, 'trk': TRACK['last_checked'], 'sat': sat_date_text()}}
 def story_step(k, h, p, extra=''):
     return f'<div class=st-step data-s="{k}"><div class=st-card><h2>{h}</h2><p>{p}</p>{extra}</div></div>'
+def hero_3d():
+    """Standalone 3D orbital stage hero (assets/hero-3d.js + Three.js) with dark frosted-glass HUD powered by real tracker/site data."""
+    lede = HOME_DECK or 'Satellites that connect straight to ordinary phones are going up every month. Here’s who’s live, who’s testing, and what it really does.'
+    iss = SITE['issues'][0]
+    iss_num = int(iss['no'])
+    return (
+        f'<section id=hero-3d class=h3d aria-labelledby=h3d-h>'
+        f'<div class=h3d-bg aria-hidden=true></div>'
+        f'<div class=h3d-canvas-wrap aria-hidden=true></div>'
+        f'<div class=h3d-inner>'
+        f'<div class=h3d-copy>'
+        f'<div class=h3d-pills>'
+        f'<span class=h3d-pill><span class=h3d-dot aria-hidden=true></span>ORBITAL LINK · LIVE</span>'
+        f'<span class=h3d-hint aria-hidden=true>DRAG TO ORBIT</span>'
+        f'</div>'
+        f'<h1 id=h3d-h>{esc(HOME_H1)}</h1>'
+        f'<p class=h3d-lede>{esc(lede)}</p>'
+        f'<p class=h3d-cta>'
+        f'<a class="btn h3d-primary" href="check/">Check my phone</a>'
+        f'<a class="btn h3d-ghost" href="tracker/">Open the tracker</a>'
+        f'</p>'
+        f'<div class=h3d-byline><span class=hr-av aria-hidden=true>SB</span>'
+        f'<p><strong>Plain English from a network insider.</strong> By <a href="about/">{esc(SITE["author"])}</a>, 13+ years in mobile networks (GSM).</p></div>'
+        f'</div>'
+        f'<div class=h3d-hud role=region aria-label="Live Full Duplex telemetry">'
+        f'<a class="h3d-card h3d-c-cyan" href="tracker/"><span class=h3d-k>LIVE SERVICES</span><b class=h3d-v data-count="{C["live"]}">{C["live"]}</b><span class=h3d-s>across {NLIVE_C} countries</span></a>'
+        f'<a class="h3d-card h3d-c-amber" href="tracker/"><span class=h3d-k>TRIALS TRACKED</span><b class=h3d-v data-count="{C["trial"]}">{C["trial"]}</b><span class=h3d-s>active field tests</span></a>'
+        f'<a class="h3d-card h3d-c-violet" href="satellites/"><span class=h3d-k>PHONE SATELLITES</span><b class=h3d-v data-count="{SAT_TOTAL}">{SAT_TOTAL:,}</b><span class=h3d-s>direct-to-cell in orbit</span></a>'
+        f'<a class="h3d-card h3d-c-live" href="{esc(iss["url"])}" rel=noopener><span class=h3d-k>LATEST SIGNAL</span><b class=h3d-v data-count="{iss_num}" data-prefix="#" data-pad="3">#{esc(iss["no"])}</b><span class=h3d-s>{human(iss["date"], False)} · weekly</span></a>'
+        f'</div>'
+        f'<div class=h3d-foot><p class=h3d-meta>{totals_source_html()}</p><span class=h3d-scroll aria-hidden=true>Scroll to explore ↓</span></div>'
+        f'</div></section>'
+    )
+
 def story():
     """Returns (part 1, part 2). Part 1: hero + phone + mast + satellite. Part 2: race + leaderboard + today."""
     D = story_data(); race = jdata('data/race.json')
@@ -2603,9 +2762,9 @@ def story():
           ('today', 'Where it stands today.', f'<b>{C["live"]}</b> live services in <b>{NLIVE_C}</b> countries, and <b>{SAT_TOTAL:,}</b> satellites overhead. Is your phone one of them? <span class=st-dates>{totals_source_html()}</span>')]
     ms_list = ''.join(f'<li><time datetime="{m[0]}">{human(m[0])}</time> {esc(m[1])} <a href="{esc(m[2])}">Source</a></li>' for m in D['ms'])
     data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    part1 = (f'<section class=story aria-labelledby=st-h><script type=application/json id=story-data>{data}</script>'
+    part1 = (f'<section class=story aria-label="How satellite-to-phone works"><script type=application/json id=story-data>{data}</script>'
              f'<div class=st-wrap><figure class=st-fig><canvas aria-hidden=true></canvas></figure>'
-             f'<div class=st-steps>{hero}{"".join(story_step(*x) for x in p1)}</div></div></section>')
+             f'<div class=st-steps>{"".join(story_step(*x) for x in p1)}</div></div></section>')
     part2 = (f'<section class="story st-2" aria-label="The race, who’s ahead and today’s totals">'
              f'<div class=st-wrap><figure class=st-fig><canvas role=img aria-label="{esc(race_alt)}"></canvas>'
              f'<div class=st-rw hidden><div class=st-rctl role="toolbar" aria-label="Race animation controls"><button type=button class=st-rbtn data-act=play aria-label="Play the race" aria-pressed=false>Play</button><button type=button class=st-rbtn data-act=pause aria-label="Pause the race" aria-pressed=false>Pause</button><button type=button class=st-rbtn data-act=replay aria-label="Replay the race from the start">Replay</button></div><label for=st-range>Rewind</label><input id=st-range type=range min=0 max=100 value=100 aria-describedby=st-ms><p id=st-ms class=st-ms aria-live=polite></p></div></figure>'
@@ -2627,7 +2786,7 @@ def globe_tile():
 # ---------------------------------------------------------------- home
 feat, rest = arts[0], arts[1:]
 ST1, ST2 = story()
-home = (launch_day() + ST1 + orbital_scene() + globe_tile() + ST2
+home = (launch_day() + hero_3d() + ST1 + orbital_scene() + globe_tile() + ST2
         + weekly_strip()
         + dash()
         + signal_latest()
@@ -2648,7 +2807,7 @@ ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Full Duple
 page(og=('Full Duplex', HOME_H1, [(f"{C['live']} live services", OGC['live']), (f'{NLIVE_C} countries', OGC['cyan']), ('Weekly briefing: Signal', OGC['muted'])]), path='index.html', title='Satellite-to-phone and the future of mobile', full_title='Satellite-to-phone and the future of mobile | Full Duplex',
      description=SITE['home_description'], body=home, current='index.html', jsonld=ld, cls='is-home',
      head_extra="<meta name='impact-site-verification' value='129cb172-d554-4bf7-90f2-92a71d514675'>",
-     scripts='<script defer src="assets/story.js"></script><script defer src="assets/orbital.js"></script><script defer src="assets/launches.js"></script>', lastmod=max(a.get('updated', a['published']) for a in arts), sources=['scripts/build.py', 'src/site.json', 'data/tracker.json', 'data/launches.json', 'data/race.json', 'data/constellations.json', 'data/refresh.json', 'data/milestones.json', 'assets/story.js', 'assets/orbital.js', 'src/pages/inner-signal.html', 'src/pages/start.html'], search=False)
+     scripts='<script type="module" src="assets/hero-3d.js"></script><script defer src="assets/story.js"></script><script defer src="assets/orbital.js"></script><script defer src="assets/launches.js"></script>', lastmod=max(a.get('updated', a['published']) for a in arts), sources=['scripts/build.py', 'src/site.json', 'data/tracker.json', 'data/launches.json', 'data/race.json', 'data/constellations.json', 'data/refresh.json', 'data/milestones.json', 'assets/story.js', 'assets/orbital.js', 'src/pages/inner-signal.html', 'src/pages/start.html'], search=False)
 
 # ---------------------------------------------------------------- legacy .html addresses (moved to folder-style URLs, Dec 2026)
 # GitHub Pages cannot send a server 301, so every old <name>.html address stays as a small stub: noindex, canonical to the new
