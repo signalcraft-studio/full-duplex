@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-20",
+  "commit": "71e0506213c8cfcb8b770601f4623207e3f1abe4",
+  "items": [
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "Ukraine",
+    "text": "Updated details for Ukraine: Kyivstar + Starlink."
+   }
+  ]
+ },
+ {
   "date": "2026-12-14",
   "commit": "b9f31560acc22f6fb24cac3d77d9b1244f772518",
   "items": [
