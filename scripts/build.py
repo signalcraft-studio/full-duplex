@@ -2448,6 +2448,40 @@ def story_data():
             'tot': {'live': C['live'], 'cty': NLIVE_C, 'sats': SAT_TOTAL, 'trk': TRACK['last_checked'], 'sat': sat_date_text()}}
 def story_step(k, h, p, extra=''):
     return f'<div class=st-step data-s="{k}"><div class=st-card><h2>{h}</h2><p>{p}</p>{extra}</div></div>'
+def hero_3d():
+    """Standalone 3D orbital stage hero (assets/hero-3d.js + Three.js) with dark frosted-glass HUD powered by real tracker/site data."""
+    lede = HOME_DECK or 'Satellites that connect straight to ordinary phones are going up every month. Here’s who’s live, who’s testing, and what it really does.'
+    iss = SITE['issues'][0]
+    iss_num = int(iss['no'])
+    return (
+        f'<section id=hero-3d class=h3d aria-labelledby=h3d-h>'
+        f'<div class=h3d-bg aria-hidden=true></div>'
+        f'<div class=h3d-canvas-wrap aria-hidden=true></div>'
+        f'<div class=h3d-inner>'
+        f'<div class=h3d-copy>'
+        f'<div class=h3d-pills>'
+        f'<span class=h3d-pill><span class=h3d-dot aria-hidden=true></span>ORBITAL LINK · LIVE</span>'
+        f'<span class=h3d-hint aria-hidden=true>DRAG TO ORBIT</span>'
+        f'</div>'
+        f'<h1 id=h3d-h>{esc(HOME_H1)}</h1>'
+        f'<p class=h3d-lede>{esc(lede)}</p>'
+        f'<p class=h3d-cta>'
+        f'<a class="btn h3d-primary" href="check/">Check my phone</a>'
+        f'<a class="btn h3d-ghost" href="tracker/">Open the tracker</a>'
+        f'</p>'
+        f'<div class=h3d-byline><span class=hr-av aria-hidden=true>SB</span>'
+        f'<p><strong>Plain English from a network insider.</strong> By <a href="about/">{esc(SITE["author"])}</a>, 13+ years in mobile networks (GSM).</p></div>'
+        f'</div>'
+        f'<div class=h3d-hud role=region aria-label="Live Full Duplex telemetry">'
+        f'<a class="h3d-card h3d-c-cyan" href="tracker/"><span class=h3d-k>LIVE SERVICES</span><b class=h3d-v data-count="{C["live"]}">{C["live"]}</b><span class=h3d-s>across {NLIVE_C} countries</span></a>'
+        f'<a class="h3d-card h3d-c-amber" href="tracker/"><span class=h3d-k>TRIALS TRACKED</span><b class=h3d-v data-count="{C["trial"]}">{C["trial"]}</b><span class=h3d-s>active field tests</span></a>'
+        f'<a class="h3d-card h3d-c-violet" href="satellites/"><span class=h3d-k>PHONE SATELLITES</span><b class=h3d-v data-count="{SAT_TOTAL}">{SAT_TOTAL:,}</b><span class=h3d-s>direct-to-cell in orbit</span></a>'
+        f'<a class="h3d-card h3d-c-live" href="{esc(iss["url"])}" rel=noopener><span class=h3d-k>LATEST SIGNAL</span><b class=h3d-v data-count="{iss_num}" data-prefix="#" data-pad="3">#{esc(iss["no"])}</b><span class=h3d-s>{human(iss["date"], False)} · weekly</span></a>'
+        f'</div>'
+        f'<div class=h3d-foot><p class=h3d-meta>{totals_source_html()}</p><span class=h3d-scroll aria-hidden=true>Scroll to explore ↓</span></div>'
+        f'</div></section>'
+    )
+
 def story():
     """Returns (part 1, part 2). Part 1: hero + phone + mast + satellite. Part 2: race + leaderboard + today."""
     D = story_data(); race = jdata('data/race.json')
@@ -2474,9 +2508,9 @@ def story():
           ('today', 'Where it stands today.', f'<b>{C["live"]}</b> live services in <b>{NLIVE_C}</b> countries, and <b>{SAT_TOTAL:,}</b> satellites overhead. Is your phone one of them? <span class=st-dates>{totals_source_html()}</span>')]
     ms_list = ''.join(f'<li><time datetime="{m[0]}">{human(m[0])}</time> {esc(m[1])} <a href="{esc(m[2])}">Source</a></li>' for m in D['ms'])
     data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    part1 = (f'<section class=story aria-labelledby=st-h><script type=application/json id=story-data>{data}</script>'
+    part1 = (f'<section class=story aria-label="How satellite-to-phone works"><script type=application/json id=story-data>{data}</script>'
              f'<div class=st-wrap><figure class=st-fig><canvas aria-hidden=true></canvas></figure>'
-             f'<div class=st-steps>{hero}{"".join(story_step(*x) for x in p1)}</div></div></section>')
+             f'<div class=st-steps>{"".join(story_step(*x) for x in p1)}</div></div></section>')
     part2 = (f'<section class="story st-2" aria-label="The race, who’s ahead and today’s totals">'
              f'<div class=st-wrap><figure class=st-fig><canvas role=img aria-label="{esc(race_alt)}"></canvas>'
              f'<div class=st-rw hidden><div class=st-rctl role="toolbar" aria-label="Race animation controls"><button type=button class=st-rbtn data-act=play aria-label="Play the race" aria-pressed=false>Play</button><button type=button class=st-rbtn data-act=pause aria-label="Pause the race" aria-pressed=false>Pause</button><button type=button class=st-rbtn data-act=replay aria-label="Replay the race from the start">Replay</button></div><label for=st-range>Rewind</label><input id=st-range type=range min=0 max=100 value=100 aria-describedby=st-ms><p id=st-ms class=st-ms aria-live=polite></p></div></figure>'
@@ -2498,7 +2532,7 @@ def globe_tile():
 # ---------------------------------------------------------------- home
 feat, rest = arts[0], arts[1:]
 ST1, ST2 = story()
-home = (launch_day() + ST1 + orbital_scene() + globe_tile() + ST2
+home = (launch_day() + hero_3d() + ST1 + orbital_scene() + globe_tile() + ST2
         + weekly_strip()
         + dash()
         + signal_latest()
@@ -2519,7 +2553,7 @@ ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Full Duple
 page(og=('Full Duplex', HOME_H1, [(f"{C['live']} live services", OGC['live']), (f'{NLIVE_C} countries', OGC['cyan']), ('Weekly briefing: Signal', OGC['muted'])]), path='index.html', title='Satellite-to-phone and the future of mobile', full_title='Satellite-to-phone and the future of mobile | Full Duplex',
      description=SITE['home_description'], body=home, current='index.html', jsonld=ld, cls='is-home',
      head_extra="<meta name='impact-site-verification' value='129cb172-d554-4bf7-90f2-92a71d514675'>",
-     scripts='<script defer src="assets/story.js"></script><script defer src="assets/orbital.js"></script><script defer src="assets/launches.js"></script>', lastmod=max(a.get('updated', a['published']) for a in arts), sources=['scripts/build.py', 'src/site.json', 'data/tracker.json', 'data/launches.json', 'data/race.json', 'data/constellations.json', 'data/refresh.json', 'data/milestones.json', 'assets/story.js', 'assets/orbital.js', 'src/pages/inner-signal.html', 'src/pages/start.html'], search=False)
+     scripts='<script type="module" src="assets/hero-3d.js"></script><script defer src="assets/story.js"></script><script defer src="assets/orbital.js"></script><script defer src="assets/launches.js"></script>', lastmod=max(a.get('updated', a['published']) for a in arts), sources=['scripts/build.py', 'src/site.json', 'data/tracker.json', 'data/launches.json', 'data/race.json', 'data/constellations.json', 'data/refresh.json', 'data/milestones.json', 'assets/story.js', 'assets/orbital.js', 'src/pages/inner-signal.html', 'src/pages/start.html'], search=False)
 
 # ---------------------------------------------------------------- legacy .html addresses (moved to folder-style URLs, Dec 2026)
 # GitHub Pages cannot send a server 301, so every old <name>.html address stays as a small stub: noindex, canonical to the new
