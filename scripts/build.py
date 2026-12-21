@@ -163,7 +163,7 @@ def signal_block(root, surface, variant='full', heading_level=2, heading=None, i
 
 # ---------------------------------------------------------------- chrome
 # Tracker menu item opens /compare/ first (Sam, 21 Dec 2026); /tracker/ itself stays at its URL.
-NAV = [('index.html', 'Home'), ('compare/index.html', 'Tracker'), ('check/index.html', 'Check my phone'), ('launches/index.html', 'Launches'), ('satellites/index.html', 'Satellites'), ('articles/index.html', 'Articles'), ('explainers/index.html', 'Explainers'), ('inner-signal/index.html', 'Inner Signal'), ('resources/index.html', 'Resources'), ('search/index.html', 'Search'), ('about/index.html', 'About')]
+NAV = [('index.html', 'Home'), ('compare/index.html', 'Tracker'), ('check/index.html', 'Check my phone'), ('launches/index.html', 'Launches'), ('satellites/index.html', 'Satellites'), ('articles/index.html', 'Articles'), ('lab/index.html', 'Lab'), ('inner-signal/index.html', 'Inner Signal'), ('resources/index.html', 'Resources'), ('search/index.html', 'Search'), ('about/index.html', 'About')]
 
 LOGO_MARK = ('<svg class=mark viewBox="254 250 516 516" width="44" height="44" aria-hidden="true" focusable="false">'
              '<g fill="none" stroke-width="32" stroke-linecap="round"><path d="M279 505A233 233 0 0 1 644.3 313.2" stroke="#00cfff"/><path d="M744.9 511.9A233 233 0 0 1 383.7 699.5" stroke="#fff"/></g><circle cx="423" cy="432" r="10" fill="#00cfff"/><path transform="translate(426 517.5) rotate(-15)" fill="#00cfff" fill-rule="evenodd" d="M-23.5 -57.5h47a5 5 0 0 1 5 5v105a5 5 0 0 1 -5 5h-47a5 5 0 0 1 -5 -5v-105a5 5 0 0 1 5 -5zM-8.5 -48h17.0a5.5 5.5 0 0 1 5.5 5.5v0.0a5.5 5.5 0 0 1 -5.5 5.5h-17.0a5.5 5.5 0 0 1 -5.5 -5.5v-0.0a5.5 5.5 0 0 1 5.5 -5.5z"/><g fill="#fff"><path d="M583 488h21l33 32-22 22-32-32z"/><path d="M620 492l20-21 15 14-21 22z"/><path d="M567 545l21-21 14 14-20 20z"/><circle cx="635" cy="541" r="8"/></g>' + '</svg>')  # logo A, approved by Sam 9 Nov 2026 (same as assets/logo.svg)
@@ -224,7 +224,7 @@ _NAV_MORE = ''
 NAV_ICO = {
     'index.html': 'home', 'compare/index.html': 'tracker', 'check/index.html': 'check',
     'launches/index.html': 'launches', 'articles/index.html': 'articles',
-    'explainers/index.html': 'explainers', 'inner-signal/index.html': 'signal',
+    'lab/index.html': 'explainers', 'inner-signal/index.html': 'signal',
     'satellites/index.html': 'satellites', 'resources/index.html': 'resources',
     'search/index.html': 'search', 'about/index.html': 'about',
 }
@@ -239,7 +239,7 @@ def nav_href(root, h):
 def header(root, current):
     def link(h, t, label=None, branded=False):
         # The Tracker menu item (now /compare/) stays highlighted on /compare/, /tracker/ and /tracker/<country>/.
-        active = h == current or (h == 'compare/index.html' and current == 'tracker/index.html')
+        active = h == current or (h == 'compare/index.html' and current == 'tracker/index.html') or (h == 'lab/index.html' and current.startswith('lab/'))  # Lab stays highlighted on /lab/ and /lab/doppler/
         cur = ' aria-current=page' if active else ''
         lab = label or t
         al = f' aria-label="{esc(t)}"' if label and label != t else ''
@@ -282,7 +282,7 @@ def footer(root, sticky=True):
     return (f'<footer class=site><div class=wrap><div><a class=logo href="{root or './'}">{LOGO_MARK}Full<span>Duplex</span></a><p>Independent analysis of satellite-to-phone and mobile networks. Made in the UK.</p>'
             f'<p class=copy>© 2026 Full Duplex.</p></div>'
             f'<nav aria-label="Footer"><a href="{esc(sub_url("footer"))}">Subscribe to Signal</a><a href="https://x.com/{X}" target=_blank rel="noopener me">Follow @{X} on X</a>'
-            f'<a href="{root}start/">Start here</a><a href="{root}articles/">Articles</a><a href="{root}tracker/">Tracker</a><a href="{root}compare/">Compare services</a><a href="{root}tracker/changes/">Tracker changes</a><a href="{root}launches/">Launches</a><a href="{root}explainers/">Starship explainers</a><a href="{root}journey/">What happens when you hit send</a><a href="{root}inner-signal/">Inner Signal</a><a href="{root}satellites/">Meet the satellites</a><a href="{root}check/">Can my phone connect?</a><a href="{root}glossary/">Glossary</a>'
+            f'<a href="{root}start/">Start here</a><a href="{root}articles/">Articles</a><a href="{root}tracker/">Tracker</a><a href="{root}compare/">Compare services</a><a href="{root}tracker/changes/">Tracker changes</a><a href="{root}launches/">Launches</a><a href="{root}lab/">Lab</a><a href="{root}journey/">What happens when you hit send</a><a href="{root}inner-signal/">Inner Signal</a><a href="{root}satellites/">Meet the satellites</a><a href="{root}check/">Can my phone connect?</a><a href="{root}glossary/">Glossary</a>'
             f'<a href="{root}play/constellation/">Constellation</a><a href="{root}search/">Search</a><a href="{root}feed.xml">RSS</a>'
             f'<a href="{root}resources/">Resources</a><a href="{root}about/">About</a><a href="{root}sponsor/">Partner with Full Duplex</a><a href="{root}privacy/">Privacy</a><a href="{root}disclosure/">Disclosure</a></nav></div></footer>{bar}{_NAV_MORE}')
 
@@ -338,7 +338,7 @@ SEO = json.loads((SRC / 'seo.json').read_text())['pages']
 CRUMB = {'tracker/index.html': [('Tracker', 'tracker/')], 'tracker/changes/index.html': [('Tracker', 'tracker/'), ('Change log', 'tracker/changes/')],
          'articles/index.html': [('Articles', 'articles/')], 'about/index.html': [('About', 'about/')], 'sponsor/index.html': [('Sponsor', 'sponsor/')],
          'privacy/index.html': [('Privacy', 'privacy/')], 'search/index.html': [('Search', 'search/')], 'check/index.html': [('Phone checker', 'check/')],
-         'glossary/index.html': [('Glossary', 'glossary/')], 'explainers/index.html': [('Launches', 'launches/'), ('Explainers', 'explainers/')], 'inner-signal/index.html': [('Inner Signal', 'inner-signal/')], 'resources/index.html': [('Resources', 'resources/')], 'play/constellation/index.html': [('Constellation', 'play/constellation/')], 'start/index.html': [('Start here', 'start/')]}
+         'glossary/index.html': [('Glossary', 'glossary/')], 'lab/index.html': [('Lab', 'lab/')], 'lab/doppler/index.html': [('Lab', 'lab/'), ('Doppler Shift Lab', 'lab/doppler/')], 'inner-signal/index.html': [('Inner Signal', 'inner-signal/')], 'resources/index.html': [('Resources', 'resources/')], 'play/constellation/index.html': [('Constellation', 'play/constellation/')], 'start/index.html': [('Start here', 'start/')]}
 # ---------------------------------------------------------------- outbound links: /resources/ and the "Sources and further reading" boxes (src/resources.json)
 RES = json.loads((SRC / 'resources.json').read_text())
 def ext_link(l, label=None):
@@ -1359,7 +1359,7 @@ def launch_share(l, root):
 def explainer_btn(l, root):
     """Starship launches get a link to the 30-second Starship explainers (hot staging, satellite release, tower catch)."""
     if 'Starship' not in (l.get('rocket') or '') + ' ' + l['name']: return ''
-    return f'<a class="btn ghost sm" href="{root}explainers/">Watch the explainer<span class=sr>s: how Starship launches, releases satellites and is caught</span></a>'
+    return f'<a class="btn ghost sm" href="{root}lab/#hot-staging">Watch the explainer<span class=sr>s: how Starship launches, releases satellites and is caught</span></a>'
 def launch_item(l, root):
     cd = f'<p class=lcd data-countdown="{l["net"]}" aria-hidden=true></p>' if l['precision'] in PRECISE else ''
     status = l.get('status') or ''
@@ -1699,7 +1699,7 @@ def flight_page():
     src0 = p0.get('source')
     body = (f'<header class=page-head><p class=kicker><a href="{root}launches/">Launches</a> · Flight view</p><h1>Flight view: follow a launch, stage by stage</h1>'
             f'<p class=lede>See a launch the way the webcasts show it: the climb, each stage event and the moment the satellites are let go. Then see where the newest satellites are right now.</p>'
-            f'<p class=fl-expl><a class="btn ghost sm" href="{root}explainers/">Watch the explainer</a><span>Starship Flight 15 in three 30-second animations: hot staging, satellite release and the tower catch.</span></p></header>'
+            f'<p class=fl-expl><a class="btn ghost sm" href="{root}lab/#hot-staging">Watch the explainer</a><span>Starship Flight 15 in three 30-second animations: hot staging, satellite release and the tower catch.</span></p></header>'
             f'<section class=fl aria-labelledby=fl-h data-base="{root}"><h2 id=fl-h class=sr>Launch infographic</h2>'
             f'<div class=fl-pick><label for=fl-sel class=kicker>Choose a launch</label><select id=fl-sel>{opts}</select>'
             f'<div class=fl-quick role=group aria-label="Quick picks: phone and broadband launches">{chips}</div></div>'
@@ -1860,7 +1860,7 @@ def satellites_page():
         nxt = f'<p class=sc-next><strong>What’s next:</strong> {esc(f["next"]["v"])} {src(f["next"]["s"])}</p>'
         badge = f'<span class="sc-badge{"" if f["phone"] else " no"}">{esc(f["badge"])}</span>'
         wv = next((v for v in EXPL['sat_videos'] if v['sat'] == f['id']), None)
-        watch = (f'<p class=sc-watch><a class="btn ghost sm" href="{root}explainers/#{wv["id"]}">Watch it unfold<span class=sr>: 30-second video of {esc(f["short"])}</span></a></p>' if wv else '')
+        watch = (f'<p class=sc-watch><a class="btn ghost sm" href="{root}lab/#{wv["id"]}">Watch it unfold<span class=sr>: 30-second video of {esc(f["short"])}</span></a></p>' if wv else '')
         cards.append(f'<article class=satcard id="{f["id"]}" style="--c:{f["color"]}" aria-labelledby="h-{f["id"]}">'
                      f'<figure class=sc-art>{satviz.scene(f["anim"], "card")}<figcaption>Illustration drawn by Full Duplex from public descriptions. Not to scale.</figcaption></figure>'
                      f'<div class=sc-body><p class=kicker>{esc(f["operator"])}</p>{badge}<h2 id="h-{f["id"]}">{esc(f["name"])}</h2><p class=sc-lede>{esc(f["lede"])}</p>'
@@ -1891,23 +1891,29 @@ def satellites_page():
 EXPL = json.loads((SRC / 'explainers.json').read_text())
 def expl_file(rel, root): return f'{root}{rel}?v={asset_v(rel)}'
 def explainers_card(root):
-    return (f'<section class="card xcard" aria-labelledby=xc-h><p class=kicker>Explainers · 30 seconds each</p><h2 id=xc-h><a href="{root}explainers/">Starship explained: launch, satellite release and the catch</a></h2>'
+    return (f'<section class="card xcard" aria-labelledby=xc-h><p class=kicker>Explainers · 30 seconds each</p><h2 id=xc-h><a href="{root}lab/#hot-staging">Starship explained: launch, satellite release and the catch</a></h2>'
             f'<p>Three short animations from Starship Flight 15: how the rocket splits in two, how 26 satellites leave one door, and how the tower caught the ship. Simple physics, and what it means for your phone.</p>'
-            f'<p class=row-cta><a class="btn ghost" href="{root}explainers/">Watch the explainers</a></p></section>')
-def explainers_page():
+            f'<p class=row-cta><a class="btn ghost" href="{root}lab/#hot-staging">Watch the explainers</a></p></section>')
+# ---------------------------------------------------------------- Full Duplex Lab hub (/lab/; replaces /explainers/, 21 Dec 2026)
+# Left column: Interactive (3D Doppler Pass Simulator, 3D Carrier Bolt-On Stage, Live Satellite Globe).
+# Right column: Hardware Explainers (the Starship + satellite videos that used to live on /explainers/).
+def lab_thumb(name, root, alt, w, h):
+    rel = f'assets/lab/{name}'
+    return (f'<img class=lab-thumb src="{root}{rel}.webp?v={asset_v(rel + ".webp")}" alt="{esc(alt)}" width={w} height={h} loading=lazy decoding=async>')
+def lab_page():
     root = '../'
     psh = share_item('explainers', text='Starship explained in 30 seconds: hot staging, how 26 satellites leave one door, and the first tower catch from orbit. Three short animations with the maths:',
-                     title='Starship explained in 30 seconds', path='explainers/', desc='Three 30-second animations from Starship Flight 15: hot staging, satellite release and the tower catch.',
+                     title='Starship explained in 30 seconds', path='lab/', desc='Three 30-second animations from Starship Flight 15: hot staging, satellite release and the tower catch.',
                      alt='Three Full Duplex Starship explainer videos', img='assets/explainers/card-explainers.jpg')
     figs, ld_v = '', []
     for i, v in enumerate(EXPL['videos']):
         vid, mp4, poster = v['id'], f'assets/explainers/{v["id"]}.mp4', f'assets/explainers/{v["id"]}.jpg'
-        sh = share_item(f'x-{vid}', text=v['share'], title=v['title'], path='explainers/', anchor=vid, desc=v['intro'][:150].rsplit(' ', 1)[0] + '…',
+        sh = share_item(f'x-{vid}', text=v['share'], title=v['title'], path='lab/', anchor=vid, desc=v['intro'][:150].rsplit(' ', 1)[0] + '…',
                         alt=v['alt'], img=f'assets/explainers/card-{vid}.jpg')
-        figs += (f'<article class=xv id={vid} aria-labelledby={vid}-h><div class=xv-media><video controls playsinline preload=metadata width=864 height=1080 poster="{expl_file(poster, root)}" aria-describedby={vid}-p>'
+        figs += (f'<article class="lab-card lab-vid" id={vid} aria-labelledby={vid}-h><div class=lab-vid-media><video controls playsinline preload=metadata width=864 height=1080 poster="{expl_file(poster, root)}" aria-describedby={vid}-p>'
                  f'<source src="{expl_file(mp4, root)}" type="video/mp4"><a href="{expl_file(mp4, root)}">Download the video (MP4)</a></video></div>'
-                 f'<div class=xv-copy><p class=kicker>{esc(v["kicker"])}</p><h2 id={vid}-h>{esc(v["title"])}</h2><p id={vid}-p>{esc(v["intro"])}</p>'
-                 f'<p class=xv-facts>{esc(v["facts"])}</p><p class=xv-why><strong>Why it matters for your phone:</strong> {esc(v["phone"])}</p>'
+                 f'<div class=lab-vid-copy><p class=kicker>{esc(v["kicker"])}</p><h3 id={vid}-h>{esc(v["title"])}</h3><p id={vid}-p>{esc(v["intro"])}</p>'
+                 f'<details class=lab-more><summary>The details and why it matters</summary><p class=xv-facts>{esc(v["facts"])}</p><p class=xv-why><strong>Why it matters for your phone:</strong> {esc(v["phone"])}</p></details>'
                  + share_bar(sh, root, v['title']) + '</div></article>')
         ld_v.append({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': v['title'], 'description': v['intro'], 'thumbnailUrl': BASE + poster,
                      'contentUrl': BASE + mp4, 'uploadDate': EXPL['updated'] + 'T12:00:00+00:00', 'duration': 'PT30S', 'publisher': PUBLISHER, 'inLanguage': 'en-GB'})
@@ -1916,32 +1922,70 @@ def explainers_page():
         vid, mp4, poster = v['id'], f'assets/explainers/{v["file"]}.mp4', f'assets/explainers/{v["file"]}.jpg'
         vsrc = ' · '.join(f'<a href="{esc(u)}">{esc(l)}</a>' for l, u in v['sources'])
         stat = f'<p class=xv-facts>{esc(v["status"])}</p>' if v.get('status') else ''
-        sat_figs += (f'<article class=xv id={vid} aria-labelledby={vid}-h><div class=xv-media><video controls playsinline preload="none" width=864 height=1080 poster="{expl_file(poster, root)}" aria-label="{esc(v["alt"])}" aria-describedby={vid}-p>'
+        sat_figs += (f'<article class="lab-card lab-vid" id={vid} aria-labelledby={vid}-h><div class=lab-vid-media><video controls playsinline preload="none" width=864 height=1080 poster="{expl_file(poster, root)}" aria-label="{esc(v["alt"])}" aria-describedby={vid}-p>'
                      f'<source src="{expl_file(mp4, root)}" type="video/mp4"><a href="{expl_file(mp4, root)}">Download the video (MP4)</a></video></div>'
-                     f'<div class=xv-copy><p class=kicker>{esc(v["kicker"])}</p><h2 id={vid}-h>{esc(v["title"])}</h2><p id={vid}-p>{esc(v["intro"])}</p>{stat}'
-                     f'<p class=xv-src>Sources: {vsrc}</p>'
-                     f'<p class=row-cta><a class="btn ghost sm" href="{root}satellites/#{v["sat"]}">See it on the satellites page</a></p></div></article>')
+                     f'<div class=lab-vid-copy><p class=kicker>{esc(v["kicker"])}</p><h3 id={vid}-h>{esc(v["title"])}</h3><p id={vid}-p>{esc(v["intro"])}</p>'
+                     + (f'<details class=lab-more><summary>Status and sources</summary>{stat}<p class=xv-src>Sources: {vsrc}</p></details>' if stat else f'<p class=xv-src>Sources: {vsrc}</p>')
+                     + f'<p class=row-cta><a class="btn ghost sm" href="{root}satellites/#{v["sat"]}">See it on the satellites page</a></p></div></article>')
         ld_v.append({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': v['title'], 'description': v['intro'], 'thumbnailUrl': BASE + poster,
                      'contentUrl': BASE + mp4, 'uploadDate': EXPL['updated'] + 'T12:00:00+00:00', 'duration': 'PT30S', 'publisher': PUBLISHER, 'inLanguage': 'en-GB'})
     srcs = ' · '.join(f'<a href="{esc(s["url"])}">{esc(s["label"])}</a>' for s in EXPL['sources'])
-    body = (f'<header class=page-head><p class=kicker><a href="{root}launches/">Launches</a> · Explainers</p><h1>Starship explained in 30 seconds</h1>'
-            f'<p class=lede>Three short animations from Starship Flight 15 (13–14 Nov 2026): how the rocket splits in two, how 26 satellites leave one door, and how the tower caught the ship on its way back from orbit. Each shows the simple physics behind the moment. Further down: four short models of the satellites that talk to phones.</p>'
-            f'<p class=row-cta>{share_bar(psh, root, "the Starship explainers", tag="span", extra="shr-in")}{follow_btn("btn ghost sm")}</p></header>'
-            f'<section class=xlist aria-label="Explainer videos">{figs}</section>'
-            f'<section class=xsat aria-labelledby=xs-h><p class=kicker>Satellites · 30 seconds each</p><h2 id=xs-h>The satellites, unfolded</h2>'
-            f'<p class=l-intro>Four stylised 3D models of the satellites we cover: how each one is built to reach a phone, with the sources underneath. Our <a href="{root}satellites/">Meet the satellites</a> page has the facts and counts.</p>'
-            f'<div class=xlist>{sat_figs}</div></section>'
-            f'<section class="card tlink" aria-labelledby=xw-h><p class=kicker>Why Starship matters to telcos</p><h2 id=xw-h><a href="{root}articles/why-starship-is-a-telco-story/">Why Starship is a telco story</a></h2>'
+
+    toys = [
+        dict(cls='lab-toy is-flagship', href='lab/doppler/', thumb='doppler-pass', alt='The 3D Doppler Shift station: a satellite sweeping over a phone on a glowing pedestal, with compressed blue-shifted waves',
+             tags=['Interactive 3D', '1.9 GHz LEO'], title='3D Doppler Pass Simulator', flag='Flagship',
+             desc='Watch a direct-to-cell satellite sweep overhead, see its radio waves compress as it approaches and stretch as it leaves, and hear the shift. Compare Starlink and AST BlueBird orbits.',
+             cta='Launch simulator'),
+        dict(cls='lab-toy', href='compare/#cmp-3d', thumb='carrier-stage', alt='The 3D Carrier Bolt-On Stage: a glossy T-Mobile carrier bot on a lit pedestal with its satellite bolt-ons',
+             tags=['Interactive 3D', '8 Live Carriers'], title='3D Carrier Bolt-On Stage', flag='',
+             desc='Pick a live carrier and watch its verified satellite bolt-ons snap into place: texts, apps and light data, app calls, emergency use and its satellite partner.',
+             cta='Open carrier stage'),
+        dict(cls='lab-toy', href='satellites/#live-globe', thumb='live-globe', alt='The live satellite globe on the Meet the satellites page, showing real satellite orbits in real time',
+             tags=['Live Orbit View', 'Real-Time LEO'], title='Live Satellite Globe', flag='',
+             desc='Spin a 3D globe of the satellites we track, moving on their latest published orbits in real time. Tap a satellite to see what it is.',
+             cta='Open live globe'),
+    ]
+    toy_html = ''
+    for t in toys:
+        tags = ''.join(f'<span class=lab-tag>{esc(x)}</span>' for x in t['tags'])
+        flag = f'<span class=lab-flag>{esc(t["flag"])}</span>' if t['flag'] else ''
+        toy_html += (f'<article class="lab-card {t["cls"]}"><a class=lab-toy-media href="{root}{t["href"]}" tabindex=-1 aria-hidden=true>{lab_thumb(t["thumb"], root, t["alt"], 960, 600)}</a>'
+                     f'<div class=lab-toy-copy><p class=lab-tags>{flag}{tags}</p><h3><a href="{root}{t["href"]}">{esc(t["title"])}</a></h3><p>{esc(t["desc"])}</p>'
+                     f'<p class=row-cta><a class="btn lab-cta" href="{root}{t["href"]}">{esc(t["cta"])} <span aria-hidden=true>→</span></a></p></div></article>')
+
+    body = (f'<header class="page-head lab-head"><p class=kicker>Full Duplex Lab · Interactive 3D and hardware explainers</p><h1>Full Duplex Lab</h1>'
+            f'<p class=lede>Hands-on 3D tools that show how satellites reach your phone, next to short animated explainers of the rockets and satellites that make it possible.</p>'
+            f'<p class=lab-jump><a href="#interactive">Interactive</a><a href="#hardware">Hardware explainers</a></p></header>'
+            f'<div class=lab-cols>'
+            f'<section class="lab-col lab-col-play" id=interactive aria-labelledby=lab-play-h><div class=lab-col-head><p class=kicker>Play with it</p><h2 id=lab-play-h>Interactive</h2>'
+            f'<p>Drag, scrub and spin: live 3D tools built on the same data as our tracker.</p></div>{toy_html}</section>'
+            f'<section class="lab-col lab-col-hw" id=hardware aria-labelledby=lab-hw-h><div class=lab-col-head><p class=kicker>Watch it · 30 seconds each</p><h2 id=lab-hw-h>Hardware Explainers</h2>'
+            f'<p>Three short animations from Starship Flight 15 (13–14 Nov 2026), then four stylised 3D models of the satellites that talk to phones.</p>'
+            f'<p class=lab-col-share>{share_bar(psh, root, "the Starship explainers", tag="span", extra="shr-in")}</p></div>'
+            f'<div class=lab-vids>{figs}'
+            f'<p class=lab-sub id=satellites-unfolded>Satellites · the satellites, unfolded</p>{sat_figs}</div></section>'
+            f'</div>'
+            f'<section class="card tlink lab-why" aria-labelledby=xw-h><p class=kicker>Why Starship matters to telcos</p><h2 id=xw-h><a href="{root}articles/why-starship-is-a-telco-story/">Why Starship is a telco story</a></h2>'
             f'<p>Cheaper, bigger launches change how many satellites can be put up, and that includes the satellites that talk straight to ordinary phones.</p>'
             f'<p class=row-cta><a class="btn ghost" href="{root}articles/why-starship-is-a-telco-story/">Read the analysis</a><a class="btn ghost" href="{root}launches/flight/">Open the flight view</a><a class="btn ghost" href="{root}launches/">Upcoming launches</a></p></section>'
             f'<p class=l-credit>The animations use illustrative physics (simple models with round-number inputs), not flight telemetry. Mission times and facts: {srcs}. Videos have captions burned in, so they work with the sound off.</p>'
             + sources_box(root, 'explainers/index.html')
             + signal_block(root, 'explainers', heading='Get launch alerts in Signal', intro='Signal is our free weekly direct-to-cell briefing: the launches that matter for your phone, explained simply, in one email a week.'))
-    page(og=('Explainers', 'Starship explained in 30 seconds', [('Hot staging', OGC['cyan']), ('Satellite release', OGC['live']), ('Tower catch', OGC['trial'])]),
-         path='explainers/index.html', title='Starship explained in 30 seconds', full_title='Starship explainers: launch, deploy and catch | Full Duplex',
-         description='Three 30-second Starship explainers from Flight 15, plus four short 3D models of the Starlink, BlueBird, Lynk and Globalstar satellites.',
-         body=body, root=root, current='explainers/index.html', jsonld=ld_v, cls='is-explainers', lastmod=EXPL['updated'],
+    page(og=('Full Duplex Lab', 'Interactive 3D tools and hardware explainers', [('Doppler simulator', OGC['cyan']), ('Carrier stage', OGC['live']), ('Starship explainers', OGC['trial'])]),
+         path='lab/index.html', title='Full Duplex Lab', full_title='Full Duplex Lab: 3D tools and hardware explainers',
+         description='Play with the 3D Doppler pass simulator, carrier bolt-on stage and live satellite globe, and watch short Starship and satellite hardware explainers.',
+         body=body, root=root, current='lab/index.html', jsonld=ld_v, cls='is-lab is-lab-hub', lastmod=EXPL['updated'],
+         sources=['scripts/build.py', 'src/explainers.json', 'style.css'],
          scripts=f'<script defer src="{root}assets/share.js"></script>')
+    # /explainers/ moved to /lab/: same stub convention as the legacy .html addresses (noindex, canonical, meta refresh, hash kept).
+    (ROOT / 'explainers').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'explainers' / 'index.html').write_text(
+        '<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">'
+        '<title>Page moved | Full Duplex</title><meta name=robots content="noindex"><link rel=canonical href="' + BASE + 'lab/">'
+        '<meta http-equiv="refresh" content="0; url=/lab/"><meta name=color-scheme content=dark>'
+        '<style>body{background:#070b14;color:#cfd6e4;font:16px/1.5 system-ui,sans-serif;padding:2rem}a{color:#8ab4ff}</style>'
+        '<script>location.replace("/lab/"+location.search+location.hash)</script></head>'
+        '<body><p>This page has moved to <a href="/lab/">' + BASE + 'lab/</a>.</p></body></html>\n')
 
 # ---------------------------------------------------------------- /resources/ (src/resources.json)
 def resources_page():
@@ -1967,7 +2011,7 @@ def resources_page():
          body=body, root=root, current='resources/index.html', jsonld=ld, cls='is-resources', lastmod=RES['checked'])
 launches_page()
 flight_page()
-explainers_page()
+lab_page()
 resources_page()
 journey_page()
 inner_signal_page()
@@ -2829,6 +2873,23 @@ page(og=('Full Duplex', HOME_H1, [(f"{C['live']} live services", OGC['live']), (
      description=SITE['home_description'], body=home, current='index.html', jsonld=ld, cls='is-home',
      head_extra="<meta name='impact-site-verification' value='129cb172-d554-4bf7-90f2-92a71d514675'>",
      scripts='<script type="module" src="assets/hero-3d.js"></script><script defer src="assets/story.js"></script><script defer src="assets/orbital.js"></script><script defer src="assets/launches.js"></script>', lastmod=max(a.get('updated', a['published']) for a in arts), sources=['scripts/build.py', 'src/site.json', 'data/tracker.json', 'data/launches.json', 'data/race.json', 'data/constellations.json', 'data/refresh.json', 'data/milestones.json', 'assets/story.js', 'assets/orbital.js', 'src/pages/inner-signal.html', 'src/pages/start.html'], search=False)
+
+# ---------------------------------------------------------------- lab: 3D Doppler Shift station
+dop_meta, dop_body, _ = read_src(SRC / 'pages' / 'lab-doppler.html')
+dop_body = dop_body + signal_block('../../', 'lab-doppler', variant='mid', heading='Signal: the weekly briefing behind this lab')
+page(
+    og=('Full Duplex Lab', 'Doppler Shift Lab: watch and hear a satellite pass in 3D'),
+    path='lab/doppler/index.html',
+    title=dop_meta['title'],
+    description=dop_meta['description'],
+    body=dop_body,
+    root='../../',
+    current='lab/doppler/index.html',
+    cls='is-lab',
+    scripts='<script type="module" src="../../assets/doppler-3d.js"></script>',
+    sources=['scripts/build.py', 'src/pages/lab-doppler.html', 'assets/doppler-3d.js', 'style.css'],
+    search=False,
+)
 
 # ---------------------------------------------------------------- legacy .html addresses (moved to folder-style URLs, Dec 2026)
 # GitHub Pages cannot send a server 301, so every old <name>.html address stays as a small stub: noindex, canonical to the new

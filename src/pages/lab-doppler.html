@@ -1,0 +1,151 @@
+<!--meta
+{
+ "slug": "lab-doppler",
+ "title": "Doppler Shift Lab: 3D satellite pass",
+ "description": "Interactive 3D Doppler shift simulator for direct-to-cell satellites. Compare Starlink and AST BlueBird passes, scrub the orbit, and hear the shift.",
+ "viewport": "width=device-width,initial-scale=1"
+}
+-->
+<p class=lab-back><a href="../">← Back to Lab</a></p>
+<section class="d3d-hero">
+  <p class="kicker">Full Duplex Lab · Interactive 3D Station</p>
+  <h1>Doppler Shift Lab</h1>
+  <p class="d3d-lede">Watch a direct-to-cell satellite sweep overhead at 7.7 km/s, see its radio wavefronts compress and stretch in real time, and hear why low-Earth-orbit satellites have to chase your phone’s signal.</p>
+</section>
+
+<section id="dop-3d" class="d3d" aria-labelledby="d3d-h" style="--d3d-col:#38bdf8">
+  <div class="d3d-top">
+    <div>
+      <p class="d3d-kicker">Interactive 3D orbital pass · 1.9 GHz direct-to-cell carrier</p>
+      <h2 id="d3d-h">Live 3D Doppler Pass Simulator</h2>
+    </div>
+    <p class="d3d-hint">Drag the stage to orbit · scrub the pass or switch orbit presets</p>
+  </div>
+
+  <div class="d3d-bar" role="toolbar" aria-label="Orbit and pass presets">
+    <div class="d3d-pills" role="group" aria-label="Satellite orbit preset">
+      <button type="button" class="d3d-pill is-active" data-d3d-preset="starlink" aria-pressed="true">
+        <span class="d3d-pdot" aria-hidden="true"></span>
+        <span>Starlink D2C</span>
+        <span class="d3d-pmeta">~340 km · 1.9 GHz</span>
+      </button>
+      <button type="button" class="d3d-pill" data-d3d-preset="ast" aria-pressed="false">
+        <span class="d3d-pdot" aria-hidden="true"></span>
+        <span>AST BlueBird</span>
+        <span class="d3d-pmeta">~520 km · 1.9 GHz</span>
+      </button>
+    </div>
+    <div class="d3d-pills d3d-pills-el" role="group" aria-label="Pass geometry">
+      <button type="button" class="d3d-pill is-active" data-d3d-el="90" aria-pressed="true">
+        <span>Overhead pass</span>
+        <span class="d3d-pmeta">90° max</span>
+      </button>
+      <button type="button" class="d3d-pill" data-d3d-el="25" aria-pressed="false">
+        <span>Low-horizon pass</span>
+        <span class="d3d-pmeta">25° max</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="d3d-grid">
+    <div class="d3d-stage-col">
+      <div class="d3d-stage">
+        <div class="d3d-stage-bg" aria-hidden="true"></div>
+        <div class="d3d-canvas-wrap"></div>
+        <div class="d3d-legend" aria-hidden="true">
+          <span class="d3d-leg is-up"><i></i>Compressed · Blue-shift (+kHz)</span>
+          <span class="d3d-leg is-zero"><i></i>Overhead · 0 kHz</span>
+          <span class="d3d-leg is-down"><i></i>Stretched · Red-shift (−kHz)</span>
+        </div>
+      </div>
+
+      <div class="d3d-transport">
+        <button type="button" class="btn d3d-btn-play" data-d3d="play" aria-pressed="true">❚❚ Pause pass</button>
+        <div class="d3d-scrub-wrap">
+          <div class="d3d-scrub-head">
+            <label for="d3d-scrubber">Pass scrubber (−180s to +180s)</label>
+            <span class="d3d-time" data-d3d="time">T−01:52</span>
+          </div>
+          <input type="range" id="d3d-scrubber" class="d3d-scrubber" data-d3d="scrubber" min="-180" max="180" step="1" value="-112" aria-label="Scrub satellite pass time in seconds around closest approach">
+        </div>
+        <button type="button" class="btn ghost d3d-btn-sound" data-d3d="sound" aria-pressed="false">🔇 Sound Off</button>
+      </div>
+      <p class="d3d-note" data-d3d="preset-note">Lower, faster LEO orbit (~340 km) — steeper S-curve &amp; stronger shift</p>
+    </div>
+
+    <aside class="d3d-hud" aria-label="Live Doppler telemetry">
+      <div class="d3d-hud-head">
+        <div>
+          <span class="d3d-hud-kicker">Live Doppler shift (1.9 GHz)</span>
+          <div class="d3d-shift is-up" data-d3d="shift">+42.1 kHz</div>
+        </div>
+        <span class="d3d-badge is-up" data-d3d="badge">Blue-shifted · Approaching</span>
+      </div>
+
+      <div class="d3d-spec-box">
+        <div class="d3d-spec-head">
+          <span>Spectrum shift vs nominal f₀ (1.900000 GHz)</span>
+          <span class="d3d-rx-freq" data-d3d="freq">1.900042 GHz</span>
+        </div>
+        <div class="d3d-spec-bar" aria-hidden="true">
+          <div class="d3d-spec-center"></div>
+          <div class="d3d-spec-fill" data-d3d="spec-fill"></div>
+          <div class="d3d-spec-marker" data-d3d="spec-marker"></div>
+        </div>
+        <div class="d3d-spec-ticks" aria-hidden="true">
+          <span>−50 kHz</span>
+          <span>f₀ (0 kHz)</span>
+          <span>+50 kHz</span>
+        </div>
+      </div>
+
+      <div class="d3d-curve-box">
+        <div class="d3d-curve-head">
+          <span>Pass S-curve (dashed = other pass angle)</span>
+          <span class="d3d-pitch-chip">Audio: <b data-d3d="pitch">821 Hz</b></span>
+        </div>
+        <canvas class="d3d-curve" data-d3d="curve" role="img" aria-label="Live S-curve graph of Doppler shift in kilohertz over the six-minute pass"></canvas>
+      </div>
+
+      <div class="d3d-tiles">
+        <div class="d3d-tile">
+          <span class="d3d-tlab" data-d3d="speed-lbl">Closing speed</span>
+          <b class="d3d-tval" data-d3d="speed">6.64 km/s</b>
+        </div>
+        <div class="d3d-tile">
+          <span class="d3d-tlab">Elevation angle</span>
+          <b class="d3d-tval" data-d3d="elev">19.2°</b>
+        </div>
+        <div class="d3d-tile">
+          <span class="d3d-tlab">Slant range</span>
+          <b class="d3d-tval" data-d3d="range">842 km</b>
+        </div>
+        <div class="d3d-tile">
+          <span class="d3d-tlab">Orbit altitude</span>
+          <b class="d3d-tval" data-d3d="alt">340 km</b>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="d3d-explain" aria-labelledby="d3d-exp-h">
+  <h2 id="d3d-exp-h" class="sec">Why your phone doesn’t drop the call</h2>
+  <div class="d3d-exp-grid">
+    <article class="card d3d-card">
+      <p class="kicker">1 · The physics</p>
+      <h3>A 7.7 km/s phone mast bends the signal</h3>
+      <p>A normal mobile tower sits still on a hillside. A low-Earth-orbit satellite tears across the sky at roughly 27,500 km/h. Just like an ambulance siren rising as it approaches and dropping as it passes, a 1.9 GHz radio signal is squashed upward by more than <strong>+40 kHz</strong> on approach, snaps through zero right overhead, and stretches down below <strong>−40 kHz</strong> as it leaves.</p>
+    </article>
+    <article class="card d3d-card">
+      <p class="kicker">2 · How direct-to-cell solves it</p>
+      <h3>The satellite chases the frequency for you</h3>
+      <p>Everyday 4G and 5G smartphones were never designed to lock onto a tower moving at orbital speed — standard cellular receivers only tolerate tiny frequency errors from cars or trains. Instead, direct-to-cell satellites and ground gateways calculate the exact orbital geometry in real time and <strong>pre-compensate the Doppler shift</strong> per beam before the wave reaches your pocket, so your phone thinks it is talking to a stationary mast.</p>
+    </article>
+    <article class="card d3d-card">
+      <p class="kicker">3 · What’s real, what’s simplified</p>
+      <h3>Real spherical-Earth range rate, scaled visuals</h3>
+      <p>Every number in the HUD comes from exact circular-orbit spherical-Earth geometry and <code>Δf = −(v_los / c) · f₀</code> at 1.9 GHz, showing why a lower 340 km pass swings steeper than a 520 km pass and why a 25° low-horizon pass flattens the S-curve. Earth’s rotation, atmosphere, and your own walking speed are omitted; the 3D arc height and optional audio tone (mapped around 560 Hz) are scaled so you can see and hear the shift clearly.</p>
+    </article>
+  </div>
+</section>
