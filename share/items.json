@@ -2,18 +2,6 @@
  "_readme": "What scripts/render_share.py renders into share/<slug>/card.jpg. Written by build.py.",
  "items": [
   {
-   "slug": "l-starship-starlink-group-31-3-starship-flight-16",
-   "key": "0551ade0ad",
-   "kind": "flight",
-   "page": "launches/flight/?l=starship-starlink-group-31-3-starship-flight-16&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · Mon 21 Dec",
-   "title": "Starlink Group 31-3 (Starship Flight 16)",
-   "sub": "Starship V3",
-   "tag": "starlink"
-  },
-  {
    "slug": "l-falcon-9-block-5-starlink-group-15-21",
    "key": "cff83598c9",
    "kind": "flight",
@@ -178,6 +166,18 @@
    "layout": "wide",
    "kicker": "Launch · 2027",
    "title": "GEO-KOMPSAT-3",
+   "sub": "Falcon 9",
+   "tag": "other"
+  },
+  {
+   "slug": "l-falcon-9-block-5-chinggis-sat",
+   "key": "8123eb4b18",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-chinggis-sat&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · 2027",
+   "title": "Chinggis Sat",
    "sub": "Falcon 9",
    "tag": "other"
   },

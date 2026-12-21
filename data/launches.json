@@ -1,39 +1,8 @@
 {
- "fetched_at": "2026-12-21T21:30:59Z",
- "full_fetched_at": "2026-12-21T20:46:00Z",
+ "fetched_at": "2026-12-21T21:46:01Z",
+ "full_fetched_at": "2026-12-21T21:46:01Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
-  {
-   "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-   "slug": "starship-starlink-group-31-3-starship-flight-16",
-   "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "net": "2026-12-21T21:13:56Z",
-   "window_start": "2026-12-21T21:00:00Z",
-   "window_end": "2026-12-21T22:15:00Z",
-   "precision": "Second",
-   "status": "Launch in Flight",
-   "status_abbrev": "In Flight",
-   "provider": "SpaceX",
-   "rocket": "Starship V3",
-   "mission": "Starlink Group 31-3 (Starship Flight 16)",
-   "mission_type": "Communications",
-   "mission_description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "SpaceX"
-   ],
-   "pad": "Orbital Launch Pad 2",
-   "location": "SpaceX Starbase, TX, USA",
-   "tz": "America/Chicago",
-   "pad_lat": 25.99677,
-   "pad_lon": -97.15799,
-   "webcast_live": true,
-   "last_updated": "2026-12-21T21:23:02Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
-   "queries": [
-    "spacex"
-   ]
-  },
   {
    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
    "slug": "falcon-9-block-5-starlink-group-15-21",
@@ -3089,6 +3058,35 @@
    "webcast_live": false,
    "last_updated": "2026-12-18T14:18:08Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4c78e865-8f03-4f47-a081-b507da270d19/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "7d1736d2-56e0-43a2-8665-4daf5074e65b",
+   "slug": "falcon-heavy-astrobotic-3",
+   "name": "Falcon Heavy | Astrobotic-3",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon Heavy",
+   "mission": "Astrobotic-3",
+   "mission_type": "Robotic Exploration",
+   "mission_description": "Third Astrobotic lunar mission, details TBA.",
+   "orbit": "LO",
+   "mission_agencies": [],
+   "pad": "Launch Complex 39A",
+   "location": "Kennedy Space Center, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.60822681,
+   "pad_lon": -80.60428186,
+   "webcast_live": false,
+   "last_updated": "2026-04-06T13:01:31Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
    "queries": [
     "spacex"
    ]
