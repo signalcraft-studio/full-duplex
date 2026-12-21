@@ -162,7 +162,8 @@ def signal_block(root, surface, variant='full', heading_level=2, heading=None, i
             f'<a class=more href="{esc(SITE["archive_url"])}">Read past issues</a></p></div></section>')
 
 # ---------------------------------------------------------------- chrome
-NAV = [('index.html', 'Home'), ('tracker/index.html', 'Tracker'), ('check/index.html', 'Check my phone'), ('launches/index.html', 'Launches'), ('satellites/index.html', 'Satellites'), ('articles/index.html', 'Articles'), ('explainers/index.html', 'Explainers'), ('inner-signal/index.html', 'Inner Signal'), ('resources/index.html', 'Resources'), ('search/index.html', 'Search'), ('about/index.html', 'About')]
+# Tracker menu item opens /compare/ first (Sam, 21 Dec 2026); /tracker/ itself stays at its URL.
+NAV = [('index.html', 'Home'), ('compare/index.html', 'Tracker'), ('check/index.html', 'Check my phone'), ('launches/index.html', 'Launches'), ('satellites/index.html', 'Satellites'), ('articles/index.html', 'Articles'), ('explainers/index.html', 'Explainers'), ('inner-signal/index.html', 'Inner Signal'), ('resources/index.html', 'Resources'), ('search/index.html', 'Search'), ('about/index.html', 'About')]
 
 LOGO_MARK = ('<svg class=mark viewBox="254 250 516 516" width="44" height="44" aria-hidden="true" focusable="false">'
              '<g fill="none" stroke-width="32" stroke-linecap="round"><path d="M279 505A233 233 0 0 1 644.3 313.2" stroke="#00cfff"/><path d="M744.9 511.9A233 233 0 0 1 383.7 699.5" stroke="#fff"/></g><circle cx="423" cy="432" r="10" fill="#00cfff"/><path transform="translate(426 517.5) rotate(-15)" fill="#00cfff" fill-rule="evenodd" d="M-23.5 -57.5h47a5 5 0 0 1 5 5v105a5 5 0 0 1 -5 5h-47a5 5 0 0 1 -5 -5v-105a5 5 0 0 1 5 -5zM-8.5 -48h17.0a5.5 5.5 0 0 1 5.5 5.5v0.0a5.5 5.5 0 0 1 -5.5 5.5h-17.0a5.5 5.5 0 0 1 -5.5 -5.5v-0.0a5.5 5.5 0 0 1 5.5 -5.5z"/><g fill="#fff"><path d="M583 488h21l33 32-22 22-32-32z"/><path d="M620 492l20-21 15 14-21 22z"/><path d="M567 545l21-21 14 14-20 20z"/><circle cx="635" cy="541" r="8"/></g>' + '</svg>')  # logo A, approved by Sam 9 Nov 2026 (same as assets/logo.svg)
@@ -221,14 +222,14 @@ def nav_ico_branded(name, size=24):
     )
 _NAV_MORE = ''
 NAV_ICO = {
-    'index.html': 'home', 'tracker/index.html': 'tracker', 'check/index.html': 'check',
+    'index.html': 'home', 'compare/index.html': 'tracker', 'check/index.html': 'check',
     'launches/index.html': 'launches', 'articles/index.html': 'articles',
     'explainers/index.html': 'explainers', 'inner-signal/index.html': 'signal',
     'satellites/index.html': 'satellites', 'resources/index.html': 'resources',
     'search/index.html': 'search', 'about/index.html': 'about',
 }
 # Five most-used destinations on the phone tab bar; everything else (plus Get Signal) lives in More.
-NAV_TABS = ['index.html', 'tracker/index.html', 'check/index.html', 'launches/index.html', 'satellites/index.html']
+NAV_TABS = ['index.html', 'compare/index.html', 'check/index.html', 'launches/index.html', 'satellites/index.html']
 NAV_TAB_LABEL = {'check/index.html': 'Check'}
 def nav_href(root, h):
     """Folder-style href for a page path: 'check/index.html' -> '<root>check/', home -> the site root."""
@@ -237,7 +238,9 @@ def nav_href(root, h):
 
 def header(root, current):
     def link(h, t, label=None, branded=False):
-        cur = ' aria-current=page' if h == current else ''
+        # The Tracker menu item (now /compare/) stays highlighted on /compare/, /tracker/ and /tracker/<country>/.
+        active = h == current or (h == 'compare/index.html' and current == 'tracker/index.html')
+        cur = ' aria-current=page' if active else ''
         lab = label or t
         al = f' aria-label="{esc(t)}"' if label and label != t else ''
         ico = nav_ico_branded(NAV_ICO[h]) if branded else nav_ico(NAV_ICO[h])
@@ -2160,7 +2163,23 @@ def cmp_phones_cell(r, root):
         L = PHONES['lists'][key]
         href = f'{root}check/t-satellite/' if key == 'United States|T-Mobile' else f'{root}check/#{phone_anchor(key)}'
         return f'<a href="{href}">Official list</a> <span class=cmp-sub>(checked {human(L["checked"])})</span>'
-    return esc(CMP_PHONE_NOTES.get((r['country'], r['operator']), 'Not stated'))
+    note = CMP_PHONE_NOTES.get((r['country'], r['operator']), 'Not stated')
+    return f'<span class="cmp-b cmp-b-ns">{esc(note)}</span>' if note == 'Not stated' else esc(note)
+def cmp_badge(k, v):
+    """Pill styling for compare-table capability cells: short 'yes' values, 'No ...' values, Not stated, short prices."""
+    low = (v or '').strip().lower()
+    if v == 'Not stated':
+        return f'<span class="cmp-b cmp-b-ns">{esc(v)}</span>'
+    if k == 'price':
+        if low in ('no price published',) or len(v) <= 34:
+            return f'<span class="cmp-b cmp-b-price">{esc(v)}</span>'
+        return esc(v)
+    if low.startswith('no '):
+        return f'<span class="cmp-b cmp-b-no">{esc(v)}</span>' if len(v) <= 24 else f'<span class=cmp-no>{esc(v)}</span>'
+    if len(v) <= 26:
+        return f'<span class="cmp-b cmp-b-yes">{esc(v)}</span>'
+    return esc(v)
+
 def cmp_table(rows, root, caption):
     head = ('<thead><tr><th scope=col>Country</th><th scope=col>Network</th><th scope=col>Satellite partner</th>'
             + ''.join(f'<th scope=col>{lab}</th>' for _, lab in CMP_COLS)
@@ -2172,7 +2191,7 @@ def cmp_table(rows, root, caption):
         for k, lab in CMP_COLS:
             v = c.get(k, 'Not stated')
             cls = ' class=cmp-ns' if v == 'Not stated' else ''
-            tds += f'<td data-label="{lab}"{cls}>{esc(v)}</td>'
+            tds += f'<td data-label="{lab}"{cls}>{cmp_badge(k, v)}</td>'
         out.append(f'<tr><th scope=row data-label="Country">{_cmp_country(r, root)}</th>'
                    f'<td data-label="Network">{esc(r["operator"])}</td>'
                    f'<td data-label="Satellite partner">{esc(r["satellite"])}</td>'
@@ -2180,7 +2199,7 @@ def cmp_table(rows, root, caption):
                    f'<td data-label="Compatible phones">{cmp_phones_cell(r, root)}</td>'
                    f'<td data-label="Last checked">{esc(r["checked"])}</td>'
                    f'<td data-label="Source">{sources_html(r)}</td></tr>')
-    return (f'<div class=cmp-tw tabindex=0 role=region aria-label="{esc(caption)}"><table class=cmp-tbl><caption class=sr>{esc(caption)}</caption>'
+    return (f'<div class=cmp-tw tabindex=0 role=region aria-label="{esc(caption)}"><p class=cmp-scroll aria-hidden=true><span>Scroll sideways for every column</span><span class=cmp-scroll-arrow>→</span></p><table class=cmp-tbl><caption class=sr>{esc(caption)}</caption>'
             f'{head}<tbody>{"".join(out)}</tbody></table></div>')
 CMP_3D_FEATURED = [
     ('United States', 'T-Mobile', 'T-Mobile', 'US', '#e20074', '#ff6ec7'),
@@ -2319,9 +2338,11 @@ def compare_page():
     body = (f'<header class=page-head><p class=kicker>Compare · satellite to phone</p><h1>Compare satellite-to-phone services: what works where</h1>'
             f'<p class=lede>What each live satellite-to-phone service can actually do today: texts, apps and light data, calls through apps, native voice calls, emergency use and price, side by side. '
             f'{len(live)} live services, including {countries} countries with a live country service, taken from the <a href="{root}tracker/">Full Duplex tracker</a> (last checked {TRACK["last_checked"]}).</p>'
-            f'<p class=row-cta><a class="btn ghost" href="{root}check/">Check my phone</a><a class="btn ghost" href="{root}tracker/">Open the tracker</a></p></header>'
+            f'<div class=cmp-trk-cta><a class="btn cmp-trk-btn" href="{root}tracker/"><span>Open Full Duplex Tracker</span><span class=cmp-trk-sub>map &amp; all {len(ROWS)} services</span><span class=cmp-trk-arrow aria-hidden=true>→</span></a>'
+            f'<a class="btn ghost" href="{root}check/">Check my phone</a></div></header>'
             + cmp_3d_stage(live, root)
-            + f'<section aria-labelledby=live-h><h2 id=live-h>Live services, side by side</h2>'
+            + f'<section aria-labelledby=live-h><div class=cmp-sec-head><h2 id=live-h>Live services, side by side</h2>'
+            f'<a class="btn cmp-trk-btn cmp-trk-sm" href="{root}tracker/"><span>Open Full Duplex Tracker</span><span class=cmp-trk-sub>map &amp; all {len(ROWS)} services</span><span class=cmp-trk-arrow aria-hidden=true>→</span></a></div>'
             f'<p class=cmp-note><strong>Not stated</strong> means the sources we track don’t say either way; it does not mean “no”. '
             f'<strong>Calls through apps</strong> means calls made inside an app such as WhatsApp, which is different from a normal phone call (<strong>native voice</strong>). '
             f'On a wide screen, scroll the table sideways to see every column.</p>'
