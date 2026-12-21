@@ -19,7 +19,15 @@
      "url": "https://www.t-mobile.com/news/un-carrier/reaching-for-the-stars-with-t-satellite"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Texts incl. photos and audio (SMS/MMS/RCS), plus location sharing",
+    "apps": "Selected satellite-ready apps",
+    "app_calls": "WhatsApp voice chat on compatible phones",
+    "voice": "Not stated",
+    "emergency": "Text to 911",
+    "price": "Included on qualifying plans, or $10/month; open to other carriers’ customers"
+   }
   },
   {
    "country": "United States",
@@ -77,7 +85,15 @@
      "url": "https://www.cbc.ca/news/canada/toronto/rogers-launching-new-satellite-mobile-text-trial-1.7585401"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Texting",
+    "apps": "Selected apps: WhatsApp, Google Maps, AccuWeather, X, CalTopo",
+    "app_calls": "WhatsApp voice and video calls on some phones",
+    "voice": "Not stated",
+    "emergency": "Text-to-911",
+    "price": "Included with new Rogers 5G+ plans; other Rogers customers C$10/month for 12 months, then C$15; open to all Canadians at C$15/month"
+   }
   },
   {
    "country": "Canada",
@@ -119,7 +135,15 @@
      "url": "https://www.lightreading.com/satellite/virgin-media-o2-feels-highs-and-lows-of-starlink-in-wales"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Text messaging and location sharing",
+    "apps": "Supported apps such as WhatsApp, Messenger and maps (data-only service)",
+    "app_calls": "App-based voice and video work",
+    "voice": "No native voice calls",
+    "emergency": "No emergency calls; 999 texts can work if your phone is registered with the UK’s EmergencySMS service",
+    "price": "£3/month Bolt On (Pay Monthly, compatible phone), or included with Ultimate plans"
+   }
   },
   {
    "country": "United Kingdom",
@@ -161,7 +185,15 @@
      "url": "https://www.ookla.com/articles/d2d-comes-of-age-in-apac-2026"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Satellite texting",
+    "apps": "Data for selected apps (e.g. weather, maps)",
+    "app_calls": "WhatsApp voice calling",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Not stated"
+   }
   },
   {
    "country": "New Zealand",
@@ -184,7 +216,15 @@
      "url": "https://www.nzherald.co.nz/business/companies/telecommunications/spark-launches-starlink-satellite-to-mobile-some-get-it-free-some-have-to-pay/KC5ZOWGATJDYFPOGID6ZZ2NSNM/"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Texting",
+    "apps": "Data for selected apps: WhatsApp, Messenger, AccuWeather, Plan my Walk, Google Maps",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Included on eligible Consumer, SME and Enterprise plans (for consumers, Pay Monthly and prepaid plans from NZ$75); add-on from NZ$10 on other plans"
+   }
   },
   {
    "country": "New Zealand",
@@ -218,7 +258,15 @@
      "url": "https://newsroom.kddi.com/english/news/detail/kddi_nr-1129_4719.html"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Messaging",
+    "apps": "Data for SAT-enabled apps",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Not stated"
+   }
   },
   {
    "country": "Japan",
@@ -241,7 +289,15 @@
      "url": "https://www.ookla.com/articles/d2d-comes-of-age-in-apac-2026"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Text messaging and location sharing",
+    "apps": "Data for selected apps",
+    "app_calls": "Not stated",
+    "voice": "No voice calls",
+    "emergency": "Emergency alerts",
+    "price": "Free on eligible SoftBank/Y!mobile plans and on all docomo plans"
+   }
   },
   {
    "country": "Japan",
@@ -303,7 +359,15 @@
      "url": "https://www.telstra.com.au/business-enterprise/news-research/articles/how-telstra-satellite-is-helping-australian-businesses"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Satellite messaging",
+    "apps": "Select Satellite Apps, e.g. WhatsApp, iMessage, Google/Apple Maps, AllTrails, weather apps",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "No Triple Zero calls or texts",
+    "price": "Not stated"
+   }
   },
   {
    "country": "Australia",
@@ -349,7 +413,15 @@
      "url": "https://bworldonline.com/corporate/2026/06/30/759947/globe-launches-starlink-direct-to-cell-service-after-ntc-approval/"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Light data for messaging, maps and weather apps",
+    "app_calls": "Not stated",
+    "voice": "No calls yet",
+    "emergency": "Not stated",
+    "price": "₱99 (30 days) or ₱299 (90 days) for Globe Prepaid and TM; included in Platinum GPlan; free for up to 12 months on GPlan 1499 and up"
+   }
   },
   {
    "country": "Philippines",
@@ -384,7 +456,7 @@
    "operator": "Kyivstar",
    "satellite": "Starlink",
    "status": "live",
-   "services": "Launched 24 Nov 2025 with SMS at no extra charge (SMS billed under the normal tariff) for all ~15.5m Kyivstar 4G smartphone users, on Android and on iPhone 13 or newer with iOS 26.2+. Light data for Viber, WhatsApp and Google Maps nationwide since 16 Jun 2026 on 4G Android phones, with the Є зв'язок service (included in some tariffs or as an add-on); Kyiv Digital city app test access from 30 Nov 2026 (air-raid alerts, offline shelter maps, power-cut schedules). No voice calls yet.",
+   "services": "Launched 24 Nov 2025 with SMS at no extra charge (SMS billed under the normal tariff) for all ~15.5m Kyivstar 4G smartphone users, on Android and on iPhone 13 or newer with iOS 26.2+. Light data for Viber, WhatsApp and Google Maps nationwide since 16 Jun 2026 on 4G Android phones, with the Є зв'язок service (included in some tariffs or as an add-on); on 14 Dec 2026 Kyivstar opened Light Data test access for iPhone 13 or newer with iOS 27.3 or later (WhatsApp messages, photos and stickers, Apple Maps, Google Maps and Kyiv Digital notifications); Kyiv Digital city app test access from 30 Nov 2026 (air-raid alerts, offline shelter maps, power-cut schedules). No voice calls yet.",
    "sources": [
     {
      "label": "Provider",
@@ -405,9 +477,21 @@
     {
      "label": "Group",
      "url": "https://www.veon.com/newsroom/press-releases/in-less-than-one-year-starlink-mobile-connects-11-million-people-across-veons-three-high-growth-markets"
+    },
+    {
+     "label": "iPhone test",
+     "url": "https://hub.kyivstar.ua/articles/kiyivstar-rozshiryuye-mozhlivosti-starlink-direct-to-cell-koristuvachi-i-phone-zmozhut-testuvati-suputnikovu-peredachu-danih"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Light Data for Viber, WhatsApp and Google Maps on 4G Android phones; test access on iPhone 13 or newer (iOS 27.3 or later) for WhatsApp messages, photos and stickers, Apple Maps, Google Maps and Kyiv Digital notifications",
+    "app_calls": "Not stated",
+    "voice": "No voice calls yet",
+    "emergency": "Not stated",
+    "price": "SMS at no extra charge (billed under the normal tariff); Light Data included in some tariffs or via the Є зв’язок add-on"
+   }
   },
   {
    "country": "Chile",
@@ -426,7 +510,15 @@
      "url": "https://informacioncorporativa.entel.cl/comunicados-de-prensa/entel-amplia-su-servicio-con-starlink-d2c-y-ahora-incluye-aplicaciones-como-whatsapp-y-google-maps"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Data for selected apps: WhatsApp, Google Maps, AccuWeather, X",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Not stated"
+   }
   },
   {
    "country": "Peru",
@@ -441,7 +533,15 @@
      "url": "https://www.entel.pe/noticias/entel-starlink-conectividad-satelital-datos-whatsapp"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Data for selected apps: WhatsApp, Google Maps, X, AccuWeather, AllTrails",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Not stated"
+   }
   },
   {
    "country": "Switzerland",
@@ -506,7 +606,15 @@
      "url": "https://rcrwireless.com/20261029/networks/direct-to-device-orange-kyivstar"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Not stated",
+    "apps": "Standards-based NTN services (see source)",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Not stated"
+   }
   },
   {
    "country": "60 countries (contracts)",
@@ -540,7 +648,15 @@
      "url": "https://www.veon.com/newsroom/press-releases/veon-brings-starlinks-satellite-to-mobile-service-to-south-asia-with-banglalink-launch"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Not stated",
+    "apps": "Essential apps and location services",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Not stated"
+   }
   },
   {
    "country": "Kazakhstan",
@@ -567,7 +683,15 @@
      "url": "https://beeline.kz/ru/products/services/promo"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Mobile data with no fixed app list (messengers, maps, websites), up to 5 Mbit/s",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Free promo pack open to new connections until 31 Jan 2027; paid Starlink Family plan from 17,999 tenge/month"
+   }
   },
   {
    "country": "Uganda",
@@ -582,7 +706,15 @@
      "url": "https://ict.go.ug/media/news/airtel-uganda-launches-satellite-to-mobile-service-with-starlink-to-expand-connectivity"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Selected light-data apps (incl. WhatsApp)",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Not stated"
+   }
   },
   {
    "country": "DR Congo",
@@ -601,7 +733,15 @@
      "url": "https://techafricanews.com/2026/10/15/from-towers-to-satellites-what-airtels-starlink-rollouts-actually-change/"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Light-data apps incl. WhatsApp",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "30-day free trial via the MyAirtel app; needs an active Airtel data bundle or roaming"
+   }
   },
   {
    "country": "Kenya",
@@ -639,7 +779,15 @@
      "url": "https://www.nation.sc/articles/33579/airtel-seychelles-introduces-starlink-direct-to-cell-service"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Light-data apps such as WhatsApp and maps",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "No price published"
+   }
   },
   {
    "country": "Brazil",
@@ -662,7 +810,15 @@
      "url": "https://vivo.com.br/content/dam/vivo-sites/vivo-com-br/para-empresas/pdf/produtos-e-servicos/servicos-essenciais/ultrabanda-larga/vivo-empresas-satelite-termos-e-condicoes.pdf"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS, RCS",
+    "apps": "WhatsApp messages, iMessage, Google Messages, Google Maps, Apple Maps and the Vivo app",
+    "app_calls": "WhatsApp calls",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Free for 12 months for consumers and 3 months for business customers"
+   }
   },
   {
    "country": "Brazil",
@@ -712,7 +868,15 @@
      "url": "https://boutique.orange.fr/informations/message-satellite/"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS and location sharing",
+    "apps": "No data",
+    "app_calls": "Not stated",
+    "voice": "No voice",
+    "emergency": "Not stated",
+    "price": "Consumer option €5/month (free until 5 Jan 2027 if subscribed before 19 Nov 2026); Orange Business €5 excl. VAT/month per line"
+   }
   },
   {
    "country": "Saudi Arabia",
@@ -750,7 +914,15 @@
      "url": "https://teslanorth.com/2026/08/28/starlink-costa-rica-mobile/"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "Texts",
+    "apps": "WhatsApp (location, voice notes, messages), Google Maps and X",
+    "app_calls": "Not stated",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Included for postpaid customers; prepaid customers buy a satellite connectivity pack"
+   }
   },
   {
    "country": "Panama",
@@ -773,7 +945,15 @@
      "url": "https://teslanorth.com/2026/09/17/starlink-mobile-panama/"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "WhatsApp messages, and apps such as Google Maps and X",
+    "app_calls": "WhatsApp calls",
+    "voice": "Not stated",
+    "emergency": "Not stated",
+    "price": "Postpaid plans from US$26/month; prepaid pack introductory price US$5 for 30 days"
+   }
   },
   {
    "country": "Mongolia",
@@ -796,7 +976,15 @@
      "url": "https://teslanorth.com/2026/11/18/starlink-mobile-mongolia-mobispace-launch/"
     }
    ],
-   "checked": "14 Dec 2026"
+   "checked": "14 Dec 2026",
+   "caps": {
+    "texts": "SMS",
+    "apps": "Selected apps (WhatsApp, Telegram, Viber, iMessage, Messenger, Google/Apple Maps) at limited speeds",
+    "app_calls": "Not stated",
+    "voice": "No voice calls",
+    "emergency": "Not stated",
+    "price": "Free 30-day trial for activations from 16 Nov 2026 to 3 Jan 2027; standard price not published"
+   }
   },
   {
    "country": "Italy",

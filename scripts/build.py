@@ -279,7 +279,7 @@ def footer(root, sticky=True):
     return (f'<footer class=site><div class=wrap><div><a class=logo href="{root or './'}">{LOGO_MARK}Full<span>Duplex</span></a><p>Independent analysis of satellite-to-phone and mobile networks. Made in the UK.</p>'
             f'<p class=copy>© 2026 Full Duplex.</p></div>'
             f'<nav aria-label="Footer"><a href="{esc(sub_url("footer"))}">Subscribe to Signal</a><a href="https://x.com/{X}" target=_blank rel="noopener me">Follow @{X} on X</a>'
-            f'<a href="{root}start/">Start here</a><a href="{root}articles/">Articles</a><a href="{root}tracker/">Tracker</a><a href="{root}tracker/changes/">Tracker changes</a><a href="{root}launches/">Launches</a><a href="{root}explainers/">Starship explainers</a><a href="{root}journey/">What happens when you hit send</a><a href="{root}inner-signal/">Inner Signal</a><a href="{root}satellites/">Meet the satellites</a><a href="{root}check/">Can my phone connect?</a><a href="{root}glossary/">Glossary</a>'
+            f'<a href="{root}start/">Start here</a><a href="{root}articles/">Articles</a><a href="{root}tracker/">Tracker</a><a href="{root}compare/">Compare services</a><a href="{root}tracker/changes/">Tracker changes</a><a href="{root}launches/">Launches</a><a href="{root}explainers/">Starship explainers</a><a href="{root}journey/">What happens when you hit send</a><a href="{root}inner-signal/">Inner Signal</a><a href="{root}satellites/">Meet the satellites</a><a href="{root}check/">Can my phone connect?</a><a href="{root}glossary/">Glossary</a>'
             f'<a href="{root}play/constellation/">Constellation</a><a href="{root}search/">Search</a><a href="{root}feed.xml">RSS</a>'
             f'<a href="{root}resources/">Resources</a><a href="{root}about/">About</a><a href="{root}sponsor/">Partner with Full Duplex</a><a href="{root}privacy/">Privacy</a><a href="{root}disclosure/">Disclosure</a></nav></div></footer>{bar}{_NAV_MORE}')
 
@@ -554,11 +554,13 @@ def deal_cards(root=''):
     )
     tools = (f'<div class=t-tools><a class="btn ghost" href="{root}data/tracker.csv" download>Download CSV</a>'
              f'<a class="btn ghost" href="{root}data/tracker.json">JSON</a>'
-             f'<button type=button class="btn ghost" id=embed-open aria-expanded=false aria-controls=embed-panel>Embed</button>'
+             f'<a class="btn ghost" href="{root}compare/">Compare</a>'
+             f'<button type=button class="btn ghost" id=embed-open aria-expanded=false aria-controls=embed-panel>Embed this tracker</button>'
              + share_btn(f"Direct-to-cell tracker: {C['live']} live services, {C['trial']} trials, {C['announced']} announced. Country by country, with sources.", BASE + 'tracker/') +
              f'</div>{embed_panel}'
              f'<p class=cite><strong>Cite this tracker:</strong> Full Duplex, “Direct-to-cell tracker”, last checked {TRACK["last_checked"]}, {BASE}tracker/</p>'
-             f'<p class=cite>Tracker data: <a href="{SITE["data_license"]}" rel="license">CC BY 4.0</a>, credit Full Duplex.</p>')
+             f'<p class=cite>Tracker data: <a href="{SITE["data_license"]}" rel="license">CC BY 4.0</a>, credit Full Duplex.</p>'
+             f'<p class=cite>Writers and newsletters: embed the tracker or leaderboard, free with credit (CC BY 4.0).</p>')
     return (f'<section class=deals id=deals aria-labelledby=deals-h>'
             f'<div class=deals-head id=tbl-h><h2 id=deals-h>Every deal, with sources</h2>'
             f'<p class=deals-lede>One card for each operator and satellite partnership in the tracker. Status, services and dates are taken from the source on the card.</p></div>'
@@ -630,7 +632,7 @@ def build_changes():
                 r = k[x]; label = f"{r['country']}: {r['operator']} + {r['satellite']}"
                 if x not in prev: items.append({'type': 'added', 'status': r['status'], 'country': r['country'], 'text': f"Added {label} ({r['status']})."})
                 elif prev[x]['status'] != r['status']: items.append({'type': 'status', 'status': r['status'], 'country': r['country'], 'text': f"{label}: {prev[x]['status']} → {r['status']}."})
-                elif {a: b for a, b in prev[x].items() if a != 'checked'} != {a: b for a, b in r.items() if a != 'checked'}:
+                elif {a: b for a, b in prev[x].items() if a not in ('checked', 'caps')} != {a: b for a, b in r.items() if a not in ('checked', 'caps')}:
                     items.append({'type': 'updated', 'status': r['status'], 'country': r['country'], 'text': f"Updated details for {label}."})
             for x in prev:
                 if x not in k: r = prev[x]; items.append({'type': 'removed', 'status': r['status'], 'country': r['country'], 'text': f"Removed {r['country']}: {r['operator']} + {r['satellite']}."})
@@ -879,7 +881,7 @@ country_links = ''.join(f'<a class="cc s-{CLS[best(rs)]}" href="{country_slug(c)
 # only the table used to have. #tbl-h stays on the cards heading so old links still land.
 tbody = tbody.replace('<!--TRACKER-TABLE-->', '')
 tbody = re.sub(r'<span id=tracker-checked>.*?</span>', f"<span id=tracker-checked>{TRACK['last_checked']}</span>", tbody)
-tbody = tbody.replace('<h1>Direct-to-cell around the world</h1>', '<header class=page-head><p class=kicker>Tracker</p><h1>Direct-to-cell around the world</h1><p class=lede>Starlink Direct to Cell countries and other satellite-to-phone services, country by country.</p></header>' + stats_strip('../') + race_board('../'), 1)
+tbody = tbody.replace('<h1>Direct-to-cell around the world</h1>', '<header class=page-head><p class=kicker>Tracker</p><h1>Direct-to-cell around the world</h1><p class=lede>Starlink Direct to Cell countries and other satellite-to-phone services, country by country.</p><p class=cmp-link>What can each live service actually do? <a href="../compare/">Compare satellite-to-phone services side by side</a>: texts, apps, calls, emergency use and price.</p></header>' + stats_strip('../') + race_board('../'), 1)
 tbody = tbody.replace('</section><p class=note>Spotted a change?', '</section>' + signal_block('../', 'tracker', heading='Get told when this map changes',
     intro=f"{C['live']} live services, {NLIVE_C} countries, last checked {TRACK['last_checked']}. Signal is the Friday email when those numbers move.", label='Get told when this map changes') + deal_cards('../') + '<p class=note>Spotted a change?', 1)
 assert 'data-su="tracker"' in tbody, 'tracker: map section not found for the Signal block'
@@ -920,7 +922,9 @@ for c, rs in sorted(COUNTRIES.items()):
     body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="{root}tracker/">Tracker</a> <span aria-hidden=true>/</span> <span aria-current=page>{esc(c)}</span></nav>'
             f'<header class=page-head><p class=kicker>{esc(REGION.get(c, ""))} · {pill(b)}</p><h1>{esc(COUNTRY_H1.get(c, f'Satellite-to-phone in {the(c)}'))}</h1>'
             f'<p class=lede>{len(rs)} direct-to-cell partnership{"s" if len(rs) > 1 else ""} tracked in {esc(the(c))}: {parts}. Last checked {human(checked)}.</p>'
-            f'<p class=row-cta>{share_btn(f"Satellite-to-phone in {the(c)}: who is live, trialling or announced, with sources.", BASE + path[:-10])}<button type=button class="btn ghost copy-link" data-copy="{BASE}{path[:-10]}">Copy link</button><a class="btn ghost" href="{root}tracker/">All countries</a><a class="btn ghost" href="{root}check/?c={slug}">Check your phone in {esc(the(c))}</a></p></header>'
+            + ('<p class=lede>O2 Satellite runs on Starlink Direct to Cell, so a normal O2 phone can connect to a satellite where there is no mobile coverage.</p>' if c == 'United Kingdom' else '')
+            + ('<p class=cmp-link>Which phones work with T-Mobile T-Satellite? See the <a href="../../check/t-satellite/">T-Satellite compatible phones list</a>.</p>' if c == 'United States' else '')
+            + f'<p class=row-cta>{share_btn(f"Satellite-to-phone in {the(c)}: who is live, trialling or announced, with sources.", BASE + path[:-10])}<button type=button class="btn ghost copy-link" data-copy="{BASE}{path[:-10]}">Copy link</button><a class="btn ghost" href="{root}tracker/">All countries</a><a class="btn ghost" href="{root}check/?c={slug}">Check your phone in {esc(the(c))}</a></p></header>'
             f'{cards}<p class=note>Status reflects what the source says on the date checked. Multi-country services such as Skylo are listed on the <a href="{root}tracker/">main tracker</a>.</p>'
             f'<div class=cite-box><p class=cite><strong>Cite this page:</strong> Full Duplex, “Satellite-to-phone in {esc(the(c))}”, checked {human(checked)}, {BASE}{path[:-10]}</p>'
             f'<p class=cite>Tracker data: <a href="{SITE["data_license"]}" rel="license">CC BY 4.0</a>, credit Full Duplex.</p></div>'
@@ -2041,7 +2045,7 @@ PHONE_TABLE_OPEN = ['United States|T-Mobile', 'United Kingdom|Virgin Media O2', 
 def phone_anchor(key):
     country, operator = key.split('|', 1)
     return f'phones-{country_slug(country)}-{slugify(short_op(operator))}'
-def phone_table_card(root, key, L, heading=True):
+def phone_table_card(root, key, L, heading=True, check_base='./'):
     """One network's static compatibility table. heading=False when a <summary> already names the network."""
     labels = {m[0]: m[1] for m in PHONES['models']}
     order = [m[0] for m in PHONES['models'] if m[0] != 'unsure']
@@ -2068,7 +2072,7 @@ def phone_table_card(root, key, L, heading=True):
             f'{head}'
             f'<div class=ck-tw><table class=ph-tbl><thead><tr><th scope=col>Phone</th><th scope=col>Status</th><th scope=col>Notes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
             f'{extra}<p class=meta>{"Official list: " + srcs + " · " if srcs else ""}List checked {human(L["checked"])}. '
-            f'<a href="./?c={cs}&amp;o={os_}">Check {esc(name)} with your phone</a> · <a href="{root}tracker/{cs}/">Satellite-to-phone in {esc(the(country))}</a></p></section>')
+            f'<a href="{check_base}?c={cs}&amp;o={os_}">Check {esc(name)} with your phone</a> · <a href="{root}tracker/{cs}/">Satellite-to-phone in {esc(the(country))}</a></p></section>')
     return card, sum(1 for r in rows if 'Not listed' not in r)
 def phone_tables_html(root):
     """Static, crawlable compatibility tables for /check/, generated from src/phones.json (same data the interactive checker uses).
@@ -2105,6 +2109,7 @@ def check_page():
             f'<form id=chk class="card ck-form big" action="./" method=get data-chk data-ops="{esc(check_ops())}">{check_selects("ck", sorted(COUNTRIES), PHONES["models"])}<button class=btn type=submit>Check</button></form>'
             f'<div id=chk-out class=ck-out aria-live=polite></div>'
             f'<noscript><p class=note>The checker needs JavaScript. Every service is listed in the <a href="{root}tracker/">tracker</a>, with sources.</p></noscript>'
+            f'<p class=cmp-link>Using T-Mobile in the US? See <a href="t-satellite/">T-Satellite compatible phones: the full list</a>. Want to compare services? See <a href="../compare/">what each live satellite-to-phone service supports</a>.</p>'
             f'{phone_tables_html(root)}'
             f'<section class=ck-about aria-labelledby=ca-h><h2 id=ca-h>How the checker works</h2><ul>'
             f'<li>Network answers come straight from the <a href="{root}tracker/">Full Duplex tracker</a> (last checked {TRACK["last_checked"]}): {len(ROWS)} services in {NCOUNTRIES} countries.</li>'
@@ -2122,6 +2127,255 @@ def check_page():
          description='Check whether satellite-to-phone works on your network and phone: pick your country, network and handset for a plain-English answer with sources. No IMEI needed.',
          body=body, root=root, current='check/index.html', cls='is-check', jsonld=ld, scripts='<script defer src="../assets/check.js"></script>', lastmod=parse_human(TRACK['last_checked']), sources=['src/phones.json', 'data/tracker.json', 'assets/check.js'],
          search_text='Can my phone connect to a satellite? Phone checker by country, network and phone model. ' + ' '.join(f"{r['country']} {r['operator']}" for r in ROWS))
+
+
+# ---------------------------------------------------------------- compare page + T-Satellite phones page (preview, Dec 2026)
+def _cmp_country(r, root):
+    if r['iso_n3'] and r['country'] in COUNTRIES:
+        return f'<a href="{root}tracker/{country_slug(r["country"])}/">{esc(r["country"])}</a>'
+    return esc(r['country'])
+CMP_LISTS = {  # live rows that have an official phone list in src/phones.json
+    ('United States', 'T-Mobile'): 'United States|T-Mobile',
+    ('United Kingdom', 'Virgin Media O2'): 'United Kingdom|Virgin Media O2',
+    ('France', 'Orange'): 'France|Orange',
+    ('Australia', 'Telstra'): 'Australia|Telstra',
+    ('New Zealand', 'One NZ'): 'New Zealand|One NZ',
+    ('Japan', 'KDDI (au)'): 'Japan|KDDI (au)',
+    ('Peru', 'Entel'): 'Peru|Entel',
+}
+CMP_PHONE_NOTES = {  # only where the tracker row itself says something about handsets and there is no official list
+    ('Ukraine', 'Kyivstar'): 'SMS: Android and iPhone 13 or newer. Light Data: 4G Android; iPhone test access',
+    ('Philippines', 'Globe'): 'Compatible Android, iPhone and HarmonyOS LTE/4G/5G phones',
+    ('Kazakhstan', 'Beeline Kazakhstan (VEON)'): 'LTE Android phones for now',
+    ('DR Congo', 'Airtel DRC (Airtel Africa)'): 'Compatible LTE Android phones',
+    ('Panama', '+Móvil (Cable & Wireless Panamá)'): 'Android phones only so far',
+    ('Seychelles', 'Airtel Seychelles (Airtel Africa)'): 'No handset list published',
+    ('Bangladesh', 'Banglalink (VEON)'): 'Needs a 4G phone and Banglalink SIM',
+}
+CMP_COLS = [('texts', 'Texts (SMS/MMS/RCS)'), ('apps', 'Apps &amp; light data'), ('app_calls', 'Calls through apps'),
+            ('voice', 'Native voice'), ('emergency', 'Emergency'), ('price', 'Price')]
+def cmp_phones_cell(r, root):
+    key = CMP_LISTS.get((r['country'], r['operator']))
+    if key and key in PHONES['lists']:
+        L = PHONES['lists'][key]
+        href = f'{root}check/t-satellite/' if key == 'United States|T-Mobile' else f'{root}check/#{phone_anchor(key)}'
+        return f'<a href="{href}">Official list</a> <span class=cmp-sub>(checked {human(L["checked"])})</span>'
+    return esc(CMP_PHONE_NOTES.get((r['country'], r['operator']), 'Not stated'))
+def cmp_table(rows, root, caption):
+    head = ('<thead><tr><th scope=col>Country</th><th scope=col>Network</th><th scope=col>Satellite partner</th>'
+            + ''.join(f'<th scope=col>{lab}</th>' for _, lab in CMP_COLS)
+            + '<th scope=col>Compatible phones</th><th scope=col>Last checked</th><th scope=col>Source</th></tr></thead>')
+    out = []
+    for r in rows:
+        c = r.get('caps') or {}
+        tds = ''
+        for k, lab in CMP_COLS:
+            v = c.get(k, 'Not stated')
+            cls = ' class=cmp-ns' if v == 'Not stated' else ''
+            tds += f'<td data-label="{lab}"{cls}>{esc(v)}</td>'
+        out.append(f'<tr><th scope=row data-label="Country">{_cmp_country(r, root)}</th>'
+                   f'<td data-label="Network">{esc(r["operator"])}</td>'
+                   f'<td data-label="Satellite partner">{esc(r["satellite"])}</td>'
+                   f'{tds}'
+                   f'<td data-label="Compatible phones">{cmp_phones_cell(r, root)}</td>'
+                   f'<td data-label="Last checked">{esc(r["checked"])}</td>'
+                   f'<td data-label="Source">{sources_html(r)}</td></tr>')
+    return (f'<div class=cmp-tw tabindex=0 role=region aria-label="{esc(caption)}"><table class=cmp-tbl><caption class=sr>{esc(caption)}</caption>'
+            f'{head}<tbody>{"".join(out)}</tbody></table></div>')
+CMP_3D_FEATURED = [
+    ('United States', 'T-Mobile', 'T-Mobile', 'US', '#e20074', '#ff6ec7'),
+    ('United Kingdom', 'Virgin Media O2', 'O2', 'UK', '#0050ff', '#5ca4ff'),
+    ('Canada', 'Rogers', 'Rogers', 'CA', '#da291c', '#ff6e63'),
+    ('New Zealand', 'One NZ', 'One NZ', 'NZ', '#00c389', '#52f5c0'),
+    ('Ukraine', 'Kyivstar', 'Kyivstar', 'UA', '#00a8ff', '#6bd4ff'),
+    ('Australia', 'Telstra', 'Telstra', 'AU', '#ff6a00', '#ffa35c'),
+    ('France', 'Orange', 'Orange', 'FR', '#ff7900', '#ffb35c'),
+    ('Japan', 'KDDI (au)', 'KDDI (au)', 'JP', '#ff9e00', '#ffd266'),
+]
+def _cmp_bolt_on(key, val):
+    v = (val or '').strip()
+    if not v or v.lower() == 'not stated':
+        return False
+    low = v.lower()
+    if key == 'emergency':
+        # Active if emergency texting/911/999 EmergencySMS is supported; false for flat refusals like "No Triple Zero calls or texts"
+        if low.startswith('no triple zero') or low in ('no', 'none', 'not supported'):
+            return False
+        return ('911' in low) or ('999' in low) or ('emergencysms' in low) or ('alert' in low) or ('text' in low) or (not low.startswith('no '))
+    return not low.startswith('no ')
+
+def cmp_3d_stage(live, root):
+    by_key = {(r['country'], r['operator']): r for r in live}
+    items = []
+    for country, op, label, cc, col, acc in CMP_3D_FEATURED:
+        r = by_key.get((country, op))
+        if not r:
+            continue
+        c = r.get('caps') or {}
+        list_key = CMP_LISTS.get((country, op))
+        if list_key and list_key in PHONES['lists']:
+            if list_key == 'United States|T-Mobile':
+                phones_href = f'{root}check/t-satellite/'
+                phones_label = 'T-Satellite phone list'
+            else:
+                phones_href = f'{root}check/#{phone_anchor(list_key)}'
+                phones_label = f'{label} compatible phones'
+        else:
+            phones_href = f'{root}check/'
+            phones_label = 'Check your phone'
+        items.append({
+            'id': f'{country_slug(country)}-{label.lower().replace(" ", "-")}',
+            'name': label,
+            'operator': op,
+            'country': country,
+            'cc': cc,
+            'color': col,
+            'accent': acc,
+            'satellite': r['satellite'],
+            'checked': r['checked'],
+            'caps': {
+                'texts': c.get('texts', 'Not stated'),
+                'apps': c.get('apps', 'Not stated'),
+                'app_calls': c.get('app_calls', 'Not stated'),
+                'voice': c.get('voice', 'Not stated'),
+                'emergency': c.get('emergency', 'Not stated'),
+                'price': c.get('price', 'Not stated'),
+            },
+            'bolts': {
+                'texts': _cmp_bolt_on('texts', c.get('texts')),
+                'apps': _cmp_bolt_on('apps', c.get('apps')),
+                'app_calls': _cmp_bolt_on('app_calls', c.get('app_calls')),
+                'emergency': _cmp_bolt_on('emergency', c.get('emergency')),
+            },
+            'phones_href': phones_href,
+            'phones_label': phones_label,
+            'tracker_href': f'{root}tracker/{country_slug(country)}/',
+        })
+    if not items:
+        return ''
+    pills = ''.join(
+        f'<button type=button role=tab class="c3d-pill{" is-active" if i == 0 else ""}" '
+        f'aria-selected="{"true" if i == 0 else "false"}" style="--p-col:{it["color"]}">'
+        f'<span class=c3d-pdot aria-hidden=true></span>'
+        f'<span class=c3d-pname>{esc(it["name"])}</span>'
+        f'<span class=c3d-pcc>{esc(it["cc"])}</span></button>'
+        for i, it in enumerate(items)
+    )
+    first = items[0]
+    data_json = json.dumps(items, ensure_ascii=False).replace('</', '<\\/')
+    return (
+        f'<section id=cmp-3d class=c3d aria-labelledby=c3d-h style="--c3d-col:{first["color"]};--c3d-acc:{first["accent"]}">'
+        f'<div class=c3d-top>'
+        f'<div><p class=c3d-kicker>Interactive 3D carrier stage · live tracker data</p>'
+        f'<h2 id=c3d-h>Pick a carrier to see its satellite bolt-ons</h2></div>'
+        f'<p class=c3d-hint>Drag the stage to orbit · bolt-ons match the verified table below</p>'
+        f'</div>'
+        f'<div class=c3d-pills role=tablist aria-label="Featured live satellite-to-phone carriers">{pills}</div>'
+        f'<div class=c3d-grid>'
+        f'<div class=c3d-stage>'
+        f'<div class=c3d-stage-bg aria-hidden=true></div>'
+        f'<div class=c3d-canvas-wrap aria-hidden=true></div>'
+        f'<div class=c3d-legend aria-hidden=true>'
+        f'<span><i style="background:#38bdf8"></i>Texts</span>'
+        f'<span><i style="background:#60a5fa"></i>Apps</span>'
+        f'<span><i style="background:#c084fc"></i>App calls</span>'
+        f'<span><i style="background:#f59e0b"></i>Emergency</span>'
+        f'</div>'
+        f'</div>'
+        f'<aside class=c3d-hud aria-live=polite>'
+        f'<div class=c3d-hud-head>'
+        f'<div><span class=c3d-country data-c3d="country">{esc(first["country"])}</span>'
+        f'<h3 class=c3d-title data-c3d="title">{esc(first["name"])}</h3></div>'
+        f'<span class="c3d-sat-pill is-starlink" data-c3d="sat">{esc(first["satellite"])} orbital ring</span>'
+        f'</div>'
+        f'<div class=c3d-count-bar><span class=c3d-count data-c3d="count">4 of 4 bolt-ons active</span>'
+        f'<span class=c3d-checked data-c3d="checked">Checked {esc(first["checked"])}</span></div>'
+        f'<ul class=c3d-bolts data-c3d="bolts"></ul>'
+        f'<div class=c3d-meta-box>'
+        f'<div><span class=c3d-mlab>Price</span><p class=c3d-mval data-c3d="price">{esc(first["caps"]["price"])}</p></div>'
+        f'<div><span class=c3d-mlab>Native voice</span><p class=c3d-mval data-c3d="voice">{esc(first["caps"]["voice"])}</p></div>'
+        f'</div>'
+        f'<div class=c3d-actions>'
+        f'<a class="btn c3d-cta" data-c3d="phones" href="{first["phones_href"]}">{esc(first["phones_label"])}</a>'
+        f'<a class="btn ghost" data-c3d="tracker" href="{first["tracker_href"]}">{esc(first["country"])} tracker</a>'
+        f'</div>'
+        f'</aside>'
+        f'</div>'
+        f'<script id=cmp-3d-data type="application/json">{data_json}</script>'
+        f'</section>'
+    )
+
+def compare_page():
+    root = '../'; path = 'compare/index.html'; url = BASE + 'compare/'
+    live = [r for r in ROWS if r['status'] == 'live']
+    trials = [r for r in ROWS if r['status'] == 'trial']
+    missing = [f"{r['country']} / {r['operator']}" for r in live if not r.get('caps')]
+    assert not missing, f'compare: live rows without caps: {missing}'
+    countries = len({r['country'] for r in live if r['iso_n3']})
+    trial_rows = ''.join(
+        f'<tr><th scope=row data-label="Country">{_cmp_country(r, root)}</th><td data-label="Network">{esc(r["operator"])}</td>'
+        f'<td data-label="Satellite partner">{esc(r["satellite"])}</td><td data-label="Where it stands">{r["services"]}</td>'
+        f'<td data-label="Source">{sources_html(r)}</td></tr>' for r in trials)
+    body = (f'<header class=page-head><p class=kicker>Compare · satellite to phone</p><h1>Compare satellite-to-phone services: what works where</h1>'
+            f'<p class=lede>What each live satellite-to-phone service can actually do today: texts, apps and light data, calls through apps, native voice calls, emergency use and price, side by side. '
+            f'{len(live)} live services, including {countries} countries with a live country service, taken from the <a href="{root}tracker/">Full Duplex tracker</a> (last checked {TRACK["last_checked"]}).</p>'
+            f'<p class=row-cta><a class="btn ghost" href="{root}check/">Check my phone</a><a class="btn ghost" href="{root}tracker/">Open the tracker</a></p></header>'
+            + cmp_3d_stage(live, root)
+            + f'<section aria-labelledby=live-h><h2 id=live-h>Live services, side by side</h2>'
+            f'<p class=cmp-note><strong>Not stated</strong> means the sources we track don’t say either way; it does not mean “no”. '
+            f'<strong>Calls through apps</strong> means calls made inside an app such as WhatsApp, which is different from a normal phone call (<strong>native voice</strong>). '
+            f'On a wide screen, scroll the table sideways to see every column.</p>'
+            f'{cmp_table(live, root, "Live satellite-to-phone services compared")}'
+            f'<p class=cite>Tracker data: <a href="{SITE["data_license"]}" rel="license">CC BY 4.0</a>, credit Full Duplex. Always check your network’s own page before you pay for anything.</p></section>'
+            f'<details class=cmp-trials><summary><span>Trials: not yet available to customers ({len(trials)})</span></summary>'
+            f'<p class=cmp-note>These partnerships are testing satellite-to-phone service. None is a service you can buy yet.</p>'
+            f'<div class=cmp-tw tabindex=0 role=region aria-label="Satellite-to-phone trials"><table class="cmp-tbl cmp-trial-tbl"><caption class=sr>Satellite-to-phone trials</caption>'
+            f'<thead><tr><th scope=col>Country</th><th scope=col>Network</th><th scope=col>Satellite partner</th><th scope=col>Where it stands</th><th scope=col>Source</th></tr></thead>'
+            f'<tbody>{trial_rows}</tbody></table></div></details>'
+            + signal_block(root, 'compare', heading='Get told when a service changes', intro='Signal covers new launches, trials and status changes every week, country by country, with the sources.'))
+    desc = 'Compare live satellite-to-phone services side by side: texts, apps, calls, emergency use, price and compatible phones, by country and network, with sources.'
+    ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Compare satellite-to-phone services: what works where', 'url': url,
+           'description': desc, 'inLanguage': 'en-GB', 'publisher': PUBLISHER, 'dateModified': parse_human(TRACK['last_checked'])},
+          crumbs([('Home', ''), ('Tracker', 'tracker/'), ('Compare services', 'compare/')])]
+    page(og=('Compare', 'Satellite-to-phone services compared', [(f'{len(live)} live services', OGC['live']), ('Side by side', OGC['cyan'])]),
+         path=path, title='Compare satellite-to-phone services', full_title='Compare satellite-to-phone: what works where | Full Duplex',
+         description=desc, body=body, root=root, current='tracker/index.html', jsonld=ld, lastmod=parse_human(TRACK['last_checked']),
+         scripts='<script type="module" src="../assets/compare-3d.js"></script>',
+         sources=['scripts/build.py', 'data/tracker.json', 'src/phones.json', 'assets/compare-3d.js'],
+         search_text='Compare satellite-to-phone services side by side: what each live service supports, texts, apps, calls, emergency, price. ' + ' '.join(f"{r['country']} {r['operator']}" for r in live))
+compare_page()
+
+def t_satellite_phones_page():
+    root = '../../'; path = 'check/t-satellite/index.html'; url = BASE + 'check/t-satellite/'
+    key = 'United States|T-Mobile'; L = PHONES['lists'][key]
+    us = next(r for r in ROWS if r['country'] == 'United States' and r['operator'] == 'T-Mobile')
+    card = phone_table_card(root, key, L, check_base='../')[0]
+    labels = {m[0]: m[1] for m in PHONES['models']}
+    body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="{root}check/">Check my phone</a> <span aria-hidden=true>/</span> <span aria-current=page>T-Satellite compatible phones</span></nav>'
+            f'<header class=page-head><p class=kicker>Phone list · T-Mobile T-Satellite</p><h1>T-Satellite compatible phones: the full list</h1>'
+            f'<p class=lede>Which phones work with T-Mobile’s T-Satellite, the Starlink-powered satellite service in the US, and what each one can do: texts, picture messages and app data, or texts only.</p>'
+            f'<p class=row-cta><a class="btn" href="../?c=united-states&amp;o=t-mobile">Check your phone with T-Mobile picked</a><a class="btn ghost" href="{root}tracker/united-states/">Satellite-to-phone in the US</a></p></header>'
+            f'<section class=tsat-about aria-labelledby=ts-what><h2 id=ts-what>What T-Satellite does, and what it costs</h2><p>{us["services"]}.</p>'
+            f'<p class=meta>Sources: {sources_html(us)} · Tracker row last checked {esc(us["checked"])}</p></section>'
+            f'<section aria-labelledby=ts-list><h2 id=ts-list>T-Mobile’s T-Satellite phone list</h2>'
+            f'<p>This is the same list the <a href="../">phone checker</a> uses. <strong>Works</strong> means the phone is on the list for texts, picture messages and app data; <strong>partly</strong> means only some features work, or only some models in that group are listed. '
+            f'T-Mobile’s support page asks customers to check their own phone’s eligibility in the T-Life app or with T-Mobile’s IMEI checker, so confirm your exact model there. Our list was last checked against T-Mobile’s page on {human(L["checked"])}.</p>'
+            f'{card}</section>'
+            f'<section aria-labelledby=ts-next><h2 id=ts-next>Related</h2><ul>'
+            f'<li><a href="{root}tracker/united-states/">T-Mobile T-Satellite and satellite-to-phone in the United States</a>: current status, with sources.</li>'
+            f'<li><a href="{root}articles/t-satellite-reality-check/">T-Satellite a year on: lifeline, not a replacement</a>: how the service has done since launch.</li>'
+            f'<li><a href="{root}compare/">Compare satellite-to-phone services</a>: what each live service supports, side by side.</li>'
+            f'<li><a href="../#pl-h">Phone lists for other networks</a> on the phone checker.</li></ul></section>'
+            + signal_block(root, 't-satellite-phones', heading='Get told when phone lists change', intro='Signal covers new launches, trials and status changes every week, country by country, with the sources.'))
+    desc = 'T-Satellite compatible phones: which iPhone, Pixel and Galaxy models work with T-Mobile’s satellite service, what each can do, and what it costs.'
+    ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'T-Satellite compatible phones: the full list', 'url': url,
+           'description': desc, 'inLanguage': 'en-GB', 'publisher': PUBLISHER, 'dateModified': L['checked']},
+          crumbs([('Home', ''), ('Phone checker', 'check/'), ('T-Satellite compatible phones', 'check/t-satellite/')])]
+    page(og=('Phone list', 'T-Satellite compatible phones'), path=path, title='T-Satellite compatible phones',
+         full_title='T-Satellite compatible phones: full list | Full Duplex', description=desc, body=body, root=root, current='check/index.html',
+         jsonld=ld, lastmod=L['checked'], sources=['scripts/build.py', 'src/phones.json', 'data/tracker.json'],
+         search_text='T-Satellite compatible phones list. Which phones work with T-Mobile T-Satellite. ' + ' '.join(labels[m] for m in list(L.get('yes', {})) + list(L.get('part', {}))))
+t_satellite_phones_page()
 
 def glossary_page():
     root = '../'; terms = sorted(GLOSS['terms'], key=lambda t: t['term'].lower())
@@ -2448,6 +2702,40 @@ def story_data():
             'tot': {'live': C['live'], 'cty': NLIVE_C, 'sats': SAT_TOTAL, 'trk': TRACK['last_checked'], 'sat': sat_date_text()}}
 def story_step(k, h, p, extra=''):
     return f'<div class=st-step data-s="{k}"><div class=st-card><h2>{h}</h2><p>{p}</p>{extra}</div></div>'
+def hero_3d():
+    """Standalone 3D orbital stage hero (assets/hero-3d.js + Three.js) with dark frosted-glass HUD powered by real tracker/site data."""
+    lede = HOME_DECK or 'Satellites that connect straight to ordinary phones are going up every month. Here’s who’s live, who’s testing, and what it really does.'
+    iss = SITE['issues'][0]
+    iss_num = int(iss['no'])
+    return (
+        f'<section id=hero-3d class=h3d aria-labelledby=h3d-h>'
+        f'<div class=h3d-bg aria-hidden=true></div>'
+        f'<div class=h3d-canvas-wrap aria-hidden=true></div>'
+        f'<div class=h3d-inner>'
+        f'<div class=h3d-copy>'
+        f'<div class=h3d-pills>'
+        f'<span class=h3d-pill><span class=h3d-dot aria-hidden=true></span>ORBITAL LINK · LIVE</span>'
+        f'<span class=h3d-hint aria-hidden=true>DRAG TO ORBIT</span>'
+        f'</div>'
+        f'<h1 id=h3d-h>{esc(HOME_H1)}</h1>'
+        f'<p class=h3d-lede>{esc(lede)}</p>'
+        f'<p class=h3d-cta>'
+        f'<a class="btn h3d-primary" href="check/">Check my phone</a>'
+        f'<a class="btn h3d-ghost" href="tracker/">Open the tracker</a>'
+        f'</p>'
+        f'<div class=h3d-byline><span class=hr-av aria-hidden=true>SB</span>'
+        f'<p><strong>Plain English from a network insider.</strong> By <a href="about/">{esc(SITE["author"])}</a>, 13+ years in mobile networks (GSM).</p></div>'
+        f'</div>'
+        f'<div class=h3d-hud role=region aria-label="Live Full Duplex telemetry">'
+        f'<a class="h3d-card h3d-c-cyan" href="tracker/"><span class=h3d-k>LIVE SERVICES</span><b class=h3d-v data-count="{C["live"]}">{C["live"]}</b><span class=h3d-s>across {NLIVE_C} countries</span></a>'
+        f'<a class="h3d-card h3d-c-amber" href="tracker/"><span class=h3d-k>TRIALS TRACKED</span><b class=h3d-v data-count="{C["trial"]}">{C["trial"]}</b><span class=h3d-s>active field tests</span></a>'
+        f'<a class="h3d-card h3d-c-violet" href="satellites/"><span class=h3d-k>PHONE SATELLITES</span><b class=h3d-v data-count="{SAT_TOTAL}">{SAT_TOTAL:,}</b><span class=h3d-s>direct-to-cell in orbit</span></a>'
+        f'<a class="h3d-card h3d-c-live" href="{esc(iss["url"])}" rel=noopener><span class=h3d-k>LATEST SIGNAL</span><b class=h3d-v data-count="{iss_num}" data-prefix="#" data-pad="3">#{esc(iss["no"])}</b><span class=h3d-s>{human(iss["date"], False)} · weekly</span></a>'
+        f'</div>'
+        f'<div class=h3d-foot><p class=h3d-meta>{totals_source_html()}</p><span class=h3d-scroll aria-hidden=true>Scroll to explore ↓</span></div>'
+        f'</div></section>'
+    )
+
 def story():
     """Returns (part 1, part 2). Part 1: hero + phone + mast + satellite. Part 2: race + leaderboard + today."""
     D = story_data(); race = jdata('data/race.json')
@@ -2474,9 +2762,9 @@ def story():
           ('today', 'Where it stands today.', f'<b>{C["live"]}</b> live services in <b>{NLIVE_C}</b> countries, and <b>{SAT_TOTAL:,}</b> satellites overhead. Is your phone one of them? <span class=st-dates>{totals_source_html()}</span>')]
     ms_list = ''.join(f'<li><time datetime="{m[0]}">{human(m[0])}</time> {esc(m[1])} <a href="{esc(m[2])}">Source</a></li>' for m in D['ms'])
     data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    part1 = (f'<section class=story aria-labelledby=st-h><script type=application/json id=story-data>{data}</script>'
+    part1 = (f'<section class=story aria-label="How satellite-to-phone works"><script type=application/json id=story-data>{data}</script>'
              f'<div class=st-wrap><figure class=st-fig><canvas aria-hidden=true></canvas></figure>'
-             f'<div class=st-steps>{hero}{"".join(story_step(*x) for x in p1)}</div></div></section>')
+             f'<div class=st-steps>{"".join(story_step(*x) for x in p1)}</div></div></section>')
     part2 = (f'<section class="story st-2" aria-label="The race, who’s ahead and today’s totals">'
              f'<div class=st-wrap><figure class=st-fig><canvas role=img aria-label="{esc(race_alt)}"></canvas>'
              f'<div class=st-rw hidden><div class=st-rctl role="toolbar" aria-label="Race animation controls"><button type=button class=st-rbtn data-act=play aria-label="Play the race" aria-pressed=false>Play</button><button type=button class=st-rbtn data-act=pause aria-label="Pause the race" aria-pressed=false>Pause</button><button type=button class=st-rbtn data-act=replay aria-label="Replay the race from the start">Replay</button></div><label for=st-range>Rewind</label><input id=st-range type=range min=0 max=100 value=100 aria-describedby=st-ms><p id=st-ms class=st-ms aria-live=polite></p></div></figure>'
@@ -2498,7 +2786,7 @@ def globe_tile():
 # ---------------------------------------------------------------- home
 feat, rest = arts[0], arts[1:]
 ST1, ST2 = story()
-home = (launch_day() + ST1 + orbital_scene() + globe_tile() + ST2
+home = (launch_day() + hero_3d() + ST1 + orbital_scene() + globe_tile() + ST2
         + weekly_strip()
         + dash()
         + signal_latest()
@@ -2519,7 +2807,7 @@ ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Full Duple
 page(og=('Full Duplex', HOME_H1, [(f"{C['live']} live services", OGC['live']), (f'{NLIVE_C} countries', OGC['cyan']), ('Weekly briefing: Signal', OGC['muted'])]), path='index.html', title='Satellite-to-phone and the future of mobile', full_title='Satellite-to-phone and the future of mobile | Full Duplex',
      description=SITE['home_description'], body=home, current='index.html', jsonld=ld, cls='is-home',
      head_extra="<meta name='impact-site-verification' value='129cb172-d554-4bf7-90f2-92a71d514675'>",
-     scripts='<script defer src="assets/story.js"></script><script defer src="assets/orbital.js"></script><script defer src="assets/launches.js"></script>', lastmod=max(a.get('updated', a['published']) for a in arts), sources=['scripts/build.py', 'src/site.json', 'data/tracker.json', 'data/launches.json', 'data/race.json', 'data/constellations.json', 'data/refresh.json', 'data/milestones.json', 'assets/story.js', 'assets/orbital.js', 'src/pages/inner-signal.html', 'src/pages/start.html'], search=False)
+     scripts='<script type="module" src="assets/hero-3d.js"></script><script defer src="assets/story.js"></script><script defer src="assets/orbital.js"></script><script defer src="assets/launches.js"></script>', lastmod=max(a.get('updated', a['published']) for a in arts), sources=['scripts/build.py', 'src/site.json', 'data/tracker.json', 'data/launches.json', 'data/race.json', 'data/constellations.json', 'data/refresh.json', 'data/milestones.json', 'assets/story.js', 'assets/orbital.js', 'src/pages/inner-signal.html', 'src/pages/start.html'], search=False)
 
 # ---------------------------------------------------------------- legacy .html addresses (moved to folder-style URLs, Dec 2026)
 # GitHub Pages cannot send a server 301, so every old <name>.html address stays as a small stub: noindex, canonical to the new

@@ -10,7 +10,7 @@
   "articles/how-phone-talks-to-satellite/index.html": {"title": "How does a phone connect to a satellite? | Full Duplex"},
   "articles/o2-satellite-uk/index.html": {"title": "O2 Satellite UK: phones, abroad and planes | Full Duplex",
                                     "description": "O2 Satellite UK explained: which phones work, how to activate it, the £3 Bolt On, and whether it works abroad or on planes."},
-  "articles/roaming-vs-esim-vs-satellite/index.html": {"title": "Roaming vs travel eSIM vs satellite abroad | Full Duplex"},
+  "articles/roaming-vs-esim-vs-satellite/index.html": {"title": "Roaming vs eSIM vs satellite: costs abroad | Full Duplex"},
   "articles/t-satellite-reality-check/index.html": {"title": "T-Mobile T-Satellite review, a year on | Full Duplex"},
   "articles/uk-d2d-race/index.html": {"title": "Starlink vs AST SpaceMobile in the UK | Full Duplex"},
   "articles/where-satellite-phones-are-used/index.html": {"title": "Where phones use satellites: Opensignal map | Full Duplex"},
@@ -36,6 +36,6 @@
   "tracker/index.html": {"title": "Starlink Direct to Cell countries: tracker | Full Duplex"},
   "tracker/changes/index.html": {"title": "Satellite-to-phone tracker change log | Full Duplex"},
   "tracker/united-states/index.html": {"title": "T-Mobile T-Satellite and US satellite-to-phone | Full Duplex"},
-  "tracker/united-kingdom/index.html": {"title": "O2 Satellite UK: satellite-to-phone tracker | Full Duplex"}
+  "tracker/united-kingdom/index.html": {"title": "O2 Satellite UK: Starlink Direct to Cell | Full Duplex"}
  }
 }
