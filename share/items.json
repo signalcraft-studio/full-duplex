@@ -195,12 +195,12 @@
   },
   {
    "slug": "orbit-view",
-   "key": "c24616ed9e",
+   "key": "a2fb325ef2",
    "kind": "canvas",
    "page": "launches/?nowelcome",
    "sel": "#orbitview",
    "layout": "square",
-   "kicker": "Orbit view · 9 Nov 2026 (AST); others 20 Dec",
+   "kicker": "Orbit view · 9 Nov 2026 (AST); others 14 Dec",
    "title": "688 satellites that can talk to your phone",
    "sub": "One dot = one satellite",
    "chips": [

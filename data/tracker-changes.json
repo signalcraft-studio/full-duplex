@@ -1,5 +1,35 @@
 [
  {
+  "date": "2026-12-21",
+  "commit": "working-tree",
+  "items": [
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "United States",
+    "text": "Updated details for United States: AT&T + AST SpaceMobile."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Spain",
+    "text": "Updated details for Spain: Orange España (formerly MasOrange) + Starlink."
+   },
+   {
+    "type": "updated",
+    "status": "live",
+    "country": "41 countries",
+    "text": "Updated details for 41 countries: Various MNOs, MVNOs and device partners + Skylo."
+   },
+   {
+    "type": "updated",
+    "status": "trial",
+    "country": "Zambia",
+    "text": "Updated details for Zambia: MTN Zambia + Starlink."
+   }
+  ]
+ },
+ {
   "date": "2026-12-20",
   "commit": "7e67cfbbe5746c2d90ea9fc7ca814b03d7eedaeb",
   "items": [

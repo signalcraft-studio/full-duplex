@@ -1,6 +1,6 @@
 {
  "_readme": "Phone compatibility for /check/. Only official, sourced lists. A model is never marked compatible unless the operator's (or Apple's/Google's) own page lists it. Anything not covered here shows 'check with your network'. No IMEI input, nothing is sent anywhere: the checker runs in the browser.",
- "checked": "2026-12-07",
+ "checked": "2026-12-21",
  "models": [
   [
    "iphone-18",
@@ -163,7 +163,7 @@
   "United Kingdom|Virgin Media O2": {
    "label": "O2’s list of phones that work with O2 Satellite",
    "url": "https://www.o2.co.uk/help/products-and-services/offers-and-extras/o2-satellite",
-   "checked": "2026-12-07",
+   "checked": "2026-12-21",
    "yes": {
     "iphone-18": "Listed",
     "iphone-17": "Listed",
@@ -193,7 +193,7 @@
   "France|Orange": {
    "label": "Orange Message Satellite (tracker source)",
    "from_tracker": true,
-   "checked": "2026-12-07",
+   "checked": "2026-12-21",
    "only": true,
    "yes": {
     "pixel-11": "Texts and location sharing",
@@ -205,7 +205,7 @@
   "Australia|Telstra": {
    "label": "Telstra Select Satellite Apps (tracker source)",
    "from_tracker": true,
-   "checked": "2026-12-07",
+   "checked": "2026-12-21",
    "yes": {
     "iphone-18": "Satellite messaging and Select Satellite Apps",
     "iphone-17": "Satellite messaging and Select Satellite Apps",
@@ -224,7 +224,7 @@
   "New Zealand|One NZ": {
    "label": "One NZ’s list of phones eligible for One NZ Satellite",
    "url": "https://one.nz/faq/one-nz-satellite-frequently-asked-questions#eligibility",
-   "checked": "2026-12-17",
+   "checked": "2026-12-21",
    "only": true,
    "yes": {
     "iphone-18": "Satellite TXT, MMS and iMessage, plus data on select apps",
@@ -253,7 +253,7 @@
   "Japan|KDDI (au)": {
    "label": "au’s au Starlink Direct compatible device list",
    "url": "https://www.au.com/mobile/service/starlink-direct/enabled-device/",
-   "checked": "2026-12-17",
+   "checked": "2026-12-21",
    "yes": {
     "iphone-18": "Satellite data and messaging",
     "iphone-duo": "Satellite data and messaging",
