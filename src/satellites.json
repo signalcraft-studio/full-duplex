@@ -1,6 +1,6 @@
 {
  "_readme": "Content for /satellites/ ('Meet the satellites') and the static payload-card pictures + 'card' stats on /launches/ (the 'card' values restate the sourced facts above). Every fact needs a source key from 'sources'. Counts are NOT stored here: they are read from data/constellations.json (count_id) so there is one sourced number per network. Write TBC rather than guess. Illustrations are drawn in code (scripts/satviz.py) from public descriptions: preview only until Sam approves.",
- "checked": "2026-12-07",
+ "checked": "2026-12-21",
  "sources": {
   "starlink-mobile": [
    "Starlink Mobile (SpaceX), accessed 13 Nov 2026",
@@ -145,6 +145,10 @@
   "elveo-smart": [
    "Elveo Mobile, 23 Nov 2026 (Smart / PLDT trial in the Philippines)",
    "https://www.elveo.com/news/smart-and-elveo-mobile-successfully-test-direct-to-device-satellite-connectivity-on-key-philippine-sea-route"
+  ],
+  "elveo-via": [
+   "Via Satellite, 10 Dec 2026 (Elveo CEO interview)",
+   "https://www.satellitetoday.com/connectivity/2026/12/10/elveo-ceo-potarazu-contiguous-spectrum-and-lower-costs-set-us-apart-in-d2d/"
   ]
  },
  "families": [
@@ -456,6 +460,7 @@
      "k": "Who it works with",
      "v": "57 contracts with mobile networks, with market access into 60 countries (Elveo CEO, Dec 2026). Elveo is testing with ten operators.",
      "s": [
+      "elveo-via",
       "lr-elveo"
      ]
     }
