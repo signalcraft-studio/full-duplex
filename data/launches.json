@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T20:46:00Z",
+ "fetched_at": "2026-12-21T21:16:01Z",
  "full_fetched_at": "2026-12-21T20:46:00Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
@@ -7,12 +7,12 @@
    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
    "slug": "starship-starlink-group-31-3-starship-flight-16",
    "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "net": "2026-12-21T21:10:35Z",
+   "net": "2026-12-21T21:14:00Z",
    "window_start": "2026-12-21T21:00:00Z",
    "window_end": "2026-12-21T22:15:00Z",
-   "precision": "Second",
-   "status": "Go for Launch",
-   "status_abbrev": "Go",
+   "precision": "Minute",
+   "status": "Launch in Flight",
+   "status_abbrev": "In Flight",
    "provider": "SpaceX",
    "rocket": "Starship V3",
    "mission": "Starlink Group 31-3 (Starship Flight 16)",
@@ -28,7 +28,7 @@
    "pad_lat": 25.99677,
    "pad_lon": -97.15799,
    "webcast_live": true,
-   "last_updated": "2026-12-21T20:27:18Z",
+   "last_updated": "2026-12-21T21:14:20Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
    "queries": [
     "spacex"
