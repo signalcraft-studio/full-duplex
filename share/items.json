@@ -235,14 +235,14 @@
   },
   {
    "slug": "flight-globe",
-   "key": "a4991b3200",
+   "key": "1f6f30c849",
    "kind": "canvas",
    "page": "launches/flight/?nowelcome",
    "sel": "#glview",
    "layout": "square",
    "kicker": "After deployment · real orbits",
    "title": "Where the newest satellites are right now",
-   "sub": "86 satellites from 4 recent broadband and phone-network launches"
+   "sub": "110 satellites from 5 recent broadband and phone-network launches"
   },
   {
    "slug": "sat-scale",
@@ -328,14 +328,14 @@
   },
   {
    "slug": "sat-globe",
-   "key": "48631b6767",
+   "key": "013f8e9e31",
    "kind": "canvas",
    "page": "satellites/?nowelcome",
    "sel": "#glview",
    "layout": "square",
    "kicker": "Live · real orbits",
    "title": "Where the satellites are right now",
-   "sub": "86 satellites from 4 recent broadband and phone-network launches"
+   "sub": "110 satellites from 5 recent broadband and phone-network launches"
   }
  ]
 }
