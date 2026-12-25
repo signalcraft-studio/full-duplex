@@ -13,6 +13,12 @@
  "home_description": "Full Duplex explains direct-to-cell satellites, GSM and the shake-up coming to mobile networks: the weekly Signal briefing, a live D2C tracker and analysis.",
  "issues": [
   {
+      "no": "010",
+      "title": "Starship lands whole, and US carriers pick AST SpaceMobile",
+      "date": "2026-12-25",
+      "url": "https://fullduplexhq.beehiiv.com/p/api-template-18872110b9510e66"
+    },
+    {
    "no": "009",
    "title": "A FirstNet emergency call just moved to a satellite and back",
    "date": "2026-12-18",
