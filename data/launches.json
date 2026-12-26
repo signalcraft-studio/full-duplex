@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T21:31:01Z",
+ "fetched_at": "2026-12-26T21:46:00Z",
  "full_fetched_at": "2026-12-26T21:31:01Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
@@ -7,7 +7,7 @@
    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
    "slug": "falcon-9-block-5-starlink-group-15-21",
    "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "net": "2026-12-26T22:13:09Z",
+   "net": "2026-12-26T22:28:02Z",
    "window_start": "2026-12-26T19:18:00Z",
    "window_end": "2026-12-26T23:18:00Z",
    "precision": "Second",
@@ -28,8 +28,8 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-26T20:24:33Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
+   "last_updated": "2026-12-26T21:40:31Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/?format=json",
    "queries": [
     "spacex"
    ]
