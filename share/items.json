@@ -2,18 +2,6 @@
  "_readme": "What scripts/render_share.py renders into share/<slug>/card.jpg. Written by build.py.",
  "items": [
   {
-   "slug": "l-falcon-9-block-5-starlink-group-15-21",
-   "key": "177cfe9e93",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-21&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · Sat 26 Dec",
-   "title": "Starlink Group 15-21",
-   "sub": "Falcon 9 · 27 Starlink broadband satellites",
-   "tag": "starlink"
-  },
-  {
    "slug": "l-falcon-9-block-5-starlink-group-15-19",
    "key": "99164bc313",
    "kind": "flight",
@@ -178,6 +166,18 @@
    "layout": "wide",
    "kicker": "Launch · 2027",
    "title": "Chinggis Sat",
+   "sub": "Falcon 9",
+   "tag": "other"
+  },
+  {
+   "slug": "l-falcon-9-block-5-inmarsat-7-f1-gx-7",
+   "key": "f179c43dab",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-inmarsat-7-f1-gx-7&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · 2027",
+   "title": "Inmarsat-7 F1 (GX-7)",
    "sub": "Falcon 9",
    "tag": "other"
   },

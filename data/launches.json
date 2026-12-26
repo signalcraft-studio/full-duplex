@@ -1,39 +1,8 @@
 {
- "fetched_at": "2026-12-26T23:01:00Z",
- "full_fetched_at": "2026-12-26T22:27:52Z",
+ "fetched_at": "2026-12-26T23:31:00Z",
+ "full_fetched_at": "2026-12-26T23:31:00Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
-  {
-   "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-   "slug": "falcon-9-block-5-starlink-group-15-21",
-   "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "net": "2026-12-26T22:28:02Z",
-   "window_start": "2026-12-26T19:18:00Z",
-   "window_end": "2026-12-26T23:18:00Z",
-   "precision": "Second",
-   "status": "Launch in Flight",
-   "status_abbrev": "In Flight",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "Starlink Group 15-21",
-   "mission_type": "Communications",
-   "mission_description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "SpaceX"
-   ],
-   "pad": "Space Launch Complex 4E",
-   "location": "Vandenberg SFB, CA, USA",
-   "tz": "America/Los_Angeles",
-   "pad_lat": 34.632,
-   "pad_lon": -120.611,
-   "webcast_live": false,
-   "last_updated": "2026-12-26T22:48:29Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/3cdb9dee-b5cb-406c-bbd1-06a219930fb7/",
-   "queries": [
-    "spacex"
-   ]
-  },
   {
    "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
    "slug": "falcon-9-block-5-ussf-494",
@@ -217,7 +186,7 @@
    "pad_lon": -80.60428186,
    "webcast_live": false,
    "last_updated": "2026-12-11T18:31:06Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json",
    "queries": [
     "spacex"
    ]
@@ -246,7 +215,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-03-16T21:04:19Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2/?format=json",
    "queries": [
     "spacex"
    ]
@@ -277,7 +246,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-09-30T06:39:42Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/22023c17-c196-4b56-bfd4-7fc5e9db84c0/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/22023c17-c196-4b56-bfd4-7fc5e9db84c0/?format=json",
    "queries": [
     "spacex"
    ]
@@ -308,7 +277,7 @@
    "pad_lon": -80.60428186,
    "webcast_live": false,
    "last_updated": "2026-12-26T11:41:59Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee07d2fde67/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee07d2fde67/?format=json",
    "queries": [
     "spacex"
    ]
@@ -341,7 +310,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-09-25T01:40:15Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/a5556e79-a01f-48c6-b822-69bbadb4460d/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/a5556e79-a01f-48c6-b822-69bbadb4460d/?format=json",
    "queries": [
     "spacex"
    ]
@@ -370,7 +339,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-09-20T02:11:19Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bfa0324-db74-444f-8dc3-1c7d373ca659/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bfa0324-db74-444f-8dc3-1c7d373ca659/?format=json",
    "queries": [
     "spacex"
    ]
@@ -399,7 +368,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-11-29T17:21:43Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/11b218b1-5e40-4b9d-854e-50320299239d/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/11b218b1-5e40-4b9d-854e-50320299239d/?format=json",
    "queries": [
     "spacex",
     "ast"
@@ -431,7 +400,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-12-18T14:17:48Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/e61d353c-db55-4a57-8184-0fab187231e6/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/e61d353c-db55-4a57-8184-0fab187231e6/?format=json",
    "queries": [
     "spacex",
     "globalstar"
@@ -461,7 +430,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-01-20T20:07:01Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4cc61288-6f94-41de-8fd5-7fe4d72aedfb/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4cc61288-6f94-41de-8fd5-7fe4d72aedfb/?format=json",
    "queries": [
     "spacex"
    ]
@@ -492,7 +461,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-08-13T20:57:20Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0c26b3d4-43e3-4c1a-8976-592ff319bc51/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0c26b3d4-43e3-4c1a-8976-592ff319bc51/?format=json",
    "queries": [
     "spacex"
    ]
@@ -523,7 +492,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-08-20T20:12:53Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03/?format=json",
    "queries": [
     "spacex"
    ]
@@ -552,7 +521,7 @@
    "pad_lon": -80.542194,
    "webcast_live": false,
    "last_updated": "2026-12-10T13:43:16Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/f0460950-3cb6-4889-8cbe-707f063d0565/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/f0460950-3cb6-4889-8cbe-707f063d0565/?format=json",
    "queries": [
     "ast"
    ]
@@ -583,7 +552,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-09-30T06:31:06Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d89815f1-7cc8-4dad-b3c4-5db80a9f4c01/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d89815f1-7cc8-4dad-b3c4-5db80a9f4c01/?format=json",
    "queries": [
     "spacex"
    ]
@@ -612,7 +581,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-11-09T18:35:26Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0d7dd3ae-0750-49be-a6ef-db40fd6ec5a5/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0d7dd3ae-0750-49be-a6ef-db40fd6ec5a5/?format=json",
    "queries": [
     "spacex"
    ]
@@ -796,7 +765,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-12-18T14:16:53Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/2d0472b9-463d-49c8-afb1-7925e49a3368/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/2d0472b9-463d-49c8-afb1-7925e49a3368/?format=json",
    "queries": [
     "spacex"
    ]
@@ -889,7 +858,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-12-18T14:16:18Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4541ce85-0e38-42ac-a9a0-20474bb5f2cd/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4541ce85-0e38-42ac-a9a0-20474bb5f2cd/?format=json",
    "queries": [
     "spacex"
    ]
@@ -3087,6 +3056,37 @@
    "webcast_live": false,
    "last_updated": "2026-04-06T13:01:31Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
+   "queries": [
+    "spacex"
+   ]
+  },
+  {
+   "id": "c1bd775a-2fff-45bb-9726-765b69817c19",
+   "slug": "falcon-heavy-ussf-75",
+   "name": "Falcon Heavy | USSF-75",
+   "net": "2027-12-31T00:00:00Z",
+   "window_start": "2027-12-31T00:00:00Z",
+   "window_end": "2027-12-31T00:00:00Z",
+   "precision": "Year",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
+   "provider": "SpaceX",
+   "rocket": "Falcon Heavy",
+   "mission": "USSF-75",
+   "mission_type": "Government/Top Secret",
+   "mission_description": "Classified payload for the United States Space Force",
+   "orbit": "Direct-GEO",
+   "mission_agencies": [
+    "United States Space Force"
+   ],
+   "pad": "Launch Complex 39A",
+   "location": "Kennedy Space Center, FL, USA",
+   "tz": "America/New_York",
+   "pad_lat": 28.60822681,
+   "pad_lon": -80.60428186,
+   "webcast_live": false,
+   "last_updated": "2026-11-30T18:40:57Z",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c1bd775a-2fff-45bb-9726-765b69817c19/",
    "queries": [
     "spacex"
    ]
