@@ -2228,7 +2228,7 @@ def cmp_badge(k, v):
         return f'<span class="cmp-b cmp-b-yes">{esc(v)}</span>'
     return esc(v)
 
-def cmp_table(rows, root, caption):
+def cmp_table(rows, root, caption, cards=False):
     head = ('<thead><tr><th scope=col>Country</th><th scope=col>Network</th><th scope=col>Satellite partner</th>'
             + ''.join(f'<th scope=col>{lab}</th>' for _, lab in CMP_COLS)
             + '<th scope=col>Compatible phones</th><th scope=col>Last checked</th><th scope=col>Source</th></tr></thead>')
@@ -2240,14 +2240,22 @@ def cmp_table(rows, root, caption):
             v = c.get(k, 'Not stated')
             cls = ' class=cmp-ns' if v == 'Not stated' else ''
             tds += f'<td data-label="{lab}"{cls}>{cmp_badge(k, v)}</td>'
-        out.append(f'<tr><th scope=row data-label="Country">{_cmp_country(r, root)}</th>'
+        attrs = ''
+        if cards:
+            caps_on = ' '.join(k for k, _ in CMP_COLS[:5] if _cmp_bolt_on(k, c.get(k, 'Not stated')))
+            attrs = (f' data-partner="{esc(r["satellite"])}" data-caps="{caps_on}"'
+                     f' data-find="{esc((r["country"] + " " + r["operator"] + " " + r["satellite"]).lower())}"')
+        out.append(f'<tr{attrs}><th scope=row data-label="Country">{_cmp_country(r, root)}</th>'
                    f'<td data-label="Network">{esc(r["operator"])}</td>'
                    f'<td data-label="Satellite partner">{esc(r["satellite"])}</td>'
                    f'{tds}'
                    f'<td data-label="Compatible phones">{cmp_phones_cell(r, root)}</td>'
                    f'<td data-label="Last checked">{esc(r["checked"])}</td>'
                    f'<td data-label="Source">{sources_html(r)}</td></tr>')
-    return (f'<div class=cmp-tw tabindex=0 role=region aria-label="{esc(caption)}"><p class=cmp-scroll aria-hidden=true><span>Scroll sideways for every column</span><span class=cmp-scroll-arrow>→</span></p><table class=cmp-tbl><caption class=sr>{esc(caption)}</caption>'
+    hint = '' if cards else '<p class=cmp-scroll aria-hidden=true><span>Scroll sideways for every column</span><span class=cmp-scroll-arrow>→</span></p>'
+    cls = 'cmp-tw cmp-cards' if cards else 'cmp-tw'
+    tid = ' id=cmp-live' if cards else ''
+    return (f'<div class="{cls}"{tid} tabindex=0 role=region aria-label="{esc(caption)}">{hint}<table class=cmp-tbl><caption class=sr>{esc(caption)}</caption>'
             f'{head}<tbody>{"".join(out)}</tbody></table></div>')
 CMP_3D_FEATURED = [
     ('United States', 'T-Mobile', 'T-Mobile', 'US', '#e20074', '#ff6ec7'),
@@ -2372,6 +2380,29 @@ def cmp_3d_stage(live, root):
         f'</section>'
     )
 
+CMP_CAP_FILTERS = [('texts', 'Texts'), ('apps', 'Apps &amp; data'), ('app_calls', 'App calls'), ('emergency', 'Emergency')]
+def cmp_filters(live):
+    """Filter bar for the live-services cards. Hidden until assets/compare-filters.js runs, so without JS every card shows."""
+    partners = []
+    for r in live:
+        if r['satellite'] not in partners:
+            partners.append(r['satellite'])
+    partners.sort(key=lambda p: -sum(1 for r in live if r['satellite'] == p))
+    def chip(attr, val, label, on):
+        return f'<button type=button class=cmp-chip {attr}="{esc(val)}" aria-pressed={"true" if on else "false"}>{label}</button>'
+    pchips = chip('data-partner', '', 'All', True) + ''.join(chip('data-partner', p, esc(p), False) for p in partners)
+    cchips = ''.join(chip('data-cap', k, lab, False) for k, lab in CMP_CAP_FILTERS)
+    return (f'<div class=cmp-filters id=cmp-filters hidden role=search aria-label="Filter live services">'
+            f'<div class=cmp-f-grid>'
+            f'<div class=cmp-f-group><label class=cmp-f-lab for=cmp-q>Country or network</label>'
+            f'<input class=cmp-q id=cmp-q type=search placeholder="e.g. Japan or Orange" autocomplete=off spellcheck=false></div>'
+            f'<div class=cmp-f-group role=group aria-labelledby=cmp-fp-lab><span class=cmp-f-lab id=cmp-fp-lab>Satellite partner</span><div class=cmp-chips>{pchips}</div></div>'
+            f'<div class=cmp-f-group role=group aria-labelledby=cmp-fc-lab><span class=cmp-f-lab id=cmp-fc-lab>Can do</span><div class=cmp-chips>{cchips}</div></div>'
+            f'</div>'
+            f'<div class=cmp-f-foot><p class=cmp-f-count id=cmp-count role=status aria-live=polite>Showing {len(live)} of {len(live)} live services</p>'
+            f'<button type=button class=cmp-clear id=cmp-clear hidden>Clear filters</button></div></div>'
+            f'<p class=cmp-empty id=cmp-empty hidden>No live services match these filters. <button type=button class=cmp-clear data-clear>Clear filters</button></p>')
+
 def compare_page():
     root = '../'; path = 'compare/index.html'; url = BASE + 'compare/'
     live = [r for r in ROWS if r['status'] == 'live']
@@ -2393,8 +2424,9 @@ def compare_page():
             f'<a class="btn cmp-trk-btn cmp-trk-sm" href="{root}tracker/"><span>Open Full Duplex Tracker</span><span class=cmp-trk-sub>map &amp; all {len(ROWS)} services</span><span class=cmp-trk-arrow aria-hidden=true>→</span></a></div>'
             f'<p class=cmp-note><strong>Not stated</strong> means the sources we track don’t say either way; it does not mean “no”. '
             f'<strong>Calls through apps</strong> means calls made inside an app such as WhatsApp, which is different from a normal phone call (<strong>native voice</strong>). '
-            f'On a wide screen, scroll the table sideways to see every column.</p>'
-            f'{cmp_table(live, root, "Live satellite-to-phone services compared")}'
+            f'</p>'
+            + cmp_filters(live) +
+            f'{cmp_table(live, root, "Live satellite-to-phone services compared", cards=True)}'
             f'<p class=cite>Tracker data: <a href="{SITE["data_license"]}" rel="license">CC BY 4.0</a>, credit Full Duplex. Always check your network’s own page before you pay for anything.</p></section>'
             f'<details class=cmp-trials><summary><span>Trials: not yet available to customers ({len(trials)})</span></summary>'
             f'<p class=cmp-note>These partnerships are testing satellite-to-phone service. None is a service you can buy yet.</p>'
@@ -2409,7 +2441,7 @@ def compare_page():
     page(og=('Compare', 'Satellite-to-phone services compared', [(f'{len(live)} live services', OGC['live']), ('Side by side', OGC['cyan'])]),
          path=path, title='Compare satellite-to-phone services', full_title='Compare satellite-to-phone: what works where | Full Duplex',
          description=desc, body=body, root=root, current='tracker/index.html', jsonld=ld, lastmod=parse_human(TRACK['last_checked']),
-         scripts='<script type="module" src="../assets/compare-3d.js"></script>',
+         scripts='<script type="module" src="../assets/compare-3d.js"></script><script defer src="../assets/compare-filters.js"></script>',
          sources=['scripts/build.py', 'data/tracker.json', 'src/phones.json', 'assets/compare-3d.js'],
          search_text='Compare satellite-to-phone services side by side: what each live service supports, texts, apps, calls, emergency, price. ' + ' '.join(f"{r['country']} {r['operator']}" for r in live))
 compare_page()
