@@ -1,12 +1,12 @@
 {
  "_readme": "Written by scripts/daily_refresh.py (daily-refresh.yml). \"date\" is the one shared \"data checked\" stamp; each item keeps its own as_of and only moves when its check passed.",
- "updated": "2026-12-27T11:51:42Z",
- "date": "2026-12-27",
+ "updated": "2026-12-28T14:26:20Z",
+ "date": "2026-12-28",
  "checks": [
   {
    "item": "count:starlink-dtc",
    "status": "verified",
-   "as_of": "2026-12-27",
+   "as_of": "2026-12-28",
    "was_as_of": "2026-12-26"
   },
   {
@@ -18,13 +18,13 @@
   {
    "item": "count:globalstar",
    "status": "verified",
-   "as_of": "2026-12-27",
+   "as_of": "2026-12-28",
    "was_as_of": "2026-12-26"
   },
   {
    "item": "count:lynk",
    "status": "verified",
-   "as_of": "2026-12-27",
+   "as_of": "2026-12-28",
    "was_as_of": "2026-12-26"
   },
   {
@@ -36,53 +36,53 @@
   {
    "item": "count:starlink-broadband",
    "status": "updated",
-   "as_of": "2026-12-27",
+   "as_of": "2026-12-28",
    "was_as_of": "2026-12-26",
-   "note": "10509 -> 10534 (McDowell)"
+   "note": "10534 -> 10531 (McDowell)"
   },
   {
    "item": "count:amazon-leo",
    "status": "verified",
-   "as_of": "2026-12-27",
+   "as_of": "2026-12-28",
    "was_as_of": "2026-12-26"
   },
   {
    "item": "resources-links",
    "status": "verified",
-   "as_of": "2026-12-27",
-   "was_as_of": "2026-12-26",
+   "as_of": "2026-12-28",
+   "was_as_of": "2026-12-27",
    "note": "48 links OK, 12 block robots"
   },
   {
    "item": "race-chart",
    "status": "verified",
-   "as_of": "2026-12-27"
+   "as_of": "2026-12-28"
   },
   {
    "item": "tracker",
    "status": "manual",
-   "as_of": "21 Dec 2026",
+   "as_of": "28 Dec 2026",
    "note": "Tracker rows need a person to read each source."
   },
   {
    "item": "src/satellites.json",
    "status": "manual",
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-28"
   },
   {
    "item": "src/phones.json",
    "status": "manual",
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-28"
   },
   {
    "item": "src/glossary.json",
    "status": "manual",
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-28"
   },
   {
    "item": "src/explainers.json",
    "status": "manual",
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-28"
   }
  ]
 }
