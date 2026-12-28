@@ -1,6 +1,6 @@
 {
  "_readme": "Phone compatibility for /check/. Only official, sourced lists. A model is never marked compatible unless the operator's (or Apple's/Google's) own page lists it. Anything not covered here shows 'check with your network'. No IMEI input, nothing is sent anywhere: the checker runs in the browser.",
- "checked": "2026-12-21",
+ "checked": "2026-12-28",
  "models": [
   [
    "iphone-18",
@@ -163,7 +163,7 @@
   "United Kingdom|Virgin Media O2": {
    "label": "O2’s list of phones that work with O2 Satellite",
    "url": "https://www.o2.co.uk/help/products-and-services/offers-and-extras/o2-satellite",
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "yes": {
     "iphone-18": "Listed",
     "iphone-17": "Listed",
@@ -186,14 +186,14 @@
    },
    "part": {
     "galaxy-other": "Some A series (A15 to A57) and Z Fold and Z Flip 5 to 8 models are listed. Check your exact model",
-    "other": "O2 lists 14 HONOR phones (200, 200 Pro, 200 Lite, 400 Pro, 400 Smart, 600 Pro, 600 Lite, 600 Smart, Magic7 Pro, Magic8 Pro, Magic8 Lite, Magic V3, V5 and V6), the HONOR Pad 20 tablet and the OPPO Find X10 Pro Max. Check your exact model"
+    "other": "O2 lists 18 HONOR phones (200, 200 Pro, 200 Lite, 200 Smart, 400 Pro, 400 Lite, 400 Smart, 600 Pro, 600 Lite, 600 Smart, Magic7 Pro, Magic7 Lite, Magic8 Pro, Magic8 Lite, Magic V3, V5 and V6, and X5c), the HONOR Pad 20 tablet and the OPPO Find X10 Pro Max. Check your exact model"
    },
    "extra": "O2 says you need a Pay Monthly plan and the latest software, and some customers need a free SIM swap first."
   },
   "France|Orange": {
    "label": "Orange Message Satellite (tracker source)",
    "from_tracker": true,
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "only": true,
    "yes": {
     "pixel-11": "Texts and location sharing",
@@ -205,7 +205,7 @@
   "Australia|Telstra": {
    "label": "Telstra Select Satellite Apps (tracker source)",
    "from_tracker": true,
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "yes": {
     "iphone-18": "Satellite messaging and Select Satellite Apps",
     "iphone-17": "Satellite messaging and Select Satellite Apps",
@@ -217,14 +217,21 @@
     "iphone-14": "Satellite messaging and Select Satellite Apps",
     "iphone-13": "Satellite messaging and Select Satellite Apps",
     "galaxy-s26": "Satellite messaging and Select Satellite Apps",
-    "iphone-duo": "Satellite messaging and Select Satellite Apps"
+    "iphone-duo": "Satellite messaging and Select Satellite Apps",
+    "pixel-11": "Satellite messaging and Select Satellite Apps",
+    "pixel-10": "Satellite messaging and Select Satellite Apps",
+    "pixel-9": "Satellite messaging and Select Satellite Apps"
    },
-   "extra": "Telstra’s satellite apps need an eligible Upfront Mobile or Business plan with an iPhone 13 or newer or a Galaxy S26. Other phones may still get satellite texts: check Telstra’s list."
+   "extra": "Telstra’s satellite apps need an eligible plan and a compatible phone. Telstra’s compatibility lists are for phones bought through Telstra; other phones may differ.",
+   "part": {
+    "pixel-10a": "Listed for satellite messaging only",
+    "galaxy-other": "Galaxy Z Flip8, Z Fold8 and Z Fold8 Ultra are listed for satellite messaging and apps. Other Samsung models are listed for satellite messaging only. Check your exact model"
+   }
   },
   "New Zealand|One NZ": {
    "label": "One NZ’s list of phones eligible for One NZ Satellite",
    "url": "https://one.nz/faq/one-nz-satellite-frequently-asked-questions#eligibility",
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "only": true,
    "yes": {
     "iphone-18": "Satellite TXT, MMS and iMessage, plus data on select apps",
@@ -248,12 +255,12 @@
     "galaxy-s25": "The S25, S25+, S25 Ultra and S25 FE are listed for satellite TXT, MMS, RCS and data. The S25 Edge isn’t listed"
    },
    "no_text": "One NZ publishes a full list of eligible phones. Android phones bought outside New Zealand, including parallel imports, may not be compatible.",
-   "extra": "One NZ says you need an eligible plan and the latest software. Satellite TXT is included on all Pay Monthly plans and $50+ Prepay plans; Satellite Data is included on One Plan, One Team Plan and Unlimited Prepay, or is a $20-a-month add-on."
+   "extra": "One NZ says you need an eligible plan and the latest software. Satellite TXT is included on all Pay Monthly, Travel and Prepay Endless and Endless Plus plans, or is a $5-a-month add-on for other current Prepay plans; Satellite Data is included on One Plan, One Team Plan and Unlimited Prepay, or is a $20-a-month add-on."
   },
   "Japan|KDDI (au)": {
    "label": "au’s au Starlink Direct compatible device list",
    "url": "https://www.au.com/mobile/service/starlink-direct/enabled-device/",
-   "checked": "2026-12-21",
+   "checked": "2026-12-28",
    "yes": {
     "iphone-18": "Satellite data and messaging",
     "iphone-duo": "Satellite data and messaging",
@@ -286,7 +293,7 @@
   "Peru|Entel": {
    "label": "Entel Peru’s satellite D2C compatible device checker",
    "url": "https://www.entel.pe/starlink",
-   "checked": "2026-12-17",
+   "checked": "2026-12-28",
    "only": true,
    "yes": {
     "iphone-18": "Satellite SMS and apps",
@@ -309,7 +316,7 @@
     "other": "Entel Peru also lists HONOR, Huawei, Motorola, OPPO, vivo, Xiaomi and ZTE phones, some for satellite SMS only. Check your exact model",
     "galaxy-s25": "The S25, S25 Plus, S25 Ultra and S25 FE are listed for satellite SMS and apps. The S25 Edge isn’t listed"
    },
-   "no_text": "Phones marked not listed aren’t on Entel Peru’s compatible device list."
+   "no_text": "Phones marked not listed aren’t on Entel Peru’s compatible device list. Entel says the service is currently available only on phones bought from Entel."
   }
  },
  "apple_carrier": {

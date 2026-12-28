@@ -1,6 +1,6 @@
 {
  "_readme": "Glossary for hover/tap tooltips (first use on a page, articles and explainers) and /glossary/. Plain UK English. Each term carries the source used for its definition.",
- "checked": "2026-12-21",
+ "checked": "2026-12-28",
  "terms": [
   {
    "id": "d2d",
@@ -102,11 +102,19 @@
     "\\bGEO\\b",
     "\\b[Gg]eostationary\\b"
    ],
-   "def": "Geostationary orbit: 35,786 km above the equator, where a satellite seems to hang still in the sky. Great for TV, but too far for an ordinary phone to talk to directly.",
+   "def": "Geostationary orbit: 35,786 km above the equator, where a satellite seems to hang still in the sky. Great for TV. Some phones can send short messages through geostationary satellites, for example with Skylo, but the distance makes faster connections harder.",
    "src": [
     [
      "3GPP: Non-Terrestrial Networks (NTN) overview",
      "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
+    ],
+    [
+     "Skylo: introduction",
+     "https://www.skylo.tech/knowledge-base/skylo-introduction"
+    ],
+    [
+     "Orange newsroom: satellite SMS with Skylo",
+     "https://newsroom.orange.com/orange-becomes-the-first-european-operator-to-offer-satellite-sms-service-using-direct-to-device-technology/?lang=eng"
     ]
    ]
   },

@@ -28,7 +28,7 @@ import * as THREE from './vendor/three.module.min.js';
       fcGHz: 1.9,
       arcHeight: 2.38,
       arcSpan: 3.05,
-      tagline: 'Lower, faster LEO orbit (~340 km) — steeper S-curve & stronger shift',
+      tagline: 'Illustrative low orbit (340 km): steeper S-curve & stronger shift',
     },
     ast: {
       id: 'ast',

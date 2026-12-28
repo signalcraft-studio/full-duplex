@@ -1,6 +1,6 @@
 {
  "_readme": "Content for /satellites/ ('Meet the satellites') and the static payload-card pictures + 'card' stats on /launches/ (the 'card' values restate the sourced facts above). Every fact needs a source key from 'sources'. Counts are NOT stored here: they are read from data/constellations.json (count_id) so there is one sourced number per network. Write TBC rather than guess. Illustrations are drawn in code (scripts/satviz.py) from public descriptions: preview only until Sam approves.",
- "checked": "2026-12-21",
+ "checked": "2026-12-28",
  "sources": {
   "starlink-mobile": [
    "Starlink Mobile (SpaceX), accessed 13 Nov 2026",
@@ -149,6 +149,18 @@
   "elveo-via": [
    "Via Satellite, 10 Dec 2026 (Elveo CEO interview)",
    "https://www.satellitetoday.com/connectivity/2026/12/10/elveo-ceo-potarazu-contiguous-spectrum-and-lower-costs-set-us-apart-in-d2d/"
+  ],
+  "us-jv-ast": [
+   "T-Mobile, 21 Dec 2026 (US carrier joint venture picks AST SpaceMobile)",
+   "https://www.t-mobile.com/news/business/att-t-mobile-and-verizon-jv-selects-ast-spacemobile"
+  ],
+  "ll2-globalstar": [
+   "Launch Library 2, Globalstar launches (secondary launch database)",
+   "https://ll.thespacedevs.com/2.3.0/launches/?search=Globalstar&limit=10&ordering=-net"
+  ],
+  "ll2-bluebird": [
+   "Launch Library 2, BlueBird launches (secondary launch database)",
+   "https://ll.thespacedevs.com/2.3.0/launches/?search=BlueBird&limit=10&ordering=-net"
   ]
  },
  "families": [
@@ -292,27 +304,30 @@
     },
     {
      "k": "What you can do today",
-     "v": "Built for full 4G and 5G broadband. Voice calls, video calls, texts and data have been tested on unmodified phones, and in December 2026 a live call was handed between AT&T’s ground network and a BlueBird without dropping. There is no commercial service yet. AST is aiming for first, patchy coverage before the end of 2026.",
+     "v": "Built for full 4G and 5G broadband. Voice calls, video calls, texts and data have been tested on unmodified phones, and in December 2026 a live call was handed between AT&T’s ground network and a BlueBird without dropping. There is no commercial service yet. In November 2026 AST said it was aiming for first, patchy coverage before the end of 2026. On 21 Dec 2026 it said it expects commercial service to begin in 2027, subject to satellite launches and regulatory approvals.",
      "s": [
       "att-ast",
       "att-volte",
       "ast-att-1211",
-      "ast-q3"
+      "ast-q3",
+      "us-jv-ast"
      ]
     },
     {
      "k": "Who it works with",
-     "v": "AT&T, Verizon and Vodafone, plus Rakuten, Telus, stc and 2degrees among others.",
+     "v": "AT&T, Verizon and Vodafone, plus Rakuten, Telus, stc and 2degrees among others. On 21 Dec 2026 the joint venture of AT&T, T-Mobile and Verizon chose AST as its first strategic satellite partner, subject to final agreements.",
      "s": [
       "ast-unfold",
-      "fd-tracker"
+      "fd-tracker",
+      "us-jv-ast"
      ]
     }
    ],
    "next": {
-    "v": "AST is aiming for about 45 BlueBirds in orbit by mid-2027, and over 100 launched across 2027 and 2028. BlueBirds 14 to 16 were still waiting for a SpaceX launch date when AST last reported (9 Nov).",
+    "v": "AST is aiming for about 45 BlueBirds in orbit by mid-2027, and over 100 launched across 2027 and 2028. BlueBirds 14 to 16 were still waiting for a SpaceX launch date when AST last reported (9 Nov). Launch Library 2 lists them as TBD in Q1 2027.",
     "s": [
-     "ast-q3"
+     "ast-q3",
+     "ll2-bluebird"
     ]
    },
    "glance": {
@@ -546,11 +561,12 @@
     }
    ],
    "next": {
-    "v": "Nine more MDA-built replacement satellites are scheduled to launch in December 2026, according to Globalstar’s filing. After that comes C-3, a new 48-satellite system (plus 6 spares) at 1,414 km built for phones. Launches start in 2027.",
+    "v": "Nine more MDA-built replacement satellites were scheduled for December 2026 in Globalstar’s November filing, but have not launched. Launch Library 2 now lists them as TBD in Q1 2027; Globalstar has not announced a new date. After that comes C-3, a new 48-satellite system (plus 6 spares) at 1,414 km built for phones. Launches start in 2027.",
     "s": [
      "gs-10q",
      "mda-2r",
-     "gs-fr-c3"
+     "gs-fr-c3",
+     "ll2-globalstar"
     ]
    },
    "glance": {
