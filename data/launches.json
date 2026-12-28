@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-28T19:31:00Z",
- "full_fetched_at": "2026-12-28T19:31:00Z",
+ "fetched_at": "2026-12-28T20:31:16Z",
+ "full_fetched_at": "2026-12-28T20:31:16Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -29,7 +29,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-12-28T01:20:16Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/?format=json",
    "queries": [
     "spacex"
    ]
@@ -60,7 +60,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-12-26T22:24:12Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/?format=json",
    "queries": [
     "spacex"
    ]
@@ -246,7 +246,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-09-30T06:39:42Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/22023c17-c196-4b56-bfd4-7fc5e9db84c0/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/22023c17-c196-4b56-bfd4-7fc5e9db84c0/",
    "queries": [
     "spacex"
    ]
@@ -339,7 +339,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-09-20T02:11:19Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bfa0324-db74-444f-8dc3-1c7d373ca659/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bfa0324-db74-444f-8dc3-1c7d373ca659/",
    "queries": [
     "spacex"
    ]
@@ -368,7 +368,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-11-29T17:21:43Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/11b218b1-5e40-4b9d-854e-50320299239d/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/11b218b1-5e40-4b9d-854e-50320299239d/",
    "queries": [
     "spacex",
     "ast"
@@ -400,7 +400,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-12-18T14:17:48Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/e61d353c-db55-4a57-8184-0fab187231e6/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/e61d353c-db55-4a57-8184-0fab187231e6/",
    "queries": [
     "spacex",
     "globalstar"
@@ -430,7 +430,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-01-20T20:07:01Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4cc61288-6f94-41de-8fd5-7fe4d72aedfb/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/4cc61288-6f94-41de-8fd5-7fe4d72aedfb/",
    "queries": [
     "spacex"
    ]
@@ -1554,7 +1554,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-08-15T05:16:27Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/387aadc6-68ca-4090-9be7-d57603ad7c79/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/387aadc6-68ca-4090-9be7-d57603ad7c79/",
    "queries": [
     "spacex"
    ]
@@ -1583,7 +1583,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2025-12-07T17:54:42Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c42d6d44-8130-4f38-8ff5-f32e2f566711/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c42d6d44-8130-4f38-8ff5-f32e2f566711/",
    "queries": [
     "spacex"
    ]
@@ -1614,7 +1614,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-10-15T21:44:12Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d18f2e53-7085-442a-bdc4-31c8a27d905e/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d18f2e53-7085-442a-bdc4-31c8a27d905e/",
    "queries": [
     "spacex"
    ]
@@ -1643,7 +1643,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-09-18T16:30:29Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/212bf524-82e1-4ad2-9cd0-d617c20540da/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/212bf524-82e1-4ad2-9cd0-d617c20540da/",
    "queries": [
     "spacex"
    ]
@@ -1759,7 +1759,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2025-12-08T15:10:25Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7ec9195a-d85f-4e01-9ec9-a17f6912c44c/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7ec9195a-d85f-4e01-9ec9-a17f6912c44c/",
    "queries": [
     "spacex"
    ]
@@ -2193,7 +2193,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-11-30T18:33:16Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/cb1762f0-90f4-4902-a5f6-655a7ade25bf/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/cb1762f0-90f4-4902-a5f6-655a7ade25bf/",
    "queries": [
     "spacex"
    ]
@@ -2348,7 +2348,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-11-30T18:31:27Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/71df1dd0-d658-4762-b0bc-0fca6886aea7/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/71df1dd0-d658-4762-b0bc-0fca6886aea7/",
    "queries": [
     "spacex"
    ]
@@ -2625,100 +2625,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2023-09-11T12:46:05Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/28df7f2b-11ef-468f-b269-1b174ebaaabd/?format=json",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "3c0ec64f-8692-44fc-a249-318450b89b7f",
-   "slug": "falcon-9-block-5-telesat-lightspeed-12",
-   "name": "Falcon 9 Block 5 | Telesat Lightspeed 12",
-   "net": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z",
-   "window_end": "2027-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "Telesat Lightspeed 12",
-   "mission_type": "Communications",
-   "mission_description": "Up to 18 satellites manufactured by MDA for Canadian satellite operator Telesat's Lightspeed constellation.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "Telesat"
-   ],
-   "pad": "Unknown Pad",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.458,
-   "pad_lon": -80.528,
-   "webcast_live": false,
-   "last_updated": "2023-09-11T12:46:39Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/3c0ec64f-8692-44fc-a249-318450b89b7f/",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "271b3134-d5a2-40f6-bc20-83cffb9414c3",
-   "slug": "falcon-9-block-5-telesat-lightspeed-13",
-   "name": "Falcon 9 Block 5 | Telesat Lightspeed 13",
-   "net": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z",
-   "window_end": "2027-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "Telesat Lightspeed 13",
-   "mission_type": "Communications",
-   "mission_description": "Up to 18 satellites manufactured by MDA for Canadian satellite operator Telesat's Lightspeed constellation.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "Telesat"
-   ],
-   "pad": "Unknown Pad",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.458,
-   "pad_lon": -80.528,
-   "webcast_live": false,
-   "last_updated": "2023-09-11T12:47:15Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/271b3134-d5a2-40f6-bc20-83cffb9414c3/?format=json",
-   "queries": [
-    "spacex"
-   ]
-  },
-  {
-   "id": "887ed4ee-f7f0-4316-ac5c-d89f3844914b",
-   "slug": "falcon-9-block-5-telesat-lightspeed-14",
-   "name": "Falcon 9 Block 5 | Telesat Lightspeed 14",
-   "net": "2027-12-31T00:00:00Z",
-   "window_start": "2027-12-31T00:00:00Z",
-   "window_end": "2027-12-31T00:00:00Z",
-   "precision": "Year",
-   "status": "To Be Determined",
-   "status_abbrev": "TBD",
-   "provider": "SpaceX",
-   "rocket": "Falcon 9 Block 5",
-   "mission": "Telesat Lightspeed 14",
-   "mission_type": "Communications",
-   "mission_description": "Up to 18 satellites manufactured by MDA for Canadian satellite operator Telesat's Lightspeed constellation.",
-   "orbit": "LEO",
-   "mission_agencies": [
-    "Telesat"
-   ],
-   "pad": "Unknown Pad",
-   "location": "Cape Canaveral SFS, FL, USA",
-   "tz": "America/New_York",
-   "pad_lat": 28.458,
-   "pad_lon": -80.528,
-   "webcast_live": false,
-   "last_updated": "2023-09-11T12:47:52Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/887ed4ee-f7f0-4316-ac5c-d89f3844914b/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/28df7f2b-11ef-468f-b269-1b174ebaaabd/",
    "queries": [
     "spacex"
    ]
@@ -2811,7 +2718,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-10-23T06:29:52Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/adfc829a-6704-4d9e-b2ca-1068c38b2b83/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/adfc829a-6704-4d9e-b2ca-1068c38b2b83/",
    "queries": [
     "spacex"
    ]
@@ -2842,7 +2749,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-10-23T06:30:04Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/98b905bb-4060-40a2-b299-2773b6883203/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/98b905bb-4060-40a2-b299-2773b6883203/",
    "queries": [
     "spacex"
    ]
@@ -2873,7 +2780,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-10-23T06:30:14Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/ad00f137-39e4-4780-be30-443020b2a5aa/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/ad00f137-39e4-4780-be30-443020b2a5aa/",
    "queries": [
     "spacex"
    ]
@@ -2995,7 +2902,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2024-10-04T18:22:57Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d259059a-52f0-41fe-88eb-da4f17ae0da2/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d259059a-52f0-41fe-88eb-da4f17ae0da2/",
    "queries": [
     "spacex"
    ]
@@ -3055,7 +2962,7 @@
    "pad_lon": -80.60428186,
    "webcast_live": false,
    "last_updated": "2026-04-06T13:01:31Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/7d1736d2-56e0-43a2-8665-4daf5074e65b/",
    "queries": [
     "spacex"
    ]
@@ -3117,7 +3024,7 @@
    "pad_lon": -80.542194,
    "webcast_live": false,
    "last_updated": "2026-11-20T00:20:09Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/ca3d56b7-2175-48e4-9a6a-2ecc9996d96b/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/ca3d56b7-2175-48e4-9a6a-2ecc9996d96b/",
    "queries": [
     "amazon-leo"
    ]
