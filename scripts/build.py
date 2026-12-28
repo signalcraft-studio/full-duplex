@@ -918,6 +918,9 @@ for c, rs in sorted(COUNTRIES.items()):
                     f'<p>{r["services"]}</p><p class=meta>Source: {sources_html(r)} · Last checked {r["checked"]}</p></article>' for r in rs)
     lead = {'United Kingdom': 'o2-satellite-uk', 'United States': 't-satellite-reality-check'}.get(c)  # lead with the service explainer readers search for
     rel = sorted((a for a in arts if mentions(a, c)), key=lambda a: (a['slug'] != lead, -mention_count(a, c), arts.index(a)))[:3]
+    if c == 'United Kingdom':  # the UK race sits beside the O2 service explainer
+        race = next((a for a in arts if a['slug'] == 'uk-d2d-race'), None)
+        if race and race not in rel: rel = rel[:1] + [race] + rel[1:]
     relh = f'<section aria-labelledby=rel-h><h2 id=rel-h>Related analysis</h2><div class=grid3>{"".join(art_card(a, root) for a in rel)}</div></section>' if rel else ''
     chg = [{'date': e['date'], 'items': [it for it in e['items'] if it.get('country') == c]} for e in CHANGES]
     chg = [e for e in chg if e['items']]
@@ -2145,7 +2148,8 @@ def phone_tables_html(root):
             f'<p>These tables use the same official lists as the checker above. <strong>Works</strong> means the phone is on the network\'s list; <strong>partly</strong> means some models in that group are listed, or only some features work; <strong>not listed</strong> means the phone isn\'t on that network\'s list. Where a network hasn\'t published a complete list for a phone, the phone is left out of its table rather than marked. Lists change often, so confirm on your network\'s own page before you pay for anything. {esc(apple["rule"])}</p>'
             f'<nav class=ck-jump aria-label="Jump to a network">{jump}</nav>'
             f'<div class=ck-grid>{"".join(cards)}</div>{more_html}</section>'
-            f'<section class=ck-setup aria-labelledby=setup-h><h2 id=setup-h>How to check and use satellite on your phone</h2><div class=ck-how-g>{how}</div></section>')
+            f'<section class=ck-setup aria-labelledby=setup-h><h2 id=setup-h>How to check and use satellite on your phone</h2><div class=ck-how-g>{how}</div>'
+            f'<p class=cmp-link>New to satellite on your phone? Read <a href="../articles/how-phone-talks-to-satellite/">how an ordinary phone talks to a satellite</a>, or see <a href="../articles/where-satellite-phones-are-used/">where phones are really talking to satellites</a>.</p></section>')
 def check_page():
     root = '../'; url = BASE + 'check/'
     data = json.dumps(check_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -2464,6 +2468,8 @@ def start_page():
     meta, body, _ = read_src(SRC / 'pages' / 'start.html'); root = '../'
     body = body.replace('{{root}}', root)
     search_text = strip_tags(body)
+    body += (f'<section aria-labelledby=start-arts><h2 id=start-arts class=sec>Read the analysis</h2><div class=grid3>'
+             f'{"".join(art_card(a, root) for a in arts)}</div><p><a href="{root}articles/">All articles</a></p></section>')
     body += signal_block(root, 'start-here', heading='Get Signal: the weekly direct-to-cell briefing',
                          intro='One email a week on direct-to-cell, mobile networks and what it means for you, from a mobile network insider with over 13 years in GSM. Plain English, with sources.')
     desc = meta['description']
