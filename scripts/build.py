@@ -1960,7 +1960,7 @@ def lab_page():
             f'<section class="lab-col lab-col-play" id=interactive aria-labelledby=lab-play-h><div class=lab-col-head><p class=kicker>Play with it</p><h2 id=lab-play-h>Interactive</h2>'
             f'<p>Drag, scrub and spin: live 3D tools built on the same data as our tracker.</p></div>{toy_html}</section>'
             f'<section class="lab-col lab-col-hw" id=hardware aria-labelledby=lab-hw-h><div class=lab-col-head><p class=kicker>Watch it · 30 seconds each</p><h2 id=lab-hw-h>Hardware Explainers</h2>'
-            f'<p>Three short animations from Starship Flight 15 (13–14 Nov 2026), then four stylised 3D models of the satellites that talk to phones.</p>'
+            f'<p>Three short animations from Starship Flight 15 (13–14 Nov 2026), then four stylised 3D models of the satellites that talk to phones. On Flight 16 (21–22 Dec 2026), <a href="https://www.spacex.com/launches/starship-flight-16" rel="noopener">SpaceX</a> caught both the Super Heavy booster and the ship, the first full recovery of an orbital rocket, and deployed 24 more Starlink V3 satellites.</p>'
             f'<p class=lab-col-share>{share_bar(psh, root, "the Starship explainers", tag="span", extra="shr-in")}</p></div>'
             f'<div class=lab-vids>{figs}'
             f'<p class=lab-sub id=satellites-unfolded>Satellites · the satellites, unfolded</p>{sat_figs}</div></section>'
@@ -2156,7 +2156,7 @@ def check_page():
             f'<form id=chk class="card ck-form big" action="./" method=get data-chk data-ops="{esc(check_ops())}">{check_selects("ck", sorted(COUNTRIES), PHONES["models"])}<button class=btn type=submit>Check</button></form>'
             f'<div id=chk-out class=ck-out aria-live=polite></div>'
             f'<noscript><p class=note>The checker needs JavaScript. Every service is listed in the <a href="{root}tracker/">tracker</a>, with sources.</p></noscript>'
-            f'<p class=cmp-link>Using T-Mobile in the US? See <a href="t-satellite/">T-Satellite compatible phones: the full list</a>. Want to compare services? See <a href="../compare/">what each live satellite-to-phone service supports</a>.</p>'
+            f'<p class=cmp-link>Using T-Mobile in the US? See <a href="t-satellite/">T-Satellite compatible phones: what we know</a>. Want to compare services? See <a href="../compare/">what each live satellite-to-phone service supports</a>.</p>'
             f'{phone_tables_html(root)}'
             f'<section class=ck-about aria-labelledby=ca-h><h2 id=ca-h>How the checker works</h2><ul>'
             f'<li>Network answers come straight from the <a href="{root}tracker/">Full Duplex tracker</a> (last checked {TRACK["last_checked"]}): {len(ROWS)} services in {NCOUNTRIES} countries.</li>'
@@ -2417,7 +2417,7 @@ def t_satellite_phones_page():
     card = phone_table_card(root, key, L, check_base='../')[0]
     labels = {m[0]: m[1] for m in PHONES['models']}
     body = (f'<nav class=crumbs aria-label=Breadcrumb><a href="{root}check/">Check my phone</a> <span aria-hidden=true>/</span> <span aria-current=page>T-Satellite compatible phones</span></nav>'
-            f'<header class=page-head><p class=kicker>Phone list · T-Mobile T-Satellite</p><h1>T-Satellite compatible phones: the full list</h1>'
+            f'<header class=page-head><p class=kicker>Phone list · T-Mobile T-Satellite</p><h1>T-Satellite compatible phones: what we know</h1>'
             f'<p class=lede>Which phones work with T-Mobile’s T-Satellite, the Starlink-powered satellite service in the US, and what each one can do: texts, picture messages and app data, or texts only.</p>'
             f'<p class=row-cta><a class="btn" href="../?c=united-states&amp;o=t-mobile">Check your phone with T-Mobile picked</a><a class="btn ghost" href="{root}tracker/united-states/">Satellite-to-phone in the US</a></p></header>'
             f'<section class=tsat-about aria-labelledby=ts-what><h2 id=ts-what>What T-Satellite does, and what it costs</h2><p>{us["services"]}.</p>'
@@ -2433,11 +2433,11 @@ def t_satellite_phones_page():
             f'<li><a href="../#pl-h">Phone lists for other networks</a> on the phone checker.</li></ul></section>'
             + signal_block(root, 't-satellite-phones', heading='Get told when phone lists change', intro='Signal covers new launches, trials and status changes every week, country by country, with the sources.'))
     desc = 'T-Satellite compatible phones: which iPhone, Pixel and Galaxy models work with T-Mobile’s satellite service, what each can do, and what it costs.'
-    ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'T-Satellite compatible phones: the full list', 'url': url,
+    ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'T-Satellite compatible phones: what we know', 'url': url,
            'description': desc, 'inLanguage': 'en-GB', 'publisher': PUBLISHER, 'dateModified': L['checked']},
           crumbs([('Home', ''), ('Phone checker', 'check/'), ('T-Satellite compatible phones', 'check/t-satellite/')])]
     page(og=('Phone list', 'T-Satellite compatible phones'), path=path, title='T-Satellite compatible phones',
-         full_title='T-Satellite compatible phones: full list | Full Duplex', description=desc, body=body, root=root, current='check/index.html',
+         full_title='T-Satellite compatible phones: what we know | Full Duplex', description=desc, body=body, root=root, current='check/index.html',
          jsonld=ld, lastmod=L['checked'], sources=['scripts/build.py', 'src/phones.json', 'data/tracker.json'],
          search_text='T-Satellite compatible phones list. Which phones work with T-Mobile T-Satellite. ' + ' '.join(labels[m] for m in list(L.get('yes', {})) + list(L.get('part', {}))))
 t_satellite_phones_page()
