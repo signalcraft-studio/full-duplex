@@ -353,11 +353,35 @@
     function raceTop(){
       var root=getComputedStyle(document.documentElement),v=root.getPropertyValue('--topbar').trim(),n=parseFloat(v);
       if(isFinite(n))return v.slice(-3)==='rem'?n*(parseFloat(root.fontSize)||16):n;
-      return cardMQ.matches?53.6:57.6;
+      return (cardMQ.matches?3.35:3.6)*(parseFloat(root.fontSize)||16);
+    }
+    var headKey='';
+    function syncHead(){
+      if(!head||head.hidden||!head.getBoundingClientRect().width)return;
+      var q=getComputedStyle(headN),d=getComputedStyle(headD);
+      var key=[head.getBoundingClientRect().width,q.fontSize,q.fontFamily,q.lineHeight,d.fontSize,d.fontFamily,d.lineHeight].join('|');
+      if(key===headKey)return;
+      headKey=key;
+      var clone=head.cloneNode(true);
+      clone.setAttribute('aria-hidden','true');
+      clone.style.position='absolute';clone.style.visibility='hidden';clone.style.pointerEvents='none';
+      clone.style.left='0';clone.style.top='0';clone.style.width=head.getBoundingClientRect().width+'px';
+      clone.style.minHeight='0';clone.style.height='auto';
+      head.style.minHeight='';
+      fig.appendChild(clone);
+      var max=0;
+      var texts=['Monthly satellite counts start '+fmt(F0),(d.textContent?'999,999 phone-capable satellites in orbit':'')];
+      texts.forEach(function(tx){
+        clone.children[0].textContent='29 Dec 2026';clone.children[1].textContent=tx;
+        max=Math.max(max,clone.getBoundingClientRect().height);
+      });
+      clone.remove();
+      head.style.minHeight=Math.ceil(max)+'px';
     }
     function syncStage(){
       if(!hasRace)return;
       syncMilestones();
+      syncHead();
       // Explicit heights prevent the canvas bitmap's intrinsic size from expanding an auto-height grid.
       if(!cardMQ.matches&&rw&&!rw.hidden){
         var availableDesktop=innerHeight-raceTop();
@@ -497,7 +521,7 @@
       if(head) head.hidden=(cur.k!=='race');
       placeCard(); if(head) head.hidden=(cur.k!=='race');
       size(); measure(); steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===cur.k);}); draw();
-      var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){if(!started) return; placeCard(); msKey=''; size(); measure(); draw();},120);});
+      var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){if(!started) return; placeCard(); msKey='';headKey=''; size(); measure(); draw();},120);});
       if(hasRace){
         var racePending=false;
         var refreshRace=function(){
@@ -515,8 +539,8 @@
           [fig,cv,rw,head,raceCard].forEach(function(e){if(e)raceObserver.observe(e);});
         }
         window.visualViewport&&window.visualViewport.addEventListener('resize',refreshRace);
-        if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){msKey='';size();measure();draw();});
-        if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){msKey='';size();measure();draw();});
+        if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){msKey='';headKey='';size();measure();draw();});
+        if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){msKey='';headKey='';size();measure();draw();});
       }
       bindCtl(); if(range) range.addEventListener('input',function(){drive=null; override=timeOf(range.value/100); driveP=cur.p; lastP=cur.p; if(started) draw();});
     }

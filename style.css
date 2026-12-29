@@ -2691,3 +2691,13 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 @media (min-width:900px){
  .story.st-2 .st-wrap>.st-fig{align-self:start;align-content:start}
 }
+
+/* Keep control columns at the figure's width regardless of the milestone text. */
+.story.st-2 .st-wrap>.st-fig{grid-template-columns:minmax(0,1fr)}
+.story.st-2 .st-rw{grid-template-columns:minmax(0,1fr);min-width:0}
+.story.st-2 .st-rw>*{min-width:0}
+.story.st-2 .st-ms{overflow-wrap:anywhere}
+@media (max-width:899px) and (orientation:landscape){
+ .story.st-2 .st-wrap>.st-fig:has(.st-rw){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .story.st-2 .st-wrap>.st-fig:has(.st-rw:not([hidden])) .st-rw{grid-template-columns:auto minmax(0,1fr)}
+}
