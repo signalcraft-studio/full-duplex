@@ -2715,3 +2715,37 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 .fs-sat-b{fill:#ffffff}
 .fs-sat-p{fill:#5ec8ff}
 .fs-beam-p{stroke-width:7}
+/* Flight view round 2: 3D scene, base objects, altitude chart in the main view */
+.fs-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fs-art.fs-3d-on img,.fs-art.fs-3d-on .fs-svg{visibility:hidden}
+.fs-labels{position:absolute;inset:0;pointer-events:none;display:none}
+.fs-art.fs-3d-on .fs-labels{display:block}
+.fs-label{position:absolute;left:0;top:0;padding:.12rem .42rem;border-radius:999px;border:1px solid rgba(143,219,255,.45);background:rgba(4,7,17,.82);color:#e8eef7;font:500 .68rem/1.25 var(--f-mono);letter-spacing:.02em;white-space:nowrap}
+.fs-pause{pointer-events:auto;display:inline-block;margin:.6rem 0 0 .5rem;padding:.3rem .7rem;min-height:36px;border-radius:999px;border:1px solid var(--line-2);background:rgba(8,13,26,.7);color:var(--cyan-2);font:500 .76rem/1.2 var(--f-mono);cursor:pointer}
+.fs-pause[hidden]{display:none}
+.fs-pause:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.fs-copy{pointer-events:none}
+.fl-chart{padding:.8rem .8rem .6rem}
+.fl-chart-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem .8rem;margin:0 0 .2rem}
+.fl-chart h2{margin:0;font:600 1.02rem/1.2 var(--f-head);color:#fff}
+.fl-chart-sub{margin:0;font:500 .72rem/1.3 var(--f-mono);color:var(--muted)}
+.fl-glow{fill:none;stroke:#38bdf8;stroke-width:9;opacity:.35;stroke-linecap:round}
+.fl-chart .fl-plan{stroke:url(#flline);stroke-width:3.5}
+.fl-num{font:600 12px var(--f-mono);fill:#e8eef7;pointer-events:none}
+.fl-chart .fl-ev{fill:#070b14;stroke:#8fdbff;stroke-width:2}
+.fl-chart .fl-ev.done{fill:#0e3a55;stroke:#5ec8ff}
+.fl-legend{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem .8rem;margin:.3rem 0 0;padding:.5rem 0 0;border-top:1px solid var(--line)}
+.fl-legend li{display:flex;align-items:center;gap:.45rem;font-size:.82rem;color:var(--muted);min-width:0}
+.fl-legend b{flex:none;display:grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:50%;border:1px solid rgba(143,219,255,.55);font:600 .72rem var(--f-mono);color:var(--cyan-2)}
+.fl-legend li.done{color:var(--text)}
+.fl-legend li.done b{background:var(--cyan);border-color:var(--cyan);color:#06101c}
+.fl-legend li.now b{box-shadow:0 0 0 2px rgba(0,207,255,.35)}
+.fl-legend small{margin-left:auto;font:500 .7rem var(--f-mono);color:var(--muted);white-space:nowrap}
+@media (max-width:760px){.fl-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.fl-legend{grid-template-columns:1fr}.fl-legend li{font-size:.8rem}}
+@media (min-width:900px){.fs-art{width:100%;margin-left:0}.fs-copy{max-width:30%}}
+.fs-labelrow{display:none;order:3;flex-wrap:wrap;justify-content:center;gap:.35rem .4rem;padding:.1rem .6rem .7rem}
+.fs.fs-has3d .fs-labelrow{display:flex}
+.fs-labelrow .fs-label{position:static}
+@media (min-width:560px){.fs.fs-has3d .fs-labelrow{display:none}}
+@media (max-width:559px){.fs-art.fs-3d-on .fs-labels{display:none}}

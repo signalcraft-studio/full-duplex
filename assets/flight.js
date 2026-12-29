@@ -21,33 +21,39 @@
   function clock(t){ var s=Math.floor(Math.abs(t)), d=Math.floor(s/86400); s%=86400;
     return (t<0?'T− ':'T+ ')+(d?d+'d ':'')+pad2(Math.floor(s/3600))+':'+pad2(Math.floor(s%3600/60))+':'+pad2(s%60); }
   var path, flown, dot, glow, nowLine, marks=[];
+  var PLAIN={liftoff:'Liftoff',maxq:'Hardest push through the air',meco:'Main engines off',sep:'Stages separate',ses:'Upper stage engine starts',fairing:'Nose cone opens',landing:'Booster lands',seco:'Upper engine off',deploy:'Satellites released',other:''};
+  var legend=[];
   function draw(){
-    while(svg.firstChild) svg.removeChild(svg.firstChild); marks=[];
-    var narrow=(svg.parentNode.clientWidth||1000)<640; VW=narrow?600:1000; X0=narrow?84:70; X1=VW-22; Y0=narrow?350:290; Y1=narrow?50:40;
-    svg.setAttribute('viewBox','0 0 '+VW+' '+(Y0+50)); svg.classList.toggle('narrow',narrow);
-    var defs=mk('defs',{}), g=mk('radialGradient',{id:'flglow'},defs); mk('stop',{offset:'0','stop-color':'#fff'},g); mk('stop',{offset:'.35','stop-color':'#ffb06a','stop-opacity':'.85'},g); mk('stop',{offset:'1','stop-color':'#ff9a3c','stop-opacity':'0'},g);
-    // altitude grid (sqrt scale so the early climb is visible)
+    while(svg.firstChild) svg.removeChild(svg.firstChild); marks=[]; legend=[];
+    var cw=svg.parentNode.clientWidth||1000, narrow=cw<640; VW=narrow?600:1000; X0=narrow?84:70; X1=VW-22; Y0=narrow?330:280; Y1=narrow?46:40;
+    var H=Y0+46;
+    svg.setAttribute('viewBox','0 0 '+VW+' '+H); svg.classList.toggle('narrow',narrow);
+    var defs=mk('defs',{}), g=mk('radialGradient',{id:'flglow'},defs); mk('stop',{offset:'0','stop-color':'#fff'},g); mk('stop',{offset:'.35','stop-color':'#7dd3fc','stop-opacity':'.85'},g); mk('stop',{offset:'1','stop-color':'#38bdf8','stop-opacity':'0'},g);
+    var lg=mk('linearGradient',{id:'flline',x1:'0',x2:'1',y1:'0',y2:'0'},defs); mk('stop',{offset:'0','stop-color':'#a855f7'},lg); mk('stop',{offset:'.55','stop-color':'#38bdf8'},lg); mk('stop',{offset:'1','stop-color':'#5ec8ff'},lg);
+    var fl=mk('filter',{id:'flneon',x:'-10%',y:'-40%',width:'120%',height:'180%'},defs); mk('feGaussianBlur',{'stdDeviation':'5'},fl);
     var step=MAXA>300?100:50;
     for(var a=step;a<MAXA;a+=step){ var y=Y0-(Y0-Y1)*Math.sqrt(a/MAXA); mk('line',{x1:X0,x2:X1,y1:y,y2:y,class:'fl-grid'}); mk('text',{x:X0-8,y:y+4,class:'fl-ax','text-anchor':'end'},null,a+' km'); }
     mk('line',{x1:X0,x2:X1,y1:Y0,y2:Y0,class:'fl-ground'});
-    [60,600,3600].forEach(function(t){ if(t<TEND*0.9){ var x=X0+(X1-X0)*u(t); mk('text',{x:x,y:Y0+40,class:'fl-ax','text-anchor':'middle'},null,'T+'+(t<3600?(t/60)+' min':'1 hr')); mk('line',{x1:x,x2:x,y1:Y0,y2:Y0+6,class:'fl-ground'}); } });
-    mk('text',{x:X0,y:Y0+40,class:'fl-ax','text-anchor':'start'},null,'time →');
+    [60,600,3600].forEach(function(t){ if(t<TEND*0.9){ var x=X0+(X1-X0)*u(t); mk('text',{x:x,y:Y0+32,class:'fl-ax','text-anchor':'middle'},null,'T+'+(t<3600?(t/60)+' min':'1 hr')); mk('line',{x1:x,x2:x,y1:Y0,y2:Y0+6,class:'fl-ground'}); } });
+    mk('text',{x:X0,y:Y0+32,class:'fl-ax','text-anchor':'start'},null,'time');
     var d='', N=220; for(var i=0;i<=N;i++){ var p=xy(tOf(i/N)); d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1); }
+    mk('path',{d:d,class:'fl-glow',filter:'url(#flneon)'});
     path=mk('path',{d:d,class:'fl-plan'}); flown=mk('path',{d:'',class:'fl-flown'});
-    // booster return arc for recovered boosters
     var sep=null, land=null; P.events.forEach(function(e){ if(e[1]==='sep'&&sep==null) sep=e[0]; if(e[1]==='landing') land=e[0]; });
     if(P.booster==='landing'&&sep!=null&&land!=null){ var s0=xy(sep), lx=X0+(X1-X0)*u(land);
       mk('path',{d:'M'+s0[0]+' '+s0[1]+' Q'+((s0[0]+lx)/2)+' '+(s0[1]-30)+' '+lx+' '+Y0,class:'fl-boost'}); }
-    // event markers, labels staggered to avoid overlaps
-    var lastX=[-99,-99,-99], seen={};
+    // numbered markers on the curve; the plain-English names sit in the key below, so nothing overlaps
+    var n=0, seen={};
     P.events.forEach(function(e,i){ var t=e[0], k=e[1], p=(k==='landing')?[X0+(X1-X0)*u(t),Y0]:xy(t);
-      var c=mk('circle',{cx:p[0],cy:p[1],r:k==='deploy'?7:5.5,class:'fl-ev k-'+k}); var tl=mk('title',{},c,e[2]+' · T+'+hms(t));
-      var lab=seen[k]?'':SHORT[k]; seen[k]=1; var row=-1; if(lab){ for(var r=0;r<3;r++) if(p[0]-lastX[r]>(narrow?96:78)){ row=r; break; } }
-      var txt=null; if(row>=0){ lastX[row]=p[0]; var ly=k==='landing'?Y0-14-row*16:p[1]-16-row*16; if(ly<14) ly=p[1]+26+row*16;
-        txt=mk('text',{x:p[0],y:ly,class:'fl-lab','text-anchor':'middle'},null,lab); }
-      marks.push({t:t,c:c,txt:txt}); });
+      var dup=!!seen[k]; seen[k]=1; if(!dup) n++;
+      var c=mk('circle',{cx:p[0],cy:p[1],r:narrow?11:12,class:'fl-ev k-'+k}); mk('title',{},c,(PLAIN[k]||e[2])+' · T+'+hms(t));
+      var tx=mk('text',{x:p[0],y:p[1]+(narrow?4.5:5),class:'fl-num','text-anchor':'middle'},null,String(dup?'':n));
+      marks.push({t:t,c:c,txt:tx});
+      if(!dup) legend.push({n:n,k:k,t:t,label:PLAIN[k]||e[2],orig:e[2]}); });
     nowLine=mk('line',{x1:X0,x2:X0,y1:Y1-20,y2:Y0,class:'fl-now'});
-    glow=mk('circle',{cx:X0,cy:Y0,r:18,fill:'url(#flglow)'}); dot=mk('circle',{cx:X0,cy:Y0,r:4.5,class:'fl-dot'});
+    glow=mk('circle',{cx:X0,cy:Y0,r:20,fill:'url(#flglow)'}); dot=mk('circle',{cx:X0,cy:Y0,r:5,class:'fl-dot'});
+    var ol=$('fl-legend'); if(ol){ ol.innerHTML=''; legend.forEach(function(L){ var li=document.createElement('li'); li.setAttribute('data-t',L.t);
+      li.innerHTML='<b></b><span></span><small></small>'; li.querySelector('b').textContent=L.n; li.querySelector('span').textContent=L.label; li.querySelector('small').textContent='T+'+hms(L.t); li.title=L.orig; ol.appendChild(li); }); }
   }
   function events(){
     var ol=$('fl-events'); ol.innerHTML='';
@@ -85,6 +91,7 @@
     if(idx!==lastIdx){ var lis=$('fl-events').children;
       for(var j=0;j<lis.length;j++){ lis[j].classList.toggle('done',j<=idx); lis[j].classList.toggle('next',j===idx+1); }
       marks.forEach(function(m,j){ m.c.classList.toggle('done',j<=idx); });
+      var lg=$('fl-legend'); if(lg){ var kk=0; for(var q2=0;q2<lg.children.length;q2++){ var lt=+lg.children[q2].getAttribute('data-t'); lg.children[q2].classList.toggle('done',t>=lt); lg.children[q2].classList.toggle('now',idx>=0&&Math.abs(lt-P.events[idx][0])<0.01); } }
       if(lastIdx!==-2&&idx>lastIdx&&idx>=0&&mode!=='scrub') $('fl-status').textContent=P.events[idx][2]+' (T+'+hms(P.events[idx][0])+', planned).';
       lastIdx=idx; }
     var nx=P.events[idx+1], nt=$('fl-next');
@@ -116,7 +123,7 @@
   if(window.IntersectionObserver){ new IntersectionObserver(function(en){ var off=!en[0].isIntersecting; if(off===offscreen) return; offscreen=off;
     if(!off&&mode==='replay'&&!raf&&pausedAt&&!document.hidden){ rStart+=performance.now()-pausedAt; pausedAt=0; runReplay(); } }).observe($('fl-hud')); }
   var rw=0; addEventListener('resize',function(){ var w=svg.parentNode.clientWidth; if((w<640)!==(rw<640)){ rw=w; var v=$('fl-range').value; draw(); lastIdx=-2; render(mode==='live'?liveT():tOf(v/1000)); } rw=w; });
-  var det=$('fl-chart'); if(det) det.addEventListener('toggle',function(){ if(det.open){ rw=svg.parentNode.clientWidth; var v=$('fl-range').value; draw(); lastIdx=-2; render(mode==='live'?liveT():tOf(v/1000)); } });
+
   var q=(location.search.match(/[?&]l=([^&#]+)/)||[])[1];
   setLaunch(q?decodeURIComponent(q):D.l[0].s,false);
   if(/[?&]replay/.test(location.search)&&!reduce) setMode('replay');
@@ -175,6 +182,8 @@
     else sat.setAttribute('opacity','0');
     var phone=fs.getAttribute('data-phone')==='1';
     beam.setAttribute('opacity',released&&phone?'1':'0');
+    if(window.fdScene3D){ var links=linkRules(L);
+      window.fdScene3D.setFlight({u:u,t:t,released:released,starship:/starship/i.test(L.r||''),links:links}); }
     var txt, st;
     if(t<=0){ txt='Waiting on the pad'; st=0; }
     else if(released){ txt=phone?'Satellites released: signal to your phone':'Payload released in orbit'; st=4; }
@@ -184,6 +193,39 @@
     if(phase.textContent!==txt) phase.textContent=txt;
     if(steps){ var li=steps.children; for(var j=0;j<li.length;j++){ li[j].classList.toggle('done',j+1<=st); li[j].classList.toggle('now',j+1===st); } }
   };
-  document.addEventListener('fd:flight',function(){ launch(); });
-  launch();
+  /* Signal rules, from the launch data we already hold (tag, network and phone flag):
+     phone satellites (ph) -> phone + ground station; Starlink broadband, Amazon Leo, OneWeb -> home + portable dish + ground station;
+     everything else (military, science, crew, unknown, other) -> nothing. A Starlink launch not marked as phone-capable is broadband only. */
+  function linkRules(L){
+    if(!L) return {};
+    if(L.ph) return {phone:true,ground:true};
+    if(L.tc==='sl'||L.tc==='leo'||L.net==='starlink'||L.net==='amazon-leo'||L.net==='oneweb') return {home:true,portable:true,ground:true};
+    return {};
+  }
+  function describe(L){
+    var k=linkRules(L), base='Illustration of the planned flight, not live tracking. A rocket climbs from the glowing launch platform beside the Full Duplex globe. On the platform are a phone, a house, a portable dish and a ground station. ';
+    if(k.phone) return base+'When the satellites are released, the satellite sends a signal down to the phone, and the ground station links it back to the network.';
+    if(k.home) return base+'When the satellites are released, the satellite sends a signal down to the house and the portable dish, and the ground station links it back to the network.';
+    return base+'This launch is not a phone or broadband satellite launch in our data, so no signal is shown.';
+  }
+  document.addEventListener('fd:flight',function(){ launch(); if(L&&desc) desc.textContent=describe(L); });
+  launch(); if(L&&desc) desc.textContent=describe(L);
+
+  // Lazy-load the 3D scene when the flight view is near the screen. The still image stays if 3D is unavailable.
+  var art=fs.querySelector('.fs-art'), pauseBtn=$('fs-pause'), started=false;
+  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function boot(){ if(started) return; started=true;
+    import('./flight-3d.js').then(function(m){
+      var api=null; try{ api=m.start({art:art,reduced:reduce}); }catch(e){ api=null; console.error("fd3d", e); }
+      if(!api){ fs.classList.add('fs-no3d'); return; }
+      window.fdScene3D=api; fs.classList.add('fs-has3d');
+      if(pauseBtn&&!reduce){ pauseBtn.hidden=false; pauseBtn.addEventListener('click',function(){ var p=pauseBtn.getAttribute('aria-pressed')!=='true'; pauseBtn.setAttribute('aria-pressed',p?'true':'false'); pauseBtn.textContent=p?'Play rotation':'Pause rotation'; api.setPaused(p); }); }
+      if(reduce&&pauseBtn) pauseBtn.hidden=true;
+      window.fdSceneRefresh=function(){};
+      document.dispatchEvent(new CustomEvent('fd:flight'));
+
+    }).catch(function(){ fs.classList.add('fs-no3d'); });
+  }
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(en){ if(en.some(function(e){return e.isIntersecting;})){ io.disconnect(); boot(); } },{rootMargin:'300px'}); io.observe(fs); }
+  else boot();
 })();
