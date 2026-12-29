@@ -76,7 +76,9 @@
     var d='', N=Math.max(2,Math.round(220*u(Math.max(0,t)))); if(t>0) for(var i=0;i<=N;i++){ var q=xy(tOf(u(t)*i/N)); d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1); }
     flown.setAttribute('d',d);
     $('fl-spd').textContent=Math.round(s[1]).toLocaleString('en-GB'); $('fl-alt').textContent=(s[0]<10?s[0].toFixed(1):Math.round(s[0])).toLocaleString('en-GB');
-    $('fl-spd-arc').style.strokeDasharray=(Math.min(1,s[1]/30000)*100)+' 100'; $('fl-alt-arc').style.strokeDasharray=(Math.min(1,s[0]/MAXA)*100)+' 100';
+    if($('fl-spd-bar')) $('fl-spd-bar').style.width=(Math.min(1,s[1]/30000)*100).toFixed(1)+'%';
+    if($('fl-alt-bar')) $('fl-alt-bar').style.width=(Math.min(1,s[0]/MAXA)*100).toFixed(1)+'%';
+    if(window.fdScene) window.fdScene(t,s);
     var imprecise=mode==='live'&&!PRECISE[L.pr];
     $('fl-clock').textContent=imprecise?'T− '+L.w.split(' · ')[0]:clock(t);
     var idx=-1; for(var i2=0;i2<P.events.length;i2++) if(t>=P.events[i2][0]) idx=i2;
@@ -111,7 +113,77 @@
   [].forEach.call(document.querySelectorAll('.fl-quick .chip'),function(a){ a.addEventListener('click',function(e){ e.preventDefault(); setLaunch(a.getAttribute('data-l'),true); }); });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden&&mode==='live') render(liveT()); });
   var rw=0; addEventListener('resize',function(){ var w=svg.parentNode.clientWidth; if((w<640)!==(rw<640)){ rw=w; var v=$('fl-range').value; draw(); lastIdx=-2; render(mode==='live'?liveT():tOf(v/1000)); } rw=w; });
+  var det=$('fl-chart'); if(det) det.addEventListener('toggle',function(){ if(det.open){ rw=svg.parentNode.clientWidth; var v=$('fl-range').value; draw(); lastIdx=-2; render(mode==='live'?liveT():tOf(v/1000)); } });
   var q=(location.search.match(/[?&]l=([^&#]+)/)||[])[1];
   setLaunch(q?decodeURIComponent(q):D.l[0].s,false);
   if(/[?&]replay/.test(location.search)&&!reduce) setMode('replay');
+})();
+
+/* "From launch to your phone" scene: the rocket's place follows the same planned altitude as the tiles. Illustration only, not live tracking. */
+(function(){
+  var fs=document.getElementById('fs'); if(!fs) return;
+  var $=function(id){return document.getElementById(id);};
+  var rocket=$('fs-rocket'), boost=$('fs-boost'), sat=$('fs-sat'), beam=$('fs-beam'), trail=$('fs-trail'), flame=$('fs-flame'), pad=$('fs-padglow'), phase=$('fs-phase');
+  var f9=$('fs-veh-f9'), ss=$('fs-veh-ss'), title=$('fs-title'), desc=$('fs-desc');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // path in plate coordinates (1736 x 1500): pad on the left of the platform, up the left side, to the satellite above the globe
+  var P0=[470,975], C1=[250,640], C2=[470,250], P1=[880,215], SAT=[905,225];
+  function bez(u){ var m=1-u; return [m*m*m*P0[0]+3*m*m*u*C1[0]+3*m*u*u*C2[0]+u*u*u*P1[0], m*m*m*P0[1]+3*m*m*u*C1[1]+3*m*u*u*C2[1]+u*u*u*P1[1]]; }
+  function tang(u){ var m=1-u; return [3*m*m*(C1[0]-P0[0])+6*m*u*(C2[0]-C1[0])+3*u*u*(P1[0]-C2[0]), 3*m*m*(C1[1]-P0[1])+6*m*u*(C2[1]-C1[1])+3*u*u*(P1[1]-C2[1])]; }
+  var D=null, L=null, PR=null;
+  try{ D=JSON.parse($('fl-data').textContent); }catch(e){}
+  function launch(){ if(!D) return; var sel=$('fl-sel'), key=sel?sel.value:''; L=D.l[0]; for(var i=0;i<D.l.length;i++) if(D.l[i].s===key) L=D.l[i]; PR=D.p[L.p]||D.p.generic;
+    var phone=!!L.ph, star=!!L.net&&L.net!=='';
+    title.textContent=phone?'From launch to your phone':(L.net==='starlink'||L.net==='amazon-leo'?'From launch to orbit':'From launch to orbit');
+    fs.setAttribute('data-phone',phone?'1':'0');
+    var isSS=/starship/i.test(L.r||'');
+    f9.setAttribute('opacity',isSS?'0':'1'); ss.setAttribute('opacity',isSS?'1':'0');
+    desc.textContent=phone?'Illustration of the planned flight, not live tracking. A rocket climbs from the glowing launch platform towards a satellite beside the Full Duplex globe. When the satellites are released, the satellite sends a signal down to the phone on the platform.'
+      :'Illustration of the planned flight, not live tracking. A rocket climbs from the glowing launch platform towards orbit beside the Full Duplex globe, where the payload is released. This launch does not carry satellites that talk to phones.';
+  }
+  function evT(kind,last){ var r=null; if(!PR) return r; PR.events.forEach(function(e){ if(e[1]===kind&&(r==null||last)) r=e[0]; }); return r; }
+  function altAt(t){ var k=PR.keypoints; if(t<=0) return 0; if(t>=k[k.length-1][0]) return k[k.length-1][1];
+    for(var i=1;i<k.length;i++) if(t<=k[i][0]){ var a=k[i-1], b=k[i]; return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]); } return 0; }
+  var trailD=(function(){ var d=''; for(var i=0;i<=40;i++){ var q=bez(i/40); d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);} return d; })();
+  window.fdScene=function(t,s){
+    if(!PR) launch();
+    var dep=evT('deploy',false); if(dep==null) dep=PR.keypoints[PR.keypoints.length-1][0];
+    var sep=evT('sep',false);
+    var aTop=Math.max(1,altAt(dep)), alt=s[0];
+    var f=t<=0?0:Math.max(0,Math.min(1,alt/aTop));
+    var u=Math.pow(f,0.8);
+    var q=bez(u), tg=tang(u), ang=t<=0?0:Math.atan2(tg[1],tg[0])*180/Math.PI+90;
+    var released=t>=dep;
+    rocket.setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+') rotate('+ang.toFixed(1)+')');
+    rocket.setAttribute('opacity',released?'0':'1');
+    var burning=t>0&&!released&&s[1]>0;
+    flame.setAttribute('opacity',burning?'1':'0');
+    pad.setAttribute('opacity',t>0&&t<25?String(Math.max(0,1-t/25)):'0');
+    // faint dotted trail of the climb so far
+    if(t>0){ trail.setAttribute('d',trailD); trail.style.strokeDashoffset='0'; trail.setAttribute('opacity','.9');
+      var len=trail.getTotalLength?trail.getTotalLength():0; if(len){ trail.style.strokeDasharray='2 16'; trail.setAttribute('pathLength',''); trail.style.clipPath=''; }
+    } else trail.setAttribute('opacity','0');
+    // booster: after separation it drops back towards the platform (only drawn when the profile has a separation)
+    if(sep!=null&&t>=sep&&t<sep+420&&P_booster()){ var b=Math.min(1,(t-sep)/420), sb=bez(Math.pow(Math.max(0,Math.min(1,altAt(sep)/aTop)),0.8));
+      var bx=sb[0]+(470-sb[0])*b-40*Math.sin(b*Math.PI), by=sb[1]+(975-sb[1])*b*b;
+      boost.setAttribute('transform','translate('+bx.toFixed(1)+' '+by.toFixed(1)+') rotate('+(180*Math.min(1,b*2)).toFixed(1)+')'); boost.setAttribute('opacity',String(b>0.92?0:0.9)); }
+    else boost.setAttribute('opacity','0');
+    if(released){ sat.setAttribute('transform','translate('+SAT[0]+' '+SAT[1]+') rotate(-18)'); sat.setAttribute('opacity','1'); }
+    else sat.setAttribute('opacity','0');
+    var phone=fs.getAttribute('data-phone')==='1';
+    beam.setAttribute('opacity',released&&phone?'1':'0');
+    // plain-English phase
+    var txt;
+    if(t<=0) txt='Waiting on the pad';
+    else if(released) txt=phone?'Satellites released: signal to your phone':'Payload released in orbit';
+    else if(sep!=null&&t>=sep) txt='Climbing to orbit';
+    else if(t<8) txt='Liftoff';
+    else txt='Climbing through the atmosphere';
+    if(phase.textContent!==txt) phase.textContent=txt;
+  };
+  function P_booster(){ return PR&&PR.booster==='landing'; }
+  document.addEventListener('fd:flight',function(){ launch(); });
+  launch();
+  // pause nothing extra: the scene only redraws when the flight view redraws (replay, scrub or the live clock tick)
+  void reduce;
 })();

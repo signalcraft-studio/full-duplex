@@ -2638,3 +2638,60 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 @media (min-width:1300px) and (max-width:1399px){
   .orb{grid-template-columns:14.5rem minmax(0,1fr) 15rem}
 }
+
+/* Flight view restyle (preview, 29 Dec 2026): "From launch to your phone" scene in the homepage hero style. */
+.fl-hud.fl-hud,.fl-hud{border-color:rgba(56,189,248,.2);background:linear-gradient(180deg,#040711 0%,#060b17 55%,#070b14 100%)}
+.fs{position:relative;margin:.9rem 0 1rem;border-radius:16px;overflow:hidden;background:#040711;isolation:isolate}
+.fs-art{position:relative;width:100%;aspect-ratio:1736/1500}
+.fs-art img,.fs-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fs-svg{overflow:visible;pointer-events:none}
+.fs-copy{position:absolute;left:1.1rem;top:1rem;max-width:44%;pointer-events:none}
+.fs-kicker{margin:0 0 .35rem;font:500 .68rem/1.1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fs-title{margin:0;font-family:var(--f-head);font-weight:600;font-size:clamp(1.25rem,2.6vw,2.1rem);line-height:1.08;color:#fff;letter-spacing:-.01em}
+.fs-phase{display:inline-block;margin:.7rem 0 0;padding:.32rem .7rem;border-radius:999px;border:1px solid rgba(94,200,255,.4);background:rgba(8,13,26,.7);font:500 .8rem/1.2 var(--f-mono);color:var(--cyan-2)}
+.fs-trail{fill:none;stroke:rgba(143,219,255,.55);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 16}
+.fs-fin{fill:#a855f7}.fs-noz{fill:#1b2740}.fs-band{fill:#5ec8ff;opacity:.8}
+.fs-flame{fill:url(#fs-flame)}
+.fs-padglow{fill:url(#fs-glow);opacity:.0}
+.fs-boost-b{fill:#dbe7f5;stroke:#7f93a8;stroke-width:2}
+.fs-sat-b{fill:#e8eef7}.fs-sat-p{fill:#5ec8ff;stroke:#bfe9ff;stroke-width:2}
+.fs-sat-halo{fill:#5ec8ff;opacity:.22}
+.fs-beam-l{stroke:url(#fs-beamg);stroke-width:26;stroke-linecap:round;opacity:.22}
+.fs-beam-p{stroke:#fff3cf;stroke-width:6;stroke-linecap:round;stroke-dasharray:26 34;opacity:.95}
+.fs-ring{fill:none;stroke:#5ec8ff;stroke-width:5;opacity:.7}
+.fs-ring.r2{stroke:#a855f7;opacity:.5}
+.fl-tiles{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:.85rem;margin:.2rem 0 .9rem;align-items:stretch}
+.fl-tile{justify-content:flex-start}
+.fl-tile.fl-g{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem;text-align:left}
+.fl-tile.fl-g:last-child{flex-direction:column;text-align:left}
+.fl-k{margin:0;font:500 .68rem/1.1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#9fb0c3}
+.fl-k span{letter-spacing:.04em}
+.fl-tile .fl-clock{font-size:clamp(1.35rem,2.8vw,2.05rem);text-align:left}
+.fl-tile .fl-next{text-align:left}
+.fl-val{margin:0;line-height:1.05}
+.fl-val b{font:600 clamp(1.4rem,2.4vw,2.05rem)/1.05 var(--f-mono);color:#fff;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fl-val span{font:500 .78rem var(--f-mono);color:var(--muted)}
+.fl-meter{display:block;width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:.45rem;overflow:hidden}
+.fl-meter i{display:block;height:100%;width:0;border-radius:999px;background:var(--h3d-accent,#38bdf8);box-shadow:0 0 10px var(--h3d-accent,#38bdf8)}
+.fl-chart{margin:.8rem 0 0;border:1px solid var(--line-2);border-radius:12px;background:rgba(8,13,26,.55)}
+.fl-chart summary{cursor:pointer;padding:.75rem .9rem;min-height:44px;font-size:.9rem;color:var(--cyan-2)}
+.fl-chart summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:12px}
+.fl-chart .fl-plot{padding:0 .6rem .4rem}
+.fl-chart[open] summary{border-bottom:1px solid var(--line)}
+@media (min-width:900px){
+  .fs-art{width:72%;margin-left:auto}
+  .fs-copy{max-width:30%;left:1.6rem;top:1.6rem}
+}
+@media (max-width:600px){
+  .fl-tiles{grid-template-columns:1fr 1fr;gap:.6rem}
+  .fl-tiles .fl-clockbox{grid-column:1/-1}
+  .fs-copy{position:static;max-width:none;padding:.8rem .9rem .2rem}
+  .fs-phase{margin-top:.45rem}
+  .fs{display:flex;flex-direction:column}
+  .fs-art{order:2}
+}
+@media (max-height:430px) and (orientation:landscape){
+  .fs-art{width:64%;margin-left:auto}
+  .fs{display:block}
+  .fs-copy{position:absolute;max-width:34%}
+}
