@@ -43,13 +43,34 @@
     if(P.booster==='landing'&&sep!=null&&land!=null){ var s0=xy(sep), lx=X0+(X1-X0)*u(land);
       mk('path',{d:'M'+s0[0]+' '+s0[1]+' Q'+((s0[0]+lx)/2)+' '+(s0[1]-30)+' '+lx+' '+Y0,class:'fl-boost'}); }
     // numbered markers on the curve; the plain-English names sit in the key below, so nothing overlaps
-    var n=0, seen={};
+    var n=0, seen={}, placed=[];
+    var R=narrow?11:12;
     P.events.forEach(function(e,i){ var t=e[0], k=e[1], p=(k==='landing')?[X0+(X1-X0)*u(t),Y0]:xy(t);
-      var dup=!!seen[k]; seen[k]=1; if(!dup) n++;
-      var c=mk('circle',{cx:p[0],cy:p[1],r:narrow?11:12,class:'fl-ev k-'+k}); mk('title',{},c,(PLAIN[k]||e[2])+' · T+'+hms(t));
-      var tx=mk('text',{x:p[0],y:p[1]+(narrow?4.5:5),class:'fl-num','text-anchor':'middle'},null,String(dup?'':n));
-      marks.push({t:t,c:c,txt:tx});
-      if(!dup) legend.push({n:n,k:k,t:t,label:PLAIN[k]||e[2],orig:e[2]}); });
+      n++; var dup=false;
+      placed.push({t:t,k:k,e:e,ax:p[0],ay:p[1],x:p[0],y:p[1],dup:dup,n:n}); });
+    // keep numbered markers apart: nudge a crowded marker off the line, joined back by a thin leader
+    var gap=2*R+3;
+    function hits(m,x,y){ for(var q=0;q<placed.length;q++){ var o=placed[q]; if(o===m||o.x==null) continue; if(Math.hypot(o.x-x,o.y-y)<gap) return true; } return false; }
+    var fixed=[];
+    placed.forEach(function(m){
+      var ok=true; for(var q=0;q<fixed.length;q++){ if(Math.hypot(fixed[q].x-m.x,fixed[q].y-m.y)<gap) ok=false; }
+      if(ok){ fixed.push(m); return; }
+      var best=null;
+      [26,40,54,68].forEach(function(d){ [[0,-1],[0,1],[-1,-0.6],[1,-0.6],[-1,0.6],[1,0.6],[-1,0],[1,0]].forEach(function(dir){
+        if(best) return;
+        var x=m.ax+dir[0]*d, y=m.ay+dir[1]*d;
+        if(x-R<2||x+R>VW-2||y-R<2||y+R>H-2) return;
+        var clear=true; fixed.forEach(function(o){ if(Math.hypot(o.x-x,o.y-y)<gap) clear=false; });
+        placed.forEach(function(o){ if(o!==m&&fixed.indexOf(o)<0&&Math.hypot(o.ax-x,o.ay-y)<gap) clear=false; });
+        if(clear) best=[x,y]; }); });
+      if(best){ m.x=best[0]; m.y=best[1]; }
+      fixed.push(m); });
+    placed.forEach(function(m){
+      if(m.x!==m.ax||m.y!==m.ay){ mk('line',{x1:m.ax,y1:m.ay,x2:m.x,y2:m.y,class:'fl-leader'}); mk('circle',{cx:m.ax,cy:m.ay,r:3,class:'fl-anchor'}); }
+      var c=mk('circle',{cx:m.x,cy:m.y,r:R,class:'fl-ev k-'+m.k}); mk('title',{},c,(PLAIN[m.k]||m.e[2])+' · T+'+hms(m.t));
+      var tx=mk('text',{x:m.x,y:m.y+(narrow?4.5:5),class:'fl-num','text-anchor':'middle'},null,String(m.dup?'':m.n));
+      marks.push({t:m.t,c:c,txt:tx});
+      if(!m.dup) legend.push({n:m.n,k:m.k,t:m.t,label:(m.k==='ses'&&m.e[2].indexOf('restart')>=0)?'Upper stage engine starts again':(PLAIN[m.k]||m.e[2]),orig:m.e[2]}); });
     nowLine=mk('line',{x1:X0,x2:X0,y1:Y1-20,y2:Y0,class:'fl-now'});
     glow=mk('circle',{cx:X0,cy:Y0,r:20,fill:'url(#flglow)'}); dot=mk('circle',{cx:X0,cy:Y0,r:5,class:'fl-dot'});
     var ol=$('fl-legend'); if(ol){ ol.innerHTML=''; legend.forEach(function(L){ var li=document.createElement('li'); li.setAttribute('data-t',L.t);

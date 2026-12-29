@@ -2749,3 +2749,6 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 .fs-labelrow .fs-label{position:static}
 @media (min-width:560px){.fs.fs-has3d .fs-labelrow{display:none}}
 @media (max-width:559px){.fs-art.fs-3d-on .fs-labels{display:none}}
+.fl-chart .fl-leader{stroke:rgba(143,219,255,.55);stroke-width:1.5}
+.fl-chart .fl-anchor{fill:#8fdbff}
+@media (max-width:559px){.fs.fs-has3d .fs-labelrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;max-width:22rem;margin:0 auto}.fs-labelrow .fs-label{white-space:nowrap}}

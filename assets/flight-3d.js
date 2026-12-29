@@ -149,9 +149,10 @@ export function start(opts) {
 
   // portable dish: our own generic flat panel on a small kickstand
   { const g = new THREE.Group(); place(g, -0.55, 2.05);
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.34, 0.035), new THREE.MeshPhysicalMaterial({ color: 0x1b2740, metalness: 0.6, roughness: 0.3, clearcoat: 1 }));
-    panel.position.y = 0.24; panel.rotation.x = -0.62; g.add(panel); edged(panel, CYAN, g);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.26), new THREE.MeshBasicMaterial({ color: 0x2a4a7a })); face.position.set(0, 0.25, 0.022); face.rotation.x = -0.62; panel.add(face);
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.38, 0.022), new THREE.MeshPhysicalMaterial({ color: 0x16213a, metalness: 0.6, roughness: 0.3, clearcoat: 1 }));
+    panel.position.y = 0.26; panel.rotation.x = -1.02; g.add(panel); edged(panel, CYAN, g);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.3), new THREE.MeshBasicMaterial({ color: 0x1f4f86 })); face.position.set(0, 0, 0.013); panel.add(face);
+    for (let i = -1; i <= 1; i++) { const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.008), new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.7 })); gl.position.set(0, i * 0.08, 0.015); panel.add(gl); }
     const stand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.02), new THREE.MeshStandardMaterial({ color: 0x64748b })); stand.position.set(0, 0.1, -0.14); stand.rotation.x = 0.5; g.add(stand);
     targets.portable = new THREE.Vector3(-0.55, TOP + 0.3, 2.05); anchors.portable = new THREE.Vector3(-0.55, TOP - 0.02, 2.05); }
 
@@ -256,7 +257,7 @@ export function start(opts) {
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     portrait = W < 560;
-    if (portrait) { stage.position.set(0, -0.1, 0); stage.scale.setScalar(0.98); camTarget.set(0, 0.0, 0); }
+    if (portrait) { stage.position.set(0, 0.55, 0); stage.scale.setScalar(1.12); camTarget.set(0, 0.75, 0); }
     else { stage.position.set(0.9, 0.2, 0); stage.scale.setScalar(0.86); camTarget.set(0.2, 0.1, 0); }
     renderOnce();
   }
@@ -274,7 +275,7 @@ export function start(opts) {
     core.position.y = 0.28 + Math.sin(t * 0.9) * 0.055;
     rings.forEach((s) => { const a = t * s.cfg.speed + s.cfg.phase; s.sat.position.set(Math.cos(a) * s.cfg.radius, 0, Math.sin(a) * s.cfg.radius); s.sat.lookAt(0, 0, 0); });
     const autoOrbit = reduced ? 0.12 : Math.sin(t * 0.22) * 0.24;
-    const dist = portrait ? 10.6 : 9.4;
+    const dist = portrait ? 9.6 : 9.4;
     camera.position.set(Math.sin(autoOrbit) * dist, portrait ? 2.3 : 1.9, Math.cos(autoOrbit) * dist);
     camera.lookAt(camTarget);
 
