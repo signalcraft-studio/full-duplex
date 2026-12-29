@@ -231,7 +231,7 @@
         drawRaceLabels(st,a,ph);
         // date counter + total: written into the header row above the canvas, never over the drawing
         var tot=0; R.s.forEach(function(s){tot+=Math.round(st[s.id]||0);});
-        if(head){var hd=fmt(Math.min(curT,T1),curT>=T1), hn=early?'Monthly satellite counts start '+fmt(F0):tot.toLocaleString('en-GB')+' phone-capable satellites in orbit';
+        if(head){var hd=fmt(Math.min(curT,T1),curT>=T1), hn=early?'Monthly satellite counts start '+fmt(F0):tot.toLocaleString('en-GB')+(D.final&&curT>=T1?' working phone satellites':' phone-capable satellites in orbit');
           if(headD.textContent!==hd) headD.textContent=hd; if(headN.textContent!==hn) headN.textContent=hn;}
         // milestone text under the rewind bar
         var mi=-1; MS.forEach(function(m,i){if(m.t<=curT) mi=i;});
