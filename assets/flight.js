@@ -95,6 +95,7 @@
     if(mode!=='scrub') $('fl-range').value=Math.round(u(Math.max(0,t))*1000);
   }
   function stop(){ cancelAnimationFrame(raf); clearInterval(tick); raf=0; tick=0; }
+  var DUR=18000, PRE=2000;
   function setMode(m){
     stop(); mode=m;
     $('fl-live').setAttribute('aria-pressed',m==='live'); $('fl-replay').setAttribute('aria-pressed',m==='replay');
@@ -102,7 +103,6 @@
     if(m==='live'){ render(liveT()); tick=setInterval(function(){ if(!document.hidden) render(liveT()); },250); }
     if(m==='replay'){ rStart=performance.now(); $('fl-status').textContent='Replaying the planned flight, sped up.'; lastIdx=-1;
       runReplay(); }
-  var DUR=18000, PRE=2000;
   function runReplay(){ (function f(now){ if(offscreen||document.hidden){ pausedAt=now; raf=0; return; } var e=now-rStart, t; if(e<PRE) t=-10+10*e/PRE; else t=tOf(Math.min(1,(e-PRE)/DUR));
         render(t); if(e<PRE+DUR) raf=requestAnimationFrame(f); else { raf=0; $('fl-replay').textContent='Replay again'; } })(rStart); }
   }
