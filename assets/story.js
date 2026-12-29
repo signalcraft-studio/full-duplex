@@ -29,6 +29,7 @@
     var sec=wrap.parentNode, fig=wrap.querySelector('.st-fig'), cv=fig.querySelector('canvas'), ctx=cv.getContext&&cv.getContext('2d'); if(!ctx) return null;
     sec.classList.add('js');
     var steps=[].slice.call(wrap.querySelectorAll('.st-step')), rw=fig.querySelector('.st-rw'), range=fig.querySelector('input[type=range]'), msEl=fig.querySelector('.st-ms');
+    var head=fig.querySelector('.st-racehead'), headD=head&&head.querySelector('.st-rdate'), headN=head&&head.querySelector('.st-rcount');
     var first=steps[0].getAttribute('data-s');
     var W=0,H=0,DPR=1,t=0,last=0,running=false,cur={k:first,p:0},prev=null,fadeT=-1e9,override=null,lastP=-1,paused=!!RM,playBtn=null,pauseBtn=null,replayBtn=null,drive=null,driveP=0,playU=0,playFromU=0,playToU=1,playStartT=0,playDur=0;
     var narrow=function(){return W<700;};
@@ -36,7 +37,8 @@
     var R={s:D.race.s,p:D.race.p,col:{}}, parts=[], emitAt={}, prevN={};
     R.s.forEach(function(s){R.col[s.id]=s.c;});
     function raceLayout(){
-      var nw=narrow(), bx=0, by=H*(nw?.03:.05), bw=W, bh=H*(nw?.88:.8), m=Math.min(bw,bh), wide=bw/bh>1.5;
+      var nw=narrow(), bx=0, by=H*.03, bw=W, bh=H*.94, m=Math.min(bw,bh), wide=bw/bh>1.5;
+      R.nw=nw; R.bw=bw; R.bh=bh;
       R.K=wide?1.3:1; R.cx=bx+bw*.5; R.cy=by+bh*.5; R.re=m*(wide?.14:.11);
       var rx1=bw*(wide?.24:.3), ry1=bh*(wide?.3:.29), rx2=bw*(wide?.4:.44), ry2=bh*(wide?.43:.43);
       var ORDER=['starlink-dtc','ast','globalstar','lynk','skylo'], HANG={'starlink-dtc':180,'ast':-40,'globalstar':2,'lynk':34,'skylo':64};
@@ -45,8 +47,96 @@
       ['starlink-dtc','skylo','lynk','globalstar','ast'].forEach(function(id){var ps=R.p[id]||[], span=tot?wgt[id]/tot*360:0;
         ps.forEach(function(p,i){var th=-(a+span*(i+.5)/ps.length)*Math.PI/180; R.phones.push({id:id,l:p[0],st:p[1],x:R.cx+rx2*Math.cos(th),y:R.cy+ry2*Math.sin(th),i:R.phones.length});}); a+=span;});
       R.hubs={}; R.s.forEach(function(s){var th=HANG[s.id]*Math.PI/180; R.hubs[s.id]={x:R.cx+rx1*Math.cos(th)*(s.id==='starlink-dtc'?.92:1),y:R.cy+ry1*Math.sin(th)};});
+      R.rx2=rx2; R.ry2=ry2;
+      // shallow canvases (phones held upright): pull the inner ring in towards the Earth so the right-hand labels
+      // (AST, Globalstar, Lynk) fit between the Earth and the ring of partner phones
+      if(nw&&!wide){
+        var gth=function(id){return HANG[id]*Math.PI/180;};
+        R.hubs.ast.x=R.cx+rx1*.78*Math.cos(gth('ast')); R.hubs.ast.y=R.cy+ry1*.8*Math.sin(gth('ast'));
+        R.hubs.globalstar.x=R.cx+rx1*.8; R.hubs.globalstar.y=R.cy;
+        R.hubs.lynk.x=R.cx+rx1*.8*Math.cos(gth('lynk')); R.hubs.lynk.y=R.cy+ry1*.8*Math.sin(gth('lynk'));
+        R.hubs.skylo.y=R.cy+ry1*.86*Math.sin(gth('skylo'));
+      }
       R.c=m*.0047*R.K; R.dots={};
       R.s.forEach(function(s){var n=Math.max(s.n||0,s.max||0), arr=[]; for(var i=0;i<n;i++) arr.push({r:R.c*Math.sqrt(i+.5)*1.18,a:i*2.39996,b:-1}); R.dots[s.id]=arr;});
+    }
+    // Cluster labels: each network name and count is placed in the free space nearest its cluster, choosing the
+    // candidate that stays clear of the Earth, the partner phones, the other clusters and the other labels.
+    function drawRaceLabels(st,a,ph){
+      var labs=R.labs||[], H_=R.hubs, nw=R.nw, placed=[], ps=Math.max(9,Math.min(15,W/48))*R.K;
+      var fs=Math.max(nw?12:10.5,Math.min(13.5,W/52))*R.K, fs2=Math.max(nw?11.5:10,fs*.92);
+      var phones=ph>0?R.phones.filter(function(q){return (q.a||0)>.05;}):[];
+      function rectHit(A,B){return A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3];}
+      function circleRect(cx,cy,r,B){var x=Math.max(B[0],Math.min(cx,B[2])), y=Math.max(B[1],Math.min(cy,B[3])); return (x-cx)*(x-cx)+(y-cy)*(y-cy)<r*r;}
+      function cost(B,own){
+        var c=0, pad=2;
+        var E=[B[0]-pad,B[1]-pad,B[2]+pad,B[3]+pad];
+        if(circleRect(R.cx,R.cy,R.re*1.12,E)) c+=1000;
+        phones.forEach(function(q){if(rectHit(E,[q.x-ps*.45,q.y-ps*.6,q.x+ps*.45,q.y+ps*.6])) c+=300;});
+        R.s.forEach(function(o){var h=H_[o.id]; if(o.id===own) return; var L=labs.filter(function(l){return l.s.id===o.id;})[0]; var cr=(L?L.cr:R.c*4)+3; if(circleRect(h.x,h.y,cr,E)) c+=200;});
+        placed.forEach(function(P){if(rectHit(E,P)) c+=500;});
+        if(B[0]<3||B[2]>W-3||B[1]<2||B[3]>H-2) c+=800;
+        return c;
+      }
+      // draw order: Skylo and the right-hand clusters first on shallow screens is unnecessary; keep data order but place Starlink first
+      var order=labs.slice().sort(function(p,q){return (p.s.id==='starlink-dtc'?-1:0)-(q.s.id==='starlink-dtc'?-1:0);});
+      order.forEach(function(L){
+        var s=L.s, h=L.h, n=L.n, cr=L.cr;
+        var lbl=nw?s.l.replace(/ \(.*\)/,'').replace(' Direct to Cell',''):s.l;
+        var val=s.n?Math.round(n).toLocaleString('en-GB'):(s.note||'');
+        ctx.font='600 '+fs+'px "Inter Tight",system-ui,sans-serif'; var w1=ctx.measureText(lbl).width;
+        ctx.font='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace'; var w2=ctx.measureText(val).width;
+        var tw=Math.max(w1,w2), lh=fs*1.2, th=fs+fs2*.35+ (fs2*0.9);
+        // Skylo's note is long: on phone-sized canvases, set it on two short lines so it fits between the partner phones
+        var vlines=[val], vw=[w2];
+        if(nw&&!s.n&&val.indexOf(' ')>=0){
+          var words=val.split(' '), cut=1, bestd=1e9;
+          for(var wi=1;wi<words.length;wi++){var A=words.slice(0,wi).join(' '), Bw=words.slice(wi).join(' '); var d=Math.abs(ctx.measureText(A).width-ctx.measureText(Bw).width); if(d<bestd){bestd=d;cut=wi;}}
+          vlines=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')];
+          vw=vlines.map(function(v){return ctx.measureText(v).width;});
+          tw=Math.max(w1,vw[0],vw[1]); th+=fs2*1.15;
+        }
+        // candidate anchors: [align, x, top]
+        var gap=cr+fs*.45, cands=[];
+        var below=cr*(s.id==='starlink-dtc'?1.05:1)+fs*.35;
+        cands.push(['center',h.x,h.y+below]);
+        cands.push(['center',h.x,h.y-cr-fs*.35-th]);
+        cands.push(['left',h.x+cr+fs*.5,h.y-th/2]);
+        cands.push(['right',h.x-cr-fs*.5,h.y-th/2]);
+        cands.push(['left',h.x+cr*.7+fs*.3,h.y+cr*.55]);
+        cands.push(['right',h.x-cr*.7-fs*.3,h.y+cr*.55]);
+        cands.push(['left',h.x+cr*.7+fs*.3,h.y-cr*.55-th]);
+        cands.push(['right',h.x-cr*.7-fs*.3,h.y-cr*.55-th]);
+        if(nw&&!s.n){
+          var stp=fs*.6;
+          for(var k=1;k<=7;k++){
+            cands.push(['center',h.x-k*stp,h.y+below]);
+            cands.push(['center',h.x+k*stp,h.y+below]);
+            cands.push(['center',h.x-k*stp,h.y+below-fs*.8]);
+            cands.push(['center',h.x+k*stp,h.y+below-fs*.8]);
+          }
+        }
+        var best=null;
+        cands.forEach(function(cd,ci){
+          var x0=cd[0]==='center'?cd[1]-tw/2:cd[0]==='left'?cd[1]:cd[1]-tw;
+          var B=[x0,cd[2],x0+tw,cd[2]+th];
+          var c=cost(B,s.id)+ci*6;
+          if(!best||c<best.c) best={c:c,cd:cd,B:B};
+        });
+        // Skylo's note on phones: if the chosen spot still lands on a partner phone or runs off the canvas, and the spot to the
+        // upper left of the Skylo marker (left of it, level with its name) is clear of phones, the Earth and the edges, use that
+        if(nw&&!s.n&&cands[7]&&(best.c%1000>=300||best.B[0]<3||best.B[2]>W-3||best.B[3]>H-2)){
+          var c7=cands[7], x7=c7[1]-tw, B7=[x7,c7[2],c7[1],c7[2]+th], E7=[B7[0]-2,B7[1]-2,B7[2]+2,B7[3]+2];
+          var hit7=phones.some(function(q){return rectHit(E7,[q.x-ps*.45,q.y-ps*.6,q.x+ps*.45,q.y+ps*.6]);})||circleRect(R.cx,R.cy,R.re*1.12,E7)||B7[0]<3||B7[2]>W-3||B7[1]<2||B7[3]>H-2;
+          if(!hit7) best={c:0,cd:c7,B:B7};
+        }
+        placed.push(best.B);
+        var cd=best.cd, tx=cd[0]==='center'?cd[1]:cd[0]==='left'?cd[1]:cd[1];
+        ctx.globalAlpha=a; ctx.textAlign=cd[0];
+        ctx.font='600 '+fs+'px "Inter Tight",system-ui,sans-serif'; ctx.fillStyle='#e8eef7'; ctx.fillText(lbl,cd[1],cd[2]+fs*.82);
+        ctx.fillStyle=s.c; ctx.font='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace';
+        vlines.forEach(function(v,vi){ctx.fillText(v,cd[1],cd[2]+fs*.82+fs*1.2+vi*fs2*1.15);});
+      });
     }
     function countsAt(tt){var o={};
       if(tt<=F0||tt>=T1){var f=tt<=F0?F[0]:F[F.length-1]; R.s.forEach(function(s){o[s.id]=f.v[s.id]||0;}); return o;}
@@ -137,6 +227,7 @@
         ctx.restore(); ctx.globalAlpha=a; ctx.strokeStyle='rgba(143,219,255,.6)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(R.cx,R.cy,re,0,7); ctx.stroke();
         // clusters: 1 dot = 1 satellite
         var spin=STILL?0:t/60000;
+        var labs=[];
         R.s.forEach(function(s){var h=H_[s.id], n=st[s.id], arr=R.dots[s.id]||[], dim=early?.35:1;
           if(!s.n){ctx.globalAlpha=.85*a; ctx.strokeStyle=s.c; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(h.x,h.y,R.c*3.2,0,7); ctx.stroke(); ctx.globalAlpha=.35*a; ctx.beginPath(); ctx.arc(h.x,h.y,R.c*5.2,0,7); ctx.stroke();}
           ctx.fillStyle=s.c;
@@ -144,21 +235,17 @@
             ctx.globalAlpha=Math.min(1,vis*(.82+glow*.18))*a*dim; ctx.beginPath(); ctx.arc(h.x+Math.cos(an)*d.r,h.y+Math.sin(an)*d.r,R.c*(.34+glow*.9),0,7); ctx.fill();}
           var whole=Math.floor(n); if(!STILL&&prevN[s.id]!==undefined&&whole>prevN[s.id]){var k=Math.min(3,whole-prevN[s.id]); while(k--) emit({x:R.cx,y:R.cy},h,s.c,900+Math.random()*500,.12);} prevN[s.id]=whole;
           if(!STILL&&(n>0||!s.n)&&t>(emitAt[s.id]||0)){emit({x:R.cx,y:R.cy},h,s.c,1300,.12); if(ph>0) emit(h,{x:R.cx,y:R.cy},s.c,1300,-.12); emitAt[s.id]=t+2000/(1+Math.log(1+(s.n||3))/3);}
-          var fs=Math.max(10.5,Math.min(13.5,W/52))*R.K; ctx.globalAlpha=a; ctx.font='600 '+fs+'px "Inter Tight",system-ui,sans-serif'; ctx.textAlign='center';
-          var ly=h.y+(arr.length?arr[arr.length-1].r+fs*(s.id==='starlink-dtc'?1.5:1.35):R.c*5.2+fs*1.3);
-          var lbl=nw?s.l.replace(/ \(.*\)/,'').replace(' Direct to Cell',''):s.l;
-          ctx.fillStyle='#e8eef7'; ctx.fillText(lbl,h.x,ly); ctx.fillStyle=s.c; ctx.font='500 '+(fs*.92)+'px "JetBrains Mono",ui-monospace,monospace';
-          ctx.fillText(s.n?Math.round(n).toLocaleString('en-GB'):(s.note||''),h.x,ly+fs*1.2);});
+          labs.push({s:s,h:h,n:n,cr:arr.length?arr[arr.length-1].r:R.c*5.2});});
+        R.labs=labs;
         if(ph>0){var ps=Math.max(9,Math.min(15,W/48))*R.K; R.phones.forEach(function(q){var c=q.st==='live'?'#6ee79a':q.st==='trial'?'#f5c26b':q.st==='announced'?'#7f93a8':R.col[q.id]; miniPhone(q.x,q.y,ps,c,(q.a||0)*a);
           if(!STILL&&q.a>.9&&q.st!=='announced'&&Math.random()<(q.st==='live'?.01:.004)){var h=H_[q.id]; if(Math.random()<.5) emit(h,q,R.col[q.id],1100,.08); else emit(q,h,'#6ee79a',1100,-.08);}});}
         parts=parts.filter(function(q){var u=(t-q.t0)/q.d; if(u>=1) return false; var b=bez(q.a,q.b,u,q.bend); ctx.globalAlpha=Math.sin(u*Math.PI)*a; ctx.fillStyle=q.c; ctx.beginPath(); ctx.arc(b.x,b.y,R.c*.7,0,7); ctx.fill();
           ctx.globalAlpha*=.25; ctx.beginPath(); ctx.arc(b.x,b.y,R.c*2,0,7); ctx.fill(); return true;});
-        // date counter + total
+        drawRaceLabels(st,a,ph);
+        // date counter + total: written into the header row above the canvas, never over the drawing
         var tot=0; R.s.forEach(function(s){tot+=Math.round(st[s.id]||0);});
-        var dfs=Math.round(Math.min(nw?30:40,H*.055)), dx=nw?W*.05:W*.04, dy=nw?H*.05:H*.09;
-        ctx.globalAlpha=a; ctx.textAlign='left'; ctx.fillStyle='#fff'; ctx.font='500 '+dfs+'px "JetBrains Mono",monospace'; ctx.fillText(fmt(Math.min(curT,T1),curT>=T1),dx,dy);
-        ctx.fillStyle='#cfdbe8'; ctx.font='500 '+Math.round(dfs*.42)+'px "JetBrains Mono",monospace';
-        ctx.fillText(early?'Monthly satellite counts start '+fmt(F0):tot.toLocaleString('en-GB')+' phone-capable satellites in orbit',dx,dy+dfs*.8);
+        if(head){var hd=fmt(Math.min(curT,T1),curT>=T1), hn=early?'Monthly satellite counts start '+fmt(F0):tot.toLocaleString('en-GB')+' phone-capable satellites in orbit';
+          if(headD.textContent!==hd) headD.textContent=hd; if(headN.textContent!==hn) headN.textContent=hn;}
         // milestone text under the rewind bar
         var mi=-1; MS.forEach(function(m,i){if(m.t<=curT) mi=i;});
         if(msEl&&mi!==msEl._i){msEl._i=mi; msEl.innerHTML=mi<0?'':'<time>'+fmt(MS[mi].t,1)+'</time> '+escH(MS[mi].x)+' <a href="'+escH(MS[mi].u)+'">'+escH(MS[mi].l)+'</a>';}
@@ -178,12 +265,20 @@
           ctx.fillStyle='#cfdbe8'; ctx.font='500 '+Math.round(fs*.22)+'px "JetBrains Mono",monospace'; ctx.fillText(v[1].toUpperCase(),x,y+fs*.4);});}
     };
     var hasRace=!!wrap.querySelector('[data-s=race]'), started=false;
+    // Phones and tablets: keep the race's explanatory card inside the sticky figure, pinned above the bottom tab bar,
+    // so it can never slide up over the rewind bar and controls while the figure scrolls into place.
+    var raceStep=wrap.querySelector('.st-step[data-s=race]'), raceCard=raceStep&&raceStep.querySelector('.st-card'), cardMQ=matchMedia('(max-width:899px)');
+    function placeCard(){
+      if(!hasRace||!raceCard) return;
+      if(cardMQ.matches){ if(raceCard.parentNode!==fig){fig.appendChild(raceCard); fig.classList.add('has-race-card');} }
+      else if(raceCard.parentNode!==raceStep){ raceStep.appendChild(raceCard); fig.classList.remove('has-race-card'); }
+    }
     function size(){var r=cv.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); stars=null; if(hasRace) raceLayout();}
     function scrollU(p){return uOf(timeOf(cl(p*1.15)));}
     function nowU(){return override!=null?uOf(override):scrollU(cur.p);}
     function syncPad(){
       if(!fig||!hasRace) return;
-      var card=wrap.querySelector('.st-step[data-s=race] .st-card');
+      var card=raceCard||wrap.querySelector('.st-step[data-s=race] .st-card');
       if(!card||(rw&&rw.hidden)){fig.style.removeProperty('--race-pad'); return;}
       var h=Math.ceil(card.getBoundingClientRect().height);
       if(h>0) fig.style.setProperty('--race-pad',h+'px');
@@ -193,6 +288,7 @@
       if(!k){k=first; p=0;}
       if(k!==cur.k){prev={k:cur.k,p:cur.k==='race'?1:cur.p}; fadeT=t;
         if(k!=='race'){drive=null; if(!(paused&&cur.k==='race')) override=null;}
+        if(head) head.hidden=(k!=='race');
         if(rw){var hide=(k!=='race'); if(rw.hidden!==hide){rw.hidden=hide; if(started) size();}}
         steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===k);});}
       if(drive==='time'&&k==='race'){
@@ -283,8 +379,10 @@
     function start(){
       if(started) return; started=true;
       if(rw) rw.hidden=(cur.k!=='race');
+      if(head) head.hidden=(cur.k!=='race');
+      placeCard(); if(head) head.hidden=(cur.k!=='race');
       size(); measure(); steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===cur.k);}); draw();
-      var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){if(!started) return; size(); draw();},120);});
+      var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){if(!started) return; placeCard(); size(); measure(); draw();},120);});
       bindCtl(); if(range) range.addEventListener('input',function(){drive=null; override=timeOf(range.value/100); driveP=cur.p; lastP=cur.p; if(started) draw();});
     }
     var api={render:function(dt){if(!started) start(); t+=dt; measure(); draw();}};

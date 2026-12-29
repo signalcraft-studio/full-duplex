@@ -770,11 +770,16 @@ def race_board(root, compact=False):
             + board_dates_html(root) + ' '
             'Skylo’s “via partners” figure is the 41-country row in the tracker. Globalstar works through Apple’s own iPhone features rather than operator deals, so it has no tracker rows.')
     if compact: note = (f'Ranked by live services, then countries live. ' + board_dates_html(root) + f' <a href="{root}tracker/#lb-h">Full leaderboard</a>.')
-    return (f'<section class="lboard{" compact" if compact else ""}" aria-labelledby=lb-h><div class=lb-top><div><p class=kicker>This week in the race</p>'
-            f'<h2 id=lb-h>{"Who’s winning satellite-to-phone" if compact else "The race leaderboard"}</h2>'
-            f'<p class=lb-dates>{board_dates_html(root)}</p></div>'
-            + ('' if compact else share_btn('Who’s winning satellite-to-phone this week? The Full Duplex race leaderboard, with sources.', BASE + 'tracker/#lb-h'))
-            + f'</div><div class=lb-grid><div class="tablewrap lbwrap"><table class=lb-table><thead>{head}</thead><tbody>{"".join(tr)}</tbody></table></div>'
+    if compact:
+        top = (f'<div class=lb-top><div><p class=kicker>This week in the race</p><h2 id=lb-h>Who’s winning satellite-to-phone</h2>'
+               f'<p class=lb-dates>{board_dates_html(root)}</p></div></div>')
+    else:
+        # Share on X sits at the top right, level with the heading; the dates and sources run underneath.
+        top = (f'<div class="lb-top lb-top-share"><p class=kicker>This week in the race</p><h2 id=lb-h>The race leaderboard</h2>'
+               + share_btn('Who’s winning satellite-to-phone this week? The Full Duplex race leaderboard, with sources.', BASE + 'tracker/#lb-h')
+               + f'<p class=lb-dates>{board_dates_html(root)}</p></div>')
+    return (f'<section class="lboard{" compact" if compact else ""}" aria-labelledby=lb-h>' + top
+            + f'<div class=lb-grid><div class="tablewrap lbwrap"><table class=lb-table><thead>{head}</thead><tbody>{"".join(tr)}</tbody></table></div>'
             f'<div class=lb-countries><h3>Most connected countries</h3><ol>{cb}</ol></div></div><p class=l-credit>{note}</p></section>')
 BUILD_DAY = date.today()
 # One shared "data checked" stamp, written by scripts/daily_refresh.py (daily-refresh.yml). Falls back to the build day.
@@ -2869,7 +2874,7 @@ def story():
              f'<div class=st-wrap><figure class=st-fig><canvas aria-hidden=true></canvas></figure>'
              f'<div class=st-steps>{"".join(story_step(*x) for x in p1)}</div></div></section>')
     part2 = (f'<section class="story st-2" aria-label="The race, who’s ahead and today’s totals">'
-             f'<div class=st-wrap><figure class=st-fig><canvas role=img aria-label="{esc(race_alt)}"></canvas>'
+             f'<div class=st-wrap><figure class=st-fig><div class=st-racehead hidden><p class=st-rdate></p><p class=st-rcount></p></div><canvas role=img aria-label="{esc(race_alt)}"></canvas>'
              f'<div class=st-rw hidden><div class=st-rctl role="toolbar" aria-label="Race animation controls"><button type=button class=st-rbtn data-act=play aria-label="Play the race" aria-pressed=false>Play</button><button type=button class=st-rbtn data-act=pause aria-label="Pause the race" aria-pressed=false>Pause</button><button type=button class=st-rbtn data-act=replay aria-label="Replay the race from the start">Replay</button></div><label for=st-range>Rewind</label><input id=st-range type=range min=0 max=100 value=100 aria-describedby=st-ms><p id=st-ms class=st-ms aria-live=polite></p></div></figure>'
              f'<div class=st-steps>{"".join(story_step(k, h, p, cta("story-end") if k == "today" else "") for k, h, p in p2)}</div></div>'
              f'<div class=st-after>{hero_signup("st-sign")}<details class=st-mslist><summary>All {msn} milestones, with sources</summary><ol>{ms_list}</ol></details></div></section>')
