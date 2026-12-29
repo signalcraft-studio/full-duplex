@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Full Duplex//Launch tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cde8d0ac-6b26-4da7-8c96-58666b0ab26d@fullduplex
+DTSTAMP:20261229T211609Z
+DTSTART:20270112T182000Z
+DTEND:20270112T185000Z
+SUMMARY:Launch: NROL-159 (Falcon 9 Block 5)
+DESCRIPTION:Falcon 9 Block 5 from Space Launch Complex 4E\, Vandenberg SFB
+ \, CA\, USA. Other: Not a phone-satellite launch. Listed so you can see e
+ verything SpaceX and its rivals are flying. Launch times move: check http
+ s://fullduplexhq.com/launches/ before you watch.
+LOCATION:Space Launch Complex 4E\, Vandenberg SFB\, CA\, USA
+URL:https://fullduplexhq.com/launches/
+END:VEVENT
+END:VCALENDAR
