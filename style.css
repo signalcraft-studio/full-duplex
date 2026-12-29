@@ -2626,3 +2626,15 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 @media (min-width:1800px){
   .orb{min-height:min(92vh,880px);padding-top:2rem}
 }
+@media (min-width:1000px) and (max-width:1399px){
+  /* Side panels can extend beside the spin button, keeping taller result views inside the section. */
+  .orb-copy,.orb-find{grid-row:1 / 3;align-self:center}
+}
+@media (min-width:1000px) and (max-width:1299px){
+  .orb{grid-template-columns:13.5rem minmax(0,1fr) 14.25rem;column-gap:.6rem;padding-left:1rem;padding-right:1rem}
+  .orb-copy,.orb-find{padding:.85rem}
+  .orb h2{font-size:1.6rem}
+}
+@media (min-width:1300px) and (max-width:1399px){
+  .orb{grid-template-columns:14.5rem minmax(0,1fr) 15rem}
+}
