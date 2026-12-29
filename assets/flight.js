@@ -103,9 +103,9 @@
     if(m==='live'){ render(liveT()); tick=setInterval(function(){ if(!document.hidden) render(liveT()); },250); }
     if(m==='replay'){ rStart=performance.now(); $('fl-status').textContent='Replaying the planned flight, sped up.'; lastIdx=-1;
       runReplay(); }
+  }
   function runReplay(){ (function f(now){ if(offscreen||document.hidden){ pausedAt=now; raf=0; return; } var e=now-rStart, t; if(e<PRE) t=-10+10*e/PRE; else t=tOf(Math.min(1,(e-PRE)/DUR));
         render(t); if(e<PRE+DUR) raf=requestAnimationFrame(f); else { raf=0; $('fl-replay').textContent='Replay again'; } })(rStart); }
-  }
   $('fl-live').addEventListener('click',function(){ setMode('live'); $('fl-status').textContent='Live clock: counting to the planned launch time.'; });
   if(reduce){ $('fl-replay').hidden=true; }
   $('fl-replay').addEventListener('click',function(){ this.textContent='Replay the flight'; setMode('replay'); });
