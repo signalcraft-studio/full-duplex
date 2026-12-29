@@ -33,6 +33,7 @@
     var first=steps[0].getAttribute('data-s');
     var W=0,H=0,DPR=1,t=0,last=0,running=false,cur={k:first,p:0},prev=null,fadeT=-1e9,override=null,lastP=-1,paused=!!RM,playBtn=null,pauseBtn=null,replayBtn=null,drive=null,driveP=0,playU=0,playFromU=0,playToU=1,playStartT=0,playDur=0;
     var narrow=function(){return W<700;};
+    var landQ=matchMedia('(max-width:899px) and (orientation:landscape)'); // short landscape: each count sits on the same line as its name
     // ---- race layout (A's "race to your phone"), inside a box of the canvas
     var R={s:D.race.s,p:D.race.p,col:{}}, parts=[], emitAt={}, prevN={};
     R.s.forEach(function(s){R.col[s.id]=s.c;});
@@ -63,7 +64,7 @@
     // Cluster labels: each network name and count is placed in the free space nearest its cluster, choosing the
     // candidate that stays clear of the Earth, the partner phones, the other clusters and the other labels.
     function drawRaceLabels(st,a,ph){
-      var labs=R.labs||[], H_=R.hubs, nw=R.nw, placed=[], ps=Math.max(9,Math.min(15,W/48))*R.K;
+      var land=landQ.matches, labs=R.labs||[], H_=R.hubs, nw=R.nw, placed=[], ps=Math.max(9,Math.min(15,W/48))*R.K;
       var fs=Math.max(nw?12:10.5,Math.min(13.5,W/52))*R.K, fs2=Math.max(nw?11.5:10,fs*.92);
       var phones=ph>0?R.phones.filter(function(q){return (q.a||0)>.05;}):[];
       function rectHit(A,B){return A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3];}
@@ -83,21 +84,13 @@
       order.forEach(function(L){
         var s=L.s, h=L.h, n=L.n, cr=L.cr;
         var lbl=nw?s.l.replace(/ \(.*\)/,'').replace(' Direct to Cell',''):s.l;
-        var val=s.n?Math.round(n).toLocaleString('en-GB'):(s.note||'');
+        var val=s.id==='skylo'?'':s.n?Math.round(n).toLocaleString('en-GB'):(s.note||'');
         ctx.font='600 '+fs+'px "Inter Tight",system-ui,sans-serif'; var w1=ctx.measureText(lbl).width;
-        ctx.font='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace'; var w2=ctx.measureText(val).width;
-        var tw=Math.max(w1,w2), lh=fs*1.2, th=fs+fs2*.35+ (fs2*0.9);
-        // Skylo's note is long: on phone-sized canvases, set it on two short lines so it fits between the partner phones
-        var vlines=[val], vw=[w2];
-        if(nw&&!s.n&&val.indexOf(' ')>=0){
-          var words=val.split(' '), cut=1, bestd=1e9;
-          for(var wi=1;wi<words.length;wi++){var A=words.slice(0,wi).join(' '), Bw=words.slice(wi).join(' '); var d=Math.abs(ctx.measureText(A).width-ctx.measureText(Bw).width); if(d<bestd){bestd=d;cut=wi;}}
-          vlines=[words.slice(0,cut).join(' '),words.slice(cut).join(' ')];
-          vw=vlines.map(function(v){return ctx.measureText(v).width;});
-          tw=Math.max(w1,vw[0],vw[1]); th+=fs2*1.15;
-        }
+        ctx.font='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace'; var w2=val?ctx.measureText(val).width:0, sp=w2?fs*.4:0;
+        var inline=land||!val;
+        var tw=inline?w1+sp+w2:Math.max(w1,w2), th=inline?fs*1.2:fs+fs2*.35+ (fs2*0.9);
         // candidate anchors: [align, x, top]
-        var gap=cr+fs*.45, cands=[];
+        var cands=[];
         var below=cr*(s.id==='starlink-dtc'?1.05:1)+fs*.35;
         cands.push(['center',h.x,h.y+below]);
         cands.push(['center',h.x,h.y-cr-fs*.35-th]);
@@ -107,14 +100,11 @@
         cands.push(['right',h.x-cr*.7-fs*.3,h.y+cr*.55]);
         cands.push(['left',h.x+cr*.7+fs*.3,h.y-cr*.55-th]);
         cands.push(['right',h.x-cr*.7-fs*.3,h.y-cr*.55-th]);
-        if(nw&&!s.n){
-          var stp=fs*.6;
-          for(var k=1;k<=7;k++){
-            cands.push(['center',h.x-k*stp,h.y+below]);
-            cands.push(['center',h.x+k*stp,h.y+below]);
-            cands.push(['center',h.x-k*stp,h.y+below-fs*.8]);
-            cands.push(['center',h.x+k*stp,h.y+below-fs*.8]);
-          }
+        if(land&&s.id==='starlink-dtc'){
+          // Short landscape: Starlink can also sit in the space below the Earth.
+          cands.push(['left',R.cx-R.re,R.cy+R.re*1.25+2]);
+          cands.push(['left',h.x-cr*.4,h.y-cr-fs*.35-th]);
+          cands.push(['left',h.x-cr*.4,h.y+below]);
         }
         var best=null;
         cands.forEach(function(cd,ci){
@@ -123,19 +113,16 @@
           var c=cost(B,s.id)+ci*6;
           if(!best||c<best.c) best={c:c,cd:cd,B:B};
         });
-        // Skylo's note on phones: if the chosen spot still lands on a partner phone or runs off the canvas, and the spot to the
-        // upper left of the Skylo marker (left of it, level with its name) is clear of phones, the Earth and the edges, use that
-        if(nw&&!s.n&&cands[7]&&(best.c%1000>=300||best.B[0]<3||best.B[2]>W-3||best.B[3]>H-2)){
-          var c7=cands[7], x7=c7[1]-tw, B7=[x7,c7[2],c7[1],c7[2]+th], E7=[B7[0]-2,B7[1]-2,B7[2]+2,B7[3]+2];
-          var hit7=phones.some(function(q){return rectHit(E7,[q.x-ps*.45,q.y-ps*.6,q.x+ps*.45,q.y+ps*.6]);})||circleRect(R.cx,R.cy,R.re*1.12,E7)||B7[0]<3||B7[2]>W-3||B7[1]<2||B7[3]>H-2;
-          if(!hit7) best={c:0,cd:c7,B:B7};
-        }
         placed.push(best.B);
-        var cd=best.cd, tx=cd[0]==='center'?cd[1]:cd[0]==='left'?cd[1]:cd[1];
-        ctx.globalAlpha=a; ctx.textAlign=cd[0];
-        ctx.font='600 '+fs+'px "Inter Tight",system-ui,sans-serif'; ctx.fillStyle='#e8eef7'; ctx.fillText(lbl,cd[1],cd[2]+fs*.82);
-        ctx.fillStyle=s.c; ctx.font='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace';
-        vlines.forEach(function(v,vi){ctx.fillText(v,cd[1],cd[2]+fs*.82+fs*1.2+vi*fs2*1.15);});
+        var cd=best.cd;
+        ctx.globalAlpha=a; ctx.textAlign=inline?'left':cd[0];
+        var tx=inline?best.B[0]:cd[1];
+        ctx.font='600 '+fs+'px "Inter Tight",system-ui,sans-serif'; ctx.fillStyle='#e8eef7'; ctx.fillText(lbl,tx,cd[2]+fs*.82);
+        if(val){
+          ctx.fillStyle=s.c; ctx.font='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace';
+          if(inline) ctx.fillText(val,tx+w1+sp,cd[2]+fs*.82);
+          else ctx.fillText(val,tx,cd[2]+fs*.82+fs*1.2);
+        }
       });
     }
     function countsAt(tt){var o={};

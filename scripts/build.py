@@ -2852,7 +2852,7 @@ def story():
     leo = next((i for i in CONST['broadband_only'] if i['id'] == 'amazon-leo'), None)
     cta = lambda src: f'<p class=hr-cta><a class="btn hr-primary" href="#fy">Check your phone</a><a class="btn ghost" href="#get-signal">Get Signal free</a></p>'  # jumps to the on-site form (Nov 2026)
     race_alt = (f'Animation: Earth in the centre with one cluster of dots per network, one dot per phone-capable satellite, growing month by month from {human(race["frames"][0]["d"], False)} to '
-                f'{human(race["frames"][-1]["d"])}. Today: ' + ', '.join(f'{s["n"]:,} {s["l"]}' for s in D['race']['s'] if s['n']) + '. Then small phones appear for each partner network in our tracker.')
+                f'{human(race["frames"][-1]["d"])}. Today: ' + ', '.join(f'{s["n"]:,} {s["l"]}' for s in D['race']['s'] if s['n']) + '. Then small phones appear for each partner network in our tracker. Skylo uses partners’ satellites.')
     lede = HOME_DECK or 'Satellites that connect straight to ordinary phones are going up every month. Here’s how it works, who’s winning, and whether yours can join in. Every number is sourced.'
     hero = (f'<div class="st-step st-hero" data-s="intro"><div class=st-intro><p class=kicker>The race to your phone</p><h1 id=st-h>{esc(HOME_H1)}</h1>'
             f'<p class=lede>{esc(lede)}</p>'
