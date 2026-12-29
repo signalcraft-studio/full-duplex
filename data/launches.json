@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T23:16:01Z",
+ "fetched_at": "2026-12-29T23:31:00Z",
  "full_fetched_at": "2026-12-29T23:16:01Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
@@ -7,12 +7,12 @@
    "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
    "slug": "falcon-9-block-5-ussf-494",
    "name": "Falcon 9 Block 5 | USSF-494",
-   "net": "2026-12-30T01:28:11Z",
-   "window_start": "2026-12-30T01:20:00Z",
-   "window_end": "2026-12-30T05:20:00Z",
-   "precision": "Second",
-   "status": "Go for Launch",
-   "status_abbrev": "Go",
+   "net": "2027-01-31T00:00:00Z",
+   "window_start": "2027-01-31T00:00:00Z",
+   "window_end": "2027-01-31T00:00:00Z",
+   "precision": "Month",
+   "status": "To Be Determined",
+   "status_abbrev": "TBD",
    "provider": "SpaceX",
    "rocket": "Falcon 9 Block 5",
    "mission": "USSF-494",
@@ -28,7 +28,7 @@
    "pad_lat": 34.632,
    "pad_lon": -120.611,
    "webcast_live": false,
-   "last_updated": "2026-12-29T16:54:25Z",
+   "last_updated": "2026-12-29T23:17:13Z",
    "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/",
    "queries": [
     "spacex"
