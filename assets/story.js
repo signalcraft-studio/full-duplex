@@ -148,8 +148,31 @@
         });
         return bad;
       }
-      placeSideLabels();
-      for(var attempt=0;attempt<18&&collisions();attempt++){R.c*=.92;placeSideLabels();}
+      // Move labels away from the partner ring when enlarged text makes them wider.
+      function clearPhones(){
+        R.s.forEach(function(s){
+          var L=R.labelPlan[s.id];if(!L)return;
+          function conflicts(B){
+            if(B[0]<3||B[1]<3||B[2]>W-3||B[3]>H-3)return true;
+            if(R.phones.some(function(q){return hitRect(B,phoneBox(q),3);}))return true;
+            if(hitCircle({x:R.cx,y:R.cy,r:R.re},B,3))return true;
+            if(R.s.some(function(o){var h=R.hubs[o.id];return hitCircle({x:h.x,y:h.y,r:radius(o,R.c)},B,3);}))return true;
+            return R.s.some(function(o){return o.id!==s.id&&R.labelPlan[o.id]&&hitRect(B,R.labelPlan[o.id].box,3);});
+          }
+          if(!R.phones.some(function(q){return hitRect(L.box,phoneBox(q),1);}))return;
+          var original=L.box.slice(),best=null;
+          for(var dy=-Math.ceil(H*.35);dy<=Math.ceil(H*.35);dy+=4){
+            for(var dx=-40;dx<=40;dx+=8){
+              var B=[original[0]+dx,original[1]+dy,original[2]+dx,original[3]+dy];
+              var distance=Math.abs(dy)+Math.abs(dx)*1.5;
+              if((!best||distance<best.distance)&&!conflicts(B))best={box:B,distance:distance};
+            }
+          }
+          if(best)L.box=best.box;
+        });
+      }
+      placeSideLabels();clearPhones();
+      for(var attempt=0;attempt<18&&collisions();attempt++){R.c*=.92;placeSideLabels();clearPhones();}
       R.layoutProblems=collisions();
       R.dots={};R.s.forEach(function(s){var n=Math.max(s.n||0,s.max||0),arr=[];
         for(var i=0;i<n;i++)arr.push({r:R.c*Math.sqrt(i+.5)*1.18,a:i*2.39996,b:-1});R.dots[s.id]=arr;});

@@ -224,11 +224,14 @@ def main():
      print('FAIL screenshot position',size,name,d['canvas'],flush=True)
     pg.screenshot(path=str(out/f'{size}-{name}.png'))
     if args.canvas:
-     # Full-page clipping captures the entire graphic even on short screens.
-     c=d['canvas']
-     y=c[1]+pg.evaluate('scrollY')
-     pg.screenshot(path=str(out/f'{size}-{name}-canvas.png'),full_page=True,
-                   clip={'x':c[0],'y':y,'width':c[2]-c[0],'height':c[3]-c[1]})
+     # Export the rendered canvas without changing the browser viewport.
+     import base64
+     data=pg.locator('.story.st-2 canvas').evaluate("""c=>{
+       const o=document.createElement('canvas');o.width=c.width;o.height=c.height;
+       const x=o.getContext('2d');x.fillStyle='#070b14';x.fillRect(0,0,o.width,o.height);
+       x.drawImage(c,0,0);return o.toDataURL('image/png').split(',')[1];
+     }""")
+     (out/f'{size}-{name}-canvas.png').write_bytes(base64.b64decode(data))
     if idx==2:
      # Resize part-way through, including a height-only change, then restore.
      pg.set_viewport_size({'width':w,'height':800 if h<700 else 560})
