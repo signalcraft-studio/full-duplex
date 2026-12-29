@@ -2612,10 +2612,17 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 }
 /* C1: bigger homepage globe on wide desktop screens. The canvas grows to fill the middle column (and the height available
    between the header and the legend); the spin button moves into its own row between the globe and the legend. */
-@media (min-width:1200px){
-  .orb{grid-template-rows:auto auto auto auto}
+@media (min-width:1000px){
+  .orb{grid-template-rows:auto auto auto auto;align-content:center;min-height:0;row-gap:.4rem;padding-top:1.2rem}
   .orb-cv{grid-row:1;width:min(100%,calc(100vh - 13rem));max-height:none}
-  .orb-motion{grid-column:2;grid-row:2;align-self:center;margin:.2rem 0 0}
+  .orb-motion{grid-column:2;grid-row:2;align-self:center;margin:0}
   .orb-legend{grid-row:3}
   .orb-note{grid-row:4}
+}
+@media (min-width:1000px) and (max-width:1799px){
+  .orb{grid-template-columns:minmax(13rem,16rem) minmax(0,1fr) minmax(14.5rem,16rem);column-gap:.8rem}
+  .orb-cv{width:min(100%,calc(100vh - 11rem))}
+}
+@media (min-width:1800px){
+  .orb{min-height:min(92vh,880px);padding-top:2rem}
 }

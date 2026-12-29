@@ -14,6 +14,7 @@
   if(clip) document.documentElement.classList.add('orb-clip');
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches&&!clip, SMALL=matchMedia('(max-width: 699px)').matches&&!clip;
   var POSTER=RM||SMALL; // still frame; animate only briefly after a user action
+  var deskQ=matchMedia('(min-width:1000px) and (max-width:1799px)'), big=false;
   var W=0,H=0,DPR=1,cx=0,cy=0,rad=0, lam=-10*R, phi=22*R, tl=lam, tp=phi, zoom=1, tz=1, t=0, last=0, running=false, visible=true, until=0;
   var land=null, sats=[], stars=null, glow={}, beam=null, drag=null;
   // satellites: one per real satellite, spread over planes; speed follows Kepler (period ~ a^1.5), sped up
@@ -24,11 +25,21 @@
   function makeStars(){stars=document.createElement('canvas'); stars.width=cv.width; stars.height=cv.height; var g=stars.getContext('2d'), seed=7;
     function rnd(){seed=(seed*16807)%2147483647; return seed/2147483647;}
     for(var i=0;i<Math.round(W*H/2600);i++){var x=rnd()*stars.width, y=rnd()*stars.height, b=rnd(); g.fillStyle='rgba(220,232,255,'+(.15+b*.6).toFixed(2)+')'; g.fillRect(x,y,b>.92?2*DPR:1*DPR,b>.92?2*DPR:1*DPR);}}
+  function outerExtent(){var e=1.272; D.s.forEach(function(sh){var q=(RE+sh.alt)/RE,k=q*.55/4.2;e=Math.max(e,q/Math.sqrt(1-k*k));}); return e+1/44;}
   function size(){var r=cv.getBoundingClientRect(), nW=r.width, nH=r.height; if(!nW||!nH) return;
     var nDPR=Math.min(2,window.devicePixelRatio||1), bw=Math.round(nW*nDPR), bh=Math.round(nH*nDPR);
     var geom=nW!==W||nH!==H||nDPR!==DPR||cv.width!==bw||cv.height!==bh;
     W=nW; H=nH; DPR=nDPR;
     var wide=W>=900||clip; cx=W*(clip?.5:wide?.55:.5); cy=H*(wide?.47:.5); rad=Math.min(W*(wide?(clip?.3:.2):.36),H*(clip?.36:wide?.33:.4));
+    /* Laptop and tablet desktop widths: use as much of the canvas as the outer satellites and their glow allow.
+       Keep very wide screens and phones on their existing scale. */
+    big=!clip&&deskQ.matches;
+    if(big){
+      cx=W*.5; cy=H*.5;
+      /* The outermost satellite is 1,414 km up. Include its visible glow and most of the atmosphere,
+         which is almost transparent at its outer edge. */
+      rad=Math.min((Math.min(W,H)/2-3)/outerExtent(),Math.min(W,H)/2/1.30);
+    }
     if(geom){ if(cv.width!==bw) cv.width=bw; if(cv.height!==bh) cv.height=bh; makeStars(); }}
   // world: y = north; camera turns by lam (longitude) and tilts by phi
   function world(lat,lon,r){var cl=Math.cos(lat); return [r*cl*Math.sin(lon), r*Math.sin(lat), r*cl*Math.cos(lon)];}
@@ -137,6 +148,7 @@
     return h;
   }
   function go(c,o,p){var b=find(c,o,p); if(!b) return false; b.t0=t; beam=b; tl=b.lon*R; tp=Math.max(-1,Math.min(1,b.lat*R*.9)); tz=1.12;
+    if(big&&rad) tz=Math.max(1,Math.min(tz,(Math.min(W,H)/2-3)/(rad*outerExtent())));
     while(tl-lam>Math.PI) tl-=2*Math.PI; while(lam-tl>Math.PI) tl+=2*Math.PI;
     if(out) out.innerHTML=result(b,p,c,o); pausedByUser=false;
     revealThen(function(){ play(POSTER?2600:0); syncBtn(); }); return true;}

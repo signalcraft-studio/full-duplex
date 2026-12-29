@@ -108,7 +108,7 @@
           cands.push(['left',h.x-cr*.35,h.y-cr-fs*.35-th]);
           cands.push(['left',h.x-cr*.35,h.y+below]);
         }
-        if(land&&s.id==='skylo') cands=[['center',h.x,h.y+cr+fs*.3]];
+        if(land&&s.id==='skylo') cands=[['right',h.x-cr-fs*.4,Math.min(h.y-th/2,H-th-3)]];
         var best=null;
         cands.forEach(function(cd,ci){
           var x0=cd[0]==='center'?cd[1]-tw/2:cd[0]==='left'?cd[1]:cd[1]-tw;
