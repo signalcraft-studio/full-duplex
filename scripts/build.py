@@ -1718,7 +1718,7 @@ def flight_page():
             f'<img src="{root}assets/img/flight-hero-1000.webp" srcset="{root}assets/img/flight-hero-760.webp 760w, {root}assets/img/flight-hero-1000.webp 1000w" sizes="(max-width:760px) 100vw, 760px" width="1000" height="864" alt="" decoding="async" fetchpriority="high">'
             f'<svg class="fs-svg" viewBox="0 0 1736 1500" preserveAspectRatio="xMidYMid meet" focusable="false">'
             f'<defs><linearGradient id="fs-body" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9fd7ff"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#7f93a8"/></linearGradient>'
-            f'<linearGradient id="fs-flame" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".4" stop-color="#f5c26b"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"></linearGradient>'
+            f'<linearGradient id="fs-flameg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".4" stop-color="#f5c26b"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"></linearGradient>'
             f'<radialGradient id="fs-glow"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f5c26b" stop-opacity=".8"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"></radialGradient>'
             f'<linearGradient id="fs-beamg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5c26b"/><stop offset="1" stop-color="#5ec8ff"/></linearGradient></defs>'
             f'<path id="fs-trail" class="fs-trail" d=""/>'

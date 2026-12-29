@@ -2651,7 +2651,7 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 .fs-phase{display:inline-block;margin:.7rem 0 0;padding:.32rem .7rem;border-radius:999px;border:1px solid rgba(94,200,255,.4);background:rgba(8,13,26,.7);font:500 .8rem/1.2 var(--f-mono);color:var(--cyan-2)}
 .fs-trail{fill:none;stroke:rgba(143,219,255,.55);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 16}
 .fs-fin{fill:#a855f7}.fs-noz{fill:#1b2740}.fs-band{fill:#5ec8ff;opacity:.8}
-.fs-flame{fill:url(#fs-flame)}
+.fs-flame{fill:url(#fs-flameg)}
 .fs-padglow{fill:url(#fs-glow);opacity:.0}
 .fs-boost-b{fill:#dbe7f5;stroke:#7f93a8;stroke-width:2}
 .fs-sat-b{fill:#e8eef7}.fs-sat-p{fill:#5ec8ff;stroke:#bfe9ff;stroke-width:2}
