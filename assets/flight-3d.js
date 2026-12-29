@@ -315,6 +315,7 @@ export function start(opts) {
     const keys = ['ground', 'portable', 'home', 'phone'];
     const narrow = W < 560;
     labelLayer.classList.toggle('fs-labels-row', narrow);
+    art.parentNode.classList.toggle('fs-narrow', narrow);
     if (narrow) { keys.forEach((k) => { labelEls[k].style.transform = ''; }); return; }
     const items = keys.map((k) => {
       v.copy(anchors[k]); stage.localToWorld(v); v.project(camera);

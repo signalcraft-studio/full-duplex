@@ -49,7 +49,7 @@
       n++; var dup=false;
       placed.push({t:t,k:k,e:e,ax:p[0],ay:p[1],x:p[0],y:p[1],dup:dup,n:n}); });
     // keep numbered markers apart: nudge a crowded marker off the line, joined back by a thin leader
-    var gap=2*R+3;
+    var gap=2*R+9;
     function hits(m,x,y){ for(var q=0;q<placed.length;q++){ var o=placed[q]; if(o===m||o.x==null) continue; if(Math.hypot(o.x-x,o.y-y)<gap) return true; } return false; }
     var fixed=[];
     placed.forEach(function(m){
@@ -207,7 +207,7 @@
       window.fdScene3D.setFlight({u:u,t:t,released:released,starship:/starship/i.test(L.r||''),links:links}); }
     var txt, st;
     if(t<=0){ txt='Waiting on the pad'; st=0; }
-    else if(released){ txt=phone?'Satellites released: signal to your phone':'Payload released in orbit'; st=4; }
+    else if(released){ txt=phone?'Signal to your phone':'Payload released in orbit'; st=4; }
     else if(sep!=null&&t>=sep){ txt='Climbing to orbit'; st=3; }
     else if(t<8){ txt='Liftoff'; st=1; }
     else { txt='Climbing through the atmosphere'; st=1; }

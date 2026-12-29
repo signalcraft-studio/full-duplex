@@ -2752,3 +2752,5 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 .fl-chart .fl-leader{stroke:rgba(143,219,255,.55);stroke-width:1.5}
 .fl-chart .fl-anchor{fill:#8fdbff}
 @media (max-width:559px){.fs.fs-has3d .fs-labelrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;max-width:22rem;margin:0 auto}.fs-labelrow .fs-label{white-space:nowrap}}
+.fs.fs-has3d.fs-narrow .fs-labelrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;max-width:22rem;margin:0 auto}
+.fs.fs-narrow .fs-art.fs-3d-on .fs-labels{display:none}
