@@ -112,14 +112,16 @@ def check(d,final=False):
  return errors
 
 def enter(pg):
- pg.locator('.story.st-2 .st-fig').evaluate("""e=>{
-   dispatchEvent(new Event('scroll'));
+ # Use the wrapper: a sticky figure's current position is not the start of the section.
+ for _ in range(2):
+  pg.locator('.story.st-2 .st-wrap').evaluate("""e=>{
    const root=getComputedStyle(document.documentElement),v=root.getPropertyValue('--topbar').trim();
-   let top=parseFloat(v)||54;if(v.endsWith('rem'))top*=parseFloat(root.fontSize);
+   let top=parseFloat(v)||(innerWidth<900?3.35:3.6)*parseFloat(root.fontSize);
+   if(v.endsWith('rem'))top*=parseFloat(root.fontSize);
    scrollTo({top:e.getBoundingClientRect().top+scrollY-top,behavior:'instant'});
    dispatchEvent(new Event('scroll'));
- }""")
- pg.wait_for_timeout(350)
+  }""")
+  pg.wait_for_timeout(350)
 
 def value(pg,date):
  return pg.evaluate("""d=>{
@@ -160,6 +162,7 @@ def main():
  ap.add_argument('--mode',choices=['normal','large','double','reduced'],default='normal')
  ap.add_argument('--sweep',action='store_true',help='Check all 101 rewind positions')
  ap.add_argument('--controls',action='store_true',help='Touch-drag rewind and use playback controls')
+ ap.add_argument('--canvas',action='store_true',help='Also save the complete canvas for each date')
  args=ap.parse_args()
  out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
  server=None;base=args.base
@@ -211,8 +214,21 @@ def main():
     mon={'2020-01':'Jan 2020','2023-12':'Dec 2023','2024-11':'Nov 2024','2025-07':'Jul 2025','2026-12-29':'29 Dec 2026'}[name]
     d=record(pg,size,name,mon)
     heights.append(round(d['height'],1))
-    # Capture the graphic itself and a normal viewport view.
+    # Check that the screenshot actually shows the start of the race.
+    enter(pg)
+    set_date(pg,date)
+    d=pg.evaluate(READ)
+    if d['canvas'][1]<d['header']-2 or d['canvas'][1]>=h-d['tab']:
+     failures+=1
+     results.append({'size':size,'mode':args.mode,'stage':'screenshot-'+name,'errors':['race canvas not visible in screenshot']})
+     print('FAIL screenshot position',size,name,d['canvas'],flush=True)
     pg.screenshot(path=str(out/f'{size}-{name}.png'))
+    if args.canvas:
+     # Full-page clipping captures the entire graphic even on short screens.
+     c=d['canvas']
+     y=c[1]+pg.evaluate('scrollY')
+     pg.screenshot(path=str(out/f'{size}-{name}-canvas.png'),full_page=True,
+                   clip={'x':c[0],'y':y,'width':c[2]-c[0],'height':c[3]-c[1]})
     if idx==2:
      # Resize part-way through, including a height-only change, then restore.
      pg.set_viewport_size({'width':w,'height':800 if h<700 else 560})
