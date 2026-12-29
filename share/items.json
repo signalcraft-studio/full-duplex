@@ -195,12 +195,12 @@
   },
   {
    "slug": "orbit-view",
-   "key": "79a5a534d6",
+   "key": "e21e2bcb5f",
    "kind": "canvas",
    "page": "launches/?nowelcome",
    "sel": "#orbitview",
    "layout": "square",
-   "kicker": "Orbit view · 9 Nov 2026 (AST); others 28 Dec",
+   "kicker": "Orbit view · 9 Nov 2026 (AST); others 29 Dec",
    "title": "688 satellites that can talk to your phone",
    "sub": "One dot = one satellite",
    "chips": [
@@ -224,12 +224,12 @@
   },
   {
    "slug": "race",
-   "key": "a3aa29aeaa",
+   "key": "0de517208f",
    "kind": "dom",
    "page": "launches/?nowelcome",
    "sel": ".race-chart",
    "layout": "wide",
-   "kicker": "The race so far · 28 Dec 2026",
+   "kicker": "The race so far · 29 Dec 2026",
    "title": "Satellites that can talk to your phone",
    "sub": "Working satellites in orbit, by network"
   },
