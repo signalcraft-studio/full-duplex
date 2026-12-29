@@ -263,9 +263,61 @@
       if(cardMQ.matches){ if(raceCard.parentNode!==fig){fig.appendChild(raceCard); fig.classList.add('has-race-card');} }
       else if(raceCard.parentNode!==raceStep){ raceStep.appendChild(raceCard); fig.classList.remove('has-race-card'); }
     }
-    function size(){var r=cv.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); stars=null; if(hasRace) raceLayout();}
+    function size(){
+      if(hasRace&&started)syncStage();
+      var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+      DPR=hasRace?Math.min(3,devicePixelRatio||1):Math.min(2,devicePixelRatio||1);
+      cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);stars=null;
+      if(hasRace){raceLayout();syncStage();}
+    }
     function scrollU(p){return uOf(timeOf(cl(p*1.15)));}
     function nowU(){return override!=null?uOf(override):scrollU(cur.p);}
+    // Reserve the same milestone space for every date, including before the first milestone.
+    var msMeasure=null,msKey='';
+    function syncMilestones(){
+      if(!msEl||!rw||rw.hidden)return;
+      var cs=getComputedStyle(msEl),width=msEl.clientWidth;
+      if(!width)return;
+      var full=msEl.getBoundingClientRect().width;
+      var key=[full,cs.font,cs.fontSize,cs.lineHeight,cs.letterSpacing].join('|');
+      if(key===msKey)return;
+      msKey=key;
+      if(!msMeasure){
+        msMeasure=msEl.cloneNode(false);msMeasure.removeAttribute('id');
+        msMeasure.removeAttribute('aria-live');msMeasure.setAttribute('aria-hidden','true');
+        msMeasure.style.position='absolute';msMeasure.style.visibility='hidden';
+        msMeasure.style.pointerEvents='none';msMeasure.style.left='0';msMeasure.style.top='0';
+        msMeasure.style.minHeight='0';msMeasure.style.height='auto';msMeasure.style.margin='0';
+        rw.appendChild(msMeasure);
+      }
+      msMeasure.style.width=full+'px';
+      var max=0;
+      MS.forEach(function(m){
+        msMeasure.innerHTML='<time>'+fmt(m.t,1)+'</time> '+escH(m.x)+' <a>'+escH(m.l)+'</a>';
+        max=Math.max(max,msMeasure.getBoundingClientRect().height);
+      });
+      msEl.style.minHeight=Math.ceil(max)+'px';
+    }
+    function syncStage(){
+      if(!hasRace)return;
+      syncMilestones();
+      var mobile=cardMQ.matches;
+      if(mobile){
+        var fr=fig.getBoundingClientRect(),cs=getComputedStyle(fig);
+        var root=getComputedStyle(document.documentElement);
+        var top=parseFloat(document.querySelector('header.site')?getComputedStyle(document.querySelector('header.site')).height:0)||57.6;
+        var tab=parseFloat(root.getPropertyValue('--tab'))||0;
+        if(root.getPropertyValue('--tab').trim().slice(-3)==='rem')tab*=parseFloat(root.fontSize)||16;
+        var available=innerHeight-top-tab;
+        var flow=fr.height>available+1;
+        wrap.classList.toggle('race-flow',flow);
+        var h=Math.round(fr.height*100)/100;
+        if(h>0)wrap.style.setProperty('--race-stage-height',h+'px');
+      }else{
+        wrap.classList.remove('race-flow');
+        wrap.style.removeProperty('--race-stage-height');
+      }
+    }
     function syncPad(){
       if(!fig||!hasRace) return;
       var card=raceCard||wrap.querySelector('.st-step[data-s=race] .st-card');
@@ -295,7 +347,14 @@
       var nxt=sec.nextElementSibling, leave=nxt&&nxt.getBoundingClientRect().top<vh*.5;
       wrap.classList.toggle('is-stuck', fr.top<=stick+1 && wr.bottom>stick+8 && !leave);
       syncPad();}
-    function draw(){ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); var fa=STILL?1:cl((t-fadeT)/350);
+    function draw(){
+      if(hasRace&&started){
+        syncStage();
+        var bounds=cv.getBoundingClientRect();
+        if(Math.abs(bounds.width-W)>.25||Math.abs(bounds.height-H)>.25||Math.min(3,devicePixelRatio||1)!==DPR)size();
+        if(W<=0||H<=0)return;
+        ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+      }else ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); var fa=STILL?1:cl((t-fadeT)/350);
       if(prev&&fa<1&&prev.k!=='race') S[prev.k](prev.p,1-fa); S[cur.k](cur.p,fa); ctx.globalAlpha=1;}
     function frame(ts){if(!running) return; var dt=last?Math.min(50,ts-last):16; last=ts; t+=dt;
       if(drive==='time'&&!paused){
@@ -372,7 +431,26 @@
       if(head) head.hidden=(cur.k!=='race');
       placeCard(); if(head) head.hidden=(cur.k!=='race');
       size(); measure(); steps.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===cur.k);}); draw();
-      var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){if(!started) return; placeCard(); size(); measure(); draw();},120);});
+      var rz; addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){if(!started) return; placeCard(); msKey=''; size(); measure(); draw();},120);});
+      if(hasRace){
+        var racePending=false;
+        var refreshRace=function(){
+          if(racePending)return;racePending=true;
+          requestAnimationFrame(function(){
+            racePending=false;if(!started)return;
+            placeCard();syncStage();
+            var b=cv.getBoundingClientRect();
+            if(Math.abs(b.width-W)>.25||Math.abs(b.height-H)>.25){size();measure();draw();}
+          });
+        };
+        if('ResizeObserver' in window){
+          var raceObserver=new ResizeObserver(refreshRace);
+          [fig,cv,rw,head,raceCard].forEach(function(e){if(e)raceObserver.observe(e);});
+        }
+        window.visualViewport&&window.visualViewport.addEventListener('resize',refreshRace);
+        if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){msKey='';size();measure();draw();});
+        if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){msKey='';size();measure();draw();});
+      }
       bindCtl(); if(range) range.addEventListener('input',function(){drive=null; override=timeOf(range.value/100); driveP=cur.p; lastP=cur.p; if(started) draw();});
     }
     var api={render:function(dt){if(!started) start(); t+=dt; measure(); draw();}};
