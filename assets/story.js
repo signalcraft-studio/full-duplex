@@ -37,95 +37,147 @@
     // ---- race layout (A's "race to your phone"), inside a box of the canvas
     var R={s:D.race.s,p:D.race.p,col:{}}, parts=[], emitAt={}, prevN={};
     R.s.forEach(function(s){R.col[s.id]=s.c;});
-    function raceLayout(){
-      var nw=narrow(), bx=0, by=H*.03, bw=W, bh=H*.94, m=Math.min(bw,bh), wide=bw/bh>1.5;
-      R.nw=nw; R.bw=bw; R.bh=bh;
-      R.K=wide?1.3:1; R.cx=bx+bw*.5; R.cy=by+bh*.5; R.re=m*(wide?.14:.11);
-      var rx1=bw*(wide?.24:.3), ry1=bh*(wide?.3:.29), rx2=bw*(wide?.4:.44), ry2=bh*(wide?.43:.43);
-      var ORDER=['starlink-dtc','ast','globalstar','lynk','skylo'], HANG={'starlink-dtc':180,'ast':-40,'globalstar':2,'lynk':34,'skylo':64};
-      var wgt={}, tot=0; ORDER.forEach(function(id){var n=(R.p[id]||[]).length; wgt[id]=n?Math.max(n,3):0; tot+=wgt[id];});
-      var a=180-(tot?wgt['starlink-dtc']/tot*360:0)/2; R.phones=[];
-      ['starlink-dtc','skylo','lynk','globalstar','ast'].forEach(function(id){var ps=R.p[id]||[], span=tot?wgt[id]/tot*360:0;
-        ps.forEach(function(p,i){var th=-(a+span*(i+.5)/ps.length)*Math.PI/180; R.phones.push({id:id,l:p[0],st:p[1],x:R.cx+rx2*Math.cos(th),y:R.cy+ry2*Math.sin(th),i:R.phones.length});}); a+=span;});
-      R.hubs={}; R.s.forEach(function(s){var th=HANG[s.id]*Math.PI/180; R.hubs[s.id]={x:R.cx+rx1*Math.cos(th)*(s.id==='starlink-dtc'?.92:1),y:R.cy+ry1*Math.sin(th)};});
-      R.rx2=rx2; R.ry2=ry2;
-      // shallow canvases (phones held upright): pull the inner ring in towards the Earth so the right-hand labels
-      // (AST, Globalstar, Lynk) fit between the Earth and the ring of partner phones
-      if(nw&&!wide){
-        var gth=function(id){return HANG[id]*Math.PI/180;};
-        R.hubs.ast.x=R.cx+rx1*.78*Math.cos(gth('ast')); R.hubs.ast.y=R.cy+ry1*.8*Math.sin(gth('ast'));
-        R.hubs.globalstar.x=R.cx+rx1*.8; R.hubs.globalstar.y=R.cy;
-        R.hubs.lynk.x=R.cx+rx1*.8*Math.cos(gth('lynk')); R.hubs.lynk.y=R.cy+ry1*.8*Math.sin(gth('lynk'));
-        R.hubs.skylo.y=R.cy+ry1*.86*Math.sin(gth('skylo'));
-      }
-      R.c=m*.0047*R.K; R.dots={};
-      R.s.forEach(function(s){var n=Math.max(s.n||0,s.max||0), arr=[]; for(var i=0;i<n;i++) arr.push({r:R.c*Math.sqrt(i+.5)*1.18,a:i*2.39996,b:-1}); R.dots[s.id]=arr;});
+    function raceTextScale(){
+      var root=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
+      return Math.max(1,root/16);
     }
-    // Cluster labels: each network name and count is placed in the free space nearest its cluster, choosing the
-    // candidate that stays clear of the Earth, the partner phones, the other clusters and the other labels.
-    function drawRaceLabels(st,a,ph){
-      var land=landQ.matches, labs=R.labs||[], H_=R.hubs, nw=R.nw, placed=[], ps=Math.max(9,Math.min(15,W/48))*R.K;
-      var fs=Math.max(nw?12:10.5,Math.min(13.5,W/52))*R.K, fs2=Math.max(nw?11.5:10,fs*.92);
-      var phones=ph>0?R.phones.filter(function(q){return (q.a||0)>.05;}):[];
-      function rectHit(A,B){return A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3];}
-      function circleRect(cx,cy,r,B){var x=Math.max(B[0],Math.min(cx,B[2])), y=Math.max(B[1],Math.min(cy,B[3])); return (x-cx)*(x-cx)+(y-cy)*(y-cy)<r*r;}
-      function cost(B,own){
-        var c=0, pad=2;
-        var E=[B[0]-pad,B[1]-pad,B[2]+pad,B[3]+pad];
-        if(circleRect(R.cx,R.cy,R.re*1.12,E)) c+=1000;
-        phones.forEach(function(q){if(rectHit(E,[q.x-ps*.45,q.y-ps*.6,q.x+ps*.45,q.y+ps*.6])) c+=300;});
-        R.s.forEach(function(o){var h=H_[o.id]; if(o.id===own) return; var L=labs.filter(function(l){return l.s.id===o.id;})[0]; var cr=(L?L.cr:R.c*4)+3; if(circleRect(h.x,h.y,cr,E)) c+=200;});
-        placed.forEach(function(P){if(rectHit(E,P)) c+=500;});
-        if(B[0]<3||B[2]>W-3||B[1]<2||B[3]>H-2) c+=800;
-        return c;
-      }
-      // draw order: Skylo and the right-hand clusters first on shallow screens is unnecessary; keep data order but place Starlink first
-      var order=labs.slice().sort(function(p,q){return (p.s.id==='starlink-dtc'?-1:0)-(q.s.id==='starlink-dtc'?-1:0);});
-      order.forEach(function(L){
-        var s=L.s, h=L.h, n=L.n, cr=L.cr;
+    function hitRect(A,B,pad){pad=pad||0;return A[0]<B[2]+pad&&B[0]<A[2]+pad&&A[1]<B[3]+pad&&B[1]<A[3]+pad;}
+    function hitCircle(c,B,pad){var x=Math.max(B[0],Math.min(c.x,B[2])),y=Math.max(B[1],Math.min(c.y,B[3]));return Math.pow(x-c.x,2)+Math.pow(y-c.y,2)<Math.pow(c.r+(pad||0),2);}
+    // Rebuilt from the canvas box. Each network keeps its own label area at every date.
+    function raceLayout(){
+      if(W<=0||H<=0)return;
+      var nw=W<700, scale=raceTextScale(), wide=W/H>1.25;
+      R.scale=scale;R.nw=nw;R.bw=W;R.bh=H;R.K=1;
+      var fs=(nw?12:Math.min(15,Math.max(13,W/55)))*scale,fs2=fs*.96;
+      R.fs=fs;R.fs2=fs2;
+      var ps=Math.max(9,Math.min(14,W/52));R.ps=ps;
+      R.cx=W/2;R.cy=H/2;
+      R.rx2=W/2-ps*.4-5;R.ry2=H/2-ps*.6-5;
+      var wgt={},tot=0;
+      R.s.forEach(function(s){var n=(R.p[s.id]||[]).length;wgt[s.id]=n?Math.max(n,3):0;tot+=wgt[s.id];});
+      var a=180-(tot?wgt['starlink-dtc']/tot*360:0)/2;R.phones=[];
+      ['starlink-dtc','skylo','lynk','globalstar','ast'].forEach(function(id){var ph=R.p[id]||[],span=tot?wgt[id]/tot*360:0;
+        ph.forEach(function(p,i){var th=-(a+span*(i+.5)/ph.length)*Math.PI/180,co=Math.cos(th),si=Math.sin(th);
+          // A rounded ring leaves enough room for labels on narrow screens.
+          var x=(co<0?-1:1)*Math.pow(Math.abs(co),.65),y=(si<0?-1:1)*Math.pow(Math.abs(si),.65);
+          R.phones.push({id:id,l:p[0],st:p[1],x:R.cx+R.rx2*x,y:R.cy+R.ry2*y,i:R.phones.length});});a+=span;});
+
+      var P=wide?{
+        'ast':          [.50,.19,.50,.045],
+        'starlink-dtc': [.22,.36,.22,.55],
+        'globalstar':   [.78,.36,.78,.55],
+        'lynk':         [.34,.75,.34,.82],
+        'skylo':        [.69,.76,.69,.83]
+      }:{
+        'ast':          [.50,.155,.50,.06],
+        'starlink-dtc': [.26,.315,.26,.43],
+        'globalstar':   [.74,.315,.74,.43],
+        'lynk':         [.27,.72,.27,.775],
+        'skylo':        [.73,.72,.73,.775]
+      };
+      R.ex=W*.5;R.ey=H*(wide?.49:.56);
+      // The Earth and its links use cx/cy; the partner ring uses the same centre shifted below.
+      R.cx=R.ex;R.cy=R.ey;
+      R.re=Math.min(W*(wide?.065:.10),H*(wide?.12:.085),55);
+      R.c=Math.min(W*(wide?.0032:.0039),H*(wide?.0052:.0037),3.3);
+      R.hubs={};R.labelPlan={};
+
+      function makeLabel(s,maxW){
         var lbl=nw?s.l.replace(/ \(.*\)/,'').replace(' Direct to Cell',''):s.l;
-        var val=s.id==='skylo'?'':s.n?Math.round(n).toLocaleString('en-GB'):(s.note||'');
-        ctx.font='600 '+fs+'px "Inter Tight",system-ui,sans-serif'; var w1=ctx.measureText(lbl).width;
-        ctx.font='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace'; var w2=val?ctx.measureText(val).width:0, sp=w2?fs*.4:0;
-        var inline=land||!val;
-        var tw=inline?w1+sp+w2:Math.max(w1,w2), th=inline?fs*1.2:fs+fs2*.35+ (fs2*0.9);
-        // candidate anchors: [align, x, top]
-        var cands=[];
-        var below=cr*(s.id==='starlink-dtc'?1.05:1)+fs*.35;
-        cands.push(['center',h.x,h.y+below]);
-        cands.push(['center',h.x,h.y-cr-fs*.35-th]);
-        cands.push(['left',h.x+cr+fs*.5,h.y-th/2]);
-        cands.push(['right',h.x-cr-fs*.5,h.y-th/2]);
-        cands.push(['left',h.x+cr*.7+fs*.3,h.y+cr*.55]);
-        cands.push(['right',h.x-cr*.7-fs*.3,h.y+cr*.55]);
-        cands.push(['left',h.x+cr*.7+fs*.3,h.y-cr*.55-th]);
-        cands.push(['right',h.x-cr*.7-fs*.3,h.y-cr*.55-th]);
-        if(land&&s.id==='starlink-dtc'){
-          // Short landscape: Starlink sits below its cluster, to the lower left of the Earth.
-          cands=[['right',R.cx-R.re*.2,R.cy+R.re*.95]];
-        }else if(!land&&!nw&&s.id==='starlink-dtc'){
-          // Move the full Starlink name inwards only if its usual place touches a phone.
-          cands.push(['left',h.x-cr*.35,h.y-cr-fs*.35-th]);
-          cands.push(['left',h.x-cr*.35,h.y+below]);
+        var max=Math.max(s.n||0,s.max||0);
+        var val=s.id==='skylo'?'':s.n?Math.round(max).toLocaleString('en-GB'):(s.note||'');
+        var f1='600 '+fs+'px "Inter Tight",system-ui,sans-serif',f2='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace';
+        ctx.font=f1;var w1=ctx.measureText(lbl).width;
+        ctx.font=f2;var w2=val?ctx.measureText(val).width:0;
+        var gap=val?fs*.45:0,lines=[];
+        if(w1+gap+w2<=maxW){
+          lines.push({texts:[{text:lbl,font:f1,color:'#e8eef7',count:false}].concat(val?[{text:val,font:f2,color:s.c,count:true}]:[]),size:fs});
+        }else{
+          var words=lbl.split(' '),line='';
+          ctx.font=f1;
+          words.forEach(function(word){var next=line?line+' '+word:word;
+            if(line&&ctx.measureText(next).width>maxW){lines.push({texts:[{text:line,font:f1,color:'#e8eef7'}],size:fs});line=word;}else line=next;});
+          if(line)lines.push({texts:[{text:line,font:f1,color:'#e8eef7'}],size:fs});
+          if(val)lines.push({texts:[{text:val,font:f2,color:s.c,count:true}],size:fs2});
         }
-        if(land&&s.id==='skylo') cands=[['right',h.x-cr-fs*.4,Math.min(h.y-th/2,H-th-3)]];
-        var best=null;
-        cands.forEach(function(cd,ci){
-          var x0=cd[0]==='center'?cd[1]-tw/2:cd[0]==='left'?cd[1]:cd[1]-tw;
-          var B=[x0,cd[2],x0+tw,cd[2]+th];
-          var c=cost(B,s.id)+ci*6;
-          if(!best||c<best.c) best={c:c,cd:cd,B:B};
+        var width=0,height=0;
+        lines.forEach(function(l){l.width=0;l.texts.forEach(function(tx,i){ctx.font=tx.font;l.width+=ctx.measureText(tx.text).width+(i?gap:0);});
+          width=Math.max(width,l.width);l.y=height;height+=fs*1.35;});
+        return {s:s,lines:lines,w:width,h:height,gap:gap};
+      }
+      R.s.forEach(function(s){
+        var q=P[s.id];if(!q)return;
+        R.hubs[s.id]={x:W*q[0],y:H*q[1]};
+        var L=makeLabel(s,W*(s.id==='ast'?.64:.40));
+        var x=Math.max(4,Math.min(W-L.w-4,W*q[2]-L.w/2)),y=H*q[3];
+        L.box=[x,y,x+L.w,y+L.h];R.labelPlan[s.id]=L;
+      });
+
+      // Put each side label directly below its cluster, leaving the centre for Earth.
+      function radius(s,c){
+        var n=Math.max(s.n||0,s.max||0);
+        return n?c*Math.sqrt(n-.5)*1.18+c*1.25:c*5.2+1;
+      }
+      function phoneBox(q){return [q.x-ps*.36-1,q.y-ps*.5-1,q.x+ps*.36+1,q.y+ps*.5+1];}
+      function placeSideLabels(){
+        R.s.forEach(function(s){var L=R.labelPlan[s.id],h=R.hubs[s.id];if(!L)return;
+          if(s.id==='ast'){
+            L.box[3]=L.box[1]+L.h;
+            h.y=Math.max(H*(wide?.19:.155),L.box[3]+8+radius(s,R.c));
+          }else{
+            var y=H*P[s.id][3];
+            y=Math.max(y,h.y+radius(s,R.c)+6);
+            L.box[1]=y;L.box[3]=y+L.h;
+          }
         });
-        placed.push(best.B);
-        var cd=best.cd;
-        ctx.globalAlpha=a; ctx.textAlign=inline?'left':cd[0];
-        var tx=inline?best.B[0]:cd[1];
-        ctx.font='600 '+fs+'px "Inter Tight",system-ui,sans-serif'; ctx.fillStyle='#e8eef7'; ctx.fillText(lbl,tx,cd[2]+fs*.82);
-        if(val){
-          ctx.fillStyle=s.c; ctx.font='500 '+fs2+'px "JetBrains Mono",ui-monospace,monospace';
-          if(inline) ctx.fillText(val,tx+w1+sp,cd[2]+fs*.82);
-          else ctx.fillText(val,tx,cd[2]+fs*.82+fs*1.2);
-        }
+      }
+      function collisions(){
+        var bad=0,cs=R.s.map(function(s){return {id:s.id,x:R.hubs[s.id].x,y:R.hubs[s.id].y,r:radius(s,R.c)};});
+        cs.push({id:'earth',x:R.cx,y:R.cy,r:R.re});
+        cs.forEach(function(c,i){
+          if(c.x-c.r<3||c.x+c.r>W-3||c.y-c.r<3||c.y+c.r>H-3)bad++;
+          cs.slice(i+1).forEach(function(o){if(Math.hypot(c.x-o.x,c.y-o.y)<c.r+o.r+2)bad++;});
+          R.phones.forEach(function(q){if(hitCircle(c,phoneBox(q),1))bad++;});
+          R.s.forEach(function(s){var L=R.labelPlan[s.id];if(L&&hitCircle(c,L.box,2))bad++;});
+        });
+        var ls=R.s.map(function(s){return R.labelPlan[s.id];}).filter(Boolean);
+        ls.forEach(function(l,i){
+          if(l.box[0]<2||l.box[1]<2||l.box[2]>W-2||l.box[3]>H-2)bad++;
+          R.phones.forEach(function(q){if(hitRect(l.box,phoneBox(q),1))bad++;});
+          ls.slice(i+1).forEach(function(o){if(hitRect(l.box,o.box,3))bad++;});
+        });
+        return bad;
+      }
+      placeSideLabels();
+      for(var attempt=0;attempt<18&&collisions();attempt++){R.c*=.92;placeSideLabels();}
+      R.layoutProblems=collisions();
+      R.dots={};R.s.forEach(function(s){var n=Math.max(s.n||0,s.max||0),arr=[];
+        for(var i=0;i<n;i++)arr.push({r:R.c*Math.sqrt(i+.5)*1.18,a:i*2.39996,b:-1});R.dots[s.id]=arr;});
+      R.geometry={phones:R.phones.map(phoneBox),earth:{x:R.cx,y:R.cy,r:R.re},
+        clusters:R.s.map(function(s){return {id:s.id,x:R.hubs[s.id].x,y:R.hubs[s.id].y,r:radius(s,R.c)};}),labels:[]};
+      cv.raceGeometry=R.geometry;
+    }
+    function drawRaceLabels(st,a,ph){
+      R.geometry.labels=[];
+      ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.globalAlpha=a;
+      R.s.forEach(function(s){
+        var L=R.labelPlan[s.id];if(!L)return;
+        var center=(L.box[0]+L.box[2])/2;
+        L.lines.forEach(function(line){
+          var texts=line.texts.map(function(tx){
+            var text=tx.count?Math.round(st[s.id]||0).toLocaleString('en-GB'):tx.text;
+            if(tx.count&&!s.n)text=s.note||'';
+            ctx.font=tx.font;return {text:text,font:tx.font,color:tx.color,w:ctx.measureText(text).width};
+          });
+          var width=texts.reduce(function(n,tx,i){return n+tx.w+(i?L.gap:0);},0);
+          var x=center-width/2,y=L.box[1]+line.y+R.fs;
+          texts.forEach(function(tx){
+            if(tx.text){ctx.font=tx.font;ctx.save();ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='rgba(5,10,22,.94)';ctx.strokeText(tx.text,x,y);ctx.restore();ctx.fillStyle=tx.color;ctx.fillText(tx.text,x,y);
+              var m=ctx.measureText(tx.text);
+              R.geometry.labels.push({id:s.id,text:tx.text,box:[x-(m.actualBoundingBoxLeft||0),y-m.actualBoundingBoxAscent,x+Math.max(tx.w,m.actualBoundingBoxRight||0),y+m.actualBoundingBoxDescent]});}
+            x+=tx.w+L.gap;
+          });
+        });
       });
     }
     function countsAt(tt){var o={};
@@ -227,7 +279,7 @@
           if(!STILL&&(n>0||!s.n)&&t>(emitAt[s.id]||0)){emit({x:R.cx,y:R.cy},h,s.c,1300,.12); if(ph>0) emit(h,{x:R.cx,y:R.cy},s.c,1300,-.12); emitAt[s.id]=t+2000/(1+Math.log(1+(s.n||3))/3);}
           labs.push({s:s,h:h,n:n,cr:arr.length?arr[arr.length-1].r:R.c*5.2});});
         R.labs=labs;
-        if(ph>0){var ps=Math.max(9,Math.min(15,W/48))*R.K; R.phones.forEach(function(q){var c=q.st==='live'?'#6ee79a':q.st==='trial'?'#f5c26b':q.st==='announced'?'#7f93a8':R.col[q.id]; miniPhone(q.x,q.y,ps,c,(q.a||0)*a);
+        if(ph>0){var ps=R.ps; R.phones.forEach(function(q){var c=q.st==='live'?'#6ee79a':q.st==='trial'?'#f5c26b':q.st==='announced'?'#7f93a8':R.col[q.id]; miniPhone(q.x,q.y,ps,c,(q.a||0)*a);
           if(!STILL&&q.a>.9&&q.st!=='announced'&&Math.random()<(q.st==='live'?.01:.004)){var h=H_[q.id]; if(Math.random()<.5) emit(h,q,R.col[q.id],1100,.08); else emit(q,h,'#6ee79a',1100,-.08);}});}
         parts=parts.filter(function(q){var u=(t-q.t0)/q.d; if(u>=1) return false; var b=bez(q.a,q.b,u,q.bend); ctx.globalAlpha=Math.sin(u*Math.PI)*a; ctx.fillStyle=q.c; ctx.beginPath(); ctx.arc(b.x,b.y,R.c*.7,0,7); ctx.fill();
           ctx.globalAlpha*=.25; ctx.beginPath(); ctx.arc(b.x,b.y,R.c*2,0,7); ctx.fill(); return true;});
@@ -298,24 +350,38 @@
       });
       msEl.style.minHeight=Math.ceil(max)+'px';
     }
+    function raceTop(){
+      var root=getComputedStyle(document.documentElement),v=root.getPropertyValue('--topbar').trim(),n=parseFloat(v);
+      if(isFinite(n))return v.slice(-3)==='rem'?n*(parseFloat(root.fontSize)||16):n;
+      return cardMQ.matches?53.6:57.6;
+    }
     function syncStage(){
       if(!hasRace)return;
       syncMilestones();
+      // Explicit heights prevent the canvas bitmap's intrinsic size from expanding an auto-height grid.
+      if(!cardMQ.matches&&rw&&!rw.hidden){
+        var availableDesktop=innerHeight-raceTop();
+        var headHeight=head&&!head.hidden?head.getBoundingClientRect().height:0;
+        var controlsHeight=rw.getBoundingClientRect().height;
+        var desired=Math.max(360,Math.floor(availableDesktop-headHeight-controlsHeight));
+        if(cv.style.getPropertyValue('--race-desktop-height')!==desired+'px')cv.style.setProperty('--race-desktop-height',desired+'px');
+      }
       var mobile=cardMQ.matches;
-      if(mobile){
-        var fr=fig.getBoundingClientRect(),cs=getComputedStyle(fig);
-        var root=getComputedStyle(document.documentElement);
-        var top=parseFloat(document.querySelector('header.site')?getComputedStyle(document.querySelector('header.site')).height:0)||57.6;
-        var tab=parseFloat(root.getPropertyValue('--tab'))||0;
-        if(root.getPropertyValue('--tab').trim().slice(-3)==='rem')tab*=parseFloat(root.fontSize)||16;
-        var available=innerHeight-top-tab;
-        var flow=fr.height>available+1;
-        wrap.classList.toggle('race-flow',flow);
-        var h=Math.round(fr.height*100)/100;
-        if(h>0)wrap.style.setProperty('--race-stage-height',h+'px');
-      }else{
-        wrap.classList.remove('race-flow');
-        wrap.style.removeProperty('--race-stage-height');
+      var fr=fig.getBoundingClientRect();
+      var top=raceTop();
+      var tabEl=mobile?document.querySelector('.tabbar'):null;
+      var tab=tabEl&&getComputedStyle(tabEl).display!=='none'?tabEl.getBoundingClientRect().height:0;
+      var available=innerHeight-top-tab;
+      var flow=fr.height>available+1;
+      if(wrap.classList.contains('race-flow')!==flow)wrap.classList.toggle('race-flow',flow);
+      var h=Math.round(fr.height*100)/100;
+      if(h>0){
+        if(wrap.style.getPropertyValue('--race-stage-height')!==h+'px')wrap.style.setProperty('--race-stage-height',h+'px');
+        if(raceStep){
+          var want=mobile&&flow?Math.ceil(h+innerHeight*.85):0;
+          if(want){if(raceStep.style.getPropertyValue('--race-step-height')!==want+'px')raceStep.style.setProperty('--race-step-height',want+'px');}
+          else if(raceStep.style.getPropertyValue('--race-step-height'))raceStep.style.removeProperty('--race-step-height');
+        }
       }
     }
     function syncPad(){
@@ -351,7 +417,7 @@
       if(hasRace&&started){
         syncStage();
         var bounds=cv.getBoundingClientRect();
-        if(Math.abs(bounds.width-W)>.25||Math.abs(bounds.height-H)>.25||Math.min(3,devicePixelRatio||1)!==DPR)size();
+        if(Math.abs(bounds.width-W)>.25||Math.abs(bounds.height-H)>.25||Math.min(3,devicePixelRatio||1)!==DPR||R.scale!==raceTextScale())size();
         if(W<=0||H<=0)return;
         ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
       }else ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); var fa=STILL?1:cl((t-fadeT)/350);
@@ -440,7 +506,8 @@
             racePending=false;if(!started)return;
             placeCard();syncStage();
             var b=cv.getBoundingClientRect();
-            if(Math.abs(b.width-W)>.25||Math.abs(b.height-H)>.25){size();measure();draw();}
+            if(Math.abs(b.width-W)>.25||Math.abs(b.height-H)>.25||R.scale!==raceTextScale())size();
+            measure();draw();
           });
         };
         if('ResizeObserver' in window){

@@ -2643,14 +2643,13 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 .story.st-2 .st-fig canvas{aspect-ratio:auto;object-fit:contain}
 .story.st-2 .st-wrap.race-flow>.st-fig{position:relative;top:auto}
 @media (min-width:900px){
- .story.st-2 .st-fig{height:auto;min-height:calc(100svh - var(--topbar));grid-template-rows:auto minmax(360px,1fr) auto}
- .story.st-2 .st-fig canvas{min-height:360px}
+ .story.st-2 .st-fig{height:auto;min-height:calc(100svh - var(--topbar));grid-template-rows:auto auto auto}
+ .story.st-2 .st-fig canvas{height:var(--race-desktop-height,max(360px,calc(100svh - 240px)));min-height:360px}
  .story.st-2 .st-wrap.race-flow>.st-fig{position:relative}
 }
 @media (max-width:899px) and (orientation:portrait){
  .story.st-2 .st-wrap>.st-fig{height:auto;min-height:calc(100svh - var(--topbar) - var(--tab) - env(safe-area-inset-bottom,0px));
    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;align-content:start;padding-bottom:.75rem}
- .story.st-2 .st-fig.has-race-card:has(.st-rw)>canvas,
  .story.st-2 .st-fig>canvas{width:100%;height:clamp(26rem,112vw,35rem);min-height:26rem;max-height:none;grid-column:1;grid-row:2;align-self:start}
  .story.st-2 .st-fig>.st-racehead{grid-column:1;grid-row:1;min-height:3.4rem}
  .story.st-2 .st-fig>.st-rw{grid-column:1;grid-row:3}
@@ -2666,7 +2665,7 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;
    align-content:stretch;padding-bottom:0}
  .story.st-2 .st-fig:has(.st-rw)>.st-racehead{grid-column:1;grid-row:1}
- .story.st-2 .st-fig:has(.st-rw)>canvas{width:100%;height:100%;min-height:20rem;grid-column:1;grid-row:2 / -1}
+ .story.st-2 .st-fig:has(.st-rw)>canvas{width:100%;height:clamp(22rem,44vw,32rem);min-height:22rem;align-self:center;grid-column:1;grid-row:2 / -1}
  .story.st-2 .st-fig:has(.st-rw)>.st-rw{grid-column:2;grid-row:3;border-top:0;border-left:1px solid var(--gline)}
  .story.st-2 .st-fig.has-race-card:has(.st-rw:not([hidden]))>.st-card{
    position:relative;grid-column:2;grid-row:1 / 3;align-self:start;justify-self:stretch;
@@ -2674,4 +2673,21 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
    margin:.25rem .5rem .35rem}
  .story.st-2 .st-wrap>.st-steps{margin-top:calc(-1 * var(--race-stage-height,100svh))}
  .story.st-2 .st-fig .st-rw .st-rctl{flex-wrap:wrap}
+}
+
+@media (max-width:899px){
+ .story.st-2 .st-wrap.race-flow .st-step[data-s=race]{min-height:max(185svh,var(--race-step-height,185svh))}
+}
+
+/* Override the earlier reserved card band now that the card is in normal flow. */
+@media (max-width:899px) and (orientation:portrait){
+ .story.st-2 .st-wrap>.st-fig.has-race-card:has(.st-rw:not([hidden])){padding-bottom:.75rem}
+}
+@media (max-width:899px) and (orientation:landscape){
+ .story.st-2 .st-wrap>.st-fig:has(.st-rw){grid-template-rows:auto auto auto;padding-bottom:0}
+ .story.st-2 .st-wrap>.st-fig:has(.st-rw)>canvas{grid-column:1;grid-row:2;align-self:start}
+ .story.st-2 .st-wrap>.st-fig .st-racehead{min-height:3.3rem}
+}
+@media (min-width:900px){
+ .story.st-2 .st-wrap>.st-fig{align-self:start;align-content:start}
 }
