@@ -88,7 +88,7 @@
     'lynk': { bot: 'fleet-lynk', label: 'Satellite fleet', name: 'Lynk', op: 'Elveo Mobile', c: '#34d399', sat: 'Elveo', alt: 'Lynk fleet bot' },
     'skylo': { bot: 'fleet-skylo', label: 'Satellite network', name: 'Skylo', op: 'Skylo', c: '#f472b6', sat: 'Skylo', alt: 'Skylo bot' },
     'military': { bot: 'fleet-camo', label: 'Military launch', name: 'Military mission', op: null, c: '#b8c48a', sat: null, alt: 'Military bot in generic camouflage' },
-    'other': { bot: 'fleet-generic', label: 'Orbital mission', name: 'Other payload', op: null, c: '#cbd5e1', sat: null, alt: 'Generic mission bot' }
+    'other': { bot: 'fleet-dummy', label: 'Orbital mission', name: 'Other payload', op: null, c: '#cbd5e1', sat: null, alt: 'Generic mission bot in crash-test grey with yellow markings' }
   };
 
   var panel = document.createElement('aside');

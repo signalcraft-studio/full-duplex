@@ -37,32 +37,25 @@ function roundedRectShape(w, h, r) {
 }
 
 /* Small flat rectangular portable dish, drawn in our own style: rounded slab, darker face with a faint grid, glowing rim. No logo. */
-export function makePortableDish(accent = '#9fdcff') {
+export function makePortableDish() {
   const g = new THREE.Group();
-  const W = 0.86, H = 0.64, D = 0.08;
-  const geo = new THREE.ExtrudeGeometry(roundedRectShape(W, H, 0.07), { depth: D, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3, curveSegments: 10 });
+  const W = 0.9, H = 0.66, D = 0.045;
+  const geo = new THREE.ExtrudeGeometry(roundedRectShape(W, H, 0.09), { depth: D, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 3, curveSegments: 12 });
   geo.translate(0, 0, -D / 2);
-  const shell = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xe6edf5, metalness: 0.25, roughness: 0.28, clearcoat: 0.8 }));
+  const shell = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xf1f4f8, metalness: 0.12, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.12 }));
   g.add(shell);
-  const faceGeo = new THREE.ExtrudeGeometry(roundedRectShape(W - 0.09, H - 0.09, 0.05), { depth: 0.012, bevelEnabled: false, curveSegments: 8 });
-  const face = new THREE.Mesh(faceGeo, new THREE.MeshPhysicalMaterial({ color: 0x1b2a44, metalness: 0.5, roughness: 0.2, clearcoat: 1 }));
-  face.position.z = D / 2 + 0.012;
+  // plain pale face, slightly inset, no grid and no logo
+  const faceGeo = new THREE.ExtrudeGeometry(roundedRectShape(W - 0.07, H - 0.07, 0.07), { depth: 0.006, bevelEnabled: false, curveSegments: 10 });
+  const face = new THREE.Mesh(faceGeo, new THREE.MeshPhysicalMaterial({ color: 0xfbfcfe, metalness: 0.05, roughness: 0.38, clearcoat: 0.5 }));
+  face.position.z = D / 2 + 0.01;
   g.add(face);
-  const gridMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.45 });
-  const pts = [];
-  for (let i = 1; i < 5; i++) { const gx = -(W - 0.09) / 2 + i * (W - 0.09) / 5; pts.push(new THREE.Vector3(gx, -(H - 0.13) / 2, 0), new THREE.Vector3(gx, (H - 0.13) / 2, 0)); }
-  for (let j = 1; j < 4; j++) { const gy = -(H - 0.09) / 2 + j * (H - 0.09) / 4; pts.push(new THREE.Vector3(-(W - 0.13) / 2, gy, 0), new THREE.Vector3((W - 0.13) / 2, gy, 0)); }
-  const grid = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), gridMat);
-  grid.position.z = D / 2 + 0.026;
-  g.add(grid);
-  const rim = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(roundedRectShape(W - 0.02, H - 0.02, 0.07).getPoints(60).map(p => new THREE.Vector3(p.x, p.y, 0)), true), 120, 0.009, 6, true),
-    new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: 0.9, roughness: 0.3 }));
-  rim.position.z = D / 2 + 0.014;
-  g.add(rim);
-  // small kickstand hint on the back
-  const stand = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.02), new THREE.MeshPhysicalMaterial({ color: 0x9aa8ba, metalness: 0.4, roughness: 0.3 }));
-  stand.position.set(0, -0.1, -D / 2 - 0.03); stand.rotation.x = 0.5;
-  g.add(stand);
+  // small kickstand on the back, angled out
+  const standMat = new THREE.MeshPhysicalMaterial({ color: 0xc9d3df, metalness: 0.3, roughness: 0.35 });
+  const stand = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.46, 0.022), standMat);
+  stand.position.set(0.0, -0.24, -D / 2 - 0.18); stand.rotation.set(0.8, 0, 0);
+  const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 12), standMat);
+  hinge.rotation.z = Math.PI / 2; hinge.position.set(0, -0.05, -D / 2 - 0.02);
+  g.add(stand, hinge);
   return g;
 }
 
@@ -70,20 +63,22 @@ export function createBroadbandBot() {
   const bot = createFleetBot('starlink', { withOrbitRing: false });
   // Broadband look: pearl-white body with a soft blue tint, no solar wings, holding a portable dish.
   const body = new THREE.MeshPhysicalMaterial({ color: 0xdfe9f5, metalness: 0.3, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, emissive: 0x3b6ea8, emissiveIntensity: 0.08 });
-  const blue = new THREE.MeshStandardMaterial({ color: 0x5ec8ff, emissive: 0x2aa8ee, emissiveIntensity: 1.0, roughness: 0.2 });
+  const blue = new THREE.MeshStandardMaterial({ color: 0x9fdcff, emissive: 0x5ec8ff, emissiveIntensity: 0.35, roughness: 0.2 });
   bot.group.traverse(o => {
     if (!o.isMesh) return;
     if (o.material === bot.mats.bodyMat) o.material = body;
     if (o.material === bot.mats.accentMat) o.material = blue;
+    // ear pods: pale Starlink blue
+    if (o.material === bot.mats.trimMat && o.geometry.type === 'CylinderGeometry' && Math.abs(Math.abs(o.position.x) - 0.66) < 0.01) o.material = blue;
   });
   bot.accessoryGroup.children.forEach(ch => { ch.visible = false; }); // remove the phone-fleet solar wings
   // backpack: a slim broadband router-style box so the silhouette differs from behind too
   const pack = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.42, 0.16), new THREE.MeshPhysicalMaterial({ color: 0x1b2a44, metalness: 0.5, roughness: 0.25, clearcoat: 0.8 }));
   pack.position.set(0, 0.86, -0.44);
   bot.group.add(pack);
-  const dish = makePortableDish('#8fdbff');
+  const dish = makePortableDish();
   dish.position.set(0.7, 0.66, 0.56);
-  dish.rotation.set(-0.12, -0.3, 0.04);
+  dish.rotation.set(-0.05, -0.7, 0.03);
   bot.group.add(dish);
   // right arm reaches forward to hold the dish
   bot.rightArm.rotation.set(-0.55, 0, -0.42);
@@ -116,3 +111,53 @@ export function createCamoBot() {
 }
 
 export { createFleetBot, updateFleetBot, FLEETS };
+
+function markerTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f5c518'; x.fillRect(0, 0, 256, 256);
+  x.fillStyle = '#111418';
+  x.beginPath(); x.moveTo(128, 128); x.arc(128, 128, 128, -Math.PI / 2, 0); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(128, 128); x.arc(128, 128, 128, Math.PI / 2, Math.PI); x.closePath(); x.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function hazardTexture() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 32;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f5c518'; x.fillRect(0, 0, 256, 32);
+  x.fillStyle = '#111418';
+  for (let i = -32; i < 288; i += 32) { x.beginPath(); x.moveTo(i, 32); x.lineTo(i + 16, 32); x.lineTo(i + 32, 0); x.lineTo(i + 16, 0); x.closePath(); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(6, 1); return t;
+}
+
+/* Generic mission bot as a crash-test dummy: mid-grey body, yellow ears and antenna tip,
+   quartered yellow and black marker on the chest, one thin black and yellow hazard band at the waist. */
+export function createDummyBot() {
+  const bot = createFleetBot('generic', { withOrbitRing: false });
+  const grey = new THREE.MeshPhysicalMaterial({ color: 0x8b95a3, metalness: 0.3, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.08 });
+  const yellow = new THREE.MeshPhysicalMaterial({ color: 0xf5c518, metalness: 0.2, roughness: 0.25, clearcoat: 0.8, emissive: 0x6b5200, emissiveIntensity: 0.25 });
+  bot.group.traverse(o => {
+    if (!o.isMesh) return;
+    if (o.material === bot.mats.bodyMat) o.material = grey;
+    else if (o.material === bot.mats.accentMat) o.material = yellow;
+  });
+  // chest: hide the glowing ring, put the quartered marker on the dark chest plate
+  let chest = null;
+  bot.group.children.forEach(o => {
+    if (o.isMesh && o.geometry.type === 'TorusGeometry' && Math.abs(o.position.y - 0.84) < 0.01) o.visible = false;
+    if (o.isMesh && o.geometry.type === 'CylinderGeometry' && Math.abs(o.position.y - 0.84) < 0.01) chest = o;
+  });
+  const marker = new THREE.Mesh(new THREE.CircleGeometry(0.2, 48), new THREE.MeshStandardMaterial({ map: markerTexture(), roughness: 0.35, metalness: 0.1 }));
+  marker.position.set(0, 0.84, 0.432);
+  bot.group.add(marker);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.014, 8, 48), new THREE.MeshStandardMaterial({ color: 0x2a3038, metalness: 0.5, roughness: 0.3 }));
+  rim.position.set(0, 0.84, 0.433);
+  bot.group.add(rim);
+  // one thin hazard band round the waist (lower torso)
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.468, 0.455, 0.075, 48, 1, true), new THREE.MeshStandardMaterial({ map: hazardTexture(), roughness: 0.4, metalness: 0.1, side: THREE.DoubleSide }));
+  band.scale.set(1.045, 1, 0.885);
+  band.position.set(0, 0.5, 0);
+  bot.group.add(band);
+  bot.kind = 'dummy';
+  return bot;
+}
