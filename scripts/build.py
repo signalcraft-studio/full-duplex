@@ -1723,7 +1723,7 @@ def flight_page():
             f'<linearGradient id="fs-beamg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5c26b"/><stop offset="1" stop-color="#5ec8ff"/></linearGradient></defs>'
             f'<path id="fs-trail" class="fs-trail" d=""/>'
             f'<g id="fs-beam" class="fs-beam" opacity="0"><path class="fs-beam-l" d="M905 262 L1252 872"/><path class="fs-beam-p" d="M905 262 L1252 872"/><circle class="fs-ring" cx="1252" cy="1062" r="70"><circle class="fs-ring r2" cx="1252" cy="1062" r="70"></g>'
-            f'<g id="fs-sat" class="fs-sat" opacity="0"><circle class="fs-sat-halo" cx="0" cy="0" r="46"><rect x="-22" y="-13" width="44" height="26" rx="5" class="fs-sat-b"><rect x="-70" y="-9" width="42" height="18" rx="3" class="fs-sat-p"><rect x="28" y="-9" width="42" height="18" rx="3" class="fs-sat-p"></g>'
+            f'<g id="fs-sat" class="fs-sat" opacity="0"><circle class="fs-sat-halo" cx="0" cy="0" r="46"></circle><rect x="-22" y="-13" width="44" height="26" rx="5" class="fs-sat-b"><rect x="-70" y="-9" width="42" height="18" rx="3" class="fs-sat-p"><rect x="28" y="-9" width="42" height="18" rx="3" class="fs-sat-p"></g>'
             f'<g id="fs-boost" class="fs-boost" opacity="0"><path d="M-9 -26 L9 -26 L9 22 L-9 22 Z" class="fs-boost-b"><path d="M-9 22 L-15 34 L-9 31 Z M9 22 L15 34 L9 31 Z" class="fs-fin"></g>'
             f'<g id="fs-rocket" class="fs-rocket"><circle id="fs-padglow" class="fs-padglow" cx="0" cy="10" r="70"></circle><path id="fs-flame" class="fs-flame" d="M-11 40 Q0 118 11 40 Z"/><g id="fs-veh-f9" class="fs-veh">'
             f'<path d="M0 -64 C9 -50 13 -36 13 -22 L13 36 L-13 36 L-13 -22 C-13 -36 -9 -50 0 -64 Z" fill="url(#fs-body)"/>'
