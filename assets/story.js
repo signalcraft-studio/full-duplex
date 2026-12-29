@@ -101,11 +101,14 @@
         cands.push(['left',h.x+cr*.7+fs*.3,h.y-cr*.55-th]);
         cands.push(['right',h.x-cr*.7-fs*.3,h.y-cr*.55-th]);
         if(land&&s.id==='starlink-dtc'){
-          // Short landscape: Starlink can also sit in the space below the Earth.
-          cands.push(['left',R.cx-R.re,R.cy+R.re*1.25+2]);
-          cands.push(['left',h.x-cr*.4,h.y-cr-fs*.35-th]);
-          cands.push(['left',h.x-cr*.4,h.y+below]);
+          // Short landscape: Starlink sits below its cluster, to the lower left of the Earth.
+          cands=[['right',R.cx-R.re*.2,R.cy+R.re*.95]];
+        }else if(!land&&!nw&&s.id==='starlink-dtc'){
+          // Move the full Starlink name inwards only if its usual place touches a phone.
+          cands.push(['left',h.x-cr*.35,h.y-cr-fs*.35-th]);
+          cands.push(['left',h.x-cr*.35,h.y+below]);
         }
+        if(land&&s.id==='skylo') cands=[['center',h.x,h.y+cr+fs*.3]];
         var best=null;
         cands.forEach(function(cd,ci){
           var x0=cd[0]==='center'?cd[1]-tw/2:cd[0]==='left'?cd[1]:cd[1]-tw;
