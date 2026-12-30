@@ -338,7 +338,7 @@ SEO = json.loads((SRC / 'seo.json').read_text())['pages']
 CRUMB = {'tracker/index.html': [('Tracker', 'tracker/')], 'tracker/changes/index.html': [('Tracker', 'tracker/'), ('Change log', 'tracker/changes/')],
          'articles/index.html': [('Articles', 'articles/')], 'about/index.html': [('About', 'about/')], 'sponsor/index.html': [('Sponsor', 'sponsor/')],
          'privacy/index.html': [('Privacy', 'privacy/')], 'search/index.html': [('Search', 'search/')], 'check/index.html': [('Phone checker', 'check/')],
-         'glossary/index.html': [('Glossary', 'glossary/')], 'lab/index.html': [('Lab', 'lab/')], 'lab/doppler/index.html': [('Lab', 'lab/'), ('Doppler Shift Lab', 'lab/doppler/')], 'inner-signal/index.html': [('Inner Signal', 'inner-signal/')], 'resources/index.html': [('Resources', 'resources/')], 'play/constellation/index.html': [('Constellation', 'play/constellation/')], 'start/index.html': [('Start here', 'start/')]}
+         'glossary/index.html': [('Glossary', 'glossary/')], 'lab/index.html': [('Lab', 'lab/')], 'launches/flight/starship/index.html': [('Launches', 'launches/'), ('Flight view', 'launches/flight/'), ('Starship flight', 'launches/flight/starship/')], 'lab/doppler/index.html': [('Lab', 'lab/'), ('Doppler Shift Lab', 'lab/doppler/')], 'inner-signal/index.html': [('Inner Signal', 'inner-signal/')], 'resources/index.html': [('Resources', 'resources/')], 'play/constellation/index.html': [('Constellation', 'play/constellation/')], 'start/index.html': [('Start here', 'start/')]}
 # ---------------------------------------------------------------- outbound links: /resources/ and the "Sources and further reading" boxes (src/resources.json)
 RES = json.loads((SRC / 'resources.json').read_text())
 def ext_link(l, label=None):
@@ -916,7 +916,7 @@ for i, a in enumerate(arts):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in faq_items(a['body'])]})
     page(path=path, title=a['title'], description=a['description'], body=body, root=root, og_type='article', jsonld=ld, current='articles/index.html',
          full_title=f"{a['short_title']} | Full Duplex", lastmod=a.get('updated', a['published']), cls='is-article', search_text=strip_tags(a['body']), og=('Analysis', a['title'], [(f'By {SITE["author"]}', OGC['cyan']), (f'{reading_time(a["body"])} min read', OGC['muted'])]), gloss=True,
-         head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">' + (f'<link rel="preload" as="image" type="image/avif" imagesrcset="' + ', '.join(f'{root}assets/img/phone-satellite/card-1-{w}.avif {w}w' for w in (360, 720, 1080)) + f'" imagesizes="{PC_SIZES}" fetchpriority="high">' if a.get("picture_cards") else '') + (f'<style>{(ROOT / "assets/phone-satellite-cards.css").read_text().strip()}</style>' if a.get("picture_cards") else '') + (f'<style>{(ROOT / "assets/signal-chart.css").read_text().strip()}</style>' if a.get("signal_chart") else ''))
+         head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">' + (f'<link rel="preload" as="image" type="image/avif" imagesrcset="' + ', '.join(f'{root}assets/img/phone-satellite/card-1-{w}.avif {w}w' for w in (360, 720, 1080)) + f'" imagesizes="{PC_SIZES}" fetchpriority="high">' if a.get("picture_cards") else '') + (f'<style>{(ROOT / "assets/phone-satellite-cards.css").read_text().strip()}</style>' if a.get("picture_cards") else '') + (f'<style>{(ROOT / "assets/signal-chart.css").read_text().strip()}</style>' if a.get("signal_chart") else '') + (f'<link rel="stylesheet" href="{root}assets/starship-film.css">' if a['slug'] == 'why-starship-is-a-telco-story' else ''))
 
 # articles index
 body = (f'<header class=page-head><p class=kicker>Analysis</p><h1>Articles</h1><p class=lede>Plain-English analysis of direct-to-cell, satellite-to-phone and mobile networks, from a mobile network insider with over 13 years in GSM.</p></header>'
@@ -1429,6 +1429,14 @@ def explainer_btn(l, root):
     """Starship launches get a link to the 30-second Starship explainers (hot staging, satellite release, tower catch)."""
     if 'Starship' not in (l.get('rocket') or '') + ' ' + l['name']: return ''
     return f'<a class="btn ghost sm" href="{root}lab/#hot-staging">Watch the explainer<span class=sr>s: how Starship launches, releases satellites and is caught</span></a>'
+def starship_hls(l):
+    return bool(re.search(r'\bHLS\b', l.get('name') or '', re.I)) or 'hls' in (l.get('slug') or '').split('-')
+def starship_film_btn(l, root):
+    """Starship launches get a link to the Starship flight film page."""
+    if 'Starship' not in (l.get('rocket') or '') + ' ' + l['name']: return ''
+    if starship_hls(l):
+        return f'<a class="btn ghost sm" href="{root}launches/flight/starship/">Watch a Starship mission<span class=sr> (illustration of a different planned mission)</span></a>'
+    return f'<a class="btn ghost sm" href="{root}launches/flight/starship/">Watch the Starship flight<span class=sr> illustration, from launch to the ship catch, for {esc(l.get("mission") or l["name"])}</span></a>'
 def launch_item(l, root):
     cd = f'<p class=lcd data-countdown="{l["net"]}" aria-hidden=true></p>' if l['precision'] in PRECISE else ''
     status = l.get('status') or ''
@@ -1437,7 +1445,7 @@ def launch_item(l, root):
             f'<div class=l-body><div class=flip><div class="face front"><div class=l-top>{tag_pill(l["tag"])}{st}</div><h3>{esc(l.get("mission") or l["name"])}</h3>'
             f'<p class=l-meta>{esc(l.get("rocket") or "")} · {esc(l.get("provider") or "")} · {esc(l.get("location") or "")}</p>'
             f'<p class=l-why><strong>Why it matters for your phone:</strong> {esc(TAG[l["tag"]][2])}</p>'
-            f'<div class=l-act><button type=button class="btn ghost sm flipbtn" aria-expanded=false>What’s on board<span class=sr> {esc(l.get("mission") or l["name"])}</span></button><a class="btn ghost sm" href="{flight_url(l, root)}">Flight view<span class=sr> for {esc(l.get("mission") or l["name"])}</span></a>{explainer_btn(l, root)}{cal_btn(l, root)}{launch_share(l, root)}</div></div>'
+            f'<div class=l-act><button type=button class="btn ghost sm flipbtn" aria-expanded=false>What’s on board<span class=sr> {esc(l.get("mission") or l["name"])}</span></button><a class="btn ghost sm" href="{flight_url(l, root)}">Flight view<span class=sr> for {esc(l.get("mission") or l["name"])}</span></a>{explainer_btn(l, root)}{starship_film_btn(l, root)}{cal_btn(l, root)}{launch_share(l, root)}</div></div>'
             f'<div class="face back" id="pb-{l["id"][:8]}">{payload_html(l)}<p class=l-act><button type=button class="btn ghost sm flipback">Back to launch<span class=sr> details</span></button></p></div></div></div></li>')
 def human_dt(iso):
     d = iso_dt(iso); return d.strftime('%-d %b %Y, %H:%M UTC')
@@ -1751,6 +1759,21 @@ def live_globe(root, where):
             f'<figure class=ov-fig><div id=glview class="globe ov-globe" role=img aria-label="Globe showing broadband and phone-network satellites at their computed current positions. Use the Next satellite button for details of each one."></div>'
             + card +
             f'<figcaption>Real orbits, computed in your browser. Heights to scale; dots enlarged. Drag to spin.</figcaption></figure></section>')
+def starship_film_flight_link(root):
+    """Flight view: 'Watch the Starship flight' link, shown only while a Starship launch is selected (self-contained inline script)."""
+    star = [l['slug'] for l in UPCOMING if l.get('slug') and 'Starship' in (l.get('rocket') or '') + ' ' + l['name']]
+    if not star: return ''
+    js = ('(function(){var a=document.getElementById("sf-film-link"),s=null;if(!a)return;'
+          'var S=' + json.dumps(star, separators=(',', ':')) + ';' 
+          'var H=' + json.dumps([l['slug'] for l in UPCOMING if l.get('slug') in star and starship_hls(l)], separators=(',', ':')) + ';'
+          'function u(){var q=new URLSearchParams(location.search).get("l");if(!q&&!s)return;var k=q||s.value;a.hidden=S.indexOf(k)<0;var h=H.indexOf(k)>=0;a.querySelector("a").textContent=h?"Watch a Starship mission":"Watch the Starship flight";a.querySelector("span").textContent=h?"A 66-second illustration of a different, planned Starship mission. This is not the HLS demonstration.":"A 66-second illustration of a planned Starship mission, from launch to the ship catch.";}'
+          'function go(){s=document.getElementById("fl-sel");if(!s)return;s.addEventListener("change",function(){setTimeout(u,0)});u();}'
+          'document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-l]"))setTimeout(u,0)});'
+          'window.addEventListener("popstate",u);'
+          'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();')
+    return (f'<style>#sf-film-link[hidden]{{display:none!important}}</style><p class=fl-expl id=sf-film-link hidden><a class="btn ghost sm" href="{root}launches/flight/starship/">Watch the Starship flight</a>'
+            f'<span>A 66-second illustration of a planned Starship mission, from launch to the ship catch.</span></p><script>{js}</script>')
+
 def flight_page():
     root = '../../'
     ls = [l for l in UPCOMING if l.get('slug')]
@@ -1769,7 +1792,8 @@ def flight_page():
     body = (f'<header class=page-head><p class=kicker><a href="{root}launches/">Launches</a> · Flight view</p><h1>Flight view: follow a launch, stage by stage</h1>'
             f'<p class=lede>Follow a launch from the pad to orbit: the climb, each stage event and the moment the satellites are let go. Then see where the newest satellites are right now.</p>'
             f'<p class=fl-expl><a class="btn ghost sm" href="{root}lab/#hot-staging">Watch the explainer</a><span>Starship Flight 15 in three 30-second animations: hot staging, satellite release and the tower catch.</span></p></header>'
-            f'<section class=fl aria-labelledby=fl-h data-base="{root}"><h2 id=fl-h class=sr>Launch infographic</h2>'
+            + starship_film_flight_link(root)
+            + f'<section class=fl aria-labelledby=fl-h data-base="{root}"><h2 id=fl-h class=sr>Launch infographic</h2>'
             f'<div class=fl-pick><label for=fl-sel class=kicker>Choose a launch</label><select id=fl-sel>{opts}</select>'
             f'<div class=fl-quick role=group aria-label="Quick picks: phone and broadband launches">{chips}</div></div>'
             f'<div class=fl-hud id=fl-hud><div class=fl-top><div><p class=fl-mission id=fl-mission>{esc(d0.get("mission") or d0["name"])}</p>'
@@ -2113,8 +2137,30 @@ def resources_page():
          path='resources/index.html', title='Sources and further reading', full_title='Satellite, carrier and regulator links | Full Duplex',
          description='Official sites, regulators, standards and data sets for satellite-to-phone, launches and mobile networks, each with a line on why it is useful.',
          body=body, root=root, current='resources/index.html', jsonld=ld, cls='is-resources', lastmod=RES['checked'])
+# ---------------------------------------------------------------- Starship flight film (/launches/flight/starship/; body in src/pages/starship-film.html)
+def starship_film_page():
+    root = '../../../'
+    src = SRC / 'pages' / 'starship-film.html'
+    if not src.exists(): return
+    body = src.read_text()
+    body += signal_block(root, 'starship-film', heading='Get launch alerts in Signal', intro='Signal is our free weekly direct-to-cell briefing: the launches that matter for your phone, in one email a week.')
+    ld = [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': 'Watch the Starship flight, from launch to catch',
+           'description': 'Illustration of a planned Starship mission from Starbase, from liftoff and hot-staging through the booster catch, Starlink deployment, re-entry, the flip and the ship catch, with illustrative speed and height figures.',
+           'thumbnailUrl': BASE + 'assets/media/starship-film/stills/s01_launch.jpg', 'duration': 'PT66S',
+           'contentUrl': BASE + 'assets/media/starship-film/clips/desktop/s01_launch.mp4',
+           'publisher': PUBLISHER, 'inLanguage': 'en-GB'}]
+    page(og=('Launches', 'Watch the Starship flight, from launch to catch'), path='launches/flight/starship/index.html',
+         title='Starship flight: from launch to catch',
+         description='A 66-second illustration of a planned Starship mission, from liftoff to the ship catch, with illustrative speed and height figures.',
+         body=body, root=root, current='launches/index.html', jsonld=ld, cls='is-starship-film',
+         head_extra=f'<link rel="stylesheet" href="{root}assets/starship-film.css">\n',
+         scripts=f'<script defer src="{root}assets/starship-film.js"></script>',
+         sources=[src, ROOT / 'assets' / 'starship-film.css', ROOT / 'assets' / 'starship-film.js'],
+         search_text='Starship flight film. Watch the Starship flight from launch to catch: liftoff, hot-staging, Super Heavy booster catch, Starlink satellite deployment, re-entry, belly-flop flip and ship catch. Illustration of a planned mission.')
+
 launches_page()
 flight_page()
+starship_film_page()
 lab_page()
 resources_page()
 journey_page()
