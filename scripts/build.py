@@ -1568,6 +1568,44 @@ def LAUNCH_CHIPS():
     nx = next_launches(1)
     out = [(f'Next: {nx[0]["name"].split("|")[-1].strip()[:30]} · {iso_dt(nx[0]["net"]).strftime("%-d %b")}', OGC['cyan'])] if nx else []
     return out + SAT_CHIPS()[:2]
+# ---------------------------------------------------------------- this week in orbit (/launches/, preview 30 Dec 2026)
+def orbit_week_section(root):
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import orbit_week as OW
+    f = OW.facts()
+    clip = f['clip']
+    shown = clip.get('shown', {})
+    total = sum(shown.values())
+    wk = f'from {OW.human(f["start"])} to {OW.human(f["end"])}'
+    if f['phone_week']:
+        week = 'New phone satellites this week: ' + '; '.join(f'{esc(g["label"])}, {g["n"]} satellites, launched {OW.human(OW._d(g["date"]))}' for g in f['phone_week']) + '.'
+    else:
+        week = f'No new phone satellites were launched {wk}.'
+    lp = f['last_phone']
+    last = f' The last phone-satellite launch in our race data: {esc(lp["t"])}, {OW.human(OW._d(lp["d"]))}.' if lp else ''
+    nx = f['next']
+    if nx:
+        prec = nx.get('precision') or ''
+        when = 'the first quarter of 2027' if prec == 'Quarter 1' else OW.human(OW._d(nx['net']))
+        nxt = f'Next phone-related launch on our list: <a href="{flight_url(nx, root)}">{esc(nx["mission"])}</a>, pencilled in for {when}, date to be confirmed.'
+        if f['next_same_day']:
+            nxt += ' Also listed for the same period: ' + ', '.join(f'<a href="{flight_url(l, root)}">{esc(l["mission"])}</a>' for l in f['next_same_day']) + '.'
+    else:
+        nxt = 'No upcoming phone-related launch is listed yet.'
+    counts = ', '.join(f'{shown[k]} {n}' for k, n in (('starlink-dtc', 'Starlink Direct to Cell'), ('ast', 'AST SpaceMobile'), ('globalstar', 'Globalstar'), ('lynk', 'Lynk')) if k in shown)
+    v = root + 'assets/orbit-week/'
+    return (f'<section class=ow aria-labelledby=ow-h>'f'<div class=ow-copy><p class=kicker>This week in orbit</p><h2 id=ow-h>Phone satellites over the night side of Earth</h2>'
+            f'<p>Every phone satellite we can track, moving on its real orbit over NASA\'s night-time Earth. The clip shows {total} satellites: {counts}. '
+            f'The view stays fixed in space while the Earth turns beneath it, starting at {esc(clip.get("clip_start", "")[11:16])} UTC on {OW.human(OW._d(clip.get("clip_start", "2026-12-30")))} and covering {clip.get("clip_span_minutes", 95)} minutes.</p>'
+            f'<ul class=ow-facts><li>{week}{last}</li><li>{nxt}</li></ul>'
+            f'<p class=ow-note>{esc(clip.get("lynk_note", ""))} {esc(clip.get("site_count_note", ""))}</p>'
+            f'<p class=row-cta><a class="btn" href="#ow-signal">Get Signal</a></p>'
+            f'<p class=ow-src>Orbit data: {esc(clip.get("orbit_data", "CelesTrak GP"))}, fetched {OW.human(OW._d(clip.get("orbit_data_fetched", "2026-12-30")))}. Earth imagery: NASA Black Marble. '
+            f'Launch data: CelesTrak recent launches, fetched {OW.human(OW._d(f["recent_fetched"]))}, and Launch Library 2, fetched {OW.human(OW._d(f["launches_fetched"]))}.</p></div><figure class=ow-media>'
+            f'<video class=ow-video muted loop playsinline preload=none width=720 height=1280 poster="{v}phone-satellites-orbit-poster.jpg" aria-label="Animation of {total} phone satellites moving on their real orbits over a night-time Earth">'
+            f'<source data-src="{v}phone-satellites-orbit-web.mp4" type="video/mp4"></video>'
+            f'<div class=ow-ctl><button type=button class="btn ghost sm ow-toggle" hidden aria-pressed=false>Play the clip</button></div></figure></section>')
+
 def launches_page():
     root = '../'
     fetched = LDATA.get('fetched_at')
@@ -1582,7 +1620,7 @@ def launches_page():
     upd = (f'Launch data from <a href="https://thespacedevs.com/llapi">The Space Devs Launch Library 2</a>, refreshed <time datetime="{fetched}">{human_dt(fetched)}</time>.' if fetched else 'Launch data from The Space Devs Launch Library 2.')
     body = (f'<header class=page-head><p class=kicker>Launches</p><h1>Launch tracker</h1>'
             f'<p class=lede>What SpaceX and its rivals are launching next, and what each launch means for the phone in your pocket.</p></header>'
-            + next_card(root) + orbit_panel(root) +
+            + next_card(root) + orbit_panel(root) + orbit_week_section(root) +
             f'<section aria-labelledby=up-h><h2 id=up-h>Upcoming launches</h2>'
             f'<p class=l-intro>{len(UPCOMING)} upcoming launches from SpaceX, AST SpaceMobile, Amazon Leo and other satellite-to-phone players, {n_phone} of them carrying phone-capable satellites. Each one is tagged by what it means for mobile.</p>'
             f'<div class=filters role=search aria-label="Filter launches"><div class=f-row><div class=chips role=group aria-label="Show launches for">{chips}</div>'
@@ -1602,6 +1640,7 @@ def launches_page():
             + explainers_card(root) + inner_signal_card(root) + journey_card(root) + sats_card(root)
             + sources_box(root, 'launches/index.html')
             + signal_block(root, 'launches', heading='Get launch alerts in Signal', intro='Signal is our free weekly direct-to-cell briefing. Subscribe for the launches that matter for your phone and what changed in the tracker, in one email a week.'))
+    body = body.replace('<section class=signal ', '<section class=signal id=ow-signal ', 1)
     ld = [crumbs([('Home', ''), ('Launches', 'launches/')]),
           {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'Full Duplex: phone-capable satellites in orbit by operator', 'description': 'Direct-to-device satellite counts by operator, each with a source and an as-of date, kept separate from broadband-only constellations.',
            'url': BASE + 'launches/', 'creator': PUBLISHER, 'license': SITE['data_license'], 'isAccessibleForFree': True, 'dateModified': CONST['last_checked'],
@@ -1609,8 +1648,8 @@ def launches_page():
     page(og=('Launches', 'Launch tracker: what’s going up, and what it means for your phone', LAUNCH_CHIPS()), path='launches/index.html', title='Launch tracker',
          full_title='Launch tracker: SpaceX, AST SpaceMobile and phone-satellite launches | Full Duplex',
          description='Upcoming SpaceX, AST SpaceMobile, Amazon Leo and direct-to-cell launches, tagged by what they mean for your phone, plus a sourced count of phone-capable satellites in orbit.',
-         body=body, root=root, current='launches/index.html', jsonld=ld, cls='is-launches', lastmod=(fetched or BUILD_NOW.isoformat())[:10],
-         scripts=f'<script defer src="{root}assets/launches.js"></script><script defer src="{root}assets/orbits.js"></script><script defer src="{root}assets/race.js"></script><script defer src="{root}assets/share.js"></script>',
+         body=body, root=root, current='launches/index.html', jsonld=ld, cls='is-launches', head_extra=f'<link rel="stylesheet" href="{root}assets/orbit-week.css?v={asset_v("assets/orbit-week.css")}">', lastmod=(fetched or BUILD_NOW.isoformat())[:10],
+         scripts=f'<script defer src="{root}assets/launches.js"></script><script defer src="{root}assets/orbit-week.js"></script><script defer src="{root}assets/orbits.js"></script><script defer src="{root}assets/race.js"></script><script defer src="{root}assets/share.js"></script>',
          search_text='Launch tracker. ' + ' '.join(f"{l.get('mission')} {l.get('rocket')} {TAG[l['tag']][0]}." for l in UPCOMING) + ' ' + ' '.join(f"{i['network']} {i['operator']} {i['note']}" for i in CONST['direct_to_device'] + CONST['broadband_only']))
 # ---------------------------------------------------------------- flight view (/launches/flight/; assets/flight.js + lazy assets/flight-globe.js)
 FLIGHT = json.loads((SRC / 'flight-profiles.json').read_text())['profiles']

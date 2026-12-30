@@ -1,0 +1,15 @@
+{
+ "_readme": "Clip details for the 'This week in orbit' section on /launches/. Update when the clip is re-rendered. Counts are the satellites drawn in the clip.",
+ "clip_start": "2026-12-30T12:00:00Z",
+ "clip_span_minutes": 95,
+ "orbit_data": "CelesTrak GP",
+ "orbit_data_fetched": "2026-12-30T12:54:39Z",
+ "shown": {
+  "starlink-dtc": 636,
+  "ast": 12,
+  "globalstar": 32,
+  "lynk": 6
+ },
+ "lynk_note": "The clip shows 6 Lynk satellites: Lynk Towers 3, 4, 5 and 6, plus Lynk Towers 7 and 8, which CelesTrak lists as GEN1A-1 and GEN1A-2. Jonathan McDowell's Lynk statistics (updated 28 December 2026) list 8 Lynk satellites in orbit, including one each from the 2021-059 and 2022-033 launches. CelesTrak's catalogue records both of those, Shannon and Lynk Tower 1, as decayed (28 January 2025 and 11 March 2026), and neither has current orbit data, so they are not drawn.",
+ "site_count_note": "Our sourced count on this page is 688, which includes 8 Lynk / Elveo."
+}
