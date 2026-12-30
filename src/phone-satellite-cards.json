@@ -1,0 +1,6 @@
+[
+  "Full Duplex card 1: a satellite with two solar wings acts as a phone mast in space. A phone on a round platform can exchange two-way radio signals with either a phone mast or the satellite, using one at a time. A compatible phone connects directly with no extra equipment. Satellites add to normal coverage rather than replace it.",
+  "Full Duplex card 2: a phone sends a weak radio signal to a satellite close to Earth. These satellites fly low because a phone sends only a weak signal, and they use large antennas to pick it up. Your phone must support the service.",
+  "Full Duplex card 3: a message travels in sequence from a phone to a satellite, down to a ground station dish, and into the mobile network. Some satellites pass the message between themselves before sending it down.",
+  "Full Duplex card 4: a phone outside communicates with a satellite under open sky. You need a supported phone and a supported network, and usually need to be outside with a clear view of the sky. Check your phone at fullduplexhq.com/check and sign up for the free weekly Signal newsletter at fullduplexhq.com/#get-signal."
+]

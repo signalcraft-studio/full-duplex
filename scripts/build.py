@@ -315,7 +315,7 @@ def gloss_html(body, root, limit=14):
                     while stack:
                         if stack.pop()[0] == name: break
                 elif name not in GL_VOID and not tok.endswith('/>'):
-                    skip = name in GL_SKIP or bool(re.search(r'class=["\']?(signal|sat-jump|row-cta|share-end|byline|crumbs|stats|kicker|sc-src|l-credit|pb-)', tok))
+                    skip = name in GL_SKIP or bool(re.search(r'class=["\']?(signal|sat-jump|row-cta|share-end|byline|crumbs|stats|kicker|sc-src|l-credit|pc-gallery|pb-)', tok))
                     stack.append((name, skip))
             out.append(tok); continue
         if not tok.strip() or any(sk for _, sk in stack) or len(used) >= limit:
@@ -858,16 +858,47 @@ def faq_items(body):
     if not m: return []
     return [(strip_tags(q), strip_tags(ans)) for q, ans in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>', m.group(1), re.S)]
 
+def phone_card_gallery(root):
+    alts = json.loads((SRC / 'phone-satellite-cards.json').read_text())
+    slides = []
+    for n, alt in enumerate(alts, 1):
+        base = f'{root}assets/img/phone-satellite/card-{n}'
+        srcset = ', '.join(f'{base}-{w}.webp {w}w' for w in (360, 720, 1080))
+        loading = 'loading="eager" fetchpriority="high"' if n == 1 else 'loading="lazy"'
+        slides.append(
+            f'<li class="pc-slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(alts)}">'
+            f'<img src="{base}-720.webp" srcset="{srcset}" '
+            f'sizes="(min-width:1200px) 470px, (min-width:900px) 350px, (min-width:600px) 520px, 100vw" '
+            f'width="720" height="900" alt="{esc(alt)}" {loading} decoding="async"></li>')
+    return (
+        '<section class="pc-gallery" aria-roledescription="carousel" aria-labelledby="pc-title">'
+        '<div class="pc-bar"><h2 class="pc-title" id="pc-title">See it in four cards</h2>'
+        '<div class="pc-controls" hidden>'
+        '<button class="btn ghost" type="button" data-pc-prev aria-controls="pc-track" aria-label="Previous cards"><span aria-hidden="true">←</span></button>'
+        '<span class="pc-count" aria-live="polite" aria-atomic="true">1 / 4</span>'
+        '<button class="btn ghost" type="button" data-pc-next aria-controls="pc-track" aria-label="Next cards"><span aria-hidden="true">→</span></button>'
+        '</div></div>'
+        '<ul class="pc-track" id="pc-track" tabindex="0" aria-label="Picture cards. Use the left and right arrow keys to change cards.">'
+        + ''.join(slides) + '</ul><div class="pc-links" id="pc-links"><a class="btn" href="/check/">Check your phone</a><a class="btn ghost" href="/#get-signal">Get Signal free</a></div></section>'
+        f'<script src="{root}assets/phone-satellite-cards.js" defer></script>')
+
+def article_heading(a):
+    if a['slug'] == 'how-phone-talks-to-satellite':
+        first, sep, second = a['title'].partition('? ')
+        if sep:
+            return f'{esc(first + sep)}<span class="pc-title-sub">{esc(second)}</span>'
+    return esc(a['title'])
+
 for i, a in enumerate(arts):
     path = f"articles/{a['slug']}/index.html"; url = BASE + path[:-len('index.html')]; root = '../../'
     dates = f"<time datetime=\"{a['published']}\">{human(a['published'])}</time>"
     if a.get('updated'): dates += f" · Updated <time datetime=\"{a['updated']}\">{human(a['updated'])}</time>"
     by_slug = {b['slug']: b for b in arts}
     related = [by_slug[x] for x in RELATED.get(a['slug'], []) if x in by_slug and x != a['slug']][:3] or ([b for b in arts if b is not a][:3] if i else arts[1:4])
-    body = (f'<article class=post><header class=art-head><p class=kicker><a href="{root}articles/">Analysis</a></p><h1>{esc(a["title"])}</h1>'
+    body = (f'<article class=post><header class=art-head><p class=kicker><a href="{root}articles/">Analysis</a></p><h1>{article_heading(a)}</h1>'
             f'<p class=dek>{esc(a["summary"])}</p>'
-            f'<div class=byline><p>By <a href="{root}about/">{esc(SITE["author"])}</a> · {dates} · {reading_time(a["body"])} min read</p>{share_btn(a["title"], url)}</div></header>'
-            f'<figure class=art-plate><img src="{root}assets/img/article-plate-1280.webp" srcset="{root}assets/img/article-plate-640.webp 640w, {root}assets/img/article-plate-960.webp 960w, {root}assets/img/article-plate-1280.webp 1280w" sizes="(min-width:860px) 820px, 100vw" width="1280" height="512" alt="" decoding="async" fetchpriority="high"></figure>'
+            f'<div class=byline><p>By <a href="{root}about/">{esc(SITE["author"])}</a> · {dates} · {reading_time(a["body"])} min read</p>{share_btn(a["title"], url)}</div></header>' +
+            (phone_card_gallery(root) if a.get("picture_cards") else f'<figure class=art-plate><img src="{root}assets/img/article-plate-1280.webp" srcset="{root}assets/img/article-plate-640.webp 640w, {root}assets/img/article-plate-960.webp 960w, {root}assets/img/article-plate-1280.webp 1280w" sizes="(min-width:860px) 820px, 100vw" width="1280" height="512" alt="" decoding="async" fetchpriority="high"></figure>') +
             f'<div class=prose>' + insert_mid(a['body'], signal_block(root, 'mid-article', 'mid')) + '</div>'
             f'<div class=share-end><p>Found this useful? Share it, or follow us for daily updates.</p>{share_btn(a["title"], url)}{follow_btn()}</div></article>'
             + sources_box(root, path)
@@ -882,7 +913,7 @@ for i, a in enumerate(arts):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in faq_items(a['body'])]})
     page(path=path, title=a['title'], description=a['description'], body=body, root=root, og_type='article', jsonld=ld, current='articles/index.html',
          full_title=f"{a['short_title']} | Full Duplex", lastmod=a.get('updated', a['published']), cls='is-article', search_text=strip_tags(a['body']), og=('Analysis', a['title'], [(f'By {SITE["author"]}', OGC['cyan']), (f'{reading_time(a["body"])} min read', OGC['muted'])]), gloss=True,
-         head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">')
+         head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">' + (f'<link rel="stylesheet" href="{root}assets/phone-satellite-cards.css?v={asset_v("assets/phone-satellite-cards.css")}">' if a.get("picture_cards") else '') + (f'<link rel="stylesheet" href="{root}assets/signal-chart.css?v={asset_v("assets/signal-chart.css")}">' if a.get("signal_chart") else ''))
 
 # articles index
 body = (f'<header class=page-head><p class=kicker>Analysis</p><h1>Articles</h1><p class=lede>Plain-English analysis of direct-to-cell, satellite-to-phone and mobile networks, from a mobile network insider with over 13 years in GSM.</p></header>'
