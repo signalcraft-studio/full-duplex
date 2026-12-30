@@ -850,13 +850,20 @@ def phone_card_gallery(root):
         + ''.join(slides) + '</ul><div class="pc-links" id="pc-links"><a class="btn" href="/check/">Check your phone</a><a class="btn ghost" href="/#get-signal">Get Signal free</a></div></section>'
         f'<script src="{root}assets/phone-satellite-cards.js" defer></script>')
 
+def article_heading(a):
+    if a['slug'] == 'how-phone-talks-to-satellite':
+        first, sep, second = a['title'].partition('? ')
+        if sep:
+            return f'{esc(first + sep)}<span class="pc-title-sub">{esc(second)}</span>'
+    return esc(a['title'])
+
 for i, a in enumerate(arts):
     path = f"articles/{a['slug']}/index.html"; url = BASE + path[:-len('index.html')]; root = '../../'
     dates = f"<time datetime=\"{a['published']}\">{human(a['published'])}</time>"
     if a.get('updated'): dates += f" · Updated <time datetime=\"{a['updated']}\">{human(a['updated'])}</time>"
     by_slug = {b['slug']: b for b in arts}
     related = [by_slug[x] for x in RELATED.get(a['slug'], []) if x in by_slug and x != a['slug']][:3] or ([b for b in arts if b is not a][:3] if i else arts[1:4])
-    body = (f'<article class=post><header class=art-head><p class=kicker><a href="{root}articles/">Analysis</a></p><h1>{esc(a["title"])}</h1>'
+    body = (f'<article class=post><header class=art-head><p class=kicker><a href="{root}articles/">Analysis</a></p><h1>{article_heading(a)}</h1>'
             f'<p class=dek>{esc(a["summary"])}</p>'
             f'<div class=byline><p>By <a href="{root}about/">{esc(SITE["author"])}</a> · {dates} · {reading_time(a["body"])} min read</p>{share_btn(a["title"], url)}</div></header>' +
             (phone_card_gallery(root) if a.get("picture_cards") else f'<figure class=art-plate><img src="{root}assets/img/article-plate-1280.webp" srcset="{root}assets/img/article-plate-640.webp 640w, {root}assets/img/article-plate-960.webp 960w, {root}assets/img/article-plate-1280.webp 1280w" sizes="(min-width:860px) 820px, 100vw" width="1280" height="512" alt="" decoding="async" fetchpriority="high"></figure>') +

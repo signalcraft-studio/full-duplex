@@ -1,7 +1,7 @@
 <!--meta
 {
  "slug": "how-phone-talks-to-satellite",
- "title": "How does an ordinary phone talk to a satellite? A plain-English guide",
+ "title": "How does an ordinary phone talk to a satellite? A plain English guide",
  "short_title": "How a phone talks to a satellite",
  "description": "How an ordinary phone talks to a satellite: cell towers in orbit, why they fly low, the Doppler problem and why service starts with texts.",
  "summary": "Cell towers in orbit, Doppler shift and why it's texts first.",
@@ -10,88 +10,83 @@
  "signal_chart": true
 }
 -->
-<h2>A cell tower in the sky</h2><p>In direct-to-cell systems, the satellite carries base-station functions (an LTE 'eNodeB'), so an unmodified smartphone connects using familiar protocols, much as it would to a distant mast. Traffic then goes down to ground stations or across inter-satellite links.<sup>[1]</sup> The satellite borrows the mobile operator's own spectrum, which is why your phone roams onto it automatically.<sup>[2]</sup> In the UK, for example, <a href="../o2-satellite-uk/">O2 Satellite</a> uses O2's licensed 1800 MHz spectrum.<sup>[3]</sup></p><h2>Why it has to be low</h2><p>A phone transmits with tiny power through a small antenna. To hear it, satellites fly in low Earth orbit and use large, high-gain phased-array antennas.<sup>[2]</sup> Long delays and random-access problems also restrict this design to low orbits.<sup>[1]</sup></p><h2>The Doppler problem</h2><p>A low-orbit satellite moves at around 7.5 km per second at 600 km altitude, producing a Doppler shift of tens of kilohertz, and stays in view for only a few minutes.<sup>[4]</sup> In today's direct-to-cell systems the network does the correcting, pre-compensating downlink Doppler and post-compensating uplink, so existing phones work unchanged.<sup>[1]</sup> In the standardised 3GPP 5G 'NTN' approach, the phone helps out, using GNSS and satellite orbit data to pre-compensate itself.<sup>[5]</sup></p><figure class="sc-chart" id="signal-chart"><h3 class="sc-take">As a satellite moves from overhead towards the horizon, the signal weakens, the delay grows and the Doppler shift gets bigger.</h3><p class="sc-intro">The three panels follow one satellite from straight overhead (90°) down to near the horizon (10°). Each panel has its own scale.</p><svg class="sc-svg" viewBox="0 0 360 628" role="img" aria-labelledby="sc-svg-t sc-svg-d" xmlns="http://www.w3.org/2000/svg">
-<title id="sc-svg-t">Signal loss, delay and Doppler shift as a satellite moves from overhead towards the horizon</title>
-<desc id="sc-svg-d">Three panels share one scale of satellite elevation, from 90 degrees (overhead) on the left to 10 degrees (near the horizon) on the right. Signal loss rises by about 11 dB, one-way delay grows from 1.2 to 4.4 milliseconds, and the Doppler shift grows from zero to about 43 kilohertz. The table below gives the values.</desc>
-<text class="sc-pt" x="0" y="24">1  Signal loss</text>
-<text class="sc-unit" x="0" y="42">extra dB compared with overhead</text>
-<line class="sc-grid" x1="46" y1="166.0" x2="346" y2="166.0"/>
-<text class="sc-tick" x="40" y="170.5" text-anchor="end">0</text>
-<line class="sc-grid" x1="46" y1="131.0" x2="346" y2="131.0"/>
-<text class="sc-tick" x="40" y="135.5" text-anchor="end">4</text>
-<line class="sc-grid" x1="46" y1="96.1" x2="346" y2="96.1"/>
-<text class="sc-tick" x="40" y="100.6" text-anchor="end">8</text>
-<line class="sc-grid" x1="46" y1="61.1" x2="346" y2="61.1"/>
-<text class="sc-tick" x="40" y="65.6" text-anchor="end">12</text>
-<line class="sc-key" x1="46.0" y1="48" x2="46.0" y2="166"/>
-<line class="sc-key" x1="158.5" y1="48" x2="158.5" y2="166"/>
-<line class="sc-key" x1="271.0" y1="48" x2="271.0" y2="166"/>
-<line class="sc-key" x1="346.0" y1="48" x2="346.0" y2="166"/>
-<path class="sc-line" d="M46.0 166.0 L64.8 165.7 L83.5 164.9 L102.2 163.5 L121.0 161.5 L139.8 159.0 L158.5 155.7 L177.2 151.8 L196.0 147.2 L214.8 141.6 L233.5 135.2 L252.2 127.6 L271.0 118.9 L289.8 108.6 L308.5 96.6 L327.2 82.7 L346.0 66.7"/>
-<circle class="sc-dot" cx="46.0" cy="166.0" r="4.5"/>
-<text class="sc-val" x="55.0" y="154.0">0.0 dB</text>
-<circle class="sc-dot" cx="158.5" cy="155.7" r="4.5"/>
-<text class="sc-val" x="158.5" y="145.7" text-anchor="middle">1.2 dB</text>
-<circle class="sc-dot" cx="271.0" cy="118.9" r="4.5"/>
-<text class="sc-val" x="271.0" y="108.9" text-anchor="middle">5.4 dB</text>
-<circle class="sc-dot" cx="346.0" cy="66.7" r="4.5"/>
-<text class="sc-val" x="338.0" y="56.7" text-anchor="end">11.4 dB</text>
-<text class="sc-tick" x="46.0" y="184" text-anchor="start">90°</text>
-<text class="sc-tick" x="158.5" y="184" text-anchor="middle">60°</text>
-<text class="sc-tick" x="271.0" y="184" text-anchor="middle">30°</text>
-<text class="sc-tick" x="346.0" y="184" text-anchor="end">10°</text>
-<text class="sc-pt" x="0" y="226">2  Delay</text>
-<text class="sc-unit" x="0" y="244">milliseconds (ms), one way</text>
-<line class="sc-grid" x1="46" y1="368.0" x2="346" y2="368.0"/>
-<text class="sc-tick" x="40" y="372.5" text-anchor="end">0</text>
-<line class="sc-grid" x1="46" y1="322.6" x2="346" y2="322.6"/>
-<text class="sc-tick" x="40" y="327.1" text-anchor="end">2</text>
-<line class="sc-grid" x1="46" y1="277.2" x2="346" y2="277.2"/>
-<text class="sc-tick" x="40" y="281.7" text-anchor="end">4</text>
-<line class="sc-key" x1="46.0" y1="250" x2="46.0" y2="368"/>
-<line class="sc-key" x1="158.5" y1="250" x2="158.5" y2="368"/>
-<line class="sc-key" x1="271.0" y1="250" x2="271.0" y2="368"/>
-<line class="sc-key" x1="346.0" y1="250" x2="346.0" y2="368"/>
-<path class="sc-line" d="M46.0 340.8 L64.8 340.7 L83.5 340.4 L102.2 339.8 L121.0 339.1 L139.8 338.1 L158.5 336.8 L177.2 335.2 L196.0 333.1 L214.8 330.4 L233.5 327.1 L252.2 322.8 L271.0 317.3 L289.8 310.0 L308.5 300.1 L327.2 286.4 L346.0 267.2" stroke-dasharray="7 4"/>
-<circle class="sc-dot" cx="46.0" cy="340.8" r="4.5"/>
-<text class="sc-val" x="55.0" y="328.8">1.2 ms</text>
-<circle class="sc-dot" cx="158.5" cy="336.8" r="4.5"/>
-<text class="sc-val" x="158.5" y="326.8" text-anchor="middle">1.4 ms</text>
-<circle class="sc-dot" cx="271.0" cy="317.3" r="4.5"/>
-<text class="sc-val" x="271.0" y="307.3" text-anchor="middle">2.2 ms</text>
-<circle class="sc-dot" cx="346.0" cy="267.2" r="4.5"/>
-<text class="sc-val" x="338.0" y="257.2" text-anchor="end">4.4 ms</text>
-<text class="sc-tick" x="46.0" y="386" text-anchor="start">90°</text>
-<text class="sc-tick" x="158.5" y="386" text-anchor="middle">60°</text>
-<text class="sc-tick" x="271.0" y="386" text-anchor="middle">30°</text>
-<text class="sc-tick" x="346.0" y="386" text-anchor="end">10°</text>
-<text class="sc-pt" x="0" y="428">3  Doppler shift</text>
-<text class="sc-unit" x="0" y="446">kilohertz (kHz), satellite approaching</text>
-<line class="sc-grid" x1="46" y1="570.0" x2="346" y2="570.0"/>
-<text class="sc-tick" x="40" y="574.5" text-anchor="end">0</text>
-<line class="sc-grid" x1="46" y1="534.6" x2="346" y2="534.6"/>
-<text class="sc-tick" x="40" y="539.1" text-anchor="end">15</text>
-<line class="sc-grid" x1="46" y1="499.2" x2="346" y2="499.2"/>
-<text class="sc-tick" x="40" y="503.7" text-anchor="end">30</text>
-<line class="sc-grid" x1="46" y1="463.8" x2="346" y2="463.8"/>
-<text class="sc-tick" x="40" y="468.3" text-anchor="end">45</text>
-<line class="sc-key" x1="46.0" y1="452" x2="46.0" y2="570"/>
-<line class="sc-key" x1="158.5" y1="452" x2="158.5" y2="570"/>
-<line class="sc-key" x1="271.0" y1="452" x2="271.0" y2="570"/>
-<line class="sc-key" x1="346.0" y1="452" x2="346.0" y2="570"/>
-<path class="sc-line" d="M46.0 570.0 L64.8 561.0 L83.5 552.1 L102.2 543.3 L121.0 534.7 L139.8 526.4 L158.5 518.4 L177.2 510.8 L196.0 503.7 L214.8 497.0 L233.5 490.9 L252.2 485.5 L271.0 480.6 L289.8 476.5 L308.5 473.0 L327.2 470.3 L346.0 468.4" stroke-dasharray="2 4"/>
-<circle class="sc-dot" cx="46.0" cy="570.0" r="4.5"/>
-<text class="sc-val" x="55.0" y="558.0">0.0 kHz</text>
-<circle class="sc-dot" cx="158.5" cy="518.4" r="4.5"/>
-<text class="sc-val" x="158.5" y="508.4" text-anchor="middle">21.9 kHz</text>
-<circle class="sc-dot" cx="271.0" cy="480.6" r="4.5"/>
-<text class="sc-val" x="271.0" y="470.6" text-anchor="middle">37.9 kHz</text>
-<circle class="sc-dot" cx="346.0" cy="468.4" r="4.5"/>
-<text class="sc-val" x="348.0" y="490.4" text-anchor="end">43.1 kHz</text>
-<text class="sc-tick" x="46.0" y="588" text-anchor="start">90°</text>
-<text class="sc-tick" x="158.5" y="588" text-anchor="middle">60°</text>
-<text class="sc-tick" x="271.0" y="588" text-anchor="middle">30°</text>
-<text class="sc-tick" x="346.0" y="588" text-anchor="end">10°</text>
-<text class="sc-axis" x="46" y="608">Overhead</text>
-<text class="sc-axis" x="346" y="608" text-anchor="end">Near the horizon</text>
-</svg><div class="sc-notes"><p><strong>How to read it:</strong> dB (decibels) measure signal loss: about 3 dB means half the signal power, and 10 dB means a tenth. A millisecond (ms) is a thousandth of a second. A kilohertz (kHz) is a thousand cycles per second of change in the signal's frequency.</p><p><strong>Doppler:</strong> it is about zero when the satellite is directly overhead and greatest near the horizon. The values are for a satellite moving towards you, before any correction. After it passes overhead the shift is the same size but lowers the frequency instead of raising it. In real services the network or the phone corrects most of this shift.</p><p><strong>Assumptions:</strong> a satellite 360 km up, the typical height of Starlink's direct-to-cell satellites, using 1800 MHz, the band O2 Satellite uses in the UK. A circular orbit, a pass straight overhead, and no allowance for weather, trees or losses in the handset. The delay is the one-way radio travel time from satellite to phone only, not the delay a user feels, which also includes the trip down to a ground station and through the network.</p><p>This is an illustrative free-space calculation, not a prediction of service. Sources: <a href="https://space-safety.starlink.com/docs/space-safety-articles/constellation_altitudes">Starlink constellation altitudes</a> and <a href="https://www.ookla.com/articles/o2-satellite-uk-d2d-2026">Ookla on O2 Satellite</a>, checked 30 December 2026.</p></div><details><summary>See the numbers as a table</summary><table class="sc-table"><caption>Calculated values at four elevations</caption><thead><tr><th scope="col">Angle</th><th scope="col">Distance</th><th scope="col">Extra loss</th><th scope="col">Delay</th><th scope="col">Doppler</th></tr></thead><tbody><tr><th scope="row">90°<br><span class="sc-where">overhead</span></th><td data-label="Distance">360 km</td><td data-label="Extra loss">0.0 dB</td><td data-label="Delay">1.2 ms</td><td data-label="Doppler">0.0 kHz</td></tr><tr><th scope="row">60°</th><td data-label="Distance">412 km</td><td data-label="Extra loss">1.2 dB</td><td data-label="Delay">1.4 ms</td><td data-label="Doppler">21.9 kHz</td></tr><tr><th scope="row">30°</th><td data-label="Distance">670 km</td><td data-label="Extra loss">5.4 dB</td><td data-label="Delay">2.2 ms</td><td data-label="Doppler">37.9 kHz</td></tr><tr><th scope="row">10°<br><span class="sc-where">near the horizon</span></th><td data-label="Distance">1331 km</td><td data-label="Extra loss">11.4 dB</td><td data-label="Delay">4.4 ms</td><td data-label="Doppler">43.1 kHz</td></tr></tbody></table></details></figure><h2>Why it's texts first</h2><p>Bandwidth per beam is limited, so operators start with messaging. Kyivstar says it began with SMS 'due to the limited bandwidth of satellite channels', with voice and data to follow.<sup>[6]</sup></p><h2>What you'll notice</h2><p>You'll usually need to be outdoors with a view of the sky, and services start with texts and selected apps.<sup>[6][7]</sup> To see whether your network and handset can do this today, use our <a href="../../check/">phone checker</a> or look up your country in the <a href="../../tracker/">tracker</a>.</p><div class="sources"><h3>Sources</h3><ol><li><a href="https://www.rohde-schwarz.com/us/solutions/wireless-communications-testing/landingpages/white-paper-direct-to-cell-technology_258609.html">Rohde &amp; Schwarz: Direct-to-cell technology white paper</a></li><li><a href="https://orbitalradar.com/glossary/direct-to-cell">Orbital Radar: Direct-to-Cell explained</a></li><li><a href="https://www.ookla.com/articles/o2-satellite-uk-d2d-2026">Ookla: O2 Satellite</a></li><li><a href="https://tossi.org/docs/ran-integration/ntn/leo-testbed-zmq/">TOSSI: LEO NTN testbed</a></li><li><a href="https://doi.org/10.48550/arxiv.2103.09156">Lin et al.: 5G from Space, overview of 3GPP NTN (arXiv)</a></li><li><a href="https://investors.kyivstar.ua/news-releases/news-release-details/kyivstar-launches-starlink-direct-cell-satellite-connectivity">Kyivstar launch release</a></li><li><a href="https://www.t-mobile.com/news/un-carrier/reaching-for-the-stars-with-t-satellite">T-Mobile: Reaching for the Stars</a></li></ol></div>
+<h2>A cell tower in the sky</h2><p>In direct-to-cell systems, the satellite carries base-station functions (an LTE 'eNodeB'), so an unmodified smartphone connects using familiar protocols, much as it would to a distant mast. Traffic then goes down to ground stations or across inter-satellite links.<sup>[1]</sup> The satellite borrows the mobile operator's own spectrum, which is why your phone roams onto it automatically.<sup>[2]</sup> In the UK, for example, <a href="../o2-satellite-uk/">O2 Satellite</a> uses O2's licensed 1800 MHz spectrum.<sup>[3]</sup></p><h2>Why it has to be low</h2><p>A phone transmits with tiny power through a small antenna. To hear it, satellites fly in low Earth orbit and use large, high-gain phased-array antennas.<sup>[2]</sup> Long delays and random-access problems also restrict this design to low orbits.<sup>[1]</sup></p><h2>The Doppler problem</h2><p>A low-orbit satellite moves at around 7.5 km per second at 600 km altitude, producing a Doppler shift of tens of kilohertz, and stays in view for only a few minutes.<sup>[4]</sup> In today's direct-to-cell systems the network does the correcting, pre-compensating downlink Doppler and post-compensating uplink, so existing phones work unchanged.<sup>[1]</sup> In the standardised 3GPP 5G 'NTN' approach, the phone helps out, using GNSS and satellite orbit data to pre-compensate itself.<sup>[5]</sup></p><figure class="sc-chart" id="signal-chart"><h3 class="sc-take">The lower the satellite sits in the sky, the harder the job</h3><p class="sc-intro">Read from left to right: 90° is overhead, 10° is near the horizon.</p><div class="sc-first">
+<svg class="sc-svg" viewBox="0 0 360 217" role="img" aria-labelledby="sc-svg-t" xmlns="http://www.w3.org/2000/svg">
+<title id="sc-svg-t">Signal loss. From 90 degrees overhead to 10 degrees near the horizon: 0.0 dB to 11.4 dB.</title>
+<text class="sc-pt" x="0" y="17">1 Signal loss</text>
+<text class="sc-unit" x="0" y="35">extra decibels (dB) vs overhead</text>
+<line class="sc-grid" x1="56" y1="184.0" x2="346" y2="184.0"/>
+<text class="sc-tick" x="40" y="188.5" text-anchor="end">0</text>
+<line class="sc-grid" x1="56" y1="145.4" x2="346" y2="145.4"/>
+<text class="sc-tick" x="40" y="149.9" text-anchor="end">4</text>
+<line class="sc-grid" x1="56" y1="106.8" x2="346" y2="106.8"/>
+<text class="sc-tick" x="40" y="111.3" text-anchor="end">8</text>
+<line class="sc-grid" x1="56" y1="68.1" x2="346" y2="68.1"/>
+<text class="sc-tick" x="40" y="72.6" text-anchor="end">12</text>
+<path class="sc-line" d="M56.0 184.0 L74.1 183.7 L92.2 182.8 L110.4 181.3 L128.5 179.1 L146.6 176.2 L164.8 172.7 L182.9 168.3 L201.0 163.2 L219.1 157.1 L237.2 150.0 L255.4 141.6 L273.5 131.9 L291.6 120.6 L309.8 107.4 L327.9 92.0 L346.0 74.3"/>
+<circle class="sc-dot" cx="56.0" cy="184.0" r="4.5"/>
+<text class="sc-val" x="56.0" y="157.0">0.0 dB</text>
+<circle class="sc-dot" cx="164.8" cy="172.7" r="4.5"/>
+<text class="sc-val" x="157.8" y="159.7" text-anchor="end">1.2 dB</text>
+<circle class="sc-dot" cx="273.5" cy="131.9" r="4.5"/>
+<text class="sc-val" x="266.5" y="118.9" text-anchor="end">5.4 dB</text>
+<circle class="sc-dot" cx="346.0" cy="74.3" r="4.5"/>
+<text class="sc-val" x="339.0" y="61.3" text-anchor="end">11.4 dB</text>
+<text class="sc-tick" x="56.0" y="209" text-anchor="start">90°</text>
+<text class="sc-tick" x="164.8" y="209" text-anchor="middle">60°</text>
+<text class="sc-tick" x="273.5" y="209" text-anchor="middle">30°</text>
+<text class="sc-tick" x="346.0" y="209" text-anchor="end">10°</text>
+</svg>
+<p class="sc-meaning"><strong>Near the horizon (10°),</strong> the satellite is nearly four times as far away, and your phone gets about a fourteenth of the signal it gets overhead.</p></div>
+<svg class="sc-svg" viewBox="0 0 360 217" role="img" aria-labelledby="sc-svg-t-2" xmlns="http://www.w3.org/2000/svg">
+<title id="sc-svg-t-2">Delay. From 90 degrees overhead to 10 degrees near the horizon: 1.2 ms to 4.4 ms.</title>
+<text class="sc-pt" x="0" y="17">2 Delay</text>
+<text class="sc-unit" x="0" y="35">milliseconds (ms), one way</text>
+<line class="sc-grid" x1="56" y1="184.0" x2="346" y2="184.0"/>
+<text class="sc-tick" x="40" y="188.5" text-anchor="end">0</text>
+<line class="sc-grid" x1="56" y1="132.1" x2="346" y2="132.1"/>
+<text class="sc-tick" x="40" y="136.6" text-anchor="end">2</text>
+<line class="sc-grid" x1="56" y1="80.3" x2="346" y2="80.3"/>
+<text class="sc-tick" x="40" y="84.8" text-anchor="end">4</text>
+<path class="sc-line" d="M56.0 152.9 L74.1 152.8 L92.2 152.4 L110.4 151.8 L128.5 151.0 L146.6 149.8 L164.8 148.4 L182.9 146.5 L201.0 144.1 L219.1 141.1 L237.2 137.3 L255.4 132.4 L273.5 126.1 L291.6 117.7 L309.8 106.4 L327.9 90.8 L346.0 68.9" stroke-dasharray="7 4"/>
+<circle class="sc-dot" cx="56.0" cy="152.9" r="4.5"/>
+<text class="sc-val" x="56.0" y="125.9">1.2 ms</text>
+<circle class="sc-dot" cx="164.8" cy="148.4" r="4.5"/>
+<text class="sc-val" x="157.8" y="135.4" text-anchor="end">1.4 ms</text>
+<circle class="sc-dot" cx="273.5" cy="126.1" r="4.5"/>
+<text class="sc-val" x="266.5" y="113.1" text-anchor="end">2.2 ms</text>
+<circle class="sc-dot" cx="346.0" cy="68.9" r="4.5"/>
+<text class="sc-val" x="339.0" y="55.9" text-anchor="end">4.4 ms</text>
+<text class="sc-tick" x="56.0" y="209" text-anchor="start">90°</text>
+<text class="sc-tick" x="164.8" y="209" text-anchor="middle">60°</text>
+<text class="sc-tick" x="273.5" y="209" text-anchor="middle">30°</text>
+<text class="sc-tick" x="346.0" y="209" text-anchor="end">10°</text>
+</svg>
+<svg class="sc-svg" viewBox="0 0 360 235" role="img" aria-labelledby="sc-svg-t-3" xmlns="http://www.w3.org/2000/svg">
+<title id="sc-svg-t-3">Doppler shift. From 90 degrees overhead to 10 degrees near the horizon: 0.0 kHz to 43.1 kHz.</title>
+<text class="sc-pt" x="0" y="17">3 Doppler shift</text>
+<text class="sc-unit" x="0" y="35">kilohertz (kHz), approaching</text>
+<line class="sc-grid" x1="56" y1="184.0" x2="346" y2="184.0"/>
+<text class="sc-tick" x="40" y="188.5" text-anchor="end">0</text>
+<line class="sc-grid" x1="56" y1="145.8" x2="346" y2="145.8"/>
+<text class="sc-tick" x="40" y="150.3" text-anchor="end">15</text>
+<line class="sc-grid" x1="56" y1="107.6" x2="346" y2="107.6"/>
+<text class="sc-tick" x="40" y="112.1" text-anchor="end">30</text>
+<line class="sc-grid" x1="56" y1="69.5" x2="346" y2="69.5"/>
+<text class="sc-tick" x="40" y="74.0" text-anchor="end">45</text>
+<path class="sc-line" d="M56.0 184.0 L74.1 174.3 L92.2 164.7 L110.4 155.2 L128.5 145.9 L146.6 137.0 L164.8 128.3 L182.9 120.1 L201.0 112.4 L219.1 105.3 L237.2 98.7 L255.4 92.8 L273.5 87.6 L291.6 83.1 L309.8 79.4 L327.9 76.5 L346.0 74.4" stroke-dasharray="2 4"/>
+<circle class="sc-dot" cx="56.0" cy="184.0" r="4.5"/>
+<text class="sc-val" x="56.0" y="141.0">0.0 kHz</text>
+<circle class="sc-dot" cx="164.8" cy="128.3" r="4.5"/>
+<text class="sc-val" x="157.8" y="115.3" text-anchor="end">21.9 kHz</text>
+<circle class="sc-dot" cx="273.5" cy="87.6" r="4.5"/>
+<text class="sc-val" x="266.5" y="74.6" text-anchor="end">37.9 kHz</text>
+<circle class="sc-dot" cx="346.0" cy="74.4" r="4.5"/>
+<text class="sc-val" x="339.0" y="61.4" text-anchor="end">43.1 kHz</text>
+<text class="sc-tick" x="56.0" y="209" text-anchor="start">90°</text>
+<text class="sc-tick" x="164.8" y="209" text-anchor="middle">60°</text>
+<text class="sc-tick" x="273.5" y="209" text-anchor="middle">30°</text>
+<text class="sc-tick" x="346.0" y="209" text-anchor="end">10°</text>
+<text class="sc-axis" x="56" y="228">Overhead</text>
+<text class="sc-axis" x="346" y="228" text-anchor="end">Near the horizon</text>
+</svg><div class="sc-notes"><p><strong>Doppler shift</strong> is a change in radio frequency: about zero overhead and greatest near the horizon. Shown for an approaching satellite, before correction.</p><p><strong>Assumptions:</strong> 360 km up (Starlink direct-to-cell), 1800 MHz (O2 Satellite UK), circular orbit, overhead pass. No weather, trees or handset losses. Only one-way radio delay is shown, not the delay you feel.</p><p>Illustrative free-space calculation, not a service prediction. <a href="https://space-safety.starlink.com/docs/space-safety-articles/constellation_altitudes/">Starlink altitude</a> and <a href="https://www.ookla.com/articles/o2-satellite-uk-d2d-2026">Ookla on O2 Satellite</a>, checked 30 December 2026.</p></div><details><summary>See the numbers as a table</summary><table class="sc-table"><caption>Calculated values at four elevations</caption><thead><tr><th scope="col">Angle</th><th scope="col">Distance</th><th scope="col">Extra loss</th><th scope="col">Delay</th><th scope="col">Doppler</th></tr></thead><tbody><tr><th scope="row">90°<br><span class="sc-where">overhead</span></th><td data-label="Distance">360 km</td><td data-label="Extra loss">0.0 dB</td><td data-label="Delay">1.2 ms</td><td data-label="Doppler">0.0 kHz</td></tr><tr><th scope="row">60°</th><td data-label="Distance">412 km</td><td data-label="Extra loss">1.2 dB</td><td data-label="Delay">1.4 ms</td><td data-label="Doppler">21.9 kHz</td></tr><tr><th scope="row">30°</th><td data-label="Distance">670 km</td><td data-label="Extra loss">5.4 dB</td><td data-label="Delay">2.2 ms</td><td data-label="Doppler">37.9 kHz</td></tr><tr><th scope="row">10°<br><span class="sc-where">near the horizon</span></th><td data-label="Distance">1331 km</td><td data-label="Extra loss">11.4 dB</td><td data-label="Delay">4.4 ms</td><td data-label="Doppler">43.1 kHz</td></tr></tbody></table></details></figure><h2>Why it's texts first</h2><p>Bandwidth per beam is limited, so operators start with messaging. Kyivstar says it began with SMS 'due to the limited bandwidth of satellite channels', with voice and data to follow.<sup>[6]</sup></p><h2>What you'll notice</h2><p>You'll usually need to be outdoors with a view of the sky, and services start with texts and selected apps.<sup>[6][7]</sup> To see whether your network and handset can do this today, use our <a href="../../check/">phone checker</a> or look up your country in the <a href="../../tracker/">tracker</a>.</p><div class="sources"><h3>Sources</h3><ol><li><a href="https://www.rohde-schwarz.com/us/solutions/wireless-communications-testing/landingpages/white-paper-direct-to-cell-technology_258609.html">Rohde &amp; Schwarz: Direct-to-cell technology white paper</a></li><li><a href="https://orbitalradar.com/glossary/direct-to-cell">Orbital Radar: Direct-to-Cell explained</a></li><li><a href="https://www.ookla.com/articles/o2-satellite-uk-d2d-2026">Ookla: O2 Satellite</a></li><li><a href="https://tossi.org/docs/ran-integration/ntn/leo-testbed-zmq/">TOSSI: LEO NTN testbed</a></li><li><a href="https://doi.org/10.48550/arxiv.2103.09156">Lin et al.: 5G from Space, overview of 3GPP NTN (arXiv)</a></li><li><a href="https://investors.kyivstar.ua/news-releases/news-release-details/kyivstar-launches-starlink-direct-cell-satellite-connectivity">Kyivstar launch release</a></li><li><a href="https://www.t-mobile.com/news/un-carrier/reaching-for-the-stars-with-t-satellite">T-Mobile: Reaching for the Stars</a></li></ol></div>

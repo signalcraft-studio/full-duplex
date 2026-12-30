@@ -40,3 +40,26 @@
 
 .sc-table caption{width:100%}
 .sc-table caption{display:block;width:auto;max-width:none}
+
+.sc-svg+.sc-svg{margin-top:.9rem}
+.sc-chart .sc-meaning{max-width:560px;box-sizing:border-box;margin:.5rem auto .9rem;padding:.6rem .8rem;border-left:3px solid var(--cyan);background:var(--surface-2);font-family:var(--f-ui);font-size:.92rem;line-height:1.5;color:var(--text)}
+.sc-chart .sc-meaning strong{color:var(--text)}
+
+.sc-val{paint-order:stroke fill;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.sc-first{max-width:560px;margin:0 auto}
+.sc-chart .sc-first+.sc-svg{margin-top:.9rem}
+
+@media (min-width: 900px) {
+ .sc-chart{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);column-gap:1.5rem}
+ .sc-chart>*{grid-column:1/-1}
+ .sc-first{display:contents}
+ .sc-chart .sc-svg{grid-column:1;width:100%;max-width:none;margin:0 0 .9rem}
+ .sc-chart .sc-meaning{grid-column:2;grid-row:3;align-self:center;margin:0;max-width:none}
+ .sc-chart .sc-take{grid-row:1}
+ .sc-chart .sc-intro{grid-row:2}
+ .sc-chart .sc-svg:nth-child(1),.sc-chart .sc-first>.sc-svg{grid-row:3}
+ .sc-chart>.sc-svg:nth-of-type(1){grid-row:4}
+ .sc-chart>.sc-svg:nth-of-type(2){grid-row:5}
+ .sc-chart .sc-notes{grid-column:2;grid-row:4/6;margin:0;align-self:start}
+ .sc-chart details{grid-column:1/-1;grid-row:6}
+}
