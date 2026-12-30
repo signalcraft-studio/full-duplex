@@ -712,6 +712,27 @@ BOARD = [  # (label, tracker provider, constellations.json id, race.json series 
     ('Skylo', 'Skylo', 'skylo', None, '#8fdbff'),
     ('Lynk / Elveo', 'Lynk / Elveo', 'lynk', 'lynk', '#6ee79a'),
     ('Globalstar (Apple)', None, 'globalstar', 'globalstar', '#b58cff')]
+_working_history = {}
+def working_counts_on(day):
+    # Last recorded constellation counts on or before day, from the same source as today's working counts.
+    if day not in _working_history:
+        found = {}
+        try:
+            from datetime import datetime, timezone
+            if git('rev-parse', '--is-shallow-repository').strip() == 'true':
+                raise ValueError('full git history is needed')
+            log = git('log', '--first-parent', '--format=%H %cI', '--', 'data/constellations.json').splitlines()
+            for line in log:
+                h, stamp = line.split()
+                if datetime.fromisoformat(stamp).astimezone(timezone.utc).date().isoformat() <= day:
+                    old = json.loads(git('show', f'{h}:data/constellations.json'))
+                    found = {i['id']: i.get('count') for i in old.get('direct_to_device', []) if i.get('source')}
+                    break
+        except (OSError, subprocess.CalledProcessError, ValueError, KeyError):
+            found = {}
+        _working_history[day] = found
+    return _working_history[day]
+
 def board_rows():
     const = jdata('data/constellations.json'); race = jdata('data/race.json')
     ci = {i['id']: i for i in const['direct_to_device'] + const['broadband_only']}
@@ -727,7 +748,12 @@ def board_rows():
         multi_n = sum(int(m[1]) for r in multi for m in [re.match(r'(\d+)', r['country'])] if m)
         ch = sum(1 for e in CHANGES if e['date'] >= week for it in e['items'] if prov and provider(it['text']) == prov)
         c = ci.get(cid); d = None
-        if rid and prev and last and rid in last['v'] and rid in prev['v']: d = (last['v'][rid] - prev['v'][rid], prev['d'])
+        # Monthly race frames count every satellite in orbit. Compare working counts only;
+        # if there is no earlier working count, leave the change out.
+        if rid and prev and last and c and c.get('count') is not None:
+            before = working_counts_on(prev['d']).get(cid)
+            if isinstance(before, (int, float)):
+                d = (c['count'] - before, prev['d'])
         out.append({'label': label, 'prov': prov, 'col': col, 'n': n, 'live_c': live_c, 'multi_n': multi_n, 'changes': ch, 'const': c, 'delta': d,
                     'key': (n['live'], len(live_c) + multi_n, n['trial'], n['announced'], (c or {}).get('count') or 0)})
     out.sort(key=lambda x: x['key'], reverse=True)
@@ -747,7 +773,8 @@ def race_board(root, compact=False):
             if x['delta'] and not compact:
                 dv, dd = x['delta']; sat += f'<span class="lb-d{" up" if dv > 0 else " dn" if dv < 0 else ""}">{"+" if dv > 0 else ""}{dv} since {human(dd, False)}</span>'
         else:
-            sat = f'<span class=lb-na>{"Not disclosed" if c else "n/a"}</span>' + (f'<a class=lb-src href="{esc(c["source"]["url"])}">source</a>' if c and c.get('source') else '')
+            missing = 'None of its own' if c and c.get('count_display') == 'No own satellites' else 'Not disclosed' if c else 'n/a'
+            sat = f'<span class=lb-na>{missing}</span>' + (f'<a class=lb-src href="{esc(c["source"]["url"])}">source</a>' if c and c.get('source') else '')
             if c and c.get('as_of'):
                 sat += f'<span class=lb-d>as of {human(c["as_of"], False)}</span>'
         if x['prov']:
@@ -758,23 +785,28 @@ def race_board(root, compact=False):
             cn = live = tri = ann = '<span class=lb-na>n/a</span>'; wk = '<span class=lb-na>Apple only</span>'
         cells = (f'<td data-l="Live services">{live}</td><td data-l="Countries live">{cn}</td>'
                  + ('' if compact else f'<td data-l="Trials">{tri}</td><td data-l="Announced">{ann}</td>')
-                 + f'<td data-l="Phone satellites in orbit">{sat}</td>' + ('' if compact else f'<td data-l="Tracker updates, last 7 days">{wk}</td>'))
+                 + f'<td data-l="Working phone satellites">{sat}</td>' + ('' if compact else f'<td data-l="Tracker updates, last 7 days">{wk}</td>'))
         tr.append(f'<tr style="--c:{x["col"]}"><td class=lb-rank>{i}</td><th scope=row><i aria-hidden=true></i>{esc(x["label"])}</th>{cells}</tr>')
     head = ('<tr><th scope=col><span class=sr>Rank</span>#</th><th scope=col>Provider</th><th scope=col>Live services</th><th scope=col>Countries live</th>'
-            + ('' if compact else '<th scope=col>Trials</th><th scope=col>Announced</th>') + '<th scope=col>Phone satellites in orbit</th>'
+            + ('' if compact else '<th scope=col>Trials</th><th scope=col>Announced</th>') + '<th scope=col>Working phone satellites</th>'
             + ('' if compact else '<th scope=col>Tracker updates, last 7 days</th>') + '</tr>')
     cb = ''.join(f'<li><a href="{root}tracker/{country_slug(c)}/"><span class=lb-cn>{esc(c)}</span><span class=lb-ops>'
                  + ' '.join(f'<span class="spill s-{CLS[r["status"]]}" title="{esc(r["operator"])} with {esc(r["satellite"])}">{esc(short_op(r["operator"]))}</span>' for r in sorted(rs, key=lambda r: -RANK[r['status']]))
                  + '</span></a></li>' for c, rs in country_board(4 if compact else 6))
-    note = ('Ranked by live services, then countries with a live service, trials, announced deals and satellites in orbit. '
+    note = ('Ranked by live services, then countries with a live service, trials, announced deals and working phone satellites. '
             + board_dates_html(root) + ' '
             'Skylo’s “via partners” figure is the 41-country row in the tracker. Globalstar works through Apple’s own iPhone features rather than operator deals, so it has no tracker rows.')
     if compact: note = (f'Ranked by live services, then countries live. ' + board_dates_html(root) + f' <a href="{root}tracker/#lb-h">Full leaderboard</a>.')
-    return (f'<section class="lboard{" compact" if compact else ""}" aria-labelledby=lb-h><div class=lb-top><div><p class=kicker>This week in the race</p>'
-            f'<h2 id=lb-h>{"Who’s winning satellite-to-phone" if compact else "The race leaderboard"}</h2>'
-            f'<p class=lb-dates>{board_dates_html(root)}</p></div>'
-            + ('' if compact else share_btn('Who’s winning satellite-to-phone this week? The Full Duplex race leaderboard, with sources.', BASE + 'tracker/#lb-h'))
-            + f'</div><div class=lb-grid><div class="tablewrap lbwrap"><table class=lb-table><thead>{head}</thead><tbody>{"".join(tr)}</tbody></table></div>'
+    if compact:
+        top = (f'<div class=lb-top><div><p class=kicker>This week in the race</p><h2 id=lb-h>Who’s winning satellite-to-phone</h2>'
+               f'<p class=lb-dates>{board_dates_html(root)}</p></div></div>')
+    else:
+        # Share on X sits at the top right, level with the heading; the dates and sources run underneath.
+        top = (f'<div class="lb-top lb-top-share"><p class=kicker>This week in the race</p><h2 id=lb-h>The race leaderboard</h2>'
+               + share_btn('Who’s winning satellite-to-phone this week? The Full Duplex race leaderboard, with sources.', BASE + 'tracker/#lb-h')
+               + f'<p class=lb-dates>{board_dates_html(root)}</p></div>')
+    return (f'<section class="lboard{" compact" if compact else ""}" aria-labelledby=lb-h>' + top
+            + f'<div class=lb-grid><div class="tablewrap lbwrap"><table class=lb-table><thead>{head}</thead><tbody>{"".join(tr)}</tbody></table></div>'
             f'<div class=lb-countries><h3>Most connected countries</h3><ol>{cb}</ol></div></div><p class=l-credit>{note}</p></section>')
 BUILD_DAY = date.today()
 # One shared "data checked" stamp, written by scripts/daily_refresh.py (daily-refresh.yml). Falls back to the build day.
@@ -2798,7 +2830,7 @@ def orbital_scene():
 def story_data():
     race = jdata('data/race.json'); M = opt_json('data/milestones.json') or {'items': []}
     rows = board_rows(); H = hero_data()
-    return {'f': [[f['d'], f['v']] for f in race['frames']],
+    return {'f': [[f['d'], f['v']] for f in race['frames']], 'final': bool(race['frames'][-1].get('final')),
             'ms': [[m['d'], m['t'], m['src']['url'], m['src']['label']] for m in M['items']],
             'race': {'s': H['s'], 'p': H['p']},
             'b': [{'l': x['label'], 'c': x['col'], 'n': x['n'], 'cn': len(x['live_c']), 'm': x['multi_n'], 'sat': (x['const'] or {}).get('count')} for x in rows],
@@ -2847,7 +2879,7 @@ def story():
     leo = next((i for i in CONST['broadband_only'] if i['id'] == 'amazon-leo'), None)
     cta = lambda src: f'<p class=hr-cta><a class="btn hr-primary" href="#fy">Check your phone</a><a class="btn ghost" href="#get-signal">Get Signal free</a></p>'  # jumps to the on-site form (Nov 2026)
     race_alt = (f'Animation: Earth in the centre with one cluster of dots per network, one dot per phone-capable satellite, growing month by month from {human(race["frames"][0]["d"], False)} to '
-                f'{human(race["frames"][-1]["d"])}. Today: ' + ', '.join(f'{s["n"]:,} {s["l"]}' for s in D['race']['s'] if s['n']) + '. Then small phones appear for each partner network in our tracker.')
+                f'{human(race["frames"][-1]["d"])}. ' + (f'Today: {sum(round(s["n"]) for s in D["race"]["s"] if s["n"]):,} working phone satellites: ' if race['frames'][-1].get('final') else 'Today: ') + ', '.join(f'{s["n"]:,} {s["l"]}' for s in D['race']['s'] if s['n']) + '. Then small phones appear for each partner network in our tracker. Skylo uses partners’ satellites.')
     lede = HOME_DECK or 'Satellites that connect straight to ordinary phones are going up every month. Here’s how it works, who’s winning, and whether yours can join in. Every number is sourced.'
     hero = (f'<div class="st-step st-hero" data-s="intro"><div class=st-intro><p class=kicker>The race to your phone</p><h1 id=st-h>{esc(HOME_H1)}</h1>'
             f'<p class=lede>{esc(lede)}</p>'
@@ -2869,7 +2901,7 @@ def story():
              f'<div class=st-wrap><figure class=st-fig><canvas aria-hidden=true></canvas></figure>'
              f'<div class=st-steps>{"".join(story_step(*x) for x in p1)}</div></div></section>')
     part2 = (f'<section class="story st-2" aria-label="The race, who’s ahead and today’s totals">'
-             f'<div class=st-wrap><figure class=st-fig><canvas role=img aria-label="{esc(race_alt)}"></canvas>'
+             f'<div class=st-wrap><figure class=st-fig><div class=st-racehead hidden><p class=st-rdate></p><p class=st-rcount></p></div><canvas role=img aria-label="{esc(race_alt)}"></canvas>'
              f'<div class=st-rw hidden><div class=st-rctl role="toolbar" aria-label="Race animation controls"><button type=button class=st-rbtn data-act=play aria-label="Play the race" aria-pressed=false>Play</button><button type=button class=st-rbtn data-act=pause aria-label="Pause the race" aria-pressed=false>Pause</button><button type=button class=st-rbtn data-act=replay aria-label="Replay the race from the start">Replay</button></div><label for=st-range>Rewind</label><input id=st-range type=range min=0 max=100 value=100 aria-describedby=st-ms><p id=st-ms class=st-ms aria-live=polite></p></div></figure>'
              f'<div class=st-steps>{"".join(story_step(k, h, p, cta("story-end") if k == "today" else "") for k, h, p in p2)}</div></div>'
              f'<div class=st-after>{hero_signup("st-sign")}<details class=st-mslist><summary>All {msn} milestones, with sources</summary><ol>{ms_list}</ol></details></div></section>')
