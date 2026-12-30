@@ -33,3 +33,4 @@
  .pc-links .btn{font-size:.88rem;padding-inline:.45rem}
 }
 .pc-title-sub{display:inline-block;max-width:100%}
+.pc-slide picture{display:contents}

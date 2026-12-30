@@ -858,6 +858,8 @@ def faq_items(body):
     if not m: return []
     return [(strip_tags(q), strip_tags(ans)) for q, ans in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>', m.group(1), re.S)]
 
+PC_SIZES = '(min-width:1200px) 470px, (min-width:900px) 350px, (min-width:600px) 520px, 96vw'
+
 def phone_card_gallery(root):
     alts = json.loads((SRC / 'phone-satellite-cards.json').read_text())
     slides = []
@@ -867,9 +869,10 @@ def phone_card_gallery(root):
         loading = 'loading="eager" fetchpriority="high"' if n == 1 else 'loading="lazy"'
         slides.append(
             f'<li class="pc-slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(alts)}">'
+            f'<picture><source type="image/avif" srcset="' + ', '.join(f'{base}-{w}.avif {w}w' for w in (360, 720, 1080)) + f'" sizes="{PC_SIZES}">'
             f'<img src="{base}-720.webp" srcset="{srcset}" '
-            f'sizes="(min-width:1200px) 470px, (min-width:900px) 350px, (min-width:600px) 520px, 100vw" '
-            f'width="720" height="900" alt="{esc(alt)}" {loading} decoding="async"></li>')
+            f'sizes="{PC_SIZES}" '
+            f'width="720" height="900" alt="{esc(alt)}" {loading} decoding="async"></picture></li>')
     return (
         '<section class="pc-gallery" aria-roledescription="carousel" aria-labelledby="pc-title">'
         '<div class="pc-bar"><h2 class="pc-title" id="pc-title">See it in four cards</h2>'
@@ -913,7 +916,7 @@ for i, a in enumerate(arts):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in faq_items(a['body'])]})
     page(path=path, title=a['title'], description=a['description'], body=body, root=root, og_type='article', jsonld=ld, current='articles/index.html',
          full_title=f"{a['short_title']} | Full Duplex", lastmod=a.get('updated', a['published']), cls='is-article', search_text=strip_tags(a['body']), og=('Analysis', a['title'], [(f'By {SITE["author"]}', OGC['cyan']), (f'{reading_time(a["body"])} min read', OGC['muted'])]), gloss=True,
-         head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">' + (f'<link rel="stylesheet" href="{root}assets/phone-satellite-cards.css?v={asset_v("assets/phone-satellite-cards.css")}">' if a.get("picture_cards") else '') + (f'<link rel="stylesheet" href="{root}assets/signal-chart.css?v={asset_v("assets/signal-chart.css")}">' if a.get("signal_chart") else ''))
+         head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">' + (f'<link rel="preload" as="image" type="image/avif" imagesrcset="' + ', '.join(f'{root}assets/img/phone-satellite/card-1-{w}.avif {w}w' for w in (360, 720, 1080)) + f'" imagesizes="{PC_SIZES}" fetchpriority="high">' if a.get("picture_cards") else '') + (f'<style>{(ROOT / "assets/phone-satellite-cards.css").read_text().strip()}</style>' if a.get("picture_cards") else '') + (f'<style>{(ROOT / "assets/signal-chart.css").read_text().strip()}</style>' if a.get("signal_chart") else ''))
 
 # articles index
 body = (f'<header class=page-head><p class=kicker>Analysis</p><h1>Articles</h1><p class=lede>Plain-English analysis of direct-to-cell, satellite-to-phone and mobile networks, from a mobile network insider with over 13 years in GSM.</p></header>'
