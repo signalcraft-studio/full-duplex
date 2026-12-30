@@ -84,17 +84,23 @@ export function start(opts) {
   const core = new THREE.Group(); core.position.set(0, 0.28, 0); stage.add(core);
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1.08, 48, 48), new THREE.MeshPhysicalMaterial({ color: 0x09142b, emissive: 0x061229, emissiveIntensity: 0.8, metalness: 0.35, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.1 }));
   core.add(planet);
-  const atmos = new THREE.Mesh(new THREE.SphereGeometry(1.17, 48, 48), new THREE.ShaderMaterial({
+  // Same globe build as the landing page (assets/hero-3d.js): Fresnel rim, soft halo, faint wire cage, 220 coloured nodes
+  const atmos = new THREE.Mesh(new THREE.SphereGeometry(1.08 * 1.045, 48, 48), new THREE.ShaderMaterial({
     uniforms: { uColorA: { value: new THREE.Color(CYAN) }, uColorB: { value: new THREE.Color(VIOLET) } },
-    vertexShader: 'varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vP = mv.xyz; gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uColorA; uniform vec3 uColorB; varying vec3 vN; varying vec3 vP; void main(){ vec3 v = normalize(-vP); float f = pow(1.0 - abs(dot(vN, v)), 2.6); vec3 c = mix(uColorA, uColorB, clamp(vN.y * 0.5 + 0.5, 0.0, 1.0)); gl_FragColor = vec4(c, f * 0.95); }',
-    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide }));
+    vertexShader: 'varying vec3 vNormal; varying vec3 vViewPos; varying vec3 vWorldPos; void main(){ vNormal = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vViewPos = -mv.xyz; vWorldPos = position; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uColorA; uniform vec3 uColorB; varying vec3 vNormal; varying vec3 vViewPos; varying vec3 vWorldPos; void main(){ vec3 n = normalize(vNormal); vec3 v = normalize(vViewPos); float fresnel = pow(1.0 - max(dot(n, v), 0.0), 2.8); float mixFactor = smoothstep(-0.8, 0.9, vWorldPos.x * 0.55 + vWorldPos.y * 0.45); vec3 col = mix(uColorB, uColorA, mixFactor); gl_FragColor = vec4(col * 1.45, fresnel * 0.92); }',
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide }));
   core.add(atmos);
-  const dots = (() => { const n = 900, pos = new Float32Array(n * 3), ga = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < n; i++) { const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), th = ga * i;
-      pos[i * 3] = Math.cos(th) * r * 1.085; pos[i * 3 + 1] = y * 1.085; pos[i * 3 + 2] = Math.sin(th) * r * 1.085; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    return new THREE.Points(g, new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.022, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })); })();
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: texCyan, color: 0x67e8f9, transparent: true, opacity: 0.36, blending: THREE.AdditiveBlending, depthWrite: false }));
+  halo.scale.set(4.1, 4.1, 1); core.add(halo);
+  core.add(new THREE.Mesh(new THREE.SphereGeometry(1.08 * 1.012, 24, 16), new THREE.MeshBasicMaterial({ color: CYAN, wireframe: true, transparent: true, opacity: 0.11 })));
+  const dots = (() => { const n = 220, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), ga = Math.PI * (3 - Math.sqrt(5));
+    const cC = new THREE.Color(CYAN), cV = new THREE.Color(VIOLET), cA = new THREE.Color(AMBER);
+    for (let i = 0; i < n; i++) { const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(Math.max(0, 1 - y * y)), th = ga * i, rr = 1.08 * 1.02;
+      pos[i * 3] = Math.cos(th) * r * rr; pos[i * 3 + 1] = y * rr; pos[i * 3 + 2] = Math.sin(th) * r * rr;
+      const c = i % 11 === 0 ? cA : i % 3 === 0 ? cV : cC; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return new THREE.Points(g, new THREE.PointsMaterial({ size: 0.048, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })); })();
   core.add(dots);
 
   // orbital rings
