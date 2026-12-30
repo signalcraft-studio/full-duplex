@@ -1759,13 +1759,14 @@ def starship_film_flight_link(root):
     """Flight view: 'Watch the Starship flight' link, shown only while a Starship launch is selected (self-contained inline script)."""
     star = [l['slug'] for l in UPCOMING if l.get('slug') and 'Starship' in (l.get('rocket') or '') + ' ' + l['name']]
     if not star: return ''
-    js = ('(function(){var a=document.getElementById("sf-film-link"),s=document.getElementById("fl-sel");if(!a||!s)return;'
+    js = ('(function(){var a=document.getElementById("sf-film-link"),s=null;if(!a)return;'
           'var S=' + json.dumps(star, separators=(',', ':')) + ';'
-          'function u(){var q=new URLSearchParams(location.search).get("l");a.hidden=S.indexOf(q||s.value)<0;}'
-          's.addEventListener("change",function(){setTimeout(u,0)});'
+          'function u(){var q=new URLSearchParams(location.search).get("l");if(!q&&!s)return;a.hidden=S.indexOf(q||s.value)<0;}'
+          'function go(){s=document.getElementById("fl-sel");if(!s)return;s.addEventListener("change",function(){setTimeout(u,0)});u();}'
           'document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-l]"))setTimeout(u,0)});'
-          'window.addEventListener("popstate",u);u();})();')
-    return (f'<p class=fl-expl id=sf-film-link hidden><a class="btn ghost sm" href="{root}launches/flight/starship/">Watch the Starship flight</a>'
+          'window.addEventListener("popstate",u);'
+          'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();')
+    return (f'<style>#sf-film-link[hidden]{{display:none!important}}</style><p class=fl-expl id=sf-film-link hidden><a class="btn ghost sm" href="{root}launches/flight/starship/">Watch the Starship flight</a>'
             f'<span>A 66-second illustration of a planned Starship mission, from launch to the ship catch.</span></p><script>{js}</script>')
 
 def flight_page():
