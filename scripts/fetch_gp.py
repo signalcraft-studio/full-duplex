@@ -17,7 +17,7 @@ CelesTrak's GP data, then kept only if CelesTrak's SATCAT marks it as a working 
   Starlink Direct to Cell: GP NAME=[DTC], names "STARLINK-NNNNN [DTC]" (CelesTrak's own DTC tag; test objects excluded)
   AST SpaceMobile BlueBird: NAME=SPACEMOBILE (CelesTrak's name for BlueBirds) plus BLUEWALKER-3, debris excluded
   Globalstar: NAME=GLOBALSTAR, second generation only (launched 2010 on), the satellites recent iPhones use
-  Lynk: NAME=LYNK
+  Lynk: NAME=LYNK, plus NAME=GEN1A for Lynk Towers 7 and 8 (CelesTrak names them GEN1A-1 and GEN1A-2)
 Counts are whatever CelesTrak publishes; they can differ from the sourced counts in data/constellations.json.
 
 --orbit writes data/gp-orbit.json: every broadband constellation satellite CelesTrak has GP data for (so, in orbit
@@ -52,7 +52,8 @@ FLEETS = [
     ('starlink-dtc', 'starlink', 'Starlink Direct to Cell', [('[DTC]', r'^STARLINK-\d+ \[DTC\]$', 0)]),
     ('ast', 'ast', 'AST SpaceMobile BlueBird', [('SPACEMOBILE', r'^SPACEMOBILE-\d+$', 0), ('BLUEWALKER', r'^BLUEWALKER-3$', 0)]),
     ('globalstar', 'globalstar', 'Globalstar', [('GLOBALSTAR', r'^GLOBALSTAR M\d+$', 2010)]),
-    ('lynk', 'lynk', 'Lynk', [('LYNK', r'^LYNK', 0)]),
+    # Lynk Towers 7 and 8 are named GEN1A-1 and GEN1A-2 in CelesTrak, so they need their own query
+    ('lynk', 'lynk', 'Lynk', [('LYNK', r'^LYNK', 0), ('GEN1A', r'^GEN1A-[12]$', 0)]),
 ]
 # name pattern -> (network id, display name, phone-capable?)
 NETS = [

@@ -1569,42 +1569,38 @@ def LAUNCH_CHIPS():
     out = [(f'Next: {nx[0]["name"].split("|")[-1].strip()[:30]} · {iso_dt(nx[0]["net"]).strftime("%-d %b")}', OGC['cyan'])] if nx else []
     return out + SAT_CHIPS()[:2]
 # ---------------------------------------------------------------- this week in orbit (/launches/, preview 30 Dec 2026)
+def ow_launch_name(m):
+    """Launch name without catalogue codes such as '(Block 2 #9-11)' or '(x 9)'."""
+    return re.sub(r'\s*\((?:Block[^)]*|x ?\d+)\)', '', m or '').strip()
 def orbit_week_section(root):
     sys.path.insert(0, str(ROOT / 'scripts'))
     import orbit_week as OW
     f = OW.facts()
     clip = f['clip']
-    shown = clip.get('shown', {})
-    total = sum(shown.values())
-    wk = f'from {OW.human(f["start"])} to {OW.human(f["end"])}'
+    total = sum(clip.get('shown', {}).values())
+    wk = f'{f["start"].day} {f["start"].strftime("%B")} to {OW.human(f["end"])}' if f['start'].year == f['end'].year and f['start'].month == f['end'].month else f'{OW.human(f["start"])} to {OW.human(f["end"])}'
     if f['phone_week']:
-        week = 'New phone satellites this week: ' + '; '.join(f'{esc(g["label"])}, {g["n"]} satellites, launched {OW.human(OW._d(g["date"]))}' for g in f['phone_week']) + '.'
+        week = 'New phone satellites this week: ' + '; '.join(f'{esc(ow_launch_name(g["label"]))}, {g["n"]} satellites, launched {OW.human(OW._d(g["date"]))}' for g in f['phone_week']) + '.'
     else:
-        week = f'No new phone satellites were launched {wk}.'
-    lp = f['last_phone']
-    last = f' The last phone-satellite launch in our race data: {esc(lp["t"])}, {OW.human(OW._d(lp["d"]))}.' if lp else ''
+        week = f'No new phone satellites were launched from {wk}.'
     nx = f['next']
     if nx:
         prec = nx.get('precision') or ''
         when = 'the first quarter of 2027' if prec == 'Quarter 1' else OW.human(OW._d(nx['net']))
-        nxt = f'Next phone-related launch on our list: <a href="{flight_url(nx, root)}">{esc(nx["mission"])}</a>, pencilled in for {when}, date to be confirmed.'
-        if f['next_same_day']:
-            nxt += ' Also listed for the same period: ' + ', '.join(f'<a href="{flight_url(l, root)}">{esc(l["mission"])}</a>' for l in f['next_same_day']) + '.'
+        nxt = f'Next phone launch: <a href="{flight_url(nx, root)}">{esc(ow_launch_name(nx["mission"]))}</a>, expected in {when}. The date is not confirmed yet.'
     else:
-        nxt = 'No upcoming phone-related launch is listed yet.'
-    counts = ', '.join(f'{shown[k]} {n}' for k, n in (('starlink-dtc', 'Starlink Direct to Cell'), ('ast', 'AST SpaceMobile'), ('globalstar', 'Globalstar'), ('lynk', 'Lynk')) if k in shown)
+        nxt = 'No upcoming phone launch is listed yet.'
     v = root + 'assets/orbit-week/'
-    return (f'<section class=ow aria-labelledby=ow-h>'f'<div class=ow-copy><p class=kicker>This week in orbit</p><h2 id=ow-h>Phone satellites over the night side of Earth</h2>'
-            f'<p>Every phone satellite we can track, moving on its real orbit over NASA\'s night-time Earth. The clip shows {total} satellites: {counts}. '
-            f'The view stays fixed in space while the Earth turns beneath it, starting at {esc(clip.get("clip_start", "")[11:16])} UTC on {OW.human(OW._d(clip.get("clip_start", "2026-12-30")))} and covering {clip.get("clip_span_minutes", 95)} minutes.</p>'
-            f'<ul class=ow-facts><li>{week}{last}</li><li>{nxt}</li></ul>'
-            f'<p class=ow-note>{esc(clip.get("lynk_note", ""))} {esc(clip.get("site_count_note", ""))}</p>'
-            f'<p class=row-cta><a class="btn" href="#ow-signal">Get Signal</a></p>'
-            f'<p class=ow-src>Orbit data: {esc(clip.get("orbit_data", "CelesTrak GP"))}, fetched {OW.human(OW._d(clip.get("orbit_data_fetched", "2026-12-30")))}. Earth imagery: NASA Black Marble. '
-            f'Launch data: CelesTrak recent launches, fetched {OW.human(OW._d(f["recent_fetched"]))}, and Launch Library 2, fetched {OW.human(OW._d(f["launches_fetched"]))}.</p></div><figure class=ow-media>'
-            f'<video class=ow-video muted loop playsinline preload=none width=720 height=1280 poster="{v}phone-satellites-orbit-poster.jpg" aria-label="Animation of {total} phone satellites moving on their real orbits over a night-time Earth">'
+    src = (f'Orbit data: {esc(clip.get("orbit_data", "CelesTrak GP"))}, fetched {OW.human(OW._d(clip.get("orbit_data_fetched", "2026-12-30")))}. '
+           f'Earth imagery: NASA Black Marble. Launch data: CelesTrak recent launches and Launch Library 2, fetched {OW.human(OW._d(f["launches_fetched"]))}.')
+    return (f'<section class=ow aria-labelledby=ow-h><div class=ow-head><p class=kicker>This week in orbit</p><h2 id=ow-h>Phone satellites over the night side of Earth</h2></div>'
+            f'<figure class=ow-media><video class=ow-video muted loop playsinline preload=none width=720 height=1280 poster="{v}phone-satellites-orbit-poster.jpg" aria-label="Animation of {total} phone satellites moving on their real orbits over a night-time Earth">'
             f'<source data-src="{v}phone-satellites-orbit-web.mp4" type="video/mp4"></video>'
-            f'<div class=ow-ctl><button type=button class="btn ghost sm ow-toggle" hidden aria-pressed=false>Play the clip</button></div></figure></section>')
+            f'<div class=ow-ctl><button type=button class="btn ghost sm ow-toggle" hidden aria-pressed=false>Play the clip</button></div></figure>'
+            f'<div class=ow-copy><p>Watch the satellites that can reach ordinary phones move on their real orbits above the night side of Earth.</p>'
+            f'<ul class=ow-facts><li>{week}</li><li>{nxt}</li></ul>'
+            f'<p class=row-cta><a class="btn" href="#ow-signal">Get Signal</a></p>'
+            f'<details class=ow-src><summary>Sources</summary><p>{src}</p></details></div></section>')
 
 def launches_page():
     root = '../'

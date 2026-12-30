@@ -6,7 +6,8 @@ What it checks, all in one run, and the one rule for dates: a date only moves wh
 Anything that could not be verified keeps its old date (and its old number).
 
   1. Satellite counts in data/constellations.json that come from Jonathan McDowell's stats pages
-     (Starlink DTC, Starlink broadband, Globalstar 2nd gen, Lynk, Amazon Leo). Each is the "Total working"
+     (Starlink DTC, Starlink broadband, Globalstar 2nd gen, Amazon Leo) and, for Lynk, his GCAT catalogue
+     (Lynk satellites still in orbit; the Lynk stats page still counts two that have re-entered). Each is the "Total working"
      column of named rows. Same number -> as_of = today. Small change (<= 15% or <= 10 satellites)
      -> new number + as_of = today, logged in data/refresh.json. Bigger change or the page can't be read
      -> nothing changes, flagged for review.
@@ -52,18 +53,35 @@ def find(rs, pat):
     if not hits: raise ValueError(f'row {pat!r} not found')
     return hits
 
+GCAT_SATCAT = 'https://planet4589.org/space/gcat/tsv/cat/satcat.tsv'
+def lynk_gcat(pages):
+    """Lynk satellites in orbit, counted from McDowell's GCAT catalogue (owner LYNK, payloads, no re-entry date).
+    The Lynk stats page still counts Shannon (S48938, re-entered 31 Jan 2025) and Lynk Tower 1 (S52162, re-entered
+    12 Mar 2026), so it shows 8 while GCAT shows 6 (Lynk Towers 3 to 8). Counting GCAT keeps the daily check from putting 8 back."""
+    n = 0
+    for line in pages['gcat'].splitlines():
+        if line.startswith('#') or not line.strip(): continue
+        c = [x.strip() for x in line.split('\t')]
+        if len(c) < 15 or c[14] != 'LYNK' or not c[4].startswith('P'): continue
+        if c[11] in ('', '-') and c[12] != 'R': n += 1
+    if not n: raise ValueError('no Lynk satellites found in GCAT')
+    return n
+
 def check_counts(const, log):
     pages = {}
     for k, u in STATS.items():
+        if k == 'lynk': continue  # Lynk is counted from GCAT, not the Lynk stats page
         try: pages[k] = rows(get(u))
         except Exception as e: pages[k] = e
+    try: pages['gcat'] = get(GCAT_SATCAT, timeout=120)
+    except Exception as e: pages['gcat'] = e
     def star_dtc(): return sum(r[WORKING] for r in find(pages['star'], r'DTC Shell \d'))
     def star_total(): return find(pages['star'], r'^Total Star Total$|^Total$|Star Total$')[-1][WORKING]
     calc = {
         'starlink-dtc': ('star', star_dtc),
         'starlink-broadband': ('star', lambda: star_total() - star_dtc()),
         'globalstar': ('gbl', lambda: find(pages['gbl'], r'Globalstar-2 series')[0][WORKING]),
-        'lynk': ('lynk', lambda: find(pages['lynk'], r'^Lynk$')[0][WORKING]),
+        'lynk': ('gcat', lambda: lynk_gcat(pages)),
         'amazon-leo': ('kp', lambda: find(pages['kp'], r'Total$')[-1][WORKING]),
     }
     items = {i['id']: i for k in ('direct_to_device', 'broadband_only') for i in const[k]}

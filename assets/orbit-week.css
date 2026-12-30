@@ -1,13 +1,14 @@
 /* This week in orbit (preview, 30 Dec 2026). Page-only styles for /launches/. */
-.ow{display:grid;gap:1.2rem 2.5rem;align-items:center;border:1px solid var(--line);border-radius:18px;background:radial-gradient(600px 300px at 20% 50%,rgba(94,200,255,.08),transparent 70%),rgba(15,22,38,.6);padding:1.4rem 1.3rem;margin:0 0 2.5rem}
-.ow h2{margin:.1rem 0 .6rem}
+.ow{display:grid;gap:1rem 2.5rem;align-items:start;border:1px solid var(--line);border-radius:18px;background:radial-gradient(600px 300px at 20% 50%,rgba(94,200,255,.08),transparent 70%),rgba(15,22,38,.6);padding:1.4rem 1.3rem;margin:0 0 2.5rem}
+.ow h2{margin:.1rem 0 0}
 .ow-media{margin:0;display:grid;justify-items:center;gap:.6rem}
 .ow-video{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:9/16;border-radius:14px;background:#070b14;border:1px solid var(--line)}
 .ow-ctl{display:flex;gap:.6rem;align-items:center}
 .ow-copy p{margin:.5rem 0}
+.ow-copy>p:first-child{margin-top:0}
 .ow-facts{margin:.6rem 0;padding-left:1.2rem}
 .ow-facts li{margin:.3rem 0}
-.ow-note{font-size:.9rem;color:var(--muted)}
-.ow-src{font-size:.82rem;color:var(--dim)}
-@media (min-width:860px){.ow{grid-template-columns:minmax(0,380px) 1fr;padding:2rem 2.2rem}.ow-video{max-width:380px}}
-@media (min-width:860px){.ow-media{order:-1}}
+.ow-src{font-size:.85rem;color:var(--muted);margin-top:.8rem}
+.ow-src summary{cursor:pointer;color:var(--cyan);width:max-content}
+.ow-src p{margin:.4rem 0 0}
+@media (min-width:860px){.ow{grid-template-columns:minmax(0,380px) 1fr;grid-template-areas:"media head" "media copy";grid-template-rows:auto 1fr;align-content:center;padding:2rem 2.2rem}.ow-video{max-width:380px}.ow-head{grid-area:head;align-self:end}.ow-media{grid-area:media;align-self:center}.ow-copy{grid-area:copy}}

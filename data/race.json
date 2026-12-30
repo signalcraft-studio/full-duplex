@@ -64,11 +64,11 @@
    "color": "#6ee79a",
    "sources": [
     {
-     "label": "Jonathan McDowell, Lynk launch history data (in orbit)",
-     "url": "https://planet4589.org/space/con/lynk/log.dat"
+     "label": "McDowell GCAT catalogue (every Lynk satellite, with launch and re-entry dates)",
+     "url": "https://planet4589.org/space/gcat/"
     }
    ],
-   "note": "Includes small Lynk test satellites, as in the count above."
+   "note": "Lynk satellites in orbit, including small Lynk test satellites. Shannon re-entered on 31 January 2025 and Lynk Tower 1 on 12 March 2026."
   }
  ],
  "target": {
@@ -100,11 +100,29 @@
    }
   },
   {
+   "d": "2025-01-31",
+   "s": "lynk",
+   "t": "Lynk's Shannon satellite re-enters",
+   "src": {
+    "label": "McDowell GCAT catalogue (Shannon, S48938, re-entered 31 Jan 2025)",
+    "url": "https://planet4589.org/space/gcat/"
+   }
+  },
+  {
    "d": "2025-12-24",
    "s": "ast",
    "t": "BlueBird 6, the first Block 2, launches on India’s LVM3",
    "src": {
     "label": "McDowell GCAT catalogue (SpaceMobile-006)",
+    "url": "https://planet4589.org/space/gcat/"
+   }
+  },
+  {
+   "d": "2026-03-12",
+   "s": "lynk",
+   "t": "Lynk Tower 1 re-enters",
+   "src": {
+    "label": "McDowell GCAT catalogue (Lynk Tower 1, S52162, re-entered 12 Mar 2026)",
     "url": "https://planet4589.org/space/gcat/"
    }
   },
@@ -278,7 +296,7 @@
     "starlink-dtc": 426,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -287,7 +305,7 @@
     "starlink-dtc": 504,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -296,7 +314,7 @@
     "starlink-dtc": 556,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -305,7 +323,7 @@
     "starlink-dtc": 593,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -314,7 +332,7 @@
     "starlink-dtc": 619,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -323,7 +341,7 @@
     "starlink-dtc": 656,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -332,7 +350,7 @@
     "starlink-dtc": 655,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -341,7 +359,7 @@
     "starlink-dtc": 655,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -350,7 +368,7 @@
     "starlink-dtc": 654,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -359,7 +377,7 @@
     "starlink-dtc": 652,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -368,7 +386,7 @@
     "starlink-dtc": 651,
     "ast": 5,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -377,7 +395,7 @@
     "starlink-dtc": 649,
     "ast": 6,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -386,7 +404,7 @@
     "starlink-dtc": 647,
     "ast": 6,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -395,7 +413,7 @@
     "starlink-dtc": 646,
     "ast": 6,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 5
    }
   },
   {
@@ -404,7 +422,7 @@
     "starlink-dtc": 644,
     "ast": 6,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 4
    }
   },
   {
@@ -413,7 +431,7 @@
     "starlink-dtc": 642,
     "ast": 6,
     "globalstar": 25,
-    "lynk": 6
+    "lynk": 4
    }
   },
   {
@@ -422,7 +440,7 @@
     "starlink-dtc": 642,
     "ast": 6,
     "globalstar": 25,
-    "lynk": 8
+    "lynk": 6
    }
   },
   {
@@ -431,7 +449,7 @@
     "starlink-dtc": 641,
     "ast": 9,
     "globalstar": 25,
-    "lynk": 8
+    "lynk": 6
    }
   },
   {
@@ -440,7 +458,7 @@
     "starlink-dtc": 640,
     "ast": 9,
     "globalstar": 25,
-    "lynk": 8
+    "lynk": 6
    }
   },
   {
@@ -449,7 +467,7 @@
     "starlink-dtc": 640,
     "ast": 12,
     "globalstar": 33,
-    "lynk": 8
+    "lynk": 6
    }
   },
   {
@@ -458,7 +476,7 @@
     "starlink-dtc": 640,
     "ast": 12,
     "globalstar": 33,
-    "lynk": 8
+    "lynk": 6
    }
   },
   {
@@ -467,7 +485,7 @@
     "starlink-dtc": 640,
     "ast": 12,
     "globalstar": 33,
-    "lynk": 8
+    "lynk": 6
    }
   },
   {
@@ -476,7 +494,7 @@
     "starlink-dtc": 640,
     "ast": 12,
     "globalstar": 33,
-    "lynk": 8
+    "lynk": 6
    }
   },
   {
@@ -486,7 +504,7 @@
     "starlink-dtc": 636,
     "ast": 12,
     "globalstar": 32,
-    "lynk": 8
+    "lynk": 6
    }
   }
  ]
