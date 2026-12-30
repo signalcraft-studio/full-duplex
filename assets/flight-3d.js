@@ -225,14 +225,17 @@ export function start(opts) {
   relSat.position.copy(SAT); relSat.rotation.z = -0.2; relSat.visible = false;
 
   // rocket path: pad -> up the left -> arc over the globe -> satellite spot
+  // climb path: straight up off the pad, then a smooth arc over the globe into orbit beside the satellite
   const path = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(PAD.x, TOP + 0.45, PAD.z),
-    new THREE.Vector3(-2.35, -0.2, -0.2),
-    new THREE.Vector3(-2.25, 1.25, 0.1),
-    new THREE.Vector3(-1.1, 2.25, 0.3),
-    new THREE.Vector3(0.4, 2.25, 0.4),
-    new THREE.Vector3(SAT.x - 0.1, SAT.y + 0.05, SAT.z),
-  ]);
+    new THREE.Vector3(PAD.x, TOP + 0.56, PAD.z),
+    new THREE.Vector3(PAD.x, TOP + 1.3, PAD.z),
+    new THREE.Vector3(PAD.x + 0.05, 0.75, PAD.z + 0.05),
+    new THREE.Vector3(-1.75, 1.75, -0.6),
+    new THREE.Vector3(-0.75, 2.3, -0.1),
+    new THREE.Vector3(0.45, 2.35, 0.25),
+    new THREE.Vector3(SAT.x - 0.15, SAT.y + 0.12, SAT.z),
+  ], false, 'centripetal');
+
   const trailN = 120;
   const trailGeo = new THREE.BufferGeometry();
   trailGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((trailN + 1) * 3), 3));
@@ -309,7 +312,7 @@ export function start(opts) {
     f9.visible = !flight.starship; ss.visible = flight.starship;
     padGlow.material.opacity = flight.t > 0 && flight.t < 25 ? Math.max(0, 1 - flight.t / 25) * 0.9 : (flight.t <= 0 ? 0.25 : 0);
     trail.visible = flight.t > 0 && u > 0.01;
-    if (trail.visible) { updateTrail(flight.released ? 1 : u); trail.material.opacity = flight.released ? 0.35 : 0.7; }
+    if (flight.released) trail.visible = false; else if (trail.visible) updateTrail(u);
     boost.visible = flight.showBoost;
     relSat.visible = flight.released;
     Object.keys(beams).forEach((k, i) => {
