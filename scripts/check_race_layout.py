@@ -211,7 +211,7 @@ def main():
      record(pg,size,'drag-'+name)
      enter(pg)
     set_date(pg,date)
-    mon={'2020-01':'Jan 2020','2023-12':'Dec 2023','2024-11':'Nov 2024','2025-07':'Jul 2025','2026-12-29':'29 Dec 2026'}[name]
+    mon={'2020-01':'Jan 2020','2023-12':'Dec 2023','2024-11':'Nov 2024','2025-07':'Jul 2025','2026-12-29':'30 Dec 2026'}[name]
     d=record(pg,size,name,mon)
     heights.append(round(d['height'],1))
     # Check that the screenshot actually shows the start of the race.

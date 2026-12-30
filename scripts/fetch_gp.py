@@ -15,8 +15,8 @@ If CelesTrak fails or blocks us (HTTP 403), the cached file is kept unchanged.
 "Phone-capable fleets" layer (run once a day from the daily data workflow). Each fleet is identified by name in
 CelesTrak's GP data, then kept only if CelesTrak's SATCAT marks it as a working payload (OPS_STATUS_CODE + P B S X):
   Starlink Direct to Cell: GP NAME=[DTC], names "STARLINK-NNNNN [DTC]" (CelesTrak's own DTC tag; test objects excluded)
-  AST SpaceMobile BlueBird: NAME=SPACEMOBILE (CelesTrak's name for BlueBirds) plus BLUEWALKER-3, debris excluded
-  Globalstar: NAME=GLOBALSTAR, second generation only (launched 2010 on), the satellites recent iPhones use
+  AST SpaceMobile BlueBird: NAME=SPACEMOBILE (CelesTrak's name for BlueBirds), debris excluded. BLUEWALKER-3 is left out (test satellite)
+  Globalstar: NAME=GLOBALSTAR, second generation only (launched 2010 on), the satellites recent iPhones use, without M077 (retired)
   Lynk: NAME=LYNK, plus NAME=GEN1A for Lynk Towers 7 and 8 (CelesTrak names them GEN1A-1 and GEN1A-2)
 Counts are whatever CelesTrak publishes; they can differ from the sourced counts in data/constellations.json.
 
@@ -47,6 +47,9 @@ FLEETS_MIN_HOURS = 20
 GP_NAME = 'https://celestrak.org/NORAD/elements/gp.php?NAME={}&FORMAT=json'
 SATCAT_NAME = 'https://celestrak.org/satcat/records.php?NAME={}&FORMAT=json'
 WORKING = set('+PBSX')
+# Not phone satellites in service: BlueWalker 3 (AST test satellite) and Globalstar M077 (retired to a graveyard orbit).
+# Leaving them out makes the live globe's phone-capable count match the sourced count (686 on 30 Dec 2026).
+EXCLUDE = {53807: 'BlueWalker 3, AST test satellite', 37191: 'Globalstar M077, retired to a graveyard orbit'}
 # fleet id, network id (matches NETS), display name, [(CelesTrak name query, keep regex, min launch year)]
 FLEETS = [
     ('starlink-dtc', 'starlink', 'Starlink Direct to Cell', [('[DTC]', r'^STARLINK-\d+ \[DTC\]$', 0)]),
@@ -101,6 +104,7 @@ def fleets(force):
                 for o in gp:
                     if not re.search(rx, o.get('OBJECT_NAME', '')) or o['NORAD_CAT_ID'] in seen: continue
                     if y0 and int(o['OBJECT_ID'][:4]) < y0: continue
+                    if o['NORAD_CAT_ID'] in EXCLUDE: continue
                     n_name += 1
                     c = st.get(o['NORAD_CAT_ID']) or {}
                     if c.get('OBJECT_TYPE') not in (None, 'PAY') or (c.get('OPS_STATUS_CODE') or '?') not in WORKING:

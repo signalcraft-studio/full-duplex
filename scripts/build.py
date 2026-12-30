@@ -752,6 +752,12 @@ def board_rows():
         # if there is no earlier working count, leave the change out.
         if rid and prev and last and c and c.get('count') is not None:
             before = working_counts_on(prev['d']).get(cid)
+            # Lynk: counts recorded before 30 Dec 2026 came from McDowell's Lynk statistics page, which still counted
+            # Shannon (re-entered 31 Jan 2025) and Lynk Tower 1 (re-entered 12 Mar 2026). Use the corrected GCAT
+            # history in data/race.json instead, so a data correction does not show as satellites lost this month.
+            if cid == 'lynk' and prev['d'] < '2026-12-30':
+                rf = [f for f in fr if f['d'] <= prev['d'] and not f.get('final')]
+                if rf: before = rf[-1]['v'].get('lynk')
             if isinstance(before, (int, float)):
                 d = (c['count'] - before, prev['d'])
         out.append({'label': label, 'prov': prov, 'col': col, 'n': n, 'live_c': live_c, 'multi_n': multi_n, 'changes': ch, 'const': c, 'delta': d,
@@ -1763,7 +1769,7 @@ def live_globe(root, where):
                      render={'kind': 'canvas', 'page': 'satellites/?nowelcome', 'sel': '#glview', 'layout': 'square', 'kicker': 'Live · real orbits',
                              'title': 'Where the satellites are right now', 'sub': gp_note[:1].upper() + gp_note[1:] if gp_note else 'From CelesTrak orbit data'})
     fleet_p = (f'<p class=gl-fleet data-for-layer=fleets hidden><strong>{n_fl:,} phone-capable satellites</strong> in CelesTrak’s published orbits: {esc(gp_fleet_parts())}. '
-               f'Our <a href="{root}launches/#cnt-h">sourced count</a> of working phone-capable satellites is {sum(i["count"] for i in CONST["direct_to_device"] if i.get("count")):,}; the two differ slightly because one comes from tracking data and the other from operators and independent catalogues.</p>') if GPF else ''
+               f'Our <a href="{root}launches/#cnt-h">sourced count</a> of working phone-capable satellites is {sum(i["count"] for i in CONST["direct_to_device"] if i.get("count")):,}' + ('; the two differ slightly because one comes from tracking data and the other from operators and independent catalogues.' if n_fl != sum(i["count"] for i in CONST["direct_to_device"] if i.get("count")) else ', the same number.') + '</p>') if GPF else ''
     n_all, n_allph, all_txt = gp_orbit_counts()
     all_p = (f'<p class=gl-fleet data-for-layer=all hidden><strong>{n_all:,} satellites in orbit, {n_allph:,} can talk to a phone</strong> (about {round(100 * n_allph / n_all)}%; '
              f'the phone-capable fleets are larger and glow, the rest are smaller and dimmer and serve dishes only; each colour is a fleet, matching the key below): {esc(all_txt)}. '
