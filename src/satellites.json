@@ -2,6 +2,13 @@
  "_readme": "Content for /satellites/ ('Meet the satellites') and the static payload-card pictures + 'card' stats on /launches/ (the 'card' values restate the sourced facts above). Every fact needs a source key from 'sources'. Counts are NOT stored here: they are read from data/constellations.json (count_id) so there is one sourced number per network. Write TBC rather than guess. Illustrations are drawn in code (scripts/satviz.py) from public descriptions: preview only until Sam approves.",
  "checked": "2026-12-28",
  "sources": {
+  "life-nasa-power": ["NASA: spacecraft power", "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-3/"],
+  "life-nasa-heat": ["NASA: spacecraft temperature", "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-4/"],
+  "life-esa-heat": ["ESA: heat in space (PDF)", "https://esamultimedia.esa.int/docs/industry/SME/2004-Training/M&P/09_Materials_&_Means_Thermal_Control.pdf"],
+  "life-nasa-pointing": ["NASA: spacecraft pointing", "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-2/"],
+  "life-nasa-sensors": ["NASA: sensors", "https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/"],
+  "life-fcc-rule": ["FCC: disposal rule", "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-25/subpart-D/section-25.283"],
+  "life-fcc-order": ["FCC: 2022 order (PDF)", "https://docs.fcc.gov/public/attachments/FCC-22-74A1.pdf"],
   "starlink-mobile": [
    "Starlink Mobile (SpaceX), accessed 13 Nov 2026",
    "https://www.starlink.com/business/direct-to-cell"
@@ -161,6 +168,48 @@
   "ll2-bluebird": [
    "Launch Library 2, BlueBird launches (secondary launch database)",
    "https://ll.thespacedevs.com/2.3.0/launches/?search=BlueBird&limit=10&ordering=-net"
+  ]
+ },
+ "working_life": {
+  "checked": "2026-12-30",
+  "title": "How phone satellites keep working",
+  "intro": "Designs vary between operators, but most satellites have the same four jobs to manage.",
+  "parts": [
+   {
+    "q": "How is it powered?",
+    "icon": "power",
+    "text": "Solar cells turn sunlight into electricity and charge batteries. When a satellite passes through Earth’s shadow, batteries can supply its power, helping it keep carrying your phone’s messages.",
+    "sources": [
+     "life-nasa-power"
+    ]
+   },
+   {
+    "q": "How does it stay cool?",
+    "icon": "heat",
+    "text": "Space is close to a vacuum, with almost no air to carry heat away. Satellites mainly shed heat as radiation, waves of energy that can travel through empty space. Controlling their temperature keeps the electronics that serve your phone within safe limits.",
+    "sources": [
+     "life-esa-heat",
+     "life-nasa-heat"
+    ]
+   },
+   {
+    "q": "How does it stay pointed at you?",
+    "icon": "pointing",
+    "text": "Sensors can track the Sun, stars or Earth to tell which way a satellite faces. Some satellites turn using spinning wheels inside them, called reaction wheels. Facing the right way helps their antennas, which send and receive signals, connect with your phone.",
+    "sources": [
+     "life-nasa-pointing",
+     "life-nasa-sensors"
+    ]
+   },
+   {
+    "q": "What happens when it’s finished?",
+    "icon": "disposal",
+    "text": "The FCC, the US communications regulator, requires covered low-orbit satellites that fall back into the atmosphere without steering to do so within five years after their mission ends. Some older satellites are exempt. Removing old satellites lowers the risk of collisions that could disrupt phone service.",
+    "sources": [
+     "life-fcc-rule",
+     "life-fcc-order"
+    ]
+   }
   ]
  },
  "families": [

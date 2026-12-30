@@ -1873,12 +1873,27 @@ def satellites_page():
               '<thead><tr><th scope=col>Satellite</th><th scope=col>Talks to ordinary phones?</th><th scope=col>Whose frequencies</th><th scope=col>What works today</th><th scope=col>In orbit</th></tr></thead>'
               f'<tbody>{"".join(rows)}</tbody></table></div><p class=l-credit>Sources are listed with each satellite above. Satellite counts come from our <a href="{root}launches/#cnt-h">launch tracker</a> and change with every launch.</p></section>')
     share = share_btn('Meet the satellites that talk to your phone: what Starlink, AST’s BlueBird, Lynk and Globalstar look like and how they work.', url)
+    life = SATS['working_life']
+    life_icons = {
+        'power': '<rect x="9" y="7" width="6" height="10" rx="1"></rect><path d="M7 12h2M15 12h2"></path><rect x="1.5" y="8" width="5.5" height="8" rx=".5"></rect><rect x="17" y="8" width="5.5" height="8" rx=".5"></rect><path d="M12 12h.01" stroke-width="3"></path>',
+        'heat': '<path d="M7 14c-2-2 2-4 0-6s2-4 0-5"></path><path d="M12 14c-2-2 2-4 0-6s2-4 0-5"></path><path d="M17 14c-2-2 2-4 0-6s2-4 0-5"></path><rect x="3" y="17" width="18" height="4" rx="1"></rect><path d="M12 19h.01"></path>',
+        'pointing': '<circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>',
+        'disposal': '<path d="M3 18a15 15 0 0 1 18 0"></path><path d="M4 21.5a14 14 0 0 1 16 0"></path><path d="M5 4c5 0 9 2 10 8" stroke-dasharray="0 .1 3 2"></path><path d="M12 10l3.5 3 3-3.5"></path>',
+    }
+    life_cards = []
+    for part in life['parts']:
+        links = ' · '.join(f'<a href="{esc(SATS["sources"][k][1])}">{esc(SATS["sources"][k][0])}<span class=sr> (opens in a new tab)</span></a>' for k in part['sources'])
+        label = 'Source' if len(part['sources']) == 1 else 'Sources'
+        life_cards.append(f'<li class="card sl-card"><div class=sl-head><span class=sl-icon><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{life_icons[part["icon"]]}</svg></span><h3>{esc(part["q"])}</h3></div>'
+                          f'<p>{esc(part["text"])}</p><p class=sc-src>{label}: {links} · checked <time datetime="{life["checked"]}">{date.fromisoformat(life["checked"]).day} {MON[date.fromisoformat(life["checked"]).month-1]} {date.fromisoformat(life["checked"]).year}</time></p></li>')
+    working_html = (f'<section class=sat-info id=satellite-life aria-labelledby=satellite-life-h><p class=kicker>Behind the signal</p><h2 id=satellite-life-h>{esc(life["title"])}</h2>'
+                    f'<p class=sl-intro>{esc(life["intro"])}</p><ul class=sl-grid>{"".join(life_cards)}</ul></section>')
     body = (f'<header class="page-head sathead"><p class=kicker>Explainer · satellite to phone</p><h1>Meet the satellites</h1>'
             f'<p class=lede>The satellites that can talk to an ordinary phone, and one that can’t yet. Where they are right now, what each looks like, how high it flies, how it reaches your phone and who it works with.</p></header>'
             + live_globe(root, 'sats') +
             f'<div class="page-head sathead sathead-2"><p class=jcred>Written by a mobile network insider with over 13 years in GSM, from IVR and SMS to call routing and thin and thick MVNOs.</p>'
             f'<p class=row-cta>{share}{follow_btn()}</p><ul class=sat-jump aria-label="Jump to a satellite">{jump}</ul></div>'
-            + scale_html + alt_html + ''.join(cards) + glance
+            + scale_html + alt_html + ''.join(cards) + glance + working_html
             + f'<p class=l-credit>Checked {human(SATS["checked"])}. Illustrations are drawn by Full Duplex from public descriptions and are not to scale. Where we couldn’t find a reliable figure we say TBC. Watch the next launches on our <a href="{root}launches/">launch tracker</a>.</p>'
             + f'<div class=share-end><p>Know someone who thinks every satellite is the same? Send them this.</p>{share}{follow_btn()}</div>'
             + sources_box(root, 'satellites/index.html')
@@ -1889,7 +1904,7 @@ def satellites_page():
     page(og=('Explainer', 'Meet the satellites that talk to your phone', SAT_CHIPS()), gloss=True, path='satellites/index.html', title='Meet the satellites',
          full_title='Meet the satellites: Starlink, BlueBird, Lynk, Globalstar and Amazon Leo explained | Full Duplex',
          description='What Starlink Direct to Cell, AST SpaceMobile BlueBird, Amazon Leo, Lynk and Globalstar satellites look like, how high they fly and how they reach an ordinary phone. Plain English, with sources.',
-         body=body, root=root, current='satellites/index.html', jsonld=ld, cls='is-sats', lastmod=SATS['checked'], scripts=f'<script defer src="{root}assets/flight-globe.js"></script><script defer src="{root}assets/share.js"></script>')
+         body=body, root=root, current='satellites/index.html', jsonld=ld, cls='is-sats', head_extra=f'''<link rel="stylesheet" href="{root}assets/satellites-life.css?v={asset_v('assets/satellites-life.css')}">''', lastmod=SATS['checked'], scripts=f'<script defer src="{root}assets/flight-globe.js"></script><script defer src="{root}assets/share.js"></script>')
 # ---------------------------------------------------------------- Starship explainer videos (/explainers/; src/explainers.json + assets/explainers/)
 EXPL = json.loads((SRC / 'explainers.json').read_text())
 def expl_file(rel, root): return f'{root}{rel}?v={asset_v(rel)}'
