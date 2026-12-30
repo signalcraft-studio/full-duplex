@@ -1764,7 +1764,7 @@ def starship_film_flight_link(root):
     star = [l['slug'] for l in UPCOMING if l.get('slug') and 'Starship' in (l.get('rocket') or '') + ' ' + l['name']]
     if not star: return ''
     js = ('(function(){var a=document.getElementById("sf-film-link"),s=null;if(!a)return;'
-          'var S=' + json.dumps(star, separators=(',', ':')) + ';' 
+          'var S=' + json.dumps(star, separators=(',', ':')) + ';'
           'var H=' + json.dumps([l['slug'] for l in UPCOMING if l.get('slug') in star and starship_hls(l)], separators=(',', ':')) + ';'
           'function u(){var q=new URLSearchParams(location.search).get("l");if(!q&&!s)return;var k=q||s.value;a.hidden=S.indexOf(k)<0;var h=H.indexOf(k)>=0;a.querySelector("a").textContent=h?"Watch a Starship mission":"Watch the Starship flight";a.querySelector("span").textContent=h?"A 66-second illustration of a different, planned Starship mission. This is not the HLS demonstration.":"A 66-second illustration of a planned Starship mission, from launch to the ship catch.";}'
           'function go(){s=document.getElementById("fl-sel");if(!s)return;s.addEventListener("change",function(){setTimeout(u,0)});u();}'
