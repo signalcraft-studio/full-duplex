@@ -204,7 +204,7 @@
    {
     "q": "What happens when it’s finished?",
     "icon": "disposal",
-    "text": "The FCC, the US communications regulator, requires covered low-orbit satellites that fall back into the atmosphere without steering to do so within five years after their mission ends. Some older satellites are exempt. Removing old satellites lowers the risk of collisions that could disrupt phone service.",
+    "text": "Satellites in low orbit can be left to fall back into the atmosphere at the end of their lives. The US communications regulator, the FCC, says any it approves that fall back this way must come down within five years of their mission ending, though some older satellites are exempt. Clearing them away lowers the risk of collisions that could disrupt phone service.",
     "sources": [
      "life-fcc-rule",
      "life-fcc-order"
