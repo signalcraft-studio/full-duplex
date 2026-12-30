@@ -381,15 +381,15 @@ def page(*, path, title, description, body, root='', current='', og_type='websit
     kicker, og_title, *og_more = og or ('Full Duplex', title)
     if not index: slug = 'home'
     elif IMGS:
-        dest = ROOT / 'assets' / 'og' / f'{slug}.jpg'
+        dest = ROOT / 'assets' / 'og' / IMGS.OG_V2_DIR / f'{slug}.jpg'  # landing-page design, new URLs so X fetches them again
         if og_art:
             IMGS.og_card_art(dest, kicker, og_title, og_art, sub=og_sub)
         else:
             IMGS.og_card(dest, kicker, og_title, chips=og_more[0] if og_more else None)
     raw_body = body
     if gloss: body = gloss_html(body, root)
-    og_img = f'{BASE}assets/og/{slug}.jpg'
-    if index and not (ROOT / 'assets' / 'og' / f'{slug}.jpg').exists(): print('WARNING: missing OG card', slug, '(pip install pillow)')
+    og_img = f'{BASE}assets/og/v2/{slug}.jpg'
+    if index and not (ROOT / 'assets' / 'og' / 'v2' / f'{slug}.jpg').exists(): print('WARNING: missing OG card', slug, '(pip install pillow)')
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     verify = (f'<meta name="google-site-verification" content="{esc(SITE["google_site_verification"])}" />'
               if SITE.get("google_site_verification") else '')
@@ -915,7 +915,7 @@ for i, a in enumerate(arts):
             + f'<section class=related aria-labelledby=rel-h><h2 id=rel-h>Keep reading</h2><div class=grid3>{"".join(art_card(b, root) for b in related)}</div></section>')
     ld = [{'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': a['title'], 'description': a['description'],
            'datePublished': a['published'], 'dateModified': a.get('updated', a['published']), 'author': AUTHOR,
-           'publisher': PUBLISHER, 'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f"{BASE}assets/og/articles-{a['slug']}.jpg"]},
+           'publisher': PUBLISHER, 'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f"{BASE}assets/og/v2/articles-{a['slug']}.jpg"]},
           crumbs([('Home', ''), ('Articles', 'articles/'), (a['short_title'], path)])]
     if faq_items(a['body']):
         ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
@@ -1372,10 +1372,10 @@ def share_fit(text):
 def share_item(slug, *, text, title, desc, path, anchor='', alt, render=None, img=None):
     # img: a static 1200x630 card (path from the site root) for items that have no rendered card, e.g. the explainer videos
     it = {'slug': slug, 'text': share_fit(text), 'title': title, 'desc': desc, 'target': share_deep(path, anchor), 'alt': alt, 'render': render, 'img': img}
-    if render: it['key'] = hashlib.sha1(json.dumps([render, title, 'jpg'], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
+    if render: it['key'] = hashlib.sha1(json.dumps([render, title, 'jpg', 'landing-v2'], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
     SHARE[slug] = it; return it
-def share_has_png(it): return bool(it.get('render')) and (SHARE_DIR / it['slug'] / 'card.jpg').exists()
-def share_png(it, root): return f'{root}share/{it["slug"]}/card.jpg' if share_has_png(it) else ''
+def share_has_png(it): return bool(it.get('render')) and (SHARE_DIR / it['slug'] / 'card-v2.jpg').exists()
+def share_png(it, root): return f'{root}share/{it["slug"]}/card-v2.jpg' if share_has_png(it) else ''
 def share_link(it): return f'{BASE}share/{it["slug"]}/'
 X_ICO = ('<svg class=shr-ico viewBox="0 0 24 24" width=15 height=15 aria-hidden=true focusable=false><path fill=currentColor d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg>')
 DL_ICO = ('<svg class=shr-ico viewBox="0 0 24 24" width=15 height=15 aria-hidden=true focusable=false><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round /></svg>')
@@ -1908,7 +1908,7 @@ def journey_page():
              + signal_block(root, 'journey', heading='Get Signal: the weekly direct-to-cell briefing', intro='One email a week on satellite-to-phone, mobile networks and what it means for you, from a mobile network insider with over 13 years in GSM. Plain English, with sources.'))
     ld = [crumbs([('Home', ''), ('What happens when you hit send', 'journey/')]),
           {'@context': 'https://schema.org', '@type': 'Article', 'headline': meta['title'], 'description': meta['description'], 'author': AUTHOR, 'publisher': PUBLISHER,
-           'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f'{BASE}assets/og/journey.jpg'], 'datePublished': '2026-11-10'}]
+           'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f'{BASE}assets/og/v2/journey.jpg'], 'datePublished': '2026-11-10'}]
     page(og=('Explainer', 'What happens when you hit send: one text, via satellite'), gloss=True, path='journey/index.html', title=meta['title'], description=meta['description'],
          body=body, root=root, current='', jsonld=ld, cls='is-journey', lastmod='2026-11-10', scripts=f'<script defer src="{root}assets/journey.js"></script>',
          full_title='What happens when you hit send: a text via satellite | Full Duplex')
@@ -1933,7 +1933,7 @@ def inner_signal_page():
     css = f'<link rel="stylesheet" href="{root}assets/inner-signal.css?v={asset_v("assets/inner-signal.css")}">'
     ld = [crumbs([('Home', ''), ('Inner Signal', 'inner-signal/')]),
           {'@context': 'https://schema.org', '@type': 'Article', 'headline': meta['title'], 'description': meta['description'], 'author': AUTHOR, 'publisher': PUBLISHER,
-           'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f'{BASE}assets/og/inner-signal.jpg'], 'datePublished': '2026-11-22'}]
+           'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f'{BASE}assets/og/v2/inner-signal.jpg'], 'datePublished': '2026-11-22'}]
     page(og=('Explainer', 'Inner Signal: the life of a phone call'), gloss=True, path='inner-signal/index.html', title=meta['title'], description=meta['description'],
          body=body, root=root, current='inner-signal/index.html', cls='is-inner', index=True, search=True, lastmod='2026-11-22', sources=['src/pages/inner-signal.html', 'scripts/gen_inner_signal.py'], jsonld=ld, head_extra=css,
          og_art=ROOT / 'assets' / 'img' / 'inner-signal' / 'satellite-beam.webp', og_sub='Fourteen chapters. One phone call. Via satellite.',
@@ -2051,7 +2051,7 @@ def satellites_page():
             + signal_block(root, 'satellites', heading='Get Signal: the weekly direct-to-cell briefing', intro='One email a week on satellite-to-phone, mobile networks and what it means for you, from a mobile network insider with over 13 years in GSM. Plain English, with sources.'))
     ld = [crumbs([('Home', ''), ('Meet the satellites', 'satellites/')]),
           {'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Meet the satellites', 'description': 'What Starlink Direct to Cell, AST SpaceMobile BlueBird, Amazon Leo, Lynk and Globalstar satellites look like, how high they fly and how they reach an ordinary phone.',
-           'author': AUTHOR, 'publisher': PUBLISHER, 'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f'{BASE}assets/og/satellites.jpg'], 'datePublished': SATS['checked']}]
+           'author': AUTHOR, 'publisher': PUBLISHER, 'mainEntityOfPage': url, 'inLanguage': 'en-GB', 'image': [f'{BASE}assets/og/v2/satellites.jpg'], 'datePublished': SATS['checked']}]
     page(og=('Explainer', 'Meet the satellites that talk to your phone', SAT_CHIPS()), gloss=True, path='satellites/index.html', title='Meet the satellites',
          full_title='Meet the satellites: Starlink, BlueBird, Lynk, Globalstar and Amazon Leo explained | Full Duplex',
          description='What Starlink Direct to Cell, AST SpaceMobile BlueBird, Amazon Leo, Lynk and Globalstar satellites look like, how high they fly and how they reach an ordinary phone. Plain English, with sources.',
@@ -2073,12 +2073,12 @@ def lab_page():
     root = '../'
     psh = share_item('explainers', text='Starship explained in 30 seconds: hot staging, how 26 satellites leave one door, and the first tower catch from orbit. Three short animations with the maths:',
                      title='Starship explained in 30 seconds', path='lab/', desc='Three 30-second animations from Starship Flight 15: hot staging, satellite release and the tower catch.',
-                     alt='Three Full Duplex Starship explainer videos', img='assets/explainers/card-explainers.jpg')
+                     alt='Three Full Duplex Starship explainer videos', img='assets/explainers/card-explainers-v2.jpg')
     figs, ld_v = '', []
     for i, v in enumerate(EXPL['videos']):
         vid, mp4, poster = v['id'], f'assets/explainers/{v["id"]}.mp4', f'assets/explainers/{v["id"]}.jpg'
         sh = share_item(f'x-{vid}', text=v['share'], title=v['title'], path='lab/', anchor=vid, desc=v['intro'][:150].rsplit(' ', 1)[0] + '…',
-                        alt=v['alt'], img=f'assets/explainers/card-{vid}.jpg')
+                        alt=v['alt'], img=f'assets/explainers/card-{vid}-v2.jpg')
         figs += (f'<article class="lab-card lab-vid" id={vid} aria-labelledby={vid}-h><div class=lab-vid-media><video controls playsinline preload=metadata width=864 height=1080 poster="{expl_file(poster, root)}" aria-describedby={vid}-p>'
                  f'<source src="{expl_file(mp4, root)}" type="video/mp4"><a href="{expl_file(mp4, root)}">Download the video (MP4)</a></video></div>'
                  f'<div class=lab-vid-copy><p class=kicker>{esc(v["kicker"])}</p><h3 id={vid}-h>{esc(v["title"])}</h3><p id={vid}-p>{esc(v["intro"])}</p>'
@@ -2213,7 +2213,7 @@ def share_pages():
     SHARE_DIR.mkdir(exist_ok=True)
     for it in SHARE.values():
         png = share_has_png(it)
-        img = f'{BASE}share/{it["slug"]}/card.jpg?v={SHARE_MAN.get(it["slug"], {}).get("key", "0")}' if png else f'{BASE}{it["img"]}?v={asset_v(it["img"])}' if it.get('img') else f'{BASE}assets/og/{"launches-flight" if it["slug"].startswith("l-") else "launches"}.jpg'
+        img = f'{BASE}share/{it["slug"]}/card-v2.jpg?v={SHARE_MAN.get(it["slug"], {}).get("key", "0")}' if png else f'{BASE}{it["img"]}?v={asset_v(it["img"])}' if it.get('img') else f'{BASE}assets/og/v2/{"launches-flight" if it["slug"].startswith("l-") else "launches"}.jpg'
         t = f'{it["title"]} | Full Duplex'; tj = json.dumps(it['target'])
         out = ('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                f'<title>{esc(t)}</title><meta name="description" content="{esc(it["desc"])}"><meta name="robots" content="noindex,follow">'
@@ -2227,7 +2227,8 @@ def share_pages():
                '<style>body{background:#070b14;color:#e8eef7;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0}a{color:#5ec8ff}</style></head>'
                f'<body><p>Opening <a href="{esc(it["target"])}">{esc(it["title"])}</a> on Full Duplex…</p></body></html>\n')
         d = SHARE_DIR / it['slug']; d.mkdir(exist_ok=True)
-        if not it.get('render') and (d / 'card.jpg').exists(): (d / 'card.jpg').unlink()  # dropped out of the pre-rendered set
+        if not it.get('render') and (d / 'card-v2.jpg').exists(): (d / 'card-v2.jpg').unlink()  # dropped out of the pre-rendered set
+        # the old card.jpg files are kept, so links to them that were shared earlier still work
         if (d / 'card.png').exists(): (d / 'card.png').unlink()  # PNG cards replaced by JPEG (Sam, 16 Nov 2026)
         if not (d / 'index.html').exists() or (d / 'index.html').read_text() != out: (d / 'index.html').write_text(out)
     for d in SHARE_DIR.iterdir():  # launches that have gone (or items we no longer make) lose their share page and card

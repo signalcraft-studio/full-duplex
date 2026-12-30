@@ -2,7 +2,7 @@
 """Render the 1200x630 share cards for "Post to X" (PREVIEW, needs Sam's approval before it goes live).
 
 Reads share/items.json (written by build.py), opens the real page in headless Chromium, screenshots the real
-globe / infographic element, and adds logo A branding and a short caption with Pillow -> share/<slug>/card.jpg (JPEG q88, 4:4:4 chroma so text stays crisp).
+globe / infographic element, and adds logo A branding and a short caption with Pillow -> share/<slug>/card-v2.jpg (JPEG q88, 4:4:4 chroma so text stays crisp).
 Only renders cards that are missing or whose content key changed (share/manifest.json), so the refresh workflow
 commits new images only when a launch is added or its details change. Stale cards are pruned by build.py.
 
@@ -21,7 +21,7 @@ MAN_P = SHARE / 'manifest.json'
 MAN = json.loads(MAN_P.read_text()) if MAN_P.exists() else {}
 
 def todo(force=False):
-    return [it for it in ITEMS if force or MAN.get(it['slug'], {}).get('key') != it['key'] or not (SHARE / it['slug'] / 'card.jpg').exists()]
+    return [it for it in ITEMS if force or MAN.get(it['slug'], {}).get('key') != it['key'] or not (SHARE / it['slug'] / 'card-v2.jpg').exists()]
 
 HIDE = ('header.site,.stickybar,.welcome,.shr,.skip,.gw .gt,#fl-hud .fl-ctl,#fl-hud .fl-fine,#fl-hud .fl-status{display:none!important}'
         '*{scroll-behavior:auto!important}'
@@ -58,55 +58,20 @@ def grab(page, base, it):
     return el.screenshot(animations='disabled' if it['kind'] == 'dom' and 'sc-art' not in it['sel'] else 'allow')
 
 def compose(shot, it):
-    from PIL import Image, ImageDraw, ImageFilter
+    """Put the page graphic on the approved landing-page share card, text on the left."""
+    import tempfile
     sys.path.insert(0, str(ROOT / 'scripts')); import images as I
-    W, H = 1200, 630
-    im = I.fit(Image.open(ROOT / 'src/img/og-plate.jpg').convert('RGB'), W, H)
-    im = Image.blend(im, Image.new('RGB', (W, H), I.BG), 0.55)
-    d = ImageDraw.Draw(im)
-    g = Image.open(io.BytesIO(shot)).convert('RGB')
-    logo = Image.open(ROOT / 'src/img/logo-a-512.png').convert('RGBA').resize((58, 58), Image.LANCZOS)
-    im.paste(logo, (52, 40), logo)
-    fh = I.font('InterTight-600.woff2', 32)
-    d.text((122, 52), 'Full', font=fh, fill=I.WHITE); d.text((122 + d.textlength('Full', font=fh), 52), 'Duplex', font=fh, fill=I.CYAN)
-    mono = lambda s: I.font('JetBrainsMono-500.woff2', s)
-    foot = 'fullduplexhq.com  ·  @FullDuplexHQ'
-    def place(box):
-        x0, y0, x1, y1 = box; bw, bh = x1 - x0, y1 - y0
-        s = min(bw / g.width, bh / g.height); gg = g.resize((max(1, round(g.width * s)), max(1, round(g.height * s))), Image.LANCZOS)
-        px, py = x0 + (bw - gg.width) // 2, y0 + (bh - gg.height) // 2
-        m = Image.new('L', gg.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, gg.width - 1, gg.height - 1), radius=18, fill=255)
-        sh = Image.new('L', (W, H), 0); ImageDraw.Draw(sh).rounded_rectangle((px - 2, py + 6, px + gg.width + 2, py + gg.height + 10), radius=20, fill=150)
-        im.paste(Image.new('RGB', (W, H), (0, 0, 0)), (0, 0), sh.filter(ImageFilter.GaussianBlur(14)))
-        im.paste(gg, (px, py), m)
-        ImageDraw.Draw(im).rounded_rectangle((px, py, px + gg.width - 1, py + gg.height - 1), radius=18, outline=(40, 64, 96), width=2)
-    def title_lines(text, width, sizes, maxl):
-        for size in sizes:
-            ft = I.font('InterTight-600.woff2', size); ln = I.wrap(d, text, ft, width)
-            if len(ln) <= maxl: return ft, size, ln
-        return ft, size, ln[:maxl]
-    if it['layout'] == 'square':
-        place((640, 40, 1160, 590))
-        d = ImageDraw.Draw(im)
-        d.text((56, 180), it['kicker'].upper(), font=mono(21), fill=I.CYAN)
-        ft, size, ln = title_lines(it['title'], 540, (58, 52, 46, 40), 3); y = 222
-        for t in ln: d.text((56, y), t, font=ft, fill=I.WHITE); y += round(size * 1.14)
-        y += 14
-        for t in I.wrap(d, it.get('sub', ''), mono(22), 540)[:2]: d.text((56, y), t, font=mono(22), fill=(176, 192, 214)); y += 32
-        if it.get('chips'):
-            I.chip_row(d, [(t, I.hexrgb(c)) for t, c in it['chips'][:4]], 56, y + 14, maxw=560)
-        d.text((W - 56 - d.textlength(foot, font=mono(17)), 598), foot, font=mono(17), fill=(150, 166, 190))  # right: X overlays the title bottom-left
-    else:
-        d.text((W - 52 - d.textlength(it['kicker'].upper(), font=mono(20)), 60), it['kicker'].upper(), font=mono(20), fill=I.CYAN)
-        ft, size, ln = title_lines(it['title'], 1090, (50, 44, 40, 36), 1)
-        d.text((56, 118), ln[0], font=ft, fill=I.WHITE)
-        if it.get('sub'): d.text((56, 118 + round(size * 1.2)), it['sub'], font=mono(21), fill=(176, 192, 214))
-        place((56, 218, W - 56, 580))
-        d = ImageDraw.Draw(im)
-        d.text((W - 56 - d.textlength(foot, font=mono(17)), 594), foot, font=mono(17), fill=(150, 166, 190))
-    out = io.BytesIO()
-    im.save(out, 'JPEG', quality=88, subsampling=0, optimize=True, progressive=True)
-    return out.getvalue()
+    g = Image_open(shot)
+    chips = [(t, c) for t, c in it.get('chips') or []][:4] or None
+    with tempfile.TemporaryDirectory() as td:
+        out = pathlib.Path(td) / 'card.jpg'
+        I.art_card(out, it['kicker'], it['title'], g, sub=it.get('sub') or None, chips=chips)
+        return out.read_bytes()
+
+def Image_open(shot):
+    import io
+    from PIL import Image
+    return Image.open(io.BytesIO(shot)).convert('RGB')
 
 def main():
     force = '--all' in sys.argv
@@ -125,7 +90,7 @@ def main():
                 page.on('pageerror', lambda e: errs.append(str(e)))
                 try:
                     png = compose(grab(page, base, it), it)
-                    (SHARE / it['slug']).mkdir(exist_ok=True); (SHARE / it['slug'] / 'card.jpg').write_bytes(png)
+                    (SHARE / it['slug']).mkdir(exist_ok=True); (SHARE / it['slug'] / 'card-v2.jpg').write_bytes(png)
                     MAN[it['slug']] = {'key': it['key']}; done += 1
                     print(f'rendered {it["slug"]} ({len(png) // 1024} KB)' + (f' page errors: {errs}' if errs else ''))
                 except Exception as e:

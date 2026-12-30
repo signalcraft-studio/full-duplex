@@ -86,7 +86,7 @@ jobs:
         run: pip install pillow
       - if: steps.fetch.outputs.changed == 'true'
         run: python3 scripts/build.py
-      # Share cards for "Post to X" (share/<slug>/card.jpg): headless Chromium screenshots of the real globe/infographic.
+      # Share cards for "Post to X" (share/<slug>/card-v2.jpg): headless Chromium screenshots of the real globe/infographic.
       # Only when a card is missing or its launch details changed, so most runs skip the ~1 min browser install.
       # A render failure never blocks the launch refresh; the share pages fall back to the page's normal card.
       - name: Render share cards if needed
@@ -106,7 +106,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           # Only stage launch-derived outputs. Never tracker rows, satellite
           # counts, race data or manual Direct to Cell tags.
-          git add data/launches.json data/gp-recent.json index.html launches/ sitemap.xml share/
+          git add data/launches.json data/gp-recent.json index.html launches/ sitemap.xml share/ assets/og/v2/
           if git diff --cached --name-only | grep -E '^(data/(constellations|race|launch-tags)\.json|tracker\.html|tracker/)'; then
             echo "Refusing to commit protected tracker or constellation files"
             git diff --cached --name-only
@@ -123,7 +123,7 @@ jobs:
             git fetch origin main && git reset --hard origin/main
             cp /tmp/fdl/launches.json /tmp/fdl/gp-recent.json data/
             python3 scripts/build.py
-            git add data/launches.json data/gp-recent.json index.html launches/ sitemap.xml share/
+            git add data/launches.json data/gp-recent.json index.html launches/ sitemap.xml share/ assets/og/v2/
             if git diff --cached --quiet; then echo "No changes"; exit 0; fi
             git commit -q -m "Launches: refresh from Launch Library 2"
             if git push origin HEAD:main; then exit 0; fi

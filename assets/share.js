@@ -1,5 +1,5 @@
 /* Full Duplex share buttons (preview). "Post to X" is a plain x.com link: no X scripts, no tracking.
-   "Save image" downloads the pre-rendered card (share/<slug>/card.jpg), or the live globe with a small Full Duplex watermark. */
+   "Save image" downloads the pre-rendered card (share/<slug>/card-v2.jpg), or the live globe with a small Full Duplex watermark. */
 (function(){
   var NAVY='#070b14', CYAN='#00cfff';
   function mark(g,x,y,s){ // logo A, simplified: two arcs and a dot
@@ -38,7 +38,7 @@
     var site=(x.getAttribute('href').match(/[?&]url=([^&]+)/)||[])[1]; site=site?decodeURIComponent(site).replace(/share\/[^/]+\/$/,''):'';
     function set(L){ if(!L||!L.sh||!site) return;
       x.href='https://x.com/intent/post?'+['text='+encodeURIComponent(L.x),'url='+encodeURIComponent(site+'share/'+L.sh+'/'),'via=FullDuplexHQ'].join('&');
-      if(sv){ sv.hidden=!L.pg; sv.href=L.pg?base+'share/'+L.sh+'/card.jpg':'#'; sv.setAttribute('download','full-duplex-'+L.sh+'.jpg'); } }
+      if(sv){ sv.hidden=!L.pg; sv.href=L.pg?base+'share/'+L.sh+'/card-v2.jpg':'#'; sv.setAttribute('download','full-duplex-'+L.sh+'.jpg'); } }
     document.addEventListener('fd:flight',function(e){ set(e.detail); });
     var sel=document.getElementById('fl-sel'); if(sel) set(D[sel.value]);
   }
