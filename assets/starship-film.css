@@ -1,0 +1,532 @@
+/* Full Duplex Starship Flight View (site tokens & fonts only) */
+.sf-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 56px;
+}
+
+.sf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+.sf-kicker {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5ec8ff;
+  margin: 0 0 4px;
+}
+.sf-title {
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e8eef7;
+  margin: 0;
+}
+.sf-back {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: #9fb0c3;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(159, 176, 195, 0.35);
+  padding-bottom: 2px;
+}
+.sf-back:hover,
+.sf-back:focus-visible {
+  color: #5ec8ff;
+  border-color: #5ec8ff;
+}
+
+/* Focus visibility everywhere */
+.sf-wrap :focus-visible {
+  outline: 2px solid #5ec8ff;
+  outline-offset: 2px;
+}
+
+.sf-stage {
+  position: relative;
+  width: 100%;
+  background: #070b14;
+  border: 1px solid rgba(159, 176, 195, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.sf-media-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #070b14;
+  overflow: hidden;
+}
+/* Phones use the same widescreen film in the 16:9 frame, with the numbers below it. */
+
+.sf-poster,
+.sf-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sf-video {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.sf-stage.is-playing .sf-video.is-active,
+.sf-stage.is-loaded .sf-video.is-active {
+  opacity: 1;
+}
+.sf-stage.is-reduced .sf-video {
+  display: none;
+}
+
+/* Deliberate film edit overlay (dissolve, glare, fade, cloud) */
+.sf-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.36s ease;
+}
+.sf-transition.is-fade {
+  background: #070b14;
+}
+.sf-transition.is-glare {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 224, 176, 0.96), rgba(255, 165, 92, 0.85) 55%, rgba(7, 11, 20, 0.92));
+}
+.sf-transition.is-cloud {
+  background: radial-gradient(circle at 50% 50%, rgba(232, 238, 247, 0.94), rgba(176, 198, 220, 0.88) 60%, rgba(7, 11, 20, 0.85));
+}
+.sf-transition.is-dissolve {
+  background: rgba(7, 11, 20, 0.82);
+}
+.sf-transition.is-on {
+  opacity: 1;
+}
+
+/* On-page time-skip cue */
+.sf-skip-cue {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  background: rgba(7, 11, 20, 0.9);
+  border: 1px solid rgba(94, 200, 255, 0.55);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #e8eef7;
+  white-space: nowrap;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+}
+.sf-skip-cue.is-on {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Top badges */
+.sf-top-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.sf-badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sf-badge {
+  background: rgba(7, 11, 20, 0.8);
+  border: 1px solid rgba(94, 200, 255, 0.36);
+  color: #e8eef7;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+}
+.sf-badge-draft {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.72);
+  color: #fde68a;
+}
+.sf-phase-pill {
+  background: rgba(7, 11, 20, 0.84);
+  border: 1px solid rgba(232, 238, 247, 0.24);
+  color: #5ec8ff;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+}
+
+/* Play overlay before first play */
+.sf-play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 11, 20, 0.28);
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+.sf-stage.is-loaded .sf-play-overlay,
+.sf-stage.is-reduced .sf-play-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+.sf-play-big {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(7, 11, 20, 0.88);
+  color: #e8eef7;
+  border: 1px solid rgba(94, 200, 255, 0.65);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+.sf-play-overlay:hover .sf-play-big {
+  border-color: #5ec8ff;
+  background: rgba(14, 24, 42, 0.94);
+}
+
+/* Plain-English caption strip */
+.sf-caption-bar {
+  background: #0b1220;
+  border-top: 1px solid rgba(159, 176, 195, 0.16);
+  padding: 10px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sf-caption-text {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: #e8eef7;
+}
+.sf-clock-note {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9bb0c3;
+  text-align: right;
+}
+.sf-mission-clock {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: #5ec8ff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Controls & Scrubber */
+.sf-hud {
+  background: #090f1b;
+  border-top: 1px solid rgba(159, 176, 195, 0.16);
+  padding: 12px 14px 14px;
+}
+.sf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sf-btn {
+  background: rgba(232, 238, 247, 0.06);
+  border: 1px solid rgba(159, 176, 195, 0.28);
+  color: #e8eef7;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.sf-btn:hover {
+  border-color: #5ec8ff;
+  color: #5ec8ff;
+}
+.sf-btn.is-on {
+  background: rgba(94, 200, 255, 0.16);
+  border-color: #5ec8ff;
+  color: #5ec8ff;
+}
+.sf-clock {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: #9fb0c3;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Scrubber with chapter markers */
+.sf-scrub-wrap {
+  position: relative;
+  width: 100%;
+  padding: 8px 0 6px;
+  margin-bottom: 10px;
+}
+.sf-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(159, 176, 195, 0.25);
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+.sf-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #5ec8ff;
+  border: 2px solid #070b14;
+  cursor: pointer;
+}
+.sf-scrub::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #5ec8ff;
+  border: 2px solid #070b14;
+  cursor: pointer;
+}
+.sf-markers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 6px;
+  pointer-events: none;
+  z-index: 1;
+}
+.sf-marker {
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: 10px;
+  background: rgba(232, 238, 247, 0.65);
+  border-radius: 1px;
+}
+
+/* Chapter buttons */
+.sf-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sf-ch-btn {
+  background: rgba(232, 238, 247, 0.04);
+  border: 1px solid rgba(159, 176, 195, 0.22);
+  color: #9fb0c3;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 34px;
+}
+.sf-ch-btn:hover {
+  border-color: rgba(94, 200, 255, 0.6);
+  color: #e8eef7;
+}
+.sf-ch-btn.is-active {
+  background: rgba(94, 200, 255, 0.16);
+  border-color: #5ec8ff;
+  color: #e8eef7;
+}
+.sf-ch-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: #5ec8ff;
+  margin-right: 4px;
+}
+
+/* One clean telemetry bar that changes by phase */
+.sf-telemetry {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 1px solid rgba(159, 176, 195, 0.16);
+  padding-top: 12px;
+}
+@media (max-width: 720px) {
+  .sf-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sf-cell {
+  background: rgba(232, 238, 247, 0.03);
+  border: 1px solid rgba(159, 176, 195, 0.14);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.sf-label {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9fb0c3;
+  margin-bottom: 3px;
+}
+.sf-val {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8eef7;
+  font-variant-numeric: tabular-nums;
+}
+.sf-val.is-accent {
+  color: #5ec8ff;
+}
+
+/* Reduced motion note */
+.sf-reduced-note {
+  display: none;
+  margin: 10px 0 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  color: #fde68a;
+}
+.sf-stage.is-reduced .sf-reduced-note {
+  display: block;
+}
+
+/* Illustration notice & sources below the fold */
+.sf-notes {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #9fb0c3;
+}
+.sf-notes p {
+  margin: 0;
+}
+.sf-notes strong {
+  font-family: "Inter Tight", system-ui, sans-serif;
+  color: #e8eef7;
+  font-weight: 600;
+}
+.sf-notes a {
+  color: #5ec8ff;
+}
+
+/* Page in the site's normal layout: the site <main> sets the width and padding */
+main .sf-wrap { max-width: none; margin: 0; padding: 0; }
+.sf-media-box picture { display: contents; }
+.sf-keys {
+  margin: 10px 0 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  color: #9fb0c3;
+}
+.sf-notes h2 {
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 20px;
+  color: #e8eef7;
+  margin: 6px 0 0;
+}
+.sf-phone { margin-top: 18px; }
+.sf-phone p { max-width: 68ch; }
+
+/* "Watch the Starship flight" card in the Starship article */
+.sf-film-card {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 1.4rem 0;
+}
+.sf-film-thumb {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #070b14;
+}
+.sf-film-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sf-film-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 11, 20, 0.82);
+  border: 1px solid rgba(94, 200, 255, 0.7);
+  color: #e8eef7;
+  font-size: 20px;
+  padding-left: 3px;
+}
+.sf-film-card figcaption p { margin: 0 0 6px; }
+.sf-film-h {
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.sf-film-h a { color: #e8eef7; text-decoration: none; }
+.sf-film-h a:hover, .sf-film-h a:focus-visible { color: #5ec8ff; text-decoration: underline; }
+.sf-film-card figcaption p:last-child { color: #9fb0c3; margin-bottom: 0; }
+@media (max-width: 639px) {
+  .sf-film-card { grid-template-columns: minmax(0, 1fr); }
+}

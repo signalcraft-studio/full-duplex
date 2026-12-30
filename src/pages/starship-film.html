@@ -1,0 +1,69 @@
+<header class=page-head>
+  <p class=kicker><a href="../../launches/">Launches</a> · <a href="../../launches/flight/">Flight view</a> · Starship flight</p>
+  <h1>Watch the Starship flight, from launch to catch</h1>
+  <p class=lede>A 66-second illustration of a planned Starship mission from Starbase, Texas: liftoff, hot-staging, the booster catch, Starlink satellites released in orbit, re-entry, the flip and the ship catch. The speed and height figures below the film follow the rocket and booster on screen.</p>
+</header>
+
+<section class="sf-stage sf-wrap" id="sf-stage" aria-label="Starship mission film and telemetry">
+  <div class="sf-media-box">
+    <picture>
+      <source type="image/webp" srcset="../../../assets/media/starship-film/stills/s01_launch-800.webp 800w, ../../../assets/media/starship-film/stills/s01_launch.webp 1280w" sizes="(max-width: 760px) 100vw, 1080px">
+      <img class="sf-poster" id="sf-poster" src="../../../assets/media/starship-film/stills/s01_launch.jpg" width="1280" height="720" alt="Full Starship and Super Heavy stack lifting off from Starbase with its Raptor engines lit and deluge steam rolling across the pad" fetchpriority="high" decoding="async">
+    </picture>
+    <video class="sf-video" id="sf-video-a" playsinline muted preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video class="sf-video" id="sf-video-b" playsinline muted preload="none" aria-hidden="true" tabindex="-1"></video>
+
+    <div class="sf-transition" id="sf-transition" aria-hidden="true"></div>
+    <div class="sf-skip-cue" id="sf-skip-cue" aria-live="polite"></div>
+
+    <div class="sf-top-bar">
+      <div class="sf-badge-group">
+        <span class="sf-badge">Illustration · Planned mission</span>
+      </div>
+      <span class="sf-phase-pill" id="sf-phase">LIFTOFF</span>
+    </div>
+
+    <button class="sf-play-overlay" id="sf-play-overlay" type="button" aria-label="Play the Starship mission illustration">
+      <span class="sf-play-big">&#9654; Play the flight (66 s)</span>
+    </button>
+  </div>
+
+  <div class="sf-caption-bar">
+    <p class="sf-caption-text" id="sf-caption">All 33 Raptor engines ignite on the Starbase launch mount, rolling deluge steam across the pad as the 124 metre stack climbs clear of Mechazilla.</p>
+    <span class="sf-mission-clock" id="sf-mission-clock" title="Illustrative mission time">T+00:00 <span class="sf-clock-note">illustrative</span></span>
+  </div>
+
+  <div class="sf-hud">
+    <div class="sf-controls">
+      <button class="sf-btn" id="sf-play" type="button">Play</button>
+      <button class="sf-btn" id="sf-replay" type="button">Replay</button>
+      <button class="sf-btn" id="sf-sound" type="button" aria-pressed="false">Sound: Off</button>
+      <span class="sf-clock" id="sf-clock">0.0 s / 66 s</span>
+    </div>
+
+    <div class="sf-scrub-wrap">
+      <div class="sf-markers" id="sf-markers" aria-hidden="true"></div>
+      <input class="sf-scrub" id="sf-scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub through the mission film">
+    </div>
+
+    <div class="sf-chapters" id="sf-chapters" role="group" aria-label="Mission chapters"></div>
+
+    <div class="sf-telemetry" id="sf-telemetry" aria-label="Mission figures for the moment on screen"></div>
+
+    <p class="sf-reduced-note">Reduced motion is on, so the film does not play by itself. Use the chapter buttons to see a still from each stage of the flight.</p>
+    <p class="sf-keys">Keyboard: Space or K plays and pauses, Left and Right arrows jump 2 seconds, 1 to 7 jump to a chapter, and R replays.</p>
+  </div>
+</section>
+
+<section class="card sf-phone" aria-labelledby="sf-phone-h">
+  <h2 id="sf-phone-h">Why Starship matters for your phone</h2>
+  <p>Direct-to-cell coverage depends on how fast enough capable satellites can be put over people's heads. SpaceX plans to use Starship to carry its larger next-generation Starlink Mobile satellites, which are meant to bring more capacity to ordinary phones, so how often Starship flies helps decide when phone-to-satellite coverage starts to feel continuous. <a href="../../../articles/why-starship-is-a-telco-story/">Read why Starship is a telco story</a>.</p>
+</section>
+
+<div class="sf-notes">
+  <h2>About this illustration</h2>
+  <p><strong>Illustration of a planned Starbase mission, not real footage or Flight 17.</strong> Our launch tracker currently lists Starship Flight 17 as a Kennedy Space Center, Florida launch. This sequence illustrates a planned full-reusability mission from Starbase, Texas, from liftoff through hot-staging, the Super Heavy tower catch, Starlink satellite deployment in orbit, re-entry, the flip and the Starship tower catch.</p>
+  <p><strong>Numbers:</strong> the mission clock, height and speed are illustrative. They are worked out from the animated rocket and booster and from SpaceX's published Starship test flight timelines, so they follow what you see on screen, but they are not readings from a real flight. The film has no recorded sound; the optional sound is a simple engine rumble made in your browser.</p>
+  <p><strong>Sources:</strong> ground scenes are modelled at 1 unit = 1 metre. High-altitude timings and speeds follow SpaceX's published Starship test flight mission profiles (<a href="https://www.spacex.com/launches/mission/?missionId=starship-flight-5" rel="noopener" target="_blank">SpaceX Starship Flight 5<span class=sr> (opens in a new tab)</span></a>). All 3D models, materials and effects are our own.</p>
+  <p><a href="../../launches/flight/">Back to the flight view</a> · <a href="../../launches/">All launches</a> · <a href="../../lab/#hot-staging">Starship explained in 30-second animations</a></p>
+</div>
