@@ -170,13 +170,13 @@ export function start(opts) {
     targets.portable = new THREE.Vector3(-0.55, TOP + 0.3, 2.05); anchors.portable = new THREE.Vector3(-0.55, TOP - 0.02, 2.05); }
 
   // ground station: larger dish on a pedestal mount
-  { const g = new THREE.Group(); place(g, -1.6, 1.3);
+  { const g = new THREE.Group(); place(g, -1.0, 2.0);
     const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 0.34, 16), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.3 })); mount.position.y = 0.17; g.add(mount);
     const dish = new THREE.Mesh(new THREE.SphereGeometry(0.36, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2.5), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.35, roughness: 0.35, side: THREE.DoubleSide, emissive: 0x312e81, emissiveIntensity: 0.3 }));
     dish.position.y = 0.5; dish.rotation.set(-0.95, 0.55, 0); g.add(dish);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.345, 0.009, 6, 48), new THREE.MeshBasicMaterial({ color: VIOLET })); rim.position.copy(dish.position); rim.rotation.set(Math.PI / 2 - 0.95, 0, 0.55); g.add(rim);
     const feed = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 6), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 })); feed.position.set(0.1, 0.62, 0.12); feed.rotation.x = 0.6; g.add(feed);
-    targets.ground = new THREE.Vector3(-1.6, TOP + 0.55, 1.3); anchors.ground = new THREE.Vector3(-1.6, TOP - 0.02, 1.3); }
+    targets.ground = new THREE.Vector3(-1.0, TOP + 0.55, 2.0); anchors.ground = new THREE.Vector3(-1.0, TOP - 0.02, 2.0); }
 
   // ---- rocket ----
   const rocket = new THREE.Group(); stage.add(rocket);
@@ -199,7 +199,14 @@ export function start(opts) {
   rocket.scale.setScalar(2.1);
 
   // pad glow
-  const PAD = new THREE.Vector3(-1.75, TOP, -0.55);
+  const PAD = new THREE.Vector3(-2.1, TOP, -1.25);
+  // small launch pad under the rocket: round concrete slab with a lit rim
+  { const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.5, 0.06, 40), new THREE.MeshStandardMaterial({ color: 0x2a3550, metalness: 0.5, roughness: 0.5 }));
+    slab.position.copy(PAD).add(new THREE.Vector3(0, 0.03, 0)); stage.add(slab);
+    const pr = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.012, 8, 48), new THREE.MeshBasicMaterial({ color: AMBER, transparent: true, opacity: 0.85 }));
+    pr.rotation.x = Math.PI / 2; pr.position.copy(PAD).add(new THREE.Vector3(0, 0.065, 0)); stage.add(pr);
+    const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.05, 24), new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.3 }));
+    mount.position.copy(PAD).add(new THREE.Vector3(0, 0.085, 0)); stage.add(mount); }
   const padGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: texAmber, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   padGlow.scale.set(1.1, 1.1, 1); padGlow.position.copy(PAD).add(new THREE.Vector3(0, 0.05, 0)); stage.add(padGlow);
 
@@ -294,7 +301,7 @@ export function start(opts) {
 
     // rocket
     const u = Math.max(0, Math.min(1, flight.u));
-    const p = path.getPoint(u); rocket.position.copy(p);
+    const p = path.getPoint(u); rocket.position.copy(p); if (flight.t <= 0) rocket.position.y += 0.11;
     if (flight.t <= 0) rocket.quaternion.identity(); else { path.getTangent(u, tan); q.setFromUnitVectors(up, tan.normalize()); rocket.quaternion.copy(q); }
     rocket.visible = !flight.released;
     const burning = flight.t > 0 && !flight.released;
