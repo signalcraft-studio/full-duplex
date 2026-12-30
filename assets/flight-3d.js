@@ -286,8 +286,8 @@ export function start(opts) {
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     portrait = W < 560;
-    if (portrait) { stage.position.set(0, 0.55, 0); stage.scale.setScalar(1.12); camTarget.set(0, 0.75, 0); }
-    else { stage.position.set(0.9, 0.2, 0); stage.scale.setScalar(0.86); camTarget.set(0.2, 0.1, 0); }
+    if (portrait) { stage.position.set(0, 0.95, 0); stage.scale.setScalar(1.0); camTarget.set(0, 0.75, 0); }
+    else { stage.position.set(0.7, 0.12, 0); stage.scale.setScalar(0.98); camTarget.set(0.15, 0.05, 0); }
     renderOnce();
   }
 
@@ -356,7 +356,7 @@ export function start(opts) {
     const items = keys.map((k) => {
       v.copy(anchors[k]); stage.localToWorld(v); v.project(camera);
       const el = labelEls[k];
-      return { k, el, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H + 20, w: el.offsetWidth || 60, h: el.offsetHeight || 18 };
+      return { k, el, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H + 34, w: el.offsetWidth || 60, h: el.offsetHeight || 18 };
     }).sort((a, b) => a.x - b.x);
     // separate horizontally where possible, otherwise drop to a second line
     for (let i = 1; i < items.length; i++) {

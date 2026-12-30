@@ -2754,3 +2754,6 @@ table.cmp-tbl .cmp-no{color:#f3b4b4}
 @media (max-width:559px){.fs.fs-has3d .fs-labelrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;max-width:22rem;margin:0 auto}.fs-labelrow .fs-label{white-space:nowrap}}
 .fs.fs-has3d.fs-narrow .fs-labelrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;max-width:22rem;margin:0 auto}
 .fs.fs-narrow .fs-art.fs-3d-on .fs-labels{display:none}
+
+/* phone: phase label and Pause rotation share a row, aligned on the same left edge */
+@media (max-width:899px){.fs-copy{display:flex;flex-wrap:wrap;align-items:center;column-gap:.5rem}.fs-copy .fs-kicker,.fs-copy .fs-title{flex:0 0 100%}.fs-pause{margin:.45rem 0 0 0}}
