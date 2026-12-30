@@ -1,0 +1,42 @@
+/* Signal loss, delay and Doppler chart on the phone-to-satellite article */
+.sc-chart{margin:1.6rem 0 1.8rem;padding:1rem .9rem 1.1rem;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);min-width:0}
+.sc-chart .sc-take{font-family:var(--f-head);font-size:1.2rem;line-height:1.3;margin:0 0 .5rem;color:var(--text)}
+.sc-chart .sc-intro{font-size:1rem;line-height:1.5;margin:0 0 .8rem;color:#dbe4ef}
+.sc-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.sc-svg text{font-family:var(--f-ui)}
+.sc-pt{font-family:var(--f-head)!important;font-size:17px;font-weight:600;fill:var(--text)}
+.sc-unit{font-size:13.5px;fill:var(--muted)}
+.sc-tick{font-family:var(--f-mono)!important;font-size:12.5px;fill:var(--muted)}
+.sc-axis{font-size:12.5px;fill:var(--muted)}
+.sc-val{font-family:var(--f-mono)!important;font-size:13px;font-weight:500;fill:var(--text)}
+.sc-grid{stroke:var(--line);stroke-width:1}
+.sc-key{stroke:var(--line-2);stroke-width:1;stroke-dasharray:2 4}
+.sc-line{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sc-dot{fill:var(--bg);stroke:var(--cyan);stroke-width:3}
+.sc-chart .sc-notes{font-family:var(--f-ui);font-size:.86rem;line-height:1.5;color:var(--muted);margin:.9rem 0 0}
+.sc-chart .sc-notes p{margin:.35rem 0}
+.sc-chart details{margin:.8rem 0 0}
+.sc-chart summary{cursor:pointer;color:var(--cyan);font-family:var(--f-ui);font-size:.92rem;font-weight:600;padding:.3rem 0}
+.sc-chart summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.sc-table{width:100%;margin-top:.4rem;font-family:var(--f-ui);font-size:.8rem;table-layout:fixed}
+.sc-table caption{text-align:left;font-family:var(--f-ui);font-size:.82rem;color:var(--muted);margin:0 0 .3rem}
+.sc-table th,.sc-table td{padding:.4rem .25rem;overflow-wrap:anywhere}
+.sc-table thead th{font-size:.68rem;letter-spacing:.03em}
+.sc-table tbody th{font-family:var(--f-ui);font-size:.8rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--text)}
+.sc-table td{font-family:var(--f-mono);color:var(--text)}
+.sc-table th,.sc-table td{overflow-wrap:normal;word-break:normal}
+.sc-table thead th{letter-spacing:.02em}
+.sc-table .sc-where{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+.sc-table td{white-space:nowrap}
+@media (max-width: 599px) {
+ .sc-table,.sc-table tbody,.sc-table tr,.sc-table th,.sc-table td{display:block}
+ .sc-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .sc-table tr{display:grid;grid-template-columns:1fr 1fr;gap:.1rem .8rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+ .sc-table tbody th{border:0;padding:.1rem 0;grid-column:1/-1}
+ .sc-table tbody th .sc-where{display:inline;margin-left:.35rem}
+ .sc-table td{border:0;padding:.1rem 0}
+ .sc-table td::before{content:attr(data-label) ": ";font-family:var(--f-ui);color:var(--muted)}
+}
+
+.sc-table caption{width:100%}
+.sc-table caption{display:block;width:auto;max-width:none}

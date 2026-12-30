@@ -874,7 +874,7 @@ for i, a in enumerate(arts):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in faq_items(a['body'])]})
     page(path=path, title=a['title'], description=a['description'], body=body, root=root, og_type='article', jsonld=ld, current='articles/index.html',
          full_title=f"{a['short_title']} | Full Duplex", lastmod=a.get('updated', a['published']), cls='is-article', search_text=strip_tags(a['body']), og=('Analysis', a['title'], [(f'By {SITE["author"]}', OGC['cyan']), (f'{reading_time(a["body"])} min read', OGC['muted'])]), gloss=True,
-         head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">' + (f'<link rel="stylesheet" href="{root}assets/phone-satellite-cards.css?v={asset_v("assets/phone-satellite-cards.css")}">' if a.get("picture_cards") else ''))
+         head_extra=f'<meta property="article:published_time" content="{a["published"]}"><meta property="article:author" content="{esc(SITE["author"])}">' + (f'<link rel="stylesheet" href="{root}assets/phone-satellite-cards.css?v={asset_v("assets/phone-satellite-cards.css")}">' if a.get("picture_cards") else '') + (f'<link rel="stylesheet" href="{root}assets/signal-chart.css?v={asset_v("assets/signal-chart.css")}">' if a.get("signal_chart") else ''))
 
 # articles index
 body = (f'<header class=page-head><p class=kicker>Analysis</p><h1>Articles</h1><p class=lede>Plain-English analysis of direct-to-cell, satellite-to-phone and mobile networks, from a mobile network insider with over 13 years in GSM.</p></header>'
