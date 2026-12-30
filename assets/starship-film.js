@@ -203,9 +203,9 @@
   }
 
   function setTelemetryCells(cells) {
-    telGrid.innerHTML = cells.map((c) => (
-      '<div class="sf-cell">' +
-        '<span class="sf-label">' + c.label + '</span>' +
+    telGrid.innerHTML = cells.map((c, i) => (
+      '<div class="sf-cell' + (i === (telGrid.dataset.third ? Number(telGrid.dataset.third) : 3) ? ' is-third' : '') + '">' +
+        '<span class="sf-label"><span class="sf-label-full">' + c.label + '</span>' + (c.short ? '<span class="sf-label-short">' + c.short + '</span>' : '') + '</span>' +
         '<span class="sf-val' + (c.accent ? ' is-accent' : '') + '">' + c.value + '</span>' +
       '</div>'
     )).join("");
@@ -249,7 +249,7 @@
     const base = [{ label: "Altitude", value: altStr }, { label: "Speed", value: spdStr }];
     const rates = {
       s01_launch: "Rising speed", s02_hotstage: "Rising speed", s03_booster_catch: "Falling speed",
-      s04_orbit_deploy: "Up or down", s05_reentry: "Falling speed", s06_flip: "Falling speed", s07_ship_catch: "Falling speed"
+      s04_orbit_deploy: "Vertical speed", s05_reentry: "Falling speed", s06_flip: "Falling speed", s07_ship_catch: "Falling speed"
     };
     let extra;
     if (ch.id === "s04_orbit_deploy") {
@@ -261,6 +261,9 @@
       extra = { label: "Tower arms", value: arms, accent: f.arm_state === "CLOSED" && ch.id !== "s01_launch" };
     }
     engines.label = ch.id === "s02_hotstage" ? "Engines on" : (f.vehicle === "Starship" ? "Ship engines" : "Booster engines");
+    telGrid.dataset.third = ch.id === "s04_orbit_deploy" ? "4" : "3";
+    if (ch.id === "s04_orbit_deploy") extra.short = "Satellites";
+    engines.short = "Engines on";
     setTelemetryCells(base.concat([{ label: rates[ch.id], value: vrateStr }, engines, extra]));
 
     updateAudio(ch.id, f);
