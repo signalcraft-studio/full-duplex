@@ -8,7 +8,7 @@
   <div class="sf-media-box">
     <picture>
       <source type="image/webp" srcset="../../../assets/media/starship-film/stills/s01_launch-800.webp 800w, ../../../assets/media/starship-film/stills/s01_launch.webp 1280w" sizes="(max-width: 760px) 100vw, 1080px">
-      <img class="sf-poster" id="sf-poster" src="../../../assets/media/starship-film/stills/s01_launch.jpg" width="1280" height="720" alt="Full Starship and Super Heavy stack lifting off from Starbase with its Raptor engines lit and deluge steam rolling across the pad" fetchpriority="high" decoding="async">
+      <img class="sf-poster" id="sf-poster" src="../../../assets/media/starship-film/stills/s01_launch.jpg" width="1280" height="720" alt="Full Starship and Super Heavy stack lifting off from Starbase with its engines firing and steam spreading across the launch pad" fetchpriority="high" decoding="async">
     </picture>
     <video class="sf-video" id="sf-video-a" playsinline muted preload="none" aria-hidden="true" tabindex="-1"></video>
     <video class="sf-video" id="sf-video-b" playsinline muted preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -28,9 +28,13 @@
     </button>
   </div>
 
+  <div class="sf-readout">
+    <div class="sf-telemetry" id="sf-telemetry" aria-label="Illustrative mission figures for the moment on screen"></div>
+    <p class="sf-readout-time"><span class="sf-label">Illustrative time</span><span class="sf-mission-clock" id="sf-mission-clock" title="Illustrative mission time">T+00:00</span></p>
+  </div>
+
   <div class="sf-caption-bar">
-    <p class="sf-caption-text" id="sf-caption">All 33 Raptor engines ignite on the Starbase launch mount, rolling deluge steam across the pad as the 124 metre stack climbs clear of Mechazilla.</p>
-    <span class="sf-mission-clock" id="sf-mission-clock" title="Illustrative mission time">T+00:00 <span class="sf-clock-note">illustrative</span></span>
+    <p class="sf-caption-text" id="sf-caption">All 33 booster engines fire, lifting the 124 metre rocket away from the tower.</p>
   </div>
 
   <div class="sf-hud">
@@ -47,8 +51,6 @@
     </div>
 
     <div class="sf-chapters" id="sf-chapters" role="group" aria-label="Mission chapters"></div>
-
-    <div class="sf-telemetry" id="sf-telemetry" aria-label="Mission figures for the moment on screen"></div>
 
     <p class="sf-reduced-note">Reduced motion is on, so the film does not play by itself. Use the chapter buttons to see a still from each stage of the flight.</p>
     <p class="sf-keys">Keyboard: Space or K plays and pauses, Left and Right arrows jump 2 seconds, 1 to 7 jump to a chapter, and R replays.</p>

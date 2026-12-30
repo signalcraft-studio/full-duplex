@@ -530,3 +530,110 @@ main .sf-wrap { max-width: none; margin: 0; padding: 0; }
 @media (max-width: 639px) {
   .sf-film-card { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Polish: figures directly under the film */
+.sf-readout {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #090f1b;
+  border-top: 1px solid rgba(159, 176, 195, 0.16);
+}
+.sf-readout .sf-telemetry {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.sf-readout-time {
+  margin: 0;
+  flex: 0 0 auto;
+  min-width: 118px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+}
+.sf-readout-time .sf-mission-clock { display: block; font-size: 15px; font-weight: 600; }
+.sf-readout .sf-cell { padding: 6px 10px; min-width: 0; }
+.sf-readout .sf-val { white-space: nowrap; }
+.sf-caption-bar {
+  align-items: center;
+  box-sizing: content-box;
+  height: 22px;
+  overflow: hidden;
+}
+.sf-caption-text { line-height: 22px; }
+.sf-chapters { position: relative; }
+.sf-stage { scroll-margin-top: 72px; }
+
+@media (min-width: 721px) {
+  /* Film and figures fit within the window, allowing for the top of the page and the header. */
+  main .sf-stage {
+    max-width: min(100%, calc((100vh - 160px) * 16 / 9));
+    max-width: min(100%, calc((100svh - 160px) * 16 / 9));
+    margin-inline: auto;
+  }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  .sf-readout { flex-wrap: wrap; }
+  .sf-readout .sf-val { white-space: normal; }
+}
+
+@media (max-width: 720px) {
+  .sf-readout { gap: 6px; padding: 8px; }
+  .sf-readout .sf-telemetry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 6px;
+  }
+  .sf-readout .sf-cell:nth-child(n+3) { display: none; }
+  .sf-readout .sf-cell, .sf-readout-time { padding: 6px 7px; }
+  .sf-readout-time { flex: 1 1 0; min-width: 0; }
+  .sf-readout .sf-telemetry { flex: 2.25 1 0; }
+  .sf-readout .sf-label {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .sf-readout .sf-val, .sf-readout-time .sf-mission-clock { font-size: 14px; }
+  .sf-caption-bar {
+    padding: 10px 12px;
+    height: 66px;
+    align-items: flex-start;
+  }
+  .sf-caption-text { font-size: 15.5px; line-height: 22px; }
+  .sf-chapters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 4px;
+    margin: -4px -4px 8px;
+    scrollbar-width: thin;
+  }
+  .sf-chapters .sf-ch-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 40px;
+    scroll-snap-align: start;
+  }
+  .sf-top-bar { top: 6px; left: 6px; right: 6px; flex-wrap: nowrap; gap: 4px; }
+  .sf-badge, .sf-phase-pill {
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
+    padding: 3px 6px;
+    white-space: nowrap;
+  }
+  .sf-controls { gap: 6px; }
+  .sf-controls .sf-btn { padding: 6px 10px; }
+  .sf-skip-cue { white-space: normal; width: max-content; max-width: 92%; text-align: center; font-size: 11px; }
+}
+@media (max-width: 370px) {
+  .sf-readout { gap: 4px; padding: 6px; }
+  .sf-readout .sf-telemetry { gap: 4px; }
+  .sf-readout .sf-cell, .sf-readout-time { padding: 6px 5px; }
+  .sf-readout .sf-val, .sf-readout-time .sf-mission-clock { font-size: 12.5px; }
+  .sf-badge, .sf-phase-pill { font-size: 9px; padding: 3px 4px; letter-spacing: 0; }
+}

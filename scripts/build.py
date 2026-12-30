@@ -1429,9 +1429,13 @@ def explainer_btn(l, root):
     """Starship launches get a link to the 30-second Starship explainers (hot staging, satellite release, tower catch)."""
     if 'Starship' not in (l.get('rocket') or '') + ' ' + l['name']: return ''
     return f'<a class="btn ghost sm" href="{root}lab/#hot-staging">Watch the explainer<span class=sr>s: how Starship launches, releases satellites and is caught</span></a>'
+def starship_hls(l):
+    return bool(re.search(r'\bHLS\b', l.get('name') or '', re.I)) or 'hls' in (l.get('slug') or '').split('-')
 def starship_film_btn(l, root):
     """Starship launches get a link to the Starship flight film page."""
     if 'Starship' not in (l.get('rocket') or '') + ' ' + l['name']: return ''
+    if starship_hls(l):
+        return f'<a class="btn ghost sm" href="{root}launches/flight/starship/">Watch a Starship mission<span class=sr> (illustration of a different planned mission)</span></a>'
     return f'<a class="btn ghost sm" href="{root}launches/flight/starship/">Watch the Starship flight<span class=sr> illustration, from launch to the ship catch, for {esc(l.get("mission") or l["name"])}</span></a>'
 def launch_item(l, root):
     cd = f'<p class=lcd data-countdown="{l["net"]}" aria-hidden=true></p>' if l['precision'] in PRECISE else ''
@@ -1760,8 +1764,9 @@ def starship_film_flight_link(root):
     star = [l['slug'] for l in UPCOMING if l.get('slug') and 'Starship' in (l.get('rocket') or '') + ' ' + l['name']]
     if not star: return ''
     js = ('(function(){var a=document.getElementById("sf-film-link"),s=null;if(!a)return;'
-          'var S=' + json.dumps(star, separators=(',', ':')) + ';'
-          'function u(){var q=new URLSearchParams(location.search).get("l");if(!q&&!s)return;a.hidden=S.indexOf(q||s.value)<0;}'
+          'var S=' + json.dumps(star, separators=(',', ':')) + ';' 
+          'var H=' + json.dumps([l['slug'] for l in UPCOMING if l.get('slug') in star and starship_hls(l)], separators=(',', ':')) + ';'
+          'function u(){var q=new URLSearchParams(location.search).get("l");if(!q&&!s)return;var k=q||s.value;a.hidden=S.indexOf(k)<0;var h=H.indexOf(k)>=0;a.querySelector("a").textContent=h?"Watch a Starship mission":"Watch the Starship flight";a.querySelector("span").textContent=h?"A 66-second illustration of a different, planned Starship mission. This is not the HLS demonstration.":"A 66-second illustration of a planned Starship mission, from launch to the ship catch.";}'
           'function go(){s=document.getElementById("fl-sel");if(!s)return;s.addEventListener("change",function(){setTimeout(u,0)});u();}'
           'document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-l]"))setTimeout(u,0)});'
           'window.addEventListener("popstate",u);'
@@ -2125,7 +2130,7 @@ def starship_film_page():
            'contentUrl': BASE + 'assets/media/starship-film/clips/desktop/s01_launch.mp4',
            'publisher': PUBLISHER, 'inLanguage': 'en-GB'}]
     page(og=('Launches', 'Watch the Starship flight, from launch to catch'), path='launches/flight/starship/index.html',
-         title='Watch the Starship flight, from launch to catch',
+         title='Starship flight: from launch to catch',
          description='A 66-second illustration of a planned Starship mission, from liftoff to the ship catch, with illustrative speed and height figures.',
          body=body, root=root, current='launches/index.html', jsonld=ld, cls='is-starship-film',
          head_extra=f'<link rel="stylesheet" href="{root}assets/starship-film.css">\n',

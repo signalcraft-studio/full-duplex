@@ -32,12 +32,12 @@
       transition: "fade",
       skipCue: null,
       stillDesktop: "stills/s01_launch.jpg",
-      alt: "Full Starship and Super Heavy stack lifting off from Starbase with 33 Raptor engines lit and deluge steam rolling across the pad",
+      alt: "Full Starship and Super Heavy stack lifting off from Starbase with 33 Raptor engines lit and steam spreading across the launch pad",
     },
     {
       id: "s02_hotstage",
       num: "2",
-      short: "Hot-stage",
+      short: "Separation",
       title: "Ascent and hot-staging",
       duration: 9.0,
       missionStart: 160,
@@ -56,12 +56,12 @@
       transition: "cloud",
       skipCue: "Time skip: T+02:49 to T+06:22",
       stillDesktop: "stills/s03_booster_catch.jpg",
-      alt: "Super Heavy descending between the open Mechazilla chopstick arms at Starbase as the arms close to catch it",
+      alt: "Super Heavy descending between the open launch tower arms at Starbase as the arms close to catch it",
     },
     {
       id: "s04_orbit_deploy",
       num: "4",
-      short: "Starlink deploy",
+      short: "Satellites",
       title: "Starlink satellite deploy",
       duration: 9.0,
       missionStart: 1200,
@@ -104,7 +104,7 @@
       transition: "dissolve",
       skipCue: "Continuous approach: T+64:39",
       stillDesktop: "stills/s07_ship_catch.jpg",
-      alt: "Starship descending vertically into the Starbase tower chopstick arms as they clamp shut and engines cut off",
+      alt: "Starship descending vertically into the Starbase tower tower arms as they clamp shut and engines cut off",
     },
   ];
 
@@ -154,11 +154,7 @@
   let playToken = 0;
 
   function setMissionClock(sec) {
-    missionClockEl.textContent = fmtMissionClock(sec) + " ";
-    const note = document.createElement("span");
-    note.className = "sf-clock-note";
-    note.textContent = "illustrative";
-    missionClockEl.appendChild(note);
+    missionClockEl.textContent = fmtMissionClock(sec);
   }
 
   function fmtMissionClock(sec) {
@@ -230,74 +226,42 @@
       return;
     }
 
-    phaseEl.textContent = f.phase || ch.title.toUpperCase();
+    const plainPhases = {
+      "MECO · ASCENT": "ENGINES SLOWING",
+      "HOT-STAGING": "SEPARATING",
+      "CHOPSTICK CLAMP": "TOWER ARMS CLOSING",
+      "BELLY-FLOP": "FALLING SIDEWAYS",
+      "LANDING FLIP": "TURNING UPRIGHT"
+    };
+    const phase = plainPhases[f.phase] || f.phase || ch.title.toUpperCase();
+    if (phaseEl.textContent !== phase) phaseEl.textContent = phase;
     setMissionClock(f.mission_t);
-    captionEl.textContent = f.caption || ch.title;
+    const caption = f.caption || ch.title;
+    if (captionEl.textContent !== caption) captionEl.textContent = caption;
 
     const altStr = f.alt_m >= 1000 ? (f.alt_m / 1000).toFixed(1) + " km" : f.alt_m.toFixed(1) + " m";
     const spdStr = f.speed_kmh >= 1000 ? Math.round(f.speed_kmh).toLocaleString("en-GB") + " km/h" : f.speed_kmh.toFixed(1) + " km/h";
     const vrateStr = (f.vrate_ms >= 0 ? "+" : "") + f.vrate_ms.toFixed(1) + " m/s";
 
-    // Phase-adapted telemetry bar (one clean 5-cell bar that changes by phase)
-    if (ch.id === "s01_launch") {
-      setTelemetryCells([
-        { label: "Altitude", value: altStr },
-        { label: "Speed", value: spdStr },
-        { label: "Climb rate", value: vrateStr },
-        { label: "Booster Raptors", value: f.engines_lit + " / " + f.engines_total, accent: f.engines_lit > 0 },
-        { label: "Tower arms", value: f.arm_state },
-      ]);
-    } else if (ch.id === "s02_hotstage") {
-      setTelemetryCells([
-        { label: "Altitude", value: altStr },
-        { label: "Speed", value: spdStr },
-        { label: "Climb rate", value: vrateStr },
-        { label: "Engines lit", value: f.engines_lit + " / " + f.engines_total, accent: true },
-        { label: "Stage", value: f.phase },
-      ]);
-    } else if (ch.id === "s03_booster_catch") {
-      setTelemetryCells([
-        { label: "Altitude", value: altStr },
-        { label: "Speed", value: spdStr },
-        { label: "Vertical rate", value: vrateStr },
-        { label: "Booster Raptors", value: f.engines_lit + " / 33", accent: f.engines_lit > 0 },
-        { label: "Chopstick arms", value: f.arm_angle_deg.toFixed(0) + " deg " + f.arm_state, accent: f.arm_state === "CLOSED" },
-      ]);
-    } else if (ch.id === "s04_orbit_deploy") {
-      const sats = f.sats_deployed != null ? f.sats_deployed + " / " + (f.sats_total || 6) : "Deploying";
-      setTelemetryCells([
-        { label: "Orbit altitude", value: altStr },
-        { label: "Orbital speed", value: spdStr },
-        { label: "Starlinks out", value: sats, accent: true },
-        { label: "Ship Raptors", value: f.engines_lit + " / 6" },
-        { label: "Mode", value: "COAST & DEPLOY" },
-      ]);
+    // Phase-adapted figures. On phones, only altitude, speed and mission time are shown.
+    const arms = f.arm_state.charAt(0) + f.arm_state.slice(1).toLowerCase();
+    const engines = { label: "Engines on", value: f.engines_lit + " / " + f.engines_total, accent: f.engines_lit > 0 };
+    const base = [{ label: "Altitude", value: altStr }, { label: "Speed", value: spdStr }];
+    const rates = {
+      s01_launch: "Rising speed", s02_hotstage: "Rising speed", s03_booster_catch: "Falling speed",
+      s04_orbit_deploy: "Up or down", s05_reentry: "Falling speed", s06_flip: "Falling speed", s07_ship_catch: "Falling speed"
+    };
+    let extra;
+    if (ch.id === "s04_orbit_deploy") {
+      const sats = f.sats_deployed != null ? f.sats_deployed + " / " + (f.sats_total || 6) : "Releasing";
+      extra = { label: "Satellites out", value: sats, accent: true };
     } else if (ch.id === "s05_reentry") {
-      setTelemetryCells([
-        { label: "Altitude", value: altStr },
-        { label: "Speed", value: spdStr },
-        { label: "Descent rate", value: vrateStr },
-        { label: "Heat shield", value: "PEAK PLASMA", accent: true },
-        { label: "Ship Raptors", value: "0 / 6" },
-      ]);
-    } else if (ch.id === "s06_flip") {
-      const clearStr = f.tower_dist_m != null ? f.tower_dist_m.toFixed(0) + " m clear" : "Clear";
-      setTelemetryCells([
-        { label: "Altitude", value: altStr },
-        { label: "Speed", value: spdStr },
-        { label: "Pitch", value: (f.pitch_deg != null ? f.pitch_deg.toFixed(0) : "0") + " deg", accent: true },
-        { label: "Tower offset", value: clearStr },
-        { label: "Ship Raptors", value: f.engines_lit + " / 6", accent: f.engines_lit > 0 },
-      ]);
+      extra = { label: "Heat shield", value: "HOTTEST POINT", accent: true };
     } else {
-      setTelemetryCells([
-        { label: "Altitude", value: altStr },
-        { label: "Speed", value: spdStr },
-        { label: "Vertical rate", value: vrateStr },
-        { label: "Ship Raptors", value: f.engines_lit + " / 6", accent: f.engines_lit > 0 },
-        { label: "Chopstick arms", value: f.arm_angle_deg.toFixed(0) + " deg " + f.arm_state, accent: f.arm_state === "CLOSED" },
-      ]);
+      extra = { label: "Tower arms", value: arms, accent: f.arm_state === "CLOSED" && ch.id !== "s01_launch" };
     }
+    engines.label = ch.id === "s02_hotstage" ? "Engines on" : (f.vehicle === "Starship" ? "Ship engines" : "Booster engines");
+    setTelemetryCells(base.concat([{ label: rates[ch.id], value: vrateStr }, engines, extra]));
 
     updateAudio(ch.id, f);
   }
@@ -306,6 +270,13 @@
     chaptersEl.querySelectorAll(".sf-ch-btn").forEach((b, i) => {
       b.classList.toggle("is-active", i === idx);
       b.setAttribute("aria-pressed", i === idx ? "true" : "false");
+      // Keep the current chapter in view inside the sideways-scrolling row, without moving the page.
+      if (i === idx && chaptersEl.scrollWidth > chaptersEl.clientWidth + 1) {
+        const left = b.offsetLeft - chaptersEl.offsetLeft;
+        if (left < chaptersEl.scrollLeft || left + b.offsetWidth > chaptersEl.scrollLeft + chaptersEl.clientWidth) {
+          chaptersEl.scrollLeft = left - 8;
+        }
+      }
     });
   }
 
