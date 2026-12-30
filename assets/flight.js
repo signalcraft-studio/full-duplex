@@ -236,7 +236,7 @@
   var art=fs.querySelector('.fs-art'), pauseBtn=$('fs-pause'), started=false;
   var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   function boot(){ if(started) return; started=true;
-    import('./flight-3d.js').then(function(m){
+    import('./flight-3d.js?v=0c690517').then(function(m){
       var api=null; try{ api=m.start({art:art,reduced:reduce}); }catch(e){ api=null; console.error("fd3d", e); }
       if(!api){ fs.classList.add('fs-no3d'); return; }
       window.fdScene3D=api; fs.classList.add('fs-has3d');
