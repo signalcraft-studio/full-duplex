@@ -153,13 +153,20 @@ export function start(opts) {
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.006, 6, 32), new THREE.MeshBasicMaterial({ color: CYAN })); rim.position.copy(dish.position); rim.rotation.set(Math.PI / 2 - 0.9, 0.3, 0); g.add(rim);
     targets.home = new THREE.Vector3(0.82, TOP + 0.74, 2.0); anchors.home = new THREE.Vector3(0.62, TOP - 0.02, 1.95); }
 
-  // portable dish: our own generic flat panel on a small kickstand
+  // portable dish: plain bright blue rounded face, slim dark navy edge and kickstand (as the broadband bot's dish), no lines, no logo
   { const g = new THREE.Group(); place(g, -0.55, 2.05);
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.38, 0.022), new THREE.MeshPhysicalMaterial({ color: 0x16213a, metalness: 0.6, roughness: 0.3, clearcoat: 1 }));
-    panel.position.y = 0.26; panel.rotation.x = -1.02; g.add(panel); edged(panel, CYAN, g);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.3), new THREE.MeshBasicMaterial({ color: 0x1f4f86 })); face.position.set(0, 0, 0.013); panel.add(face);
-    for (let i = -1; i <= 1; i++) { const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.008), new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.7 })); gl.position.set(0, i * 0.08, 0.015); panel.add(gl); }
-    const stand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.02), new THREE.MeshStandardMaterial({ color: 0x64748b })); stand.position.set(0, 0.1, -0.14); stand.rotation.x = 0.5; g.add(stand);
+    const rr = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+    const tilt = new THREE.Group(); tilt.position.y = 0.27; tilt.rotation.set(-0.32, 0.18, 0.04); g.add(tilt);
+    const edge = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.5, 0.42, 0.06), { depth: 0.03, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 }),
+      new THREE.MeshPhysicalMaterial({ color: 0x0f1d3d, metalness: 0.4, roughness: 0.35, clearcoat: 0.6 }));
+    edge.position.z = -0.015; tilt.add(edge);
+    const face = new THREE.Mesh(new THREE.ShapeGeometry(rr(0.44, 0.36, 0.045), 8), new THREE.MeshBasicMaterial({ color: 0x2fb4e6 }));
+    face.position.z = 0.0225; tilt.add(face);
+    const kick = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.018), new THREE.MeshStandardMaterial({ color: 0x14264a, metalness: 0.4, roughness: 0.4 }));
+    kick.position.set(0, 0.12, -0.13); kick.rotation.x = 0.42; g.add(kick);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.16), new THREE.MeshStandardMaterial({ color: 0x14264a })); foot.position.set(0, 0.01, 0.0); g.add(foot);
     targets.portable = new THREE.Vector3(-0.55, TOP + 0.3, 2.05); anchors.portable = new THREE.Vector3(-0.55, TOP - 0.02, 2.05); }
 
   // ground station: larger dish on a pedestal mount
