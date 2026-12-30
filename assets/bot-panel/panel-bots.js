@@ -42,15 +42,18 @@ export function makePortableDish() {
   const W = 0.9, H = 0.66, D = 0.045;
   const geo = new THREE.ExtrudeGeometry(roundedRectShape(W, H, 0.09), { depth: D, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 3, curveSegments: 12 });
   geo.translate(0, 0, -D / 2);
-  const shell = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xf1f4f8, metalness: 0.12, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.12 }));
+  const navy = new THREE.MeshPhysicalMaterial({ color: 0x0b1f3a, metalness: 0.45, roughness: 0.3, clearcoat: 0.6 });
+  const shell = new THREE.Mesh(geo, navy); // slim dark navy edge
   g.add(shell);
   // plain pale face, slightly inset, no grid and no logo
   const faceGeo = new THREE.ExtrudeGeometry(roundedRectShape(W - 0.07, H - 0.07, 0.07), { depth: 0.006, bevelEnabled: false, curveSegments: 10 });
-  const face = new THREE.Mesh(faceGeo, new THREE.MeshPhysicalMaterial({ color: 0xfbfcfe, metalness: 0.05, roughness: 0.38, clearcoat: 0.5 }));
+  // plain bright blue face, the same material as the Starlink phone bot's solar wings; no grid and no logo
+  const wingBlue = createFleetBot('starlink', { withOrbitRing: false }).mats.solarMat;
+  const face = new THREE.Mesh(faceGeo, wingBlue);
   face.position.z = D / 2 + 0.01;
   g.add(face);
   // small kickstand on the back, angled out
-  const standMat = new THREE.MeshPhysicalMaterial({ color: 0xc9d3df, metalness: 0.3, roughness: 0.35 });
+  const standMat = navy;
   const stand = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.46, 0.022), standMat);
   stand.position.set(0.0, -0.24, -D / 2 - 0.18); stand.rotation.set(0.8, 0, 0);
   const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 12), standMat);
