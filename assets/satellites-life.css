@@ -1,0 +1,18 @@
+/* /satellites/: how phone satellites keep working */
+#satellite-life .sl-intro{font-family:var(--f-body);font-size:1.1rem;color:var(--muted);margin:0 0 1.2rem;max-width:var(--measure)}
+#satellite-life .sl-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+#satellite-life .sl-card{min-width:0;margin:0;padding:1rem;display:flex;flex-direction:column;background:var(--surface);overflow-wrap:break-word}
+#satellite-life .sl-card:hover{transform:none;border-color:var(--line)}
+#satellite-life .sl-head{display:flex;align-items:center;gap:.7rem;margin:0 0 .6rem}
+#satellite-life .sl-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.6rem;height:2.6rem;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface-2);color:var(--cyan)}
+#satellite-life .sl-icon svg{width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#satellite-life h3{font-size:1.1rem;margin:0;line-height:1.2}
+#satellite-life .sl-card>p{font-family:var(--f-body);font-size:1.05rem;line-height:1.45;color:var(--text);margin:0}
+#satellite-life .sl-card>.sc-src{font-family:var(--f-mono);font-size:.76rem;line-height:1.5;color:var(--muted);margin:auto 0 0;padding-top:.8rem}
+#satellite-life .sc-src a{color:var(--cyan);text-decoration:underline;text-underline-offset:.15em;display:inline-block;padding:.15rem 0}
+#satellite-life a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
+@media (min-width:640px){
+ #satellite-life .sl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+ #satellite-life .sl-card{padding:1.3rem 1.4rem}
+}
+#satellite-life .sc-src time{white-space:nowrap}
