@@ -3,12 +3,12 @@
  "items": [
   {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-05",
-   "key": "f9f8535d7b",
+   "key": "29b1c8b7b4",
    "kind": "flight",
    "page": "launches/flight/?l=falcon-9-block-5-amazon-leo-lf-05&nowelcome",
    "sel": "#fl-hud",
    "layout": "wide",
-   "kicker": "Launch · January 2027",
+   "kicker": "Launch · Thu 7 Jan",
    "title": "Amazon Leo (LF-05)",
    "sub": "Falcon 9",
    "tag": "amazon-leo"
