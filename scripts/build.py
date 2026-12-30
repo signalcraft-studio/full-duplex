@@ -1767,7 +1767,7 @@ def flight_page():
     chips = ''.join(f'<a class=chip href="?l={esc(l["slug"])}" data-l="{esc(l["slug"])}"{" aria-current=true" if l is d0 else ""}>{esc(l.get("mission") or l["name"])}</a>' for l in quick)
     src0 = p0.get('source')
     body = (f'<header class=page-head><p class=kicker><a href="{root}launches/">Launches</a> · Flight view</p><h1>Flight view: follow a launch, stage by stage</h1>'
-            f'<p class=lede>See a launch the way the webcasts show it: the climb, each stage event and the moment the satellites are let go. Then see where the newest satellites are right now.</p>'
+            f'<p class=lede>Follow a launch from the pad to orbit: the climb, each stage event and the moment the satellites are let go. Then see where the newest satellites are right now.</p>'
             f'<p class=fl-expl><a class="btn ghost sm" href="{root}lab/#hot-staging">Watch the explainer</a><span>Starship Flight 15 in three 30-second animations: hot staging, satellite release and the tower catch.</span></p></header>'
             f'<section class=fl aria-labelledby=fl-h data-base="{root}"><h2 id=fl-h class=sr>Launch infographic</h2>'
             f'<div class=fl-pick><label for=fl-sel class=kicker>Choose a launch</label><select id=fl-sel>{opts}</select>'
@@ -1775,15 +1775,35 @@ def flight_page():
             f'<div class=fl-hud id=fl-hud><div class=fl-top><div><p class=fl-mission id=fl-mission>{esc(d0.get("mission") or d0["name"])}</p>'
             f'<p class=fl-veh id=fl-veh>{esc(d0.get("rocket") or "")} · {esc(d0.get("location") or "")}</p></div>'
             f'<p class=fl-badge>Planned profile · not live telemetry</p></div>'
-            f'<div class=fl-plot><svg id=fl-svg viewBox="0 0 1000 340" role=img aria-label="Ascent profile: planned altitude against time, with stage events marked" preserveAspectRatio="xMidYMid meet"></svg></div>'
-            f'<div class=fl-bar><div class=fl-g><svg viewBox="0 0 120 120" aria-hidden=true><circle class=fl-gt cx=60 cy=60 r=50 pathLength=100 /><circle class=fl-gv id=fl-spd-arc cx=60 cy=60 r=50 pathLength=100 /></svg>'
-            f'<p><b id=fl-spd>0</b><span>km/h</span><small>Speed (est.)</small></p></div>'
-            f'<div class=fl-clockbox><p class=fl-clock id=fl-clock role=timer aria-live=off>T− --:--:--:--</p><p class=fl-next id=fl-next></p></div>'
-            f'<div class=fl-g><svg viewBox="0 0 120 120" aria-hidden=true><circle class=fl-gt cx=60 cy=60 r=50 pathLength=100 /><circle class="fl-gv alt" id=fl-alt-arc cx=60 cy=60 r=50 pathLength=100 /></svg>'
-            f'<p><b id=fl-alt>0</b><span>km</span><small>Altitude (est.)</small></p></div></div>'
-            f'<div class=fl-ctl><div class=fl-btns role=group aria-label="Clock mode"><button type=button class="btn sm" id=fl-live aria-pressed=true>Live clock</button>'
+            f'<div class="fs" id="fs" data-phone="{int('phone' in d0['who'])}"><div class="fs-art" aria-hidden="true">'
+            f'<img src="{root}assets/img/flight-hero-1000.webp" srcset="{root}assets/img/flight-hero-760.webp 760w, {root}assets/img/flight-hero-1000.webp 1000w" sizes="(max-width:760px) 100vw, 760px" width="1000" height="864" alt="" decoding="async" fetchpriority="high">'
+            f'<svg class="fs-svg" viewBox="0 0 1736 1500" preserveAspectRatio="xMidYMid meet" focusable="false">'
+            f'<defs><linearGradient id="fs-body" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9fd7ff"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#7f93a8"/></linearGradient>'
+            f'<linearGradient id="fs-flameg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".4" stop-color="#f5c26b"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"></linearGradient>'
+            f'<radialGradient id="fs-glow"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f5c26b" stop-opacity=".8"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"></radialGradient>'
+            f'<linearGradient id="fs-beamg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5c26b"/><stop offset="1" stop-color="#5ec8ff"/></linearGradient></defs>'
+            f'<path id="fs-trail" class="fs-trail" d=""/>'
+            f'<g id="fs-beam" class="fs-beam" opacity="0"><path class="fs-beam-l" d="M790 215 L1240 880"/><path class="fs-beam-p" d="M790 215 L1240 880"/><circle class="fs-ring" cx="1252" cy="1062" r="70"></circle><circle class="fs-ring r2" cx="1252" cy="1062" r="70"></g>'
+            f'<g id="fs-sat" class="fs-sat" opacity="0"><circle class="fs-sat-halo" cx="0" cy="0" r="40"></circle><circle class="fs-sat-core" cx="0" cy="0" r="30"></circle><rect x="-22" y="-13" width="44" height="26" rx="5" class="fs-sat-b"></rect><rect x="-70" y="-9" width="42" height="18" rx="3" class="fs-sat-p"></rect><rect x="28" y="-9" width="42" height="18" rx="3" class="fs-sat-p"></g>'
+            f'<g id="fs-boost" class="fs-boost" opacity="0"><path d="M-9 -26 L9 -26 L9 22 L-9 22 Z" class="fs-boost-b"></path><path d="M-9 22 L-15 34 L-9 31 Z M9 22 L15 34 L9 31 Z" class="fs-fin"></g>'
+            f'<g id="fs-rocket" class="fs-rocket"><circle id="fs-padglow" class="fs-padglow" cx="0" cy="10" r="70"></circle><path id="fs-flame" class="fs-flame" d="M-11 40 Q0 118 11 40 Z"/><g id="fs-veh-f9" class="fs-veh">'
+            f'<path d="M0 -64 C9 -50 13 -36 13 -22 L13 36 L-13 36 L-13 -22 C-13 -36 -9 -50 0 -64 Z" fill="url(#fs-body)"/>'
+            f'<path d="M-13 14 L-27 40 L-13 36 Z M13 14 L27 40 L13 36 Z" class="fs-fin"></path><rect x="-13" y="36" width="26" height="6" rx="2" class="fs-noz"></rect>'
+            f'<rect x="-13" y="-8" width="26" height="5" class="fs-band"></g>'
+            f'<g id="fs-veh-ss" class="fs-veh fs-ss" opacity="0">'
+            f'<path d="M0 -78 C10 -62 14 -46 14 -28 L14 40 L-14 40 L-14 -28 C-14 -46 -10 -62 0 -78 Z" fill="url(#fs-body)"/>'
+            f'<path d="M-14 -40 L-30 -30 L-30 -16 L-14 -22 Z M14 -40 L30 -30 L30 -16 L14 -22 Z M-14 18 L-32 30 L-32 42 L-14 38 Z M14 18 L32 30 L32 42 L14 38 Z" class="fs-fin"></path><rect x="-14" y="40" width="28" height="6" rx="2" class="fs-noz"></rect></g>'
+            f'</g></svg></div>'
+            f'<div class="fs-copy"><p class="fs-kicker">Illustration · planned flight</p><p class="fs-title" id="fs-title">From launch to your phone</p><p class="fs-phase" id="fs-phase">Waiting on the pad</p><button type="button" class="fs-pause" id="fs-pause" aria-pressed="false" hidden>Pause rotation</button></div>'
+            f'<p class="sr" id="fs-desc">Illustration of the planned flight, not live tracking. A rocket climbs from the glowing launch platform towards a satellite beside the Full Duplex globe. When the satellites are released, the satellite sends a signal down to the phone on the platform.</p></div>'
+            f'<div class="fl-bar fl-tiles"><div class="fl-tile fl-clockbox h3d-card h3d-c-cyan"><p class=fl-k>Mission clock</p><p class=fl-clock id=fl-clock role=timer aria-live=off>T− --:--:--</p><p class=fl-next id=fl-next></p></div>'
+            f'<div class="fl-tile fl-g h3d-card h3d-c-amber"><p class=fl-k>Speed <span>(est.)</span></p><p class=fl-val><b id=fl-spd>0</b> <span>km/h</span></p><span class=fl-meter aria-hidden=true><i id=fl-spd-bar></i></span></div>'
+            f'<div class="fl-tile fl-g h3d-card h3d-c-violet"><p class=fl-k>Height above Earth <span>(est.)</span></p><p class=fl-val><b id=fl-alt>0</b> <span>km</span></p><span class=fl-meter aria-hidden=true><i id=fl-alt-bar></i></span></div></div>'
+f'<div class=fl-ctl><div class=fl-btns role=group aria-label="Clock mode"><button type=button class="btn sm" id=fl-live aria-pressed=true>Live clock</button>'
             f'<button type=button class="btn ghost sm" id=fl-replay aria-pressed=false>Replay the flight</button></div>'
             f'<label class=fl-scrub>Scrub through the flight <input id=fl-range type=range min=0 max=1000 value=0 step=1></label></div>'
+            f'<section class=fl-chart id=fl-chart aria-labelledby=fl-chart-h><div class=fl-chart-head><h2 id=fl-chart-h>Altitude chart: the planned climb</h2><p class=fl-chart-sub>Planned profile · not live telemetry. Heights are estimates.</p></div>'
+            f'<div class=fl-plot><svg id=fl-svg viewBox="0 0 1000 340" role=img aria-label="Ascent profile: planned altitude against time, with stage events marked" preserveAspectRatio="xMidYMid meet"></svg></div><ol class=fl-legend id=fl-legend aria-label="Stage events on the chart"></ol></section>'
             + share_bar(share_launch(d0), root, 'this launch', extra='fl-share" id="fl-share', keep_save=True) +
             f'<p class=fl-status id=fl-status role=status aria-live=polite></p>'
             f'<p class=fl-fine id=fl-note>The clock counts to the launch time in our launch data, refreshed every hour, and every 15 minutes in the six hours before a launch. Speed and altitude follow the planned profile as if the rocket flies exactly on time and on plan. They’re our estimates, not readings from the rocket.</p></div>'
@@ -1806,7 +1826,7 @@ def flight_page():
     page(og=('Launches', 'Flight view: follow a launch, stage by stage'), path='launches/flight/index.html', title='Flight view: follow a launch, stage by stage',
          description='A webcast-style infographic for upcoming launches: ascent profile, stage events and mission clock, plus a live globe of newly launched broadband and phone satellites.',
          body=body, root=root, current='launches/index.html', jsonld=ld, cls='is-flight', lastmod=BUILD_NOW.isoformat()[:10],
-         scripts=f'<script defer src="{root}assets/flight-globe.js"></script><script defer src="{root}assets/flight.js"></script><script defer src="{root}assets/share.js"></script>',
+         scripts=f'<script defer src="{root}assets/flight-globe.js"></script><script defer src="{root}assets/flight.js"></script><script defer src="{root}assets/share.js"></script><link rel="stylesheet" href="{root}assets/bot-panel/bot-panel.css?v={asset_v("assets/bot-panel/bot-panel.css")}"><script defer src="{root}assets/bot-panel/bot-panel.js?v={asset_v("assets/bot-panel/bot-panel.js")}"></script>',
          search_text='Flight view. Launch infographic: ascent profile, Max-Q, MECO, stage separation, fairing, booster landing, SECO, payload deployment. Globe of new Starlink, Amazon Leo and phone satellites.')
 # ---------------------------------------------------------------- journey explainer (src/pages/journey.html; animations in style.css + assets/journey.js)
 JOURNEY_MINI = ('<svg viewBox="0 0 150 90" aria-hidden=true focusable=false><rect width=150 height=90 rx=12 fill="#0c1830"/><path d="M0 78C30 62 60 58 90 64S130 80 150 76V90H0z" fill="#16243d"/>'
