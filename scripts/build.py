@@ -1507,38 +1507,22 @@ OCOL = {'starlink-dtc': '#00cfff', 'ast': '#ff9a3c', 'globalstar': '#b58cff', 'l
 OSHELLS = {'starlink-dtc': [(310 / 637, 53, 360, 24), (327 / 637, 43, 360, 24)], 'ast': [(1, 53, 520, 3)],
            'globalstar': [(1, 52, 1414, 8)], 'lynk': [(1, 97.5, 510, 4)]}
 OSHORT = {'starlink-dtc': 'Starlink DTC', 'ast': 'BlueBirds', 'globalstar': 'Globalstar', 'lynk': 'Lynk'}
-def orbit_panel(root):
+def orbit_view_share():
+    """Old 'Orbit view' share link (share/orbit-view/). The section was merged into 'This week in orbit' on 30 Dec 2026,
+    so the share page now sends people to #ow-h. Its card and URL stay as they were, so links shared earlier keep working."""
     items = [i for i in CONST['direct_to_device'] if i['count'] and i['id'] in OSHELLS]
-    cfg = [{'id': i['id'], 'n': i['count'], 'c': OCOL[i['id']], 's': [[round(f, 4), inc, alt, planes] for f, inc, alt, planes in OSHELLS[i['id']]]} for i in items]
     total = sum(i['count'] for i in items)
-    li = ''.join(f'<li class="o-{i["id"]}"><i style="background:{OCOL[i["id"]]}" aria-hidden=true></i><b data-count="{i["count"]}">{i["count"]:,}</b><span>{esc(i["short"])}</span></li>' for i in items)
-    asof = max(i['as_of'] for i in items)
-    ups = [x for x in (liftoff(l) for l in UPCOMING) if x]
-    demo = next((liftoff(l) for l in UPCOMING if l['tag'] in ('starlink-dtc', 'ast', 'd2d-other') and liftoff(l)), ups[0] if ups else None)
-    queue = [x for x in (liftoff(l) for l in next_launches()) if x]
     big = sorted(items, key=lambda i: -i['count'])
     chip_order = sorted(items, key=lambda i: list(OSHORT).index(i['id']) if i['id'] in OSHORT else 9)
-    osh = share_item('orbit-view', text=f'Every satellite that can talk to an ordinary phone, one dot each: {total:,} in orbit today. '
+    share_item('orbit-view', text=f'Every satellite that can talk to an ordinary phone, one dot each: {total:,} in orbit today. '
                      f'{big[0]["short"]} has {big[0]["count"]:,} of them; AST’s BlueBirds are far fewer but each one is huge.',
-                     title=f'{total:,} phone-capable satellites, one dot each', path='launches/', anchor='ov-h',
+                     title=f'{total:,} phone-capable satellites, one dot each', path='launches/', anchor='ow-h',
                      desc='Every satellite that can talk straight to an ordinary phone, on one globe: ' + ', '.join(f'{i["count"]:,} {i["short"]}' for i in items) + '.',
                      alt=f'Globe with {total:,} dots, one per phone-capable satellite in orbit',
                      render={'kind': 'canvas', 'page': 'launches/?nowelcome', 'sel': '#orbitview', 'layout': 'square', 'kicker': f'Orbit view · {sat_date_text()}',
                              'title': f'{total:,} satellites that can talk to your phone', 'sub': 'One dot = one satellite',
                              'chips': [[f'{i["count"]:,} {OSHORT.get(i["id"], i["short"])}', OCOL[i['id']]] for i in chip_order]})
-    desc = (f'Illustrative globe with {total:,} dots, one for each phone-capable satellite in orbit: '
-            + ', '.join(f'{i["count"]:,} {i["short"]}' for i in items) + '. Dots circle the Earth on representative orbits.')
-    return (f'<section class=orbit aria-labelledby=ov-h data-base="{root}" data-orbits="{esc(json.dumps(cfg, separators=(",", ":")))}"'
-            f' data-demo="{esc(json.dumps(demo, ensure_ascii=False, separators=(",", ":")))}" data-queue="{esc(json.dumps(queue, ensure_ascii=False, separators=(",", ":")))}">'
-            f'<div class=ov-copy><p class=kicker>Orbit view</p><h2 id=ov-h>Every phone-capable satellite, one dot each</h2>'
-            f'<p class=ov-intro>{total:,} satellites can talk straight to ordinary phones today. Starlink has the numbers; AST’s BlueBirds are far fewer but each one is huge.</p>'
-            f'<ul class=ov-legend aria-label="Phone-capable satellites in orbit by network">{li}</ul>'
-            f'<p class=ov-scale><strong>1 dot = 1 satellite.</strong> Heights are to scale; the orbits are illustrative, not live positions.</p>'
-            f'<p class=ov-act><button type=button class="btn sm" id=ov-launch>Watch a launch moment</button>{share_bar(osh, root, "the orbit view globe", canvas="#orbitview canvas", tag="span", extra="shr-in")}</p>'
-            f'<p class=ov-status id=ov-status role=status aria-live=polite></p>'
-            f'<p class=checked>Counts: {sat_date_phrase()}, with sources <a href="#cnt-h">below</a>.</p></div>'
-            f'<figure class=ov-fig><div id=orbitview class="globe ov-globe" role=img aria-label="{esc(desc)}"></div>'
-            f'<figcaption>Illustrative. Real satellites fly in many more orbital planes. Drag to spin.</figcaption></figure></section>')
+orbit_view_share()
 
 # ---- race chart (assets/race.js) from data/race.json (scripts/race_data.py)
 RACE = json.loads((ROOT / 'data/race.json').read_text()) if (ROOT / 'data/race.json').exists() else None
@@ -1586,6 +1570,7 @@ def LAUNCH_CHIPS():
 def ow_launch_name(m):
     """Launch name without catalogue codes such as '(Block 2 #9-11)' or '(x 9)'."""
     return re.sub(r'\s*\((?:Block[^)]*|x ?\d+)\)', '', m or '').strip()
+OW_POSTER = ROOT / 'assets/orbit-week/phone-satellites-orbit-poster.jpg'
 def orbit_week_section(root):
     sys.path.insert(0, str(ROOT / 'scripts'))
     import orbit_week as OW
@@ -1607,13 +1592,35 @@ def orbit_week_section(root):
     v = root + 'assets/orbit-week/'
     src = (f'Orbit data: {esc(clip.get("orbit_data", "CelesTrak GP"))}, fetched {OW.human(OW._d(clip.get("orbit_data_fetched", "2026-12-30")))}. '
            f'Earth imagery: NASA Black Marble. Launch data: CelesTrak recent launches and Launch Library 2, fetched {OW.human(OW._d(f["launches_fetched"]))}.')
-    return (f'<section class=ow aria-labelledby=ow-h><div class=ow-head><p class=kicker>This week in orbit</p><h2 id=ow-h>Phone satellites over the night side of Earth</h2></div>'
+    # Fleet numbers: live counts from data/constellations.json (updated by the daily refresh), as the old orbit view showed them.
+    items = [i for i in CONST['direct_to_device'] if i['count'] and i['id'] in OSHELLS]
+    fleets = ''.join(f'<li class="o-{i["id"]}"><i style="background:{OCOL[i["id"]]}" aria-hidden=true></i><b>{i["count"]:,}</b><span>{esc(i["short"])}</span></li>' for i in items)
+    ftotal = sum(i['count'] for i in items)
+    big = sorted(items, key=lambda i: -i['count'])
+    chip_order = sorted(items, key=lambda i: list(OSHORT).index(i['id']) if i['id'] in OSHORT else 9)
+    cstart = clip.get('clip_start', '2026-12-30T12:00:00Z')
+    poster_key = hashlib.sha1(OW_POSTER.read_bytes()).hexdigest()[:10] if OW_POSTER.exists() else '0'
+    # Same post text as the old orbit view's "Post to X"; the share page carries a still from the clip.
+    wsh = share_item('orbit-week', text=f'Every satellite that can talk to an ordinary phone, one dot each: {ftotal:,} in orbit today. '
+                     f'{big[0]["short"]} has {big[0]["count"]:,} of them; AST’s BlueBirds are far fewer but each one is huge.',
+                     title=f'{ftotal:,} satellites that can talk to your phone', path='launches/', anchor='ow-h',
+                     desc='Satellites that can talk straight to ordinary phones, moving on their real orbits over the night side of Earth: ' + ', '.join(f'{i["count"]:,} {i["short"]}' for i in items) + '.',
+                     alt=f'Still from the orbit clip: Earth at night with {ftotal:,} phone satellites around it',
+                     render={'kind': 'poster', 'file': 'assets/orbit-week/phone-satellites-orbit-poster.jpg', 'crop': [0, 60, 720, 730], 'poster': poster_key,
+                             'kicker': f'This week in orbit · {human(cstart[:10], False)}',
+                             'title': f'{ftotal:,} satellites that can talk to your phone', 'sub': 'On their real orbits over the night side of Earth',
+                             'chips': [[f'{i["count"]:,} {OSHORT.get(i["id"], i["short"])}', OCOL[i['id']]] for i in chip_order]})
+    share = share_bar(wsh, root, 'this week in orbit', tag='span', extra='shr-in')
+    return (f'<section class=ow id=ov-h aria-labelledby=ow-h><div class=ow-head><p class=kicker>This week in orbit</p><h2 id=ow-h>Phone satellites over the night side of Earth</h2></div>'
             f'<figure class=ow-media><video class=ow-video muted loop playsinline preload=none width=720 height=1280 poster="{v}phone-satellites-orbit-poster.jpg" aria-label="Animation of {total} phone satellites moving on their real orbits over a night-time Earth">'
             f'<source data-src="{v}phone-satellites-orbit-web.mp4" type="video/mp4"></video>'
             f'<div class=ow-ctl><button type=button class="btn ghost sm ow-toggle" hidden aria-pressed=false>Play the clip</button></div></figure>'
             f'<div class=ow-copy><p>Watch the satellites that can reach ordinary phones move on their real orbits above the night side of Earth.</p>'
+            f'<ul class="ov-legend ow-fleets" aria-label="Phone-capable satellites in orbit by network">{fleets}</ul>'
+            f'<p class=checked>Counts: {sat_date_phrase()}, with sources <a href="#cnt-h">below</a>.</p>'
             f'<ul class=ow-facts><li>{week}</li><li>{nxt}</li></ul>'
-            f'<p class=row-cta><a class="btn" href="#ow-signal">Get Signal</a></p>'
+            f'<p class="row-cta ow-cta"><a class="btn" href="#ow-signal">Get Signal</a>{share}</p>'
+            f'<p class=ow-live><a href="{root}satellites/#live-globe">Open the live globe</a></p>'
             f'<details class=ow-src><summary>Sources</summary><p>{src}</p></details></div></section>')
 
 def launches_page():
@@ -1630,7 +1637,7 @@ def launches_page():
     upd = (f'Launch data from <a href="https://thespacedevs.com/llapi">The Space Devs Launch Library 2</a>, refreshed <time datetime="{fetched}">{human_dt(fetched)}</time>.' if fetched else 'Launch data from The Space Devs Launch Library 2.')
     body = (f'<header class=page-head><p class=kicker>Launches</p><h1>Launch tracker</h1>'
             f'<p class=lede>What SpaceX and its rivals are launching next, and what each launch means for the phone in your pocket.</p></header>'
-            + next_card(root) + orbit_panel(root) + orbit_week_section(root) +
+            + next_card(root) + orbit_week_section(root) +
             f'<section aria-labelledby=up-h><h2 id=up-h>Upcoming launches</h2>'
             f'<p class=l-intro>{len(UPCOMING)} upcoming launches from SpaceX, AST SpaceMobile, Amazon Leo and other satellite-to-phone players, {n_phone} of them carrying phone-capable satellites. Each one is tagged by what it means for mobile.</p>'
             f'<div class=filters role=search aria-label="Filter launches"><div class=f-row><div class=chips role=group aria-label="Show launches for">{chips}</div>'
@@ -1659,7 +1666,7 @@ def launches_page():
          full_title='Launch tracker: SpaceX, AST SpaceMobile and phone-satellite launches | Full Duplex',
          description='Upcoming SpaceX, AST SpaceMobile, Amazon Leo and direct-to-cell launches, tagged by what they mean for your phone, plus a sourced count of phone-capable satellites in orbit.',
          body=body, root=root, current='launches/index.html', jsonld=ld, cls='is-launches', head_extra=f'<link rel="stylesheet" href="{root}assets/orbit-week.css?v={asset_v("assets/orbit-week.css")}">', lastmod=(fetched or BUILD_NOW.isoformat())[:10],
-         scripts=f'<script defer src="{root}assets/launches.js"></script><script defer src="{root}assets/orbit-week.js"></script><script defer src="{root}assets/orbits.js"></script><script defer src="{root}assets/race.js"></script><script defer src="{root}assets/share.js"></script>',
+         scripts=f'<script defer src="{root}assets/launches.js"></script><script defer src="{root}assets/orbit-week.js"></script><script defer src="{root}assets/race.js"></script><script defer src="{root}assets/share.js"></script>',
          search_text='Launch tracker. ' + ' '.join(f"{l.get('mission')} {l.get('rocket')} {TAG[l['tag']][0]}." for l in UPCOMING) + ' ' + ' '.join(f"{i['network']} {i['operator']} {i['note']}" for i in CONST['direct_to_device'] + CONST['broadband_only']))
 # ---------------------------------------------------------------- flight view (/launches/flight/; assets/flight.js + lazy assets/flight-globe.js)
 FLIGHT = json.loads((SRC / 'flight-profiles.json').read_text())['profiles']
@@ -2827,7 +2834,7 @@ def dash():
         lines.append(f'<line x1=8 x2={W_ - 8} y1={yy:.1f} y2={yy:.1f} stroke="{OCOL[cid]}" stroke-opacity=.55 stroke-dasharray="2 3" />'
                      f'<circle cx={W_ - 24} cy={yy:.1f} r=3.4 fill="{OCOL[cid]}" />'
                      f'<text x=12 y={ly:.1f} fill="#e8eef7" font-size=10.5><tspan fill="{OCOL[cid]}">●</tspan> {esc(OSHORT[cid])} · {it["count"]:,} sats · {alt:,} km</text>')
-    orbit = (f'<section class="dcard d-orbit" aria-labelledby=do-h><div class=d-head><h2 id=do-h>How high they fly</h2><a href="launches/#ov-h">Orbit view →</a></div>'
+    orbit = (f'<section class="dcard d-orbit" aria-labelledby=do-h><div class=d-head><h2 id=do-h>How high they fly</h2><a href="launches/#ow-h">This week in orbit →</a></div>'
              f'<svg viewBox="0 0 {W_} {H_}" role=img aria-label="Orbit heights to scale: ' + '; '.join(f'{OSHORT[c]} {a:,} km' for a, c in alts) + '">'
              f'<defs><linearGradient id=dgE x1=0 x2=0 y1=0 y2=1><stop offset=0 stop-color="#2a5c9a"/><stop offset=1 stop-color="#081a33"/></linearGradient></defs>'
              f'<rect x=0 y={H_ - 18} width={W_} height=18 fill="url(#dgE)" /><text x=8 y={H_ - 5} fill="#9fb0c3" font-size=10>Earth’s surface · 0 km</text>'

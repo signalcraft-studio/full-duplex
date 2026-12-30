@@ -2,6 +2,35 @@
  "_readme": "What scripts/render_share.py renders into share/<slug>/card.jpg. Written by build.py.",
  "items": [
   {
+   "slug": "orbit-view",
+   "key": "91b5d385ec",
+   "kind": "canvas",
+   "page": "launches/?nowelcome",
+   "sel": "#orbitview",
+   "layout": "square",
+   "kicker": "Orbit view · 9 Nov 2026 (AST); others 30 Dec",
+   "title": "686 satellites that can talk to your phone",
+   "sub": "One dot = one satellite",
+   "chips": [
+    [
+     "636 Starlink DTC",
+     "#00cfff"
+    ],
+    [
+     "12 BlueBirds",
+     "#ff9a3c"
+    ],
+    [
+     "32 Globalstar",
+     "#b58cff"
+    ],
+    [
+     "6 Lynk",
+     "#6ee79a"
+    ]
+   ]
+  },
+  {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-05",
    "key": "7a5bdb9e48",
    "kind": "flight",
@@ -194,15 +223,20 @@
    "tag": "amazon-leo"
   },
   {
-   "slug": "orbit-view",
-   "key": "91b5d385ec",
-   "kind": "canvas",
-   "page": "launches/?nowelcome",
-   "sel": "#orbitview",
-   "layout": "square",
-   "kicker": "Orbit view · 9 Nov 2026 (AST); others 30 Dec",
+   "slug": "orbit-week",
+   "key": "a628c69a74",
+   "kind": "poster",
+   "file": "assets/orbit-week/phone-satellites-orbit-poster.jpg",
+   "crop": [
+    0,
+    60,
+    720,
+    730
+   ],
+   "poster": "cc9077efb2",
+   "kicker": "This week in orbit · 30 Dec 2026",
    "title": "686 satellites that can talk to your phone",
-   "sub": "One dot = one satellite",
+   "sub": "On their real orbits over the night side of Earth",
    "chips": [
     [
      "636 Starlink DTC",

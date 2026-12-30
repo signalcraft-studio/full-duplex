@@ -35,6 +35,12 @@ def serve():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f'http://127.0.0.1:{srv.server_address[1]}/'
 
+def poster_art(it):
+    """A still from the orbit clip (the poster frame), cropped to the globe."""
+    from PIL import Image
+    im = Image.open(ROOT / it['file']).convert('RGB')
+    return im.crop(tuple(it['crop'])) if it.get('crop') else im
+
 def grab(page, base, it):
     page.goto(base + it['page'], wait_until='load')
     page.add_style_tag(content=HIDE)
@@ -79,9 +85,22 @@ def main():
     if '--pending' in sys.argv:
         print(f'{len(work)} share card(s) to render'); sys.exit(0 if work else 1)
     if not work: print('share cards up to date'); return
-    from playwright.sync_api import sync_playwright
-    srv, base = serve(); done = 0
-    try:
+    done = 0
+    def save(it, png):
+        (SHARE / it['slug']).mkdir(exist_ok=True); (SHARE / it['slug'] / 'card-v2.jpg').write_bytes(png)
+        MAN[it['slug']] = {'key': it['key']}
+    stills = [it for it in work if it['kind'] == 'poster']
+    for it in stills:
+        try:
+            buf = io.BytesIO(); poster_art(it).save(buf, 'PNG'); save(it, compose(buf.getvalue(), it)); done += 1
+            print(f'rendered {it["slug"]} from the clip poster')
+        except Exception as e:
+            print(f'WARNING: could not render {it["slug"]}: {e}')
+    work = [it for it in work if it['kind'] != 'poster']
+    if work:
+      from playwright.sync_api import sync_playwright
+      srv, base = serve()
+      try:
         with sync_playwright() as p:
             b = p.chromium.launch()
             ctx = b.new_context(viewport={'width': 1440, 'height': 1000}, device_scale_factor=2, reduced_motion='reduce', color_scheme='dark')
@@ -98,11 +117,11 @@ def main():
                 finally:
                     page.close()
             b.close()
-    finally:
-        srv.shutdown()
+      finally:
+          srv.shutdown()
     live = {it['slug'] for it in ITEMS}
     MAN_P.write_text(json.dumps({k: v for k, v in sorted(MAN.items()) if k in live}, indent=1) + '\n')
-    print(f'{done}/{len(work)} share cards rendered')
+    print(f'{done} share card(s) rendered')
 
 if __name__ == '__main__':
     main()

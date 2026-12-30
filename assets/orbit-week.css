@@ -12,3 +12,9 @@
 .ow-src summary{cursor:pointer;color:var(--cyan);width:max-content}
 .ow-src p{margin:.4rem 0 0}
 @media (min-width:860px){.ow{grid-template-columns:minmax(0,380px) 1fr;grid-template-areas:"media head" "media copy";grid-template-rows:auto 1fr;align-content:center;padding:2rem 2.2rem}.ow-video{max-width:380px}.ow-head{grid-area:head;align-self:end}.ow-media{grid-area:media;align-self:center}.ow-copy{grid-area:copy}}
+/* Merged with the old orbit view (preview, 30 Dec 2026): fleet numbers, Post to X and the live globe link. */
+.ow .ow-fleets{margin:.9rem 0 .2rem}
+.ow .checked{font-size:.82rem;color:var(--dim);margin:.4rem 0 0}
+.ow-cta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.ow-cta .shr{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.ow-live{font-size:.92rem;margin:.6rem 0 0}
