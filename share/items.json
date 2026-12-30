@@ -2,18 +2,6 @@
  "_readme": "What scripts/render_share.py renders into share/<slug>/card.jpg. Written by build.py.",
  "items": [
   {
-   "slug": "l-falcon-9-block-5-starlink-group-15-19",
-   "key": "99164bc313",
-   "kind": "flight",
-   "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-19&nowelcome",
-   "sel": "#fl-hud",
-   "layout": "wide",
-   "kicker": "Launch · Sat 2 Jan",
-   "title": "Starlink Group 15-19",
-   "sub": "Falcon 9 · 27 Starlink broadband satellites",
-   "tag": "starlink"
-  },
-  {
    "slug": "l-falcon-9-block-5-amazon-leo-lf-05",
    "key": "f9f8535d7b",
    "kind": "flight",
@@ -36,6 +24,18 @@
    "title": "Amazon Leo (LF-06)",
    "sub": "Falcon 9",
    "tag": "amazon-leo"
+  },
+  {
+   "slug": "l-falcon-9-block-5-starlink-group-15-19",
+   "key": "a3ed323fc8",
+   "kind": "flight",
+   "page": "launches/flight/?l=falcon-9-block-5-starlink-group-15-19&nowelcome",
+   "sel": "#fl-hud",
+   "layout": "wide",
+   "kicker": "Launch · January 2027",
+   "title": "Starlink Group 15-19",
+   "sub": "Falcon 9 · 27 Starlink broadband satellites",
+   "tag": "starlink"
   },
   {
    "slug": "l-starship-starlink-group-30-1-starship-flight-17",
