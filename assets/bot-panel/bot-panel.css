@@ -83,3 +83,12 @@
 .bp-svc-h { flex-wrap: wrap; row-gap: .1rem; }
 .bp-svc-h b { min-width: 0; overflow-wrap: anywhere; }
 .bp-svc-h .bp-tag { margin-left: auto; }
+
+/* phones: stack Operated by / Launched by so long names stay inside the fleet card */
+.bp-fleet-dl > div { min-width: 0; }
+.bp-fleet-dl dd, .bp-fleet-dl dd span, .bp-fleet-name { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 559px) {
+  .bp-fleet { grid-template-columns: 84px minmax(0,1fr); }
+  .bp-fleet-bot { width: 84px; }
+  .bp-fleet-dl { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+}

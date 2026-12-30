@@ -183,7 +183,7 @@
     } else if (kind === 'military' || kind === 'other' || kind === 'amazon') {
       h += '<p class="bp-none">No phone networks are linked to this launch in our tracker.</p>';
     } else if (rows.length) {
-      var title = kind === 'starlink-broadband' ? 'Networks that use Starlink’s phone satellites' : 'Networks linked to this fleet';
+      var title = kind === 'starlink-broadband' ? 'Networks using Starlink’s separate phone satellites' : 'Networks linked to this fleet';
       var sub = kind === 'starlink-broadband' ? 'Shown for reference: these networks use, are testing, or have announced plans to use Starlink’s separate phone satellites.' :
         (kind === 'ast' ? 'These networks are testing this fleet’s phone satellites or have announced plans to use them.' : 'These networks use, are testing, or have announced plans to use this fleet.');
       h += '<div class="bp-nets" style="--fc:' + f.c + '"><h3 class="bp-h3">' + title + '</h3><p class="bp-sub">' + sub + '</p><ul class="bp-grid">';
