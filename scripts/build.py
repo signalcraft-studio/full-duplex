@@ -868,11 +868,11 @@ def phone_card_gallery(root):
         srcset = ', '.join(f'{base}-{w}.webp {w}w' for w in (360, 720, 1080))
         loading = 'loading="eager" fetchpriority="high"' if n == 1 else 'loading="lazy"'
         slides.append(
-            f'<li class="pc-slide" role="group" aria-roledescription="slide" aria-label="{n} of {len(alts)}">'
+            f'<li class="pc-slide"><div class="pc-slide-inner" role="group" aria-roledescription="slide" aria-label="{n} of {len(alts)}">'
             f'<picture><source type="image/avif" srcset="' + ', '.join(f'{base}-{w}.avif {w}w' for w in (360, 720, 1080)) + f'" sizes="{PC_SIZES}">'
             f'<img src="{base}-720.webp" srcset="{srcset}" '
             f'sizes="{PC_SIZES}" '
-            f'width="720" height="900" alt="{esc(alt)}" {loading} decoding="async"></picture></li>')
+            f'width="720" height="900" alt="{esc(alt)}" {loading} decoding="async"></picture></div></li>')
     return (
         '<section class="pc-gallery" aria-roledescription="carousel" aria-labelledby="pc-title">'
         '<div class="pc-bar"><h2 class="pc-title" id="pc-title">See it in four cards</h2>'
@@ -881,7 +881,7 @@ def phone_card_gallery(root):
         '<span class="pc-count" aria-live="polite" aria-atomic="true">1 / 4</span>'
         '<button class="btn ghost" type="button" data-pc-next aria-controls="pc-track" aria-label="Next cards"><span aria-hidden="true">→</span></button>'
         '</div></div>'
-        '<ul class="pc-track" id="pc-track" tabindex="0" aria-label="Picture cards. Use the left and right arrow keys to change cards.">'
+        '<ul class="pc-track" role="list" id="pc-track" tabindex="0" aria-label="Picture cards. Use the left and right arrow keys to change cards.">'
         + ''.join(slides) + '</ul><div class="pc-links" id="pc-links"><a class="btn" href="/check/">Check your phone</a><a class="btn ghost" href="/#get-signal">Get Signal free</a></div></section>'
         f'<script src="{root}assets/phone-satellite-cards.js" defer></script>')
 
