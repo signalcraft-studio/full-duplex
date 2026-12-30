@@ -215,12 +215,15 @@ export function start(opts) {
   boost.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.42, 12), bodyMat));
   boost.visible = false;
 
-  // released satellite
+  // released satellite: bigger, picture-card style, a body with two solar wings (no middle panel)
   const relSat = new THREE.Group(); stage.add(relSat);
-  relSat.add(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.13, 0.15), new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.7, roughness: 0.25 })));
-  [-1, 1].forEach((s) => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.008, 0.14), new THREE.MeshStandardMaterial({ color: 0x1d4ed8, emissive: 0x1e40af, emissiveIntensity: 0.7, metalness: 0.5, roughness: 0.3 })); p.position.x = s * 0.29; relSat.add(p); });
-  const satHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: texCyan, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false }));
-  satHalo.scale.set(0.9, 0.9, 1); relSat.add(satHalo);
+  relSat.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.17, 0.18), new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.7, roughness: 0.25 })));
+  const wingMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, emissive: 0x2563eb, emissiveIntensity: 0.8, metalness: 0.5, roughness: 0.3 });
+  [-1, 1].forEach((s) => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.012, 0.2), wingMat); p.position.x = s * 0.37; relSat.add(p);
+    const fr = new THREE.LineSegments(new THREE.EdgesGeometry(p.geometry), new THREE.LineBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.8 })); fr.position.copy(p.position); relSat.add(fr); });
+  const satHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: texCyan, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+  satHalo.scale.set(1.3, 1.3, 1); relSat.add(satHalo);
+  relSat.scale.setScalar(1.35);
   const SAT = new THREE.Vector3(1.55, 1.75, 0.35);
   relSat.position.copy(SAT); relSat.rotation.z = -0.2; relSat.visible = false;
 
@@ -255,7 +258,10 @@ export function start(opts) {
     stage.add(line); stage.add(pulse);
     const ring = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.24, 40), new THREE.MeshBasicMaterial({ color: beamColor[k], transparent: true, opacity: 0.6, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
     ring.rotation.x = -Math.PI / 2; ring.position.copy(anchors[k]).add(new THREE.Vector3(0, 0.01, 0)); stage.add(ring);
-    beams[k] = { segs, geo, line, pulse, ring, curve: new THREE.QuadraticBezierCurve3(SAT.clone(), SAT.clone(), targets[k].clone()), on: false };
+    const tubeCore = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const tubeGlow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: beamColor[k], transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+    stage.add(tubeCore); stage.add(tubeGlow); tubeCore.visible = tubeGlow.visible = false;
+    beams[k] = { tubeCore, tubeGlow, segs, geo, line, pulse, ring, curve: new THREE.QuadraticBezierCurve3(SAT.clone(), SAT.clone(), targets[k].clone()), on: false };
     line.visible = pulse.visible = ring.visible = false;
   });
 
@@ -317,13 +323,20 @@ export function start(opts) {
     relSat.visible = flight.released;
     Object.keys(beams).forEach((k, i) => {
       const b = beams[k], on = flight.released && !!flight.links[k];
-      b.line.visible = b.pulse.visible = b.ring.visible = on;
+      b.pulse.visible = b.ring.visible = on; b.line.visible = false;
+      const primary = flight.links.phone ? k === 'phone' : (k === 'home' || k === 'portable');
+      b.tubeCore.visible = b.tubeGlow.visible = on;
       if (!on) return;
       const mid = SAT.clone().lerp(targets[k], 0.5); mid.x += (k === 'ground' ? -0.5 : 0.35); mid.z += 0.6;
       b.curve.v0.copy(SAT); b.curve.v1.copy(mid); b.curve.v2.copy(targets[k]);
       const arr = b.geo.attributes.position.array;
       for (let j = 0; j <= b.segs; j++) { const v = b.curve.getPoint(j / b.segs); arr[j * 3] = v.x; arr[j * 3 + 1] = v.y; arr[j * 3 + 2] = v.z; }
       b.geo.attributes.position.needsUpdate = true;
+      b.tubeCore.geometry.dispose(); b.tubeGlow.geometry.dispose();
+      b.tubeCore.geometry = new THREE.TubeGeometry(b.curve, 32, primary ? 0.022 : 0.008, 8, false);
+      b.tubeGlow.geometry = new THREE.TubeGeometry(b.curve, 32, primary ? 0.07 : 0.022, 8, false);
+      b.tubeCore.material.color.set(primary ? 0xffffff : beamColor[k]);
+      b.tubeGlow.material.opacity = primary ? 0.55 : 0.22;
       const pu = reduced ? 0.5 : (t * 0.45 + i * 0.27) % 1;
       b.pulse.position.copy(b.curve.getPoint(pu));
       const rs = 1 + (reduced ? 0.3 : ((t * 0.6 + i * 0.3) % 1)) * 1.2; b.ring.scale.set(rs, rs, 1);
