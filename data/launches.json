@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-31T14:16:03Z",
- "full_fetched_at": "2026-12-31T14:16:03Z",
+ "fetched_at": "2026-12-31T15:15:57Z",
+ "full_fetched_at": "2026-12-31T15:15:57Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -2931,7 +2931,7 @@
    "pad_lon": -80.538195,
    "webcast_live": false,
    "last_updated": "2026-11-20T00:20:09Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/ca3d56b7-2175-48e4-9a6a-2ecc9996d96b/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/ca3d56b7-2175-48e4-9a6a-2ecc9996d96b/?format=json",
    "queries": [
     "amazon-leo"
    ]
