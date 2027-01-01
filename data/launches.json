@@ -1,6 +1,6 @@
 {
- "fetched_at": "2027-01-01T14:15:57Z",
- "full_fetched_at": "2027-01-01T14:15:57Z",
+ "fetched_at": "2027-01-01T15:15:57Z",
+ "full_fetched_at": "2027-01-01T15:15:57Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -29,7 +29,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-12-31T18:03:25Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/c277ebf9-3ce3-49d6-b212-2f350a2b89ee/?format=json",
    "queries": [
     "spacex",
     "amazon-leo"
@@ -2931,7 +2931,7 @@
    "pad_lon": -80.538195,
    "webcast_live": false,
    "last_updated": "2026-11-20T00:20:09Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/ca3d56b7-2175-48e4-9a6a-2ecc9996d96b/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/ca3d56b7-2175-48e4-9a6a-2ecc9996d96b/?format=json",
    "queries": [
     "amazon-leo"
    ]
