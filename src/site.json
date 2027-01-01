@@ -13,6 +13,12 @@
  "home_description": "Full Duplex explains direct-to-cell satellites, GSM and the shake-up coming to mobile networks: the weekly Signal briefing, a live D2C tracker and analysis.",
  "issues": [
   {
+   "no": "011",
+   "title": "SpaceX applies to build a communications network for the Moon",
+   "date": "2027-01-01",
+   "url": "https://fullduplexhq.beehiiv.com/p/signal-011-spacex-applies-to-build-lunarlink"
+  },
+  {
       "no": "010",
       "title": "Starship lands whole, and US carriers pick AST SpaceMobile",
       "date": "2026-12-25",
