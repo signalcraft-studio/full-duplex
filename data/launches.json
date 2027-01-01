@@ -1,6 +1,6 @@
 {
- "fetched_at": "2027-01-01T17:15:57Z",
- "full_fetched_at": "2027-01-01T17:15:57Z",
+ "fetched_at": "2027-01-01T18:15:56Z",
+ "full_fetched_at": "2027-01-01T18:15:56Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -61,7 +61,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-12-30T20:37:23Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e88038d5799/?format=json",
    "queries": [
     "spacex"
    ]
@@ -92,7 +92,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-12-30T15:24:20Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5ec63207-4b41-4a8c-ad8b-1d8f1d9031fb/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/5ec63207-4b41-4a8c-ad8b-1d8f1d9031fb/?format=json",
    "queries": [
     "spacex"
    ]
@@ -123,7 +123,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-12-29T20:33:23Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/cde8d0ac-6b26-4da7-8c96-58666b0ab26d/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/cde8d0ac-6b26-4da7-8c96-58666b0ab26d/?format=json",
    "queries": [
     "spacex"
    ]
@@ -217,7 +217,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-12-30T07:09:41Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/935c53f8-218c-425f-9644-6d083e9aa2fc/?format=json",
    "queries": [
     "spacex"
    ]
@@ -339,7 +339,7 @@
    "pad_lon": -80.60428186,
    "webcast_live": false,
    "last_updated": "2026-12-26T11:41:59Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee07d2fde67/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/d3bd7fb2-fac6-49fc-ae52-cee07d2fde67/?format=json",
    "queries": [
     "spacex"
    ]
@@ -1434,7 +1434,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-07-05T00:35:34Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/f615ff6a-a077-4b89-bb9a-f07c2171b962/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/f615ff6a-a077-4b89-bb9a-f07c2171b962/?format=json",
    "queries": [
     "spacex"
    ]
