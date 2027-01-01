@@ -1,6 +1,6 @@
 {
- "fetched_at": "2027-01-01T05:15:57Z",
- "full_fetched_at": "2027-01-01T05:15:57Z",
+ "fetched_at": "2027-01-01T06:15:57Z",
+ "full_fetched_at": "2027-01-01T06:15:57Z",
  "source": "The Space Devs Launch Library 2 (https://ll.thespacedevs.com/2.3.0/launches/upcoming/)",
  "launches": [
   {
@@ -154,7 +154,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-12-19T16:57:39Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/602dd99f-c8da-43cb-b984-424ce57a50de/",
    "queries": [
     "spacex",
     "amazon-leo"
@@ -248,7 +248,7 @@
    "pad_lon": -80.60428186,
    "webcast_live": false,
    "last_updated": "2026-12-11T18:31:06Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/edede59d-b2c5-4596-8f5a-78230d7aca4b/?format=json",
    "queries": [
     "spacex"
    ]
@@ -308,7 +308,7 @@
    "pad_lon": -120.611,
    "webcast_live": false,
    "last_updated": "2026-09-30T06:39:42Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/22023c17-c196-4b56-bfd4-7fc5e9db84c0/?format=json",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/22023c17-c196-4b56-bfd4-7fc5e9db84c0/",
    "queries": [
     "spacex"
    ]
@@ -401,7 +401,7 @@
    "pad_lon": -80.528,
    "webcast_live": false,
    "last_updated": "2026-09-20T02:11:19Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bfa0324-db74-444f-8dc3-1c7d373ca659/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/9bfa0324-db74-444f-8dc3-1c7d373ca659/?format=json",
    "queries": [
     "spacex"
    ]
@@ -430,7 +430,7 @@
    "pad_lon": -80.57735736,
    "webcast_live": false,
    "last_updated": "2026-11-29T17:21:43Z",
-   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/11b218b1-5e40-4b9d-854e-50320299239d/",
+   "ll2_url": "https://ll.thespacedevs.com/2.3.0/launches/11b218b1-5e40-4b9d-854e-50320299239d/?format=json",
    "queries": [
     "spacex",
     "ast"
